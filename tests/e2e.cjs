@@ -37,7 +37,17 @@ export async function getSession() { return session; }
 export async function signInWithMagicLink(email, redirectTo, draftId) { log.push(['magic', email, redirectTo, draftId]); return { error: null }; }
 export async function signOut() { log.push(['signOut']); }
 export async function getAccessToken() { return session ? 'tok' : null; }
-export async function saveReport(r) { log.push(['saveReport', r]); return { id: 'r-new' }; }
+// Salvataggi che falliscono prima di riuscire (cfg.saveFailures): il contatore sta in
+// localStorage per sopravvivere a un ricaricamento della pagina.
+export async function saveReport(r) {
+  log.push(['saveReport', r]);
+  const left = Number(localStorage.getItem('__saveFailuresLeft') ?? (cfg.saveFailures || 0));
+  if (left > 0) {
+    localStorage.setItem('__saveFailuresLeft', String(left - 1));
+    throw Object.assign(new Error('permission denied for table reports'), { code: '42501' });
+  }
+  return { id: 'r-new' };
+}
 export async function updateReportEval(id, p) { log.push(['updateReportEval', id, p]); }
 export async function listReports() { return cfg.reportsList || (cfg.reports ? [REPORT_ROW()] : []); }
 export async function getReport(id) { return REPORT_ROW(); }
@@ -52,8 +62,8 @@ export async function uploadCv() { return 'u-1/cv.pdf'; }
 export async function saveCvPath() {}
 export async function removeCv() { log.push(['removeCv']); }
 export async function createDraft(d) { log.push(['createDraft', d]); return { id: 'd-1' }; }
-export async function claimDraft() { return null; }
-export async function deleteDraft() {}
+export async function claimDraft(id) { log.push(['claimDraft', id]); return cfg.draft || null; }
+export async function deleteDraft(id) { log.push(['deleteDraft', id]); }
 let SAVED = (cfg.saved || []).map((r, i) => ({ id: 's-' + i, created_at: '2026-09-15T10:00:00Z', updated_at: '2026-09-15T10:00:00Z', fonte: 'banco', settore: null, match: null, nota: null, ...r }));
 const key = (r) => (r.nome || '').trim().toLowerCase() + '|' + (r.settore || '').trim().toLowerCase();
 export async function listSavedRoles() { if (cfg.tablesMissing) throw new Error('relation "saved_roles" does not exist'); return SAVED.map(r => ({ ...r })); }
@@ -142,7 +152,7 @@ async function newPage(browser, { session = false, cv = false, reports = false, 
   const apiLog = [];
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
-  page.on('console', m => { if (m.type() === 'error' && !/_vercel\/insights|Failed to load resource|Errore API Claude|Risposta Claude non valida|Errore generazione report|non disponibili/.test(m.text())) errors.push(m.text()); });
+  page.on('console', m => { if (m.type() === 'error' && !/_vercel\/insights|Failed to load resource|Errore API Claude|Risposta Claude non valida|Errore generazione report|non disponibili|Salvataggio report fallito/.test(m.text())) errors.push(m.text()); });
   await page.route('**/js/supabase.js', r => r.fulfill({ contentType: 'application/javascript', body: SUPABASE_MOCK }));
   await page.route('**/_vercel/insights/**', r => r.fulfill({ contentType: 'application/javascript', body: '' }));
   await page.route('**/fonts.googleapis.com/**', r => r.fulfill({ contentType: 'text/css', body: '' }));
@@ -425,6 +435,61 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         const opened = await R.page.evaluate(() => window.__opened[0] || '');
         assert(opened.startsWith('https://www.linkedin.com/feed/?shareActive=true&text='), 'URL: ' + opened);
         assert(R.errors.length === 0, R.errors.join(' | '));
+        await R.ctx.close();
+      });
+
+      console.log('\nSalvataggio del report');
+      const DRAFT = { history: [{ role: 'user', content: 'Domanda: "Come ti chiamiamo?"\nRisposta: "Giulia"' }], activities: { riunione: 'incontro con un cliente' }, aspiration: null };
+      const DID = 'aa55ea5e-5078-47a3-be6f-333fff402115';
+      const reportCalls = (R) => R.apiLog.filter(a => a.body.fase === 'report').length;
+      const sblog = (R) => R.page.evaluate(() => window.__SBLOG);
+      await t('salvataggio fallito: il report resta a schermo con il motivo tecnico, e "Riprova" salva lo stesso report senza rigenerarlo', async () => {
+        const R = await newPage(browser, { session: true, sb: { draft: DRAFT, saveFailures: 3 } });
+        await R.page.goto(BASE + '/report.html?draft=' + DID);
+        await R.page.waitForSelector('#save-error-banner:not(.hidden)', { timeout: 20000 });
+        assert((await R.page.locator('#save-error-detail').textContent()).includes('42501'), 'manca il motivo tecnico');
+        assert(await R.page.locator('#save-retry-btn').isVisible(), 'manca il pulsante Riprova');
+        assert(await R.page.evaluate(() => !!localStorage.getItem('rf_report_pending')), 'report non conservato nel browser');
+        assert(!(await sblog(R)).some(l => l[0] === 'deleteDraft'), 'bozza cancellata prima del salvataggio');
+        await R.page.click('#save-retry-btn');
+        await R.page.waitForSelector('#save-error-banner', { state: 'hidden', timeout: 10000 });
+        const log = await sblog(R);
+        assert(log.filter(l => l[0] === 'saveReport').length === 4, 'tentativi: ' + log.filter(l => l[0] === 'saveReport').length);
+        assert(log.filter(l => l[0] === 'deleteDraft').length === 1 && log.find(l => l[0] === 'deleteDraft')[1] === DID, 'bozza non cancellata dopo il salvataggio');
+        assert(await R.page.evaluate(() => !localStorage.getItem('rf_report_pending') && localStorage.getItem('rf_report_saved') === '1'), 'stato non ripulito');
+        assert(reportCalls(R) === 1, 'report rigenerato: chiamate ' + reportCalls(R));
+        assert(R.errors.length === 0, R.errors.join(' | '));
+        await R.ctx.close();
+      });
+      await t('salvataggio fallito e pagina ricaricata (stesso link): il report si salva senza chiamare di nuovo l\'AI né la bozza', async () => {
+        const R = await newPage(browser, { session: true, sb: { draft: DRAFT, saveFailures: 3 } });
+        await R.page.goto(BASE + '/report.html?draft=' + DID);
+        await R.page.waitForSelector('#save-error-banner:not(.hidden)', { timeout: 20000 });
+        const prima = await R.page.locator('#chi-sei-text').textContent();
+        const chiamateAI = reportCalls(R);
+        await R.page.reload();
+        await R.page.waitForSelector('#report-content:not(.hidden)', { timeout: 10000 });
+        await R.page.waitForTimeout(600);
+        assert((await R.page.locator('#chi-sei-text').textContent()) === prima, 'testo del report cambiato');
+        assert(!(await R.page.locator('#save-error-banner').isVisible()), 'banner ancora visibile dopo il salvataggio');
+        const log = await sblog(R);
+        assert(log.filter(l => l[0] === 'saveReport').length === 1 && !log.some(l => l[0] === 'claimDraft'), 'doveva solo salvare: ' + JSON.stringify(log.map(l => l[0])));
+        assert(log.filter(l => l[0] === 'deleteDraft').length === 1, 'bozza non cancellata');
+        assert(reportCalls(R) === chiamateAI, 'AI richiamata dopo il ricaricamento');
+        await R.ctx.close();
+      });
+      await t('un report in attesa di un altro test non viene ripreso: si genera il nuovo', async () => {
+        const R = await newPage(browser, { session: true });
+        await R.page.goto(BASE + '/index.html');
+        await R.page.evaluate(() => {
+          localStorage.setItem('rf_report_pending', JSON.stringify({ report_json: { chi_sei: { come_funzioni: 'VECCHIO' }, ruoli: [] }, test_history: { history: [] }, h: '1:1', draftId: null, at: Date.now() }));
+          localStorage.setItem('rf_history', JSON.stringify([{ role: 'user', content: 'Domanda: "Nome"\nRisposta: "Anna"' }, { role: 'assistant', content: '{"action":"report"}' }]));
+          localStorage.setItem('rf_activities', '{}'); localStorage.removeItem('rf_report_saved');
+        });
+        await R.page.goto(BASE + '/report.html');
+        await R.page.waitForSelector('text=Ruolo 1', { timeout: 15000 });
+        assert(reportCalls(R) === 1, 'il nuovo report non è stato generato');
+        assert(!(await R.page.locator('body').textContent()).includes('VECCHIO'), 'ripreso il report vecchio');
         await R.ctx.close();
       });
     }

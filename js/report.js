@@ -1004,9 +1004,124 @@ async function saveReportWithRetry(payload, attempts = 3) {
   throw lastError;
 }
 
-function showSaveErrorBanner() {
+// Una riga breve con il motivo tecnico (codice + messaggio del database), per
+// non dover indovinare perché il salvataggio non riesce.
+function descriviErrore(e) {
+  if (!e) return '';
+  const parti = [e.code, e.message || (typeof e === 'string' ? e : '')].filter(Boolean);
+  return parti.join(' · ').replace(/\s+/g, ' ').slice(0, 180);
+}
+
+// `riprova`: funzione che ritenta il salvataggio del report già generato (senza
+// rigenerarlo). Il pulsante nel banner la chiama.
+function showSaveErrorBanner(err = null, riprova = null) {
   const banner = document.getElementById('save-error-banner');
-  if (banner) banner.classList.remove('hidden');
+  if (!banner) return;
+  banner.classList.remove('hidden');
+  const dettaglio = document.getElementById('save-error-detail');
+  if (dettaglio) {
+    const testo = descriviErrore(err);
+    dettaglio.textContent = testo ? `Dettaglio tecnico: ${testo}` : '';
+    dettaglio.classList.toggle('hidden', !testo);
+  }
+  const btn = document.getElementById('save-retry-btn');
+  if (btn) {
+    btn.classList.toggle('hidden', !riprova);
+    btn.disabled = false;
+    btn.textContent = 'Riprova a salvare';
+    btn.onclick = riprova ? async () => {
+      btn.disabled = true;
+      btn.textContent = 'Salvo…';
+      await riprova();
+    } : null;
+  }
+}
+
+function hideSaveErrorBanner() {
+  const banner = document.getElementById('save-error-banner');
+  if (banner) banner.classList.add('hidden');
+}
+
+// ─── SALVATAGGIO CON RIPRESA ──────────────────────────────────
+// Il report generato (con la conversazione del test) resta nel browser finché
+// non è salvato sul profilo. Se il salvataggio fallisce, ritentare o ricaricare
+// la pagina lo salva così com'è, senza rigenerarlo (costa un'altra chiamata
+// all'AI e il testo cambierebbe).
+const PENDING_KEY = 'rf_report_pending';
+const PENDING_TTL_MS = 24 * 60 * 60 * 1000;
+
+// Impronta della conversazione del test: serve a non riprendere per sbaglio il
+// report di un test precedente.
+function fingerprint(history) {
+  const str = JSON.stringify(history || []);
+  let h = 5381;
+  for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+  return `${str.length}:${h}`;
+}
+function writePending(p) {
+  try { localStorage.setItem(PENDING_KEY, JSON.stringify({ ...p, at: Date.now() })); } catch { /* storage pieno o bloccato */ }
+}
+function readPending() {
+  try {
+    const p = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null');
+    if (!p || !p.report_json || !p.test_history || Date.now() - (p.at || 0) > PENDING_TTL_MS) return null;
+    return p;
+  } catch { return null; }
+}
+function clearPending() {
+  try { localStorage.removeItem(PENDING_KEY); } catch { /* niente */ }
+}
+
+// Salva il report sul profilo e fa tutto quello che segue un salvataggio
+// riuscito. Se fallisce lascia il report a schermo e offre di riprovare.
+async function persistReport(payload, { draftId = null } = {}) {
+  try {
+    const saved = await saveReportWithRetry(payload);
+    currentReportId = saved.id;
+    localStorage.setItem('rf_report_saved', '1');
+    clearPending();
+    hideSaveErrorBanner();
+    if (pendingAspiredEval) {
+      updateReportEval(currentReportId, { aspired_role_eval: pendingAspiredEval }).catch(() => {});
+      pendingAspiredEval = null;
+    }
+
+    // Se il test ha appena chiesto il nome (era sconosciuto, e l'utente l'ha
+    // dato), lo salviamo sul profilo una volta per tutte: da qui in poi
+    // test.js lo leggerà da lì invece di richiederlo di nuovo. Se l'utente
+    // l'ha saltato, o se il profilo lo aveva già, questa voce di solito non
+    // c'è nemmeno tra le risposte — nessun danno a provarci comunque.
+    const nomeAnswer = Array.isArray(payload.test_history?.answers) ? payload.test_history.answers.find((a) => a.id === 'nome') : null;
+    if (nomeAnswer?.answer) {
+      saveUserName(nomeAnswer.answer.trim()).catch((e) => console.error('Salvataggio nome fallito (non bloccante):', e));
+    }
+    // [feedback] report appena generato e salvato: attiva la sezione feedback per questo report
+    window.dispatchEvent(new CustomEvent('rf-report-shown', { detail: { reportId: saved.id } }));
+    // La bozza si cancella SOLO ora, a salvataggio confermato: se qualcosa va
+    // storto prima, il link resta valido e la bozza si recupera di nuovo.
+    if (draftId) deleteDraft(draftId).catch((e) => console.error('Pulizia bozza fallita (non bloccante):', e));
+    return true;
+  } catch (e) {
+    console.error('Salvataggio report fallito:', e);
+    // Il report è visibile ma NON è stato salvato sul profilo: se lasciassimo
+    // questo errore silenzioso, l'utente vedrebbe il report una volta sola e
+    // lo ritroverebbe sparito nello storico, senza nessuna spiegazione.
+    showSaveErrorBanner(e, () => persistReport(payload, { draftId }));
+    return false;
+  }
+}
+
+// Riprende un report già generato ma non ancora salvato.
+async function resumePending(p) {
+  try {
+    localStorage.setItem('rf_history', JSON.stringify(p.test_history.history || []));
+    localStorage.setItem('rf_activities', JSON.stringify(p.test_history.activities || {}));
+    localStorage.setItem('rf_answers', JSON.stringify(p.test_history.answers || []));
+    localStorage.setItem('rf_aspiration', p.aspiration || '');
+  } catch { /* niente */ }
+  document.getElementById('auth-gate')?.classList.add('hidden');
+  renderReport({ report: p.report_json });
+  return persistReport({ report_json: p.report_json, aspiration: p.aspiration || null, test_history: p.test_history }, { draftId: p.draftId || null });
 }
 
 // Un contatore reale + frasi che cambiano in base a quanto tempo è passato,
@@ -1052,7 +1167,7 @@ function stopLoadingTimer() {
 // Restituisce true SOLO se il report è stato generato E salvato con successo:
 // chi chiama usa questo per decidere se è sicuro cancellare la bozza del test
 // (vedi init()) — se il salvataggio fallisce, la bozza resta per poter riprovare.
-async function generateAndSave() {
+async function generateAndSave(draftId = null) {
   try {
     startLoadingTimer();
     const payloadV2 = getV2Payload();
@@ -1068,47 +1183,30 @@ async function generateAndSave() {
     renderReport(data);
     showChangeNote(buildChangeNote(data.report?.assi, cumulativeContext.history));
 
+    let payload;
     try {
       const aspiration = (localStorage.getItem('rf_aspiration') || '').trim() || null;
+      const history = JSON.parse(localStorage.getItem('rf_history') || '[]');
       // Conversazione completa del test (domande + risposte + attività interattive):
       // serve per valutazioni future basate sulle risposte grezze.
       const test_history = {
         ...(getV2Payload() ? { versione: 2 } : {}),
-        history: JSON.parse(localStorage.getItem('rf_history') || '[]'),
+        history,
         activities: JSON.parse(localStorage.getItem('rf_activities') || '{}'),
         // answers: elenco pulito domanda/risposta con il flag "indiretta" —
         // usato per mostrare alle aziende solo le domande non personali.
         answers: JSON.parse(localStorage.getItem('rf_answers') || '[]'),
         savedAt: new Date().toISOString(),
       };
-      const saved = await saveReportWithRetry({ report_json: data.report, aspiration, test_history });
-      currentReportId = saved.id;
-      localStorage.setItem('rf_report_saved', '1');
-      if (pendingAspiredEval) {
-        updateReportEval(currentReportId, { aspired_role_eval: pendingAspiredEval }).catch(() => {});
-        pendingAspiredEval = null;
-      }
-
-      // Se il test ha appena chiesto il nome (era sconosciuto, e l'utente l'ha
-      // dato), lo salviamo sul profilo una volta per tutte: da qui in poi
-      // test.js lo leggerà da lì invece di richiederlo di nuovo. Se l'utente
-      // l'ha saltato, o se il profilo lo aveva già, questa voce di solito non
-      // c'è nemmeno tra le risposte — nessun danno a provarci comunque.
-      const nomeAnswer = test_history.answers.find((a) => a.id === 'nome');
-      if (nomeAnswer?.answer) {
-        saveUserName(nomeAnswer.answer.trim()).catch((e) => console.error('Salvataggio nome fallito (non bloccante):', e));
-      }
-      // [feedback] report appena generato e salvato: attiva la sezione feedback per questo report
-      window.dispatchEvent(new CustomEvent('rf-report-shown', { detail: { reportId: saved.id } }));
-      return true;
+      payload = { report_json: data.report, aspiration, test_history };
+      // Da qui il report è al sicuro nel browser fino al salvataggio.
+      writePending({ ...payload, draftId, h: fingerprint(history) });
     } catch (e) {
-      console.error('Salvataggio report fallito:', e);
-      // Il report è visibile ma NON è stato salvato sul profilo: se lasciassimo
-      // questo errore silenzioso, l'utente vedrebbe il report una volta sola e
-      // lo ritroverebbe sparito nello storico, senza nessuna spiegazione.
-      showSaveErrorBanner();
+      console.error('Preparazione del salvataggio fallita:', e);
+      showSaveErrorBanner(e, null);
       return false;
     }
+    return await persistReport(payload, { draftId });
   } catch (err) {
     stopLoadingTimer();
     console.error('Errore generazione report:', err);
@@ -1157,6 +1255,9 @@ async function init() {
       showAuthGate(draftId);
       return;
     }
+    // Report già generato per questa bozza ma non salvato: si salva così com'è.
+    const pendente = readPending();
+    if (pendente && pendente.draftId === draftId) { await resumePending(pendente); return; }
     let draft;
     try {
       draft = await claimDraft(draftId);
@@ -1174,12 +1275,9 @@ async function init() {
     if (Array.isArray(draftAnswers)) localStorage.setItem('rf_answers', JSON.stringify(draftAnswers));
     localStorage.setItem('rf_aspiration', draft.aspiration || '');
     localStorage.removeItem('rf_report_saved');
-    const ok = await generateAndSave();
-    // La bozza si cancella SOLO ora, a salvataggio confermato: se qualcosa è
-    // andato storto (timeout, errore di rete, salvataggio fallito), il link
-    // resta valido e ricaricare la pagina recupera di nuovo la stessa bozza,
-    // invece di perdere per sempre le risposte del test.
-    if (ok) deleteDraft(draftId).catch((e) => console.error('Pulizia bozza fallita (non bloccante):', e));
+    // La bozza si cancella solo a salvataggio confermato (vedi persistReport):
+    // se qualcosa va storto, il link resta valido e recupera di nuovo la stessa bozza.
+    await generateAndSave(draftId);
     return;
   }
 
@@ -1190,6 +1288,14 @@ async function init() {
   if (!session) {
     if (!hasHandoff) { window.location.href = 'test.html'; return; }
     showAuthGate();
+    return;
+  }
+
+  // Report già generato da questo stesso test ma non ancora salvato: si salva
+  // così com'è invece di rigenerarlo.
+  const pendente = readPending();
+  if (pendente && pendente.h === fingerprint(JSON.parse(localStorage.getItem('rf_history') || '[]'))) {
+    await resumePending(pendente);
     return;
   }
 
