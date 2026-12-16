@@ -40,10 +40,20 @@ function res() {
   return r;
 }
 let fetchLog = [];
+// Chiamate a Supabase fatte con la chiave segreta nel posto sbagliato. Con le
+// nuove chiavi (sb_secret_...) la chiave va SOLO nell'header apikey: come
+// "Authorization: Bearer" Supabase risponde 403. Controllato a ogni chiamata.
+const chiaveNelBearer = [];
+let chiaveInApikey = 0;
 function stubFetch(handler) {
   fetchLog = [];
   globalThis.fetch = async (url, opts = {}) => {
     fetchLog.push({ url: String(url), opts });
+    const h = opts.headers || {};
+    if (String(url).startsWith(process.env.SUPABASE_URL)) {
+      if (String(h.Authorization || h.authorization || '').includes(process.env.SUPABASE_SERVICE_ROLE_KEY)) chiaveNelBearer.push(String(url));
+      if (h.apikey === process.env.SUPABASE_SERVICE_ROLE_KEY) chiaveInApikey++;
+    }
     const out = await handler(String(url), opts);
     const status = out.status ?? 200;
     return {
@@ -370,6 +380,34 @@ await t('vercel.json: il controllo parte una volta al giorno', () => {
   assert.ok(job, 'cron mancante');
   const [min, ora, ...resto] = job.schedule.split(' ');
   assert.ok(/^\d+$/.test(min) && /^\d+$/.test(ora) && resto.join(' ') === '* * *', 'deve essere giornaliero: ' + job.schedule);
+});
+
+console.log('\nChiave segreta di Supabase');
+await t('in tutte le chiamate dei test la chiave segreta sta solo in apikey, mai come Bearer', () => {
+  assert.ok(chiaveInApikey >= 10, 'poche chiamate con la chiave segreta controllate: ' + chiaveInApikey);
+  assert.deepEqual(chiaveNelBearer, [], 'chiave usata come Bearer in: ' + chiaveNelBearer.join(', '));
+});
+await t('keepalive, CV, azienda e account: header con la sola apikey; Bearer solo per i token degli utenti', async () => {
+  const visti = [];
+  stubFetch(async (url, opts) => {
+    visti.push({ url, h: opts.headers || {} });
+    if (url.endsWith('/auth/v1/user')) return { body: { id: U1 } };
+    return { body: [] };
+  });
+  process.env.CRON_SECRET = 'segreto';
+  const r = res(); await keepalive(getReq({ authorization: 'Bearer segreto' }), r);
+  assert.equal(r.statusCode, 200);
+  const ka = visti.find((x) => x.url.includes('/rest/v1/profiles'));
+  assert.equal(ka.h.apikey, 'service');
+  assert.ok(!('Authorization' in ka.h) && !('authorization' in ka.h), 'keepalive manda ancora Authorization');
+  const r2 = res(); await account(req({ action: 'delete' }, { auth: 'Bearer utente' }), r2);
+  const utente = visti.find((x) => x.url.endsWith('/auth/v1/user'));
+  assert.equal(utente.h.Authorization, 'Bearer utente', 'il token dell\'utente deve restare un Bearer');
+  assert.equal(utente.h.apikey, 'anon');
+  const admin = visti.filter((x) => x.url.includes('/admin/users/') || x.url.includes('/storage/v1/object/cv/'));
+  assert.ok(admin.length >= 2);
+  admin.forEach((x) => { assert.equal(x.h.apikey, 'service'); assert.ok(!x.h.Authorization, x.url); });
+  delete process.env.CRON_SECRET;
 });
 
 console.log(`\n${pass} superati, ${fail} falliti`);

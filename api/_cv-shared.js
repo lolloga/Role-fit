@@ -12,10 +12,13 @@ export function envReady() {
   return !!(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY && SUPABASE_ANON_KEY);
 }
 
+// La chiave segreta (sb_secret_...) non è un token JWT: va SOLO nell'header
+// apikey, senza "Authorization: Bearer". Con il Bearer Supabase risponde 403.
+// Funziona anche con la vecchia service role key. Authorization: Bearer resta
+// solo per i token JWT degli utenti (vedi getUserFromToken).
 export function serviceHeaders() {
   return {
     apikey: SUPABASE_SERVICE_ROLE_KEY,
-    Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
     'Content-Type': 'application/json',
   };
 }
@@ -41,7 +44,7 @@ export async function getUserFromToken(token) {
 export async function extractCvText(userId, maxChars) {
   const cvPath = `${userId}/cv.pdf`;
   const fileRes = await fetch(`${SUPABASE_URL}/storage/v1/object/cv/${cvPath}`, {
-    headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` },
+    headers: { apikey: SUPABASE_SERVICE_ROLE_KEY },
   });
   if (!fileRes.ok) throw new Error('Impossibile leggere il file CV');
   const arrayBuffer = await fileRes.arrayBuffer();
