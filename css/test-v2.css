@@ -324,13 +324,16 @@ body.v2::before { z-index: 1; }
 }
 .v2-back:hover { color: var(--text-primary); }
 .v2-toast {
-  position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 30;
-  transform: translateX(-50%); max-width: calc(100% - 32px);
+  /* In alto, sotto l'intestazione: in basso copriva le opzioni delle schermate lunghe. */
+  position: fixed; left: 50%; top: calc(84px + env(safe-area-inset-top)); z-index: 30;
+  transform: translateX(-50%); max-width: calc(100% - 32px); pointer-events: none;
   padding: 10px 16px; border-radius: 999px; font-size: 0.86rem; text-align: center;
   color: var(--text-primary); background: rgba(13,41,24,0.95); border: 1px solid rgba(93,202,165,0.4);
   box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-  animation: v2-in 0.3s ease both;
+  animation: v2-toast-in 0.3s ease both;
 }
+/* L'animazione generica azzerava translateX(-50%) e spostava l'avviso a destra. */
+@keyframes v2-toast-in { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 .hidden { display: none !important; }
 
 @media (min-width: 720px) {
@@ -343,4 +346,43 @@ body.v2::before { z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .v2-screen, .v2-role-card, .v2-toast { animation: none; }
   .v2-layer, .v2-card, .v2-stars-wrap, .v2-progress-fill { transition: none; }
+}
+
+/* ─── CURSORE (test rapido Lampo) ───────────────────────── */
+.v2-slider { margin: 6px 0 4px; }
+.v2-slider-estremi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.v2-slider-estremo {
+  margin: 0; padding: 12px 12px 12px; border-radius: var(--radius-lg, 16px);
+  font-size: 0.92rem; line-height: 1.45; color: var(--text-primary);
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+}
+.v2-slider-estremo.dx { text-align: right; }
+.v2-slider-freccia { display: block; font-size: 0.7rem; color: var(--emerald-light); margin-bottom: 6px; }
+.v2-range {
+  --pos: 50%;
+  -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y;
+}
+.v2-range::-webkit-slider-runnable-track {
+  height: 10px; border-radius: 999px;
+  background: linear-gradient(90deg, rgba(29,158,117,0.55) 0, rgba(29,158,117,0.55) var(--pos), rgba(255,255,255,0.12) var(--pos), rgba(255,255,255,0.12) 100%);
+}
+.v2-range::-moz-range-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.12); }
+.v2-range::-moz-range-progress { height: 10px; border-radius: 999px; background: rgba(29,158,117,0.55); }
+.v2-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 34px; height: 34px; margin-top: -12px; border-radius: 50%;
+  background: var(--emerald-light, #5DCAA5); border: 3px solid #04130d; box-shadow: 0 0 0 2px rgba(93,202,165,0.5), 0 6px 16px rgba(0,0,0,0.4);
+}
+.v2-range::-moz-range-thumb {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--emerald-light, #5DCAA5);
+  border: 3px solid #04130d; box-shadow: 0 0 0 2px rgba(93,202,165,0.5), 0 6px 16px rgba(0,0,0,0.4);
+}
+.v2-range:focus-visible { outline: none; }
+.v2-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(93,202,165,0.85); }
+.v2-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(93,202,165,0.85); }
+.v2-slider-stato { text-align: center; min-height: 2.9em; margin: 4px 0 0; font-family: var(--font-display); font-style: italic; font-size: 1rem; line-height: 1.45; color: var(--text-secondary); }
+@media (prefers-reduced-motion: reduce) { .v2-range::-webkit-slider-thumb { transition: none; } }
+
+/* Telefoni bassi (es. 360×640): la costellazione si rimpicciolisce perché il pulsante resti a portata di pollice. */
+@media (max-height: 700px) {
+  .v2-stars-wrap:not(.is-big) { height: 92px; }
 }

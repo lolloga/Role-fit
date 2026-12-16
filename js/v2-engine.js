@@ -32,6 +32,7 @@ const WEIGHTS = {
   energia: 0.9,
   drain: 0.9,
   dilemma: 0.9,
+  slider: 0.85,
 };
 // I testi riscritti dall'AI pesano un po' meno di quelli scritti da noi: la
 // dimensione di ogni opzione è fissa, ma le parole che la esprimono no.
@@ -356,18 +357,25 @@ function sceltaGuida(scena, ans, sc) {
 export function sceneOpening(state, id) {
   const i = SCENES.findIndex((s) => s.id === id);
   if (i <= 0) return null;
-  const prev = SCENES[i - 1];
-  const ans = state.answers?.['scene:' + prev.id];
-  if (!ans) return null;
-  const sc = sceneContent(state, prev.id);
+  return sceneEco(state, SCENES[i - 1].id, id);
+}
+
+// La conseguenza (una frase) della scelta fatta in una scena già giocata.
+// `perId`: scena che la mostra subito dopo, per non ripetere il nome se
+// quella scena chiama già la persona per nome.
+export function sceneEco(state, prevId, perId = null) {
+  const prev = SCENE_BY_ID[prevId];
+  const ans = state.answers?.['scene:' + prevId];
+  if (!prev || !ans) return null;
+  const sc = sceneContent(state, prevId);
   const optId = sceltaGuida(prev, ans, sc);
   const std = prev.opzioni.find((o) => o.id === optId);
   if (!std) return null;
-  const ai = state.scenes?.[prev.id];
+  const ai = state.scenes?.[prevId];
   const raw = sc.fonte === 'ai' ? ai.opzioni.find((o) => o.asse === std.asse)?.eco : std.eco;
   if (!raw) return null;
   const ctx = personaCtx(state);
-  const giaNominata = ctx.nome && sceneContent(state, id).testo.includes(ctx.nome);
+  const giaNominata = perId && ctx.nome && sceneContent(state, perId).testo.includes(ctx.nome);
   return personalizza(raw, giaNominata ? { ...ctx, nome: null } : ctx) || null;
 }
 
@@ -622,6 +630,21 @@ export function collectEvidence(state) {
     ev.push({ asse: win.asse, e: 0.8, w, src: { tipo: 'dilemma', id, scelta: ans.pick, vince: true } });
     ev.push({ asse: lose.asse, e: -0.6, w, src: { tipo: 'dilemma', id, scelta: ans.pick, vince: false } });
   }
+
+  // Cursori (test rapido): lo stesso confronto tra due dimensioni dei dilemmi,
+  // ma con una posizione da 0 (tutto a sinistra, "a") a 100 (tutto a destra,
+  // "b"). Il centro non dà nessun segnale: è un "dipende" onesto.
+  for (const id of state.slider || []) {
+    const d = DIL_BY_ID[id];
+    const ans = a['sld:' + id];
+    const v = Number(ans?.v);
+    if (!d || !ans || !Number.isFinite(v)) continue;
+    const sc = clamp((50 - v) / 50, -1, 1); // > 0: pende verso "a"
+    const [pro, contro] = sc >= 0 ? [d.a, d.b] : [d.b, d.a];
+    const m = Math.abs(sc);
+    ev.push({ asse: pro.asse, e: 0.8 * m, w: WEIGHTS.slider, src: { tipo: 'slider', id, v, verso: sc >= 0 ? 'a' : 'b', forza: m, vince: true } });
+    ev.push({ asse: contro.asse, e: -0.6 * m, w: WEIGHTS.slider, src: { tipo: 'slider', id, v, verso: sc >= 0 ? 'a' : 'b', forza: m, vince: false } });
+  }
   return ev;
 }
 
@@ -642,7 +665,7 @@ export function computeProfile(state) {
     const se = nEff ? sd / Math.sqrt(nEff) : 1;
     // Con pochi segnali il punteggio resta vicino al centro invece di
     // saltare agli estremi per una risposta sola.
-    const shrink = W / (W + 1.5);
+    const shrink = W / (W + (state.shrinkK ?? 1.5));
     const score = Math.round(clamp(50 + 50 * clamp(m * 1.15, -1, 1) * shrink, 3, 97));
     const conf = W >= 6 && se <= 0.2 ? 'alta' : W >= 3.5 && se <= 0.3 ? 'media' : 'bassa';
     stats[k] = { score, conf, W: round2(W), m: round2(m), se: round2(se), n: list.length };
@@ -668,15 +691,41 @@ export function assessQuality(state, stats) {
   const a = state.answers;
   const segnali = [];
   const cards = CARDS.map((c) => a['card:' + c.id]).filter(Boolean);
-  const ms = cards.map((x) => x.ms).filter((x) => Number.isFinite(x)).sort((x, y) => x - y);
-  if (ms.length >= 10) {
+  // Test rapido: poche carte, quindi la velocità si misura su tutte le risposte.
+  const rapido = state.formato === 'lampo';
+  const tutte = rapido ? Object.entries(a).filter(([k]) => /^(card|dil|sld|scene):/.test(k)).map(([, x]) => x) : cards;
+  const ms = tutte.map((x) => x.ms).filter((x) => Number.isFinite(x)).sort((x, y) => x - y);
+  if (ms.length >= (rapido ? 12 : 10)) {
     const mediana = ms[Math.floor(ms.length / 2)];
-    if (mediana < 700) segnali.push('veloce');
+    if (mediana < (rapido ? 900 : 700)) segnali.push('veloce');
   }
-  if (cards.length >= 14) {
+  // Test rapido: chi sceglie sempre dallo stesso lato (la prima opzione, o
+  // sempre la seconda, o il cursore sempre dalla stessa parte), o mette ogni
+  // cursore al centro, non sta dicendo cosa preferisce. I lati cambiano a ogni
+  // test: dalla stessa parte per caso, con 8 o più scelte, capita meno di 1 volta su 100.
+  if (rapido) {
+    const lati = [];
+    state.dilemmi.forEach((id) => {
+      if (a['dil:' + id]) lati.push(a['dil:' + id].pick === orderFor(state, 'dil:' + id, ['a', 'b'])[0] ? 'primo' : 'secondo');
+    });
+    let centrati = 0;
+    let cursori = 0;
+    (state.slider || []).forEach((id) => {
+      const v = Number(a['sld:' + id]?.v);
+      if (!Number.isFinite(v)) return;
+      cursori++;
+      if (Math.abs(v - 50) <= 5) { centrati++; return; }
+      const raw = orderFor(state, 'sld:' + id, ['a', 'b'])[0] === 'b' ? 100 - v : v; // 0 = tutto a sinistra
+      lati.push(raw < 50 ? 'primo' : 'secondo');
+    });
+    const primi = lati.filter((x) => x === 'primo').length;
+    const stessoLato = lati.length >= 8 && (primi / lati.length >= 0.9 || primi / lati.length <= 0.1);
+    if (stessoLato || (cursori >= 3 && centrati === cursori)) segnali.push('uniforme');
+  }
+  if (cards.length >= (rapido ? 6 : 14)) {
     const conta = {};
     cards.forEach((x) => { conta[x.v] = (conta[x.v] || 0) + 1; });
-    if (Math.max(...Object.values(conta)) / cards.length >= 0.86) segnali.push('uniforme');
+    if (Math.max(...Object.values(conta)) / cards.length >= (rapido ? 1 : 0.86)) segnali.push('uniforme');
   }
   const misurati = AXES.filter((k) => stats[k].W >= 3);
   if (misurati.length >= 5) {
@@ -713,9 +762,10 @@ export function dilemmaNeeded(state) {
 // prova in questo capitolo, così i dilemmi non insistono sempre sulle stesse.
 export function pickDilemma(state) {
   const p = computeProfile(state);
-  const usati = new Set(state.dilemmi);
+  const gia = [...state.dilemmi, ...(state.slider || [])];
+  const usati = new Set(gia);
   const uso = {};
-  state.dilemmi.forEach((id) => {
+  gia.forEach((id) => {
     const d = DIL_BY_ID[id];
     if (!d) return;
     uso[d.a.asse] = (uso[d.a.asse] || 0) + 1;
@@ -891,17 +941,20 @@ export function describeEvidence(state, x) {
     if (s.pos < 0) return null;
     const ord = s.pos === 0 ? 'per primo' : s.pos === 1 ? 'per secondo' : 'per terzo';
     const da = o.mittente ? ` di ${o.mittente.split(',')[0].trim()}` : '';
-    return `Alle ${sc.ora}, tra i messaggi, hai aperto ${ord} quello${da}: «${o.testo}»`;
+    const dove = state.formato === 'lampo' ? 'Nella scena della posta' : `Alle ${sc.ora}, tra i messaggi`;
+    return `${dove}, hai aperto ${ord} quello${da}: «${o.testo}»`;
   }
   if (s.tipo === 'pick') {
     const { sc, o } = sceneOption(state, s.scena, s.opzione);
-    return s.scelta ? `Alle ${sc.ora} («${sc.titolo}») hai scelto «${o.testo}»` : null;
+    const quando = state.formato === 'lampo' ? `Nella scena «${sc.titolo}»` : `Alle ${sc.ora} («${sc.titolo}»)`;
+    return s.scelta ? `${quando} hai scelto «${o.testo}»` : null;
   }
   if (s.tipo === 'twostep') {
     const { sc, o } = sceneOption(state, s.scena, s.opzione);
-    if (s.pos === 0) return `Davanti all'imprevisto delle ${sc.ora}, la tua prima mossa è stata «${o.testo}»`;
-    if (s.pos === 1) return `Davanti all'imprevisto delle ${sc.ora}, la tua seconda mossa è stata «${o.testo}»`;
-    return `Davanti all'imprevisto delle ${sc.ora} hai lasciato per ultimo «${o.testo}»`;
+    const imprevisto = state.formato === 'lampo' ? 'Davanti all\'imprevisto' : `Davanti all'imprevisto delle ${sc.ora}`;
+    if (s.pos === 0) return `${imprevisto}, la tua prima mossa è stata «${o.testo}»`;
+    if (s.pos === 1) return `${imprevisto}, la tua seconda mossa è stata «${o.testo}»`;
+    return `${imprevisto} hai lasciato per ultimo «${o.testo}»`;
   }
   if (s.tipo === 'budget') {
     const { o } = sceneOption(state, s.scena, s.opzione);
@@ -916,6 +969,13 @@ export function describeEvidence(state, x) {
   if (s.tipo === 'drain') {
     const { o } = sceneOption(state, s.scena, s.opzione, true);
     return `A fine giornata ti ha tolto energia «${o.testo.charAt(0).toLowerCase() + o.testo.slice(1)}»`;
+  }
+  if (s.tipo === 'slider') {
+    if (!s.vince || s.forza < 0.4) return null;
+    const d = dilemmaContent(state, s.id);
+    const verso = d[s.verso].testo;
+    const altra = d[s.verso === 'a' ? 'b' : 'a'].testo;
+    return `Tra «${altra}» e «${verso}» hai spostato il cursore ${s.forza >= 0.8 ? 'tutto' : 'più'} verso la seconda`;
   }
   if (s.tipo === 'dilemma') {
     const d = dilemmaContent(state, s.id);
@@ -1046,7 +1106,7 @@ export function buildAnswers(state) {
     } else if (s.tipo === 'energia') {
       risposta = `Energia: ${(ans.energia || []).map((id) => t(id)).join('; ')} — Fatica: ${t(ans.drain, sc.opzioni2)}`;
     }
-    out.push({ id: 'scena_' + s.id, question: `${sc.ora} · ${sc.titolo}. ${sc.domanda}`, answer: risposta, indiretta: false });
+    out.push({ id: 'scena_' + s.id, question: `${state.formato === 'lampo' ? '' : sc.ora + ' · '}${sc.titolo}. ${sc.domanda}`, answer: risposta, indiretta: false });
   }
 
   state.dilemmi.forEach((id) => {
@@ -1054,6 +1114,15 @@ export function buildAnswers(state) {
     const ans = a['dil:' + id];
     if (!d || !ans) return;
     out.push({ id: 'dilemma_' + id, question: `Scelta difficile: «${d.a.testo}» oppure «${d.b.testo}»?`, answer: d[ans.pick]?.testo || '', indiretta: false });
+  });
+
+  (state.slider || []).forEach((id) => {
+    const d = dilemmaContent(state, id);
+    const ans = a['sld:' + id];
+    if (!d || !ans || !Number.isFinite(Number(ans.v))) return;
+    const v = Number(ans.v);
+    const risposta = v === 50 ? 'Metà e metà' : v < 50 ? `Più verso: ${d.a.testo}` : `Più verso: ${d.b.testo}`;
+    out.push({ id: 'cursore_' + id, question: `Cursore: «${d.a.testo}» oppure «${d.b.testo}»?`, answer: risposta, indiretta: false });
   });
 
   if (ctx.background) out.push({ id: 'background', question: 'Qual è il tuo background formativo?', answer: ctx.background, indiretta: false });
@@ -1073,8 +1142,10 @@ export function buildPayload(state) {
     contesto: contextOf(state),
     risultato: computeResult(state),
     risposte: state.answers,
+    formato: state.formato || 'capitoli',
     ordineCarte: state.ordineCarte,
     dilemmi: state.dilemmi,
+    slider: state.slider || [],
     seed: state.seed ?? null,
     cast: castOf(state),
     spunto: state.spunto || null,
@@ -1123,6 +1194,10 @@ export function buildReportRequest(payload, { storico = null, cvText = null } = 
     c.background ? `Formazione: ${c.background}` : null,
     c.mondi.length ? `Mondi che la incuriosiscono: ${c.mondi.join(', ')}` : 'Mondi: non ancora chiari',
   ].filter(Boolean).join('\n')}`);
+
+  if (payload.formato === 'lampo') {
+    blocchi.push('FORMATO DEL TEST\nTest rapido di circa 20 mosse (carte da scorrere, scelte tra due scenari, cursori tra due preferenze, qualche scena di lavoro), non la giornata in sette scene. Ignora ogni riferimento alla "giornata di lavoro": cita le scelte concrete come mosse fatte durante il test. Le scelte sono poche ma tutte nette: scrivi con sicurezza sulle dimensioni con confidenza alta o media e con più prudenza sulle altre.');
+  }
 
   blocchi.push(`PROFILO MISURATO (calcolato dalle risposte: non modificarlo, non citarne i numeri)\n${AXES.map((k) => `- ${k} (${AXIS_INFO[k]}): ${r.assi[k]}/100, confidenza ${r.assi_confidenza[k]}`).join('\n')}`);
 

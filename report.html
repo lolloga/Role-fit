@@ -77,9 +77,11 @@
     <!-- Gate magic link: mostrato quando il report è pronto ma l'utente non è loggato -->
     <div id="auth-gate" class="hidden" style="min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;">
       <div class="card" style="max-width:420px;width:100%;text-align:center;">
+        <div id="auth-preview" class="auth-preview hidden"></div>
         <div class="label" style="margin-bottom:12px;">Il tuo report è pronto</div>
         <h2 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:10px;">Salvalo e guardalo<br><em>quando vuoi.</em></h2>
-        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:20px;">Lascia la tua email: ti mandiamo un link per accedere e vedere il report. Niente password.</p>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:20px;">Lascia la tua email: ti mandiamo un link per accedere e vedere il report. Niente password. Il test resta salvato: puoi aprire il link anche da un altro telefono o computer.</p>
+        <p id="auth-anteprima" class="hidden" style="font-size:0.82rem;color:var(--amber, #FFD060);line-height:1.5;margin:-8px 0 18px;"></p>
 
         <div id="auth-form">
           <input
@@ -97,6 +99,17 @@
         <div id="auth-sent" class="hidden">
           <p style="font-size:0.95rem;color:var(--emerald-light);line-height:1.6;">✓ Link inviato. Controlla la tua casella (anche lo spam) e clicca il link per vedere il tuo report.</p>
         </div>
+      </div>
+    </div>
+
+    <!-- Nessun test su questo browser: spiegazione e strade, mai un rimando muto alla home -->
+    <div id="no-test" class="hidden" style="min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+      <div class="card" style="max-width:420px;width:100%;text-align:center;">
+        <div class="label" style="margin-bottom:12px;">Nessun test da mostrare</div>
+        <h2 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:10px;">Non troviamo il tuo test<br><em>su questo browser.</em></h2>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:20px;line-height:1.6;">Il test resta sul dispositivo e sul sito dove l'hai fatto. Se hai chiesto il link per email, aprilo da lì: ti porta al tuo report da qualsiasi dispositivo. Oppure accedi per vedere i report già salvati, o rifai il test.</p>
+        <a href="account.html" class="btn btn--primary" style="width:100%;margin-bottom:10px;">Accedi ai tuoi report</a>
+        <a href="test.html" class="btn" style="width:100%;">Fai il test</a>
       </div>
     </div>
 

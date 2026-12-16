@@ -15,8 +15,21 @@ import {
 import {
   AXIS_COLORS, CARD_QUESTION, MOMENTI, MONDI, MONDO_NON_SO, BACKGROUND, SCENES,
 } from './v2-items.js';
+import { inAnteprima } from './sito.js';
+import {
+  LAMPO_MOTORE, createLampoState, nextLampoStep, answerLampo, undoLampo, progressLampo,
+  affina, puoAffinare, ecoUltimaScena, AFFINA_MOSSE,
+} from './lampo-engine.js';
 
-const STORE = 'rf_v2_state';
+// Questo controller disegna due test con la stessa grafica: quello a capitoli
+// (test-v2.html) e il test rapido "Lampo" (test-lampo.html, <body data-mode="lampo">).
+// Cambiano il motore (percorso e scelta delle mosse) e pochi testi; carte,
+// scene, duelli, risultato e passaggio al report sono gli stessi.
+const LAMPO = document.body.dataset.mode === 'lampo';
+const STORE = LAMPO ? 'rf_lampo_state' : 'rf_v2_state';
+const nextS = (st) => (LAMPO ? nextLampoStep(st) : nextStep(st));
+const answerS = LAMPO ? answerLampo : registra;
+const undoS = LAMPO ? undoLampo : undo;
 const stage = document.getElementById('v2-stage');
 const backBtn = document.getElementById('v2-back');
 const starsWrap = document.getElementById('v2-stars-wrap');
@@ -40,7 +53,9 @@ let rinnovato = false;
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(STORE) || 'null');
-    if (s && s.v === 2 && s.motore === ENGINE_VERSION && Array.isArray(s.ordineCarte) && s.answers && Array.isArray(s.trail)) return s;
+    const motore = LAMPO ? LAMPO_MOTORE : ENGINE_VERSION;
+    const formatoGiusto = LAMPO ? s?.formato === 'lampo' : s?.formato !== 'lampo';
+    if (s && s.v === 2 && formatoGiusto && s.motore === motore && Array.isArray(s.ordineCarte) && s.answers && Array.isArray(s.trail)) return s;
     // Un test iniziato con una versione precedente del motore riparte da capo:
     // carte e scene non sarebbero più le stesse.
     if (s && s.v === 2 && Array.isArray(s.trail) && s.trail.length) rinnovato = true;
@@ -52,7 +67,7 @@ function save() {
 }
 
 const restored = load();
-let state = restored || createState();
+let state = restored || (LAMPO ? createLampoState() : createState());
 if (!restored) save();
 
 // ─── PICCOLI AIUTI ──────────────────────────────────────────────
@@ -153,7 +168,7 @@ const AI_JOBS = [
 ];
 
 function requestAi() {
-  if (!state.answers.mondi) return;
+  if (LAMPO || !state.answers.mondi) return; // il test rapido non usa l'AI per i testi
   const mondi = JSON.stringify(contextOf(state).mondi);
   if (state.aiMondi && state.aiMondi !== mondi) {
     aiGen++;
@@ -339,6 +354,19 @@ const CAP_LABEL = {
   risultato: 'Il tuo risultato',
 };
 
+// Test rapido: invece dell'orologio, il numero della mossa.
+const CAP_LAMPO = {
+  prologo: 'Si parte',
+  istinto: 'Cosa ti accende',
+  scelte: 'Scegli',
+  scene: 'Una scena',
+  epilogo: 'Ultime cose',
+  risultato: 'Il tuo risultato',
+};
+function faseDaFrazione(f) {
+  return f < 0.2 ? 'alba' : f < 0.45 ? 'mattino' : f < 0.7 ? 'pomeriggio' : f < 0.9 ? 'tramonto' : 'notte';
+}
+
 function clockFor(step) {
   switch (step.tipo) {
     case 'intro': return '07:30';
@@ -363,12 +391,24 @@ function faseFor(ora) {
 }
 
 function updateChrome(step) {
-  const ora = clockFor(step);
-  document.getElementById('v2-ora').textContent = ora;
-  document.getElementById('v2-cap').textContent = CAP_LABEL[step.capitolo] || '';
-  const fase = faseFor(ora);
+  let fase;
+  let pct;
+  if (LAMPO) {
+    const pr = progressLampo(state);
+    const inCorso = step.tipo !== 'intro' && step.tipo !== 'reveal';
+    document.getElementById('v2-ora').textContent = inCorso ? `${pr.fatte + 1} / ${pr.totale}` : (step.tipo === 'reveal' ? 'Fatto' : 'Lampo');
+    document.getElementById('v2-cap').textContent = CAP_LAMPO[step.capitolo] || '';
+    fase = faseDaFrazione(step.tipo === 'reveal' ? 1 : pr.frazione);
+    pct = step.tipo === 'reveal' ? 100 : Math.round(pr.frazione * 100);
+  } else {
+    const ora = clockFor(step);
+    document.getElementById('v2-ora').textContent = ora;
+    document.getElementById('v2-cap').textContent = CAP_LABEL[step.capitolo] || '';
+    fase = faseFor(ora);
+    pct = step.tipo === 'reveal' ? 100 : Math.round(progress(state) * 100);
+  }
   document.querySelectorAll('.v2-layer').forEach((l) => l.classList.toggle('on', l.dataset.fase === fase));
-  document.getElementById('v2-progress-fill').style.width = (step.tipo === 'reveal' ? 100 : Math.round(progress(state) * 100)) + '%';
+  document.getElementById('v2-progress-fill').style.width = pct + '%';
   backBtn.classList.toggle('hidden', !state.trail.length || step.tipo === 'intro');
   const big = step.tipo === 'reveal';
   starsWrap.classList.toggle('is-big', big);
@@ -385,13 +425,17 @@ document.addEventListener('keydown', (e) => {
 });
 
 function render() {
-  const step = nextStep(state);
-  if (step.tipo === 'dilemma' && state.dilCorrente !== step.id) { state.dilCorrente = step.id; save(); }
-  // Quello che compare a schermo non cambia più, anche se l'AI risponde dopo.
-  const congelato = (step.tipo === 'card' && lockCard(state, step.id))
-    || (step.tipo === 'scene' && lockScene(state, step.id))
-    || (step.tipo === 'dilemma' && lockDilemma(state, step.id));
-  if (congelato) save();
+  const step = nextS(state);
+  if (LAMPO) {
+    save(); // la mossa scelta resta ferma anche se si ricarica la pagina
+  } else {
+    if (step.tipo === 'dilemma' && state.dilCorrente !== step.id) { state.dilCorrente = step.id; save(); }
+    // Quello che compare a schermo non cambia più, anche se l'AI risponde dopo.
+    const congelato = (step.tipo === 'card' && lockCard(state, step.id))
+      || (step.tipo === 'scene' && lockScene(state, step.id))
+      || (step.tipo === 'dilemma' && lockDilemma(state, step.id));
+    if (congelato) save();
+  }
   currentKey = step.key;
   shownAt = performance.now();
   keyHandler = null;
@@ -411,15 +455,17 @@ function render() {
 function respond(key, value) {
   if (key !== currentKey) return;
   const before = computeProfile(state).stats;
-  registra(state, key, { ...value, ms: Math.round(performance.now() - shownAt) });
+  answerS(state, key, { ...value, ms: Math.round(performance.now() - shownAt) });
   save();
   if (key === 'mondi') requestAi();
   stars.update(computeProfile(state), before);
+  // Test rapido: dopo una scena, una riga sulla conseguenza della scelta (non sul punteggio).
+  if (LAMPO && key.startsWith('scene:')) { const eco = ecoUltimaScena(state); if (eco) showToast(eco, 2600); }
   render();
 }
 
 backBtn.addEventListener('click', () => {
-  if (!undo(state)) return;
+  if (!undoS(state)) return;
   save();
   stars.update(computeProfile(state));
   render();
@@ -439,6 +485,25 @@ function mainButton(label, onClick, { disabled = false } = {}) {
 function screenIntro() {
   const wrap = h('div');
   const nome = state.nomeNoto;
+  if (LAMPO) {
+    wrap.append(
+      h('p', { class: 'v2-eyebrow', text: 'RoleFit · Lampo' }),
+      h('h1', { class: 'v2-title' }, nome ? `Ciao ${nome}. ` : '', 'Il tuo profilo, ', h('em', { text: 'in 4 minuti.' })),
+      h('p', { class: 'v2-text', text: 'Una ventina di mosse veloci: carte da scorrere, scelte tra due scenari, cursori e qualche scena di lavoro. Niente domande lunghe, niente risposte giuste.' }),
+      h('ul', { class: 'v2-meta-list' },
+        h('li', {}, h('span', { text: '◈' }), 'Una mossa per volta, in pochi secondi'),
+        h('li', {}, h('span', { text: '◷' }), 'Circa 4 minuti, senza fretta'),
+        h('li', {}, h('span', { text: '↺' }), 'Puoi tornare indietro o uscire: salviamo da soli')),
+    );
+    let partito = false;
+    wrap.append(h('div', { class: 'v2-actions' }, mainButton('Partiamo', async () => {
+      if (partito) return;
+      partito = true;
+      await Promise.race([namePromise, wait(1500)]);
+      respond('intro', { seen: true });
+    })));
+    return wrap;
+  }
   wrap.append(
     h('p', { class: 'v2-eyebrow', text: 'RoleFit · il test a capitoli' }),
     h('h1', { class: 'v2-title' }, nome ? `Ciao ${nome}. ` : '', 'Una giornata di lavoro, ', h('em', { text: 'in 7 minuti.' })),
@@ -530,7 +595,7 @@ function screenMondi(step) {
   return h('div', {},
     h('p', { class: 'v2-eyebrow', text: 'Prologo' }),
     h('h2', { class: 'v2-title', text: 'Quali mondi ti incuriosiscono?' }),
-    h('p', { class: 'v2-text', text: 'Scegline uno o due: la tua giornata la scriviamo lì, ogni volta in modo diverso. Non serve esserci già dentro.' }),
+    h('p', { class: 'v2-text', text: LAMPO ? 'Scegline uno o due: ci servono per consigliarti ruoli di quei settori. Non serve esserci già dentro.' : 'Scegline uno o due: la tua giornata la scriviamo lì, ogni volta in modo diverso. Non serve esserci già dentro.' }),
     chips,
     h('div', { class: 'v2-actions' }, btn),
   );
@@ -584,8 +649,8 @@ function screenCapitolo(step) {
 function screenCard(step) {
   const card = cardContent(state, step.id);
   const nome = contextOf(state).nome;
-  const rimaste = step.totale - step.indice - 1;
-  if (step.indice === Math.floor(step.totale / 2) && !state.answers['card:' + step.id]) {
+  const rimaste = LAMPO ? 0 : step.totale - step.indice - 1;
+  if (!LAMPO && step.indice === Math.floor(step.totale / 2) && !state.answers['card:' + step.id]) {
     showToast(`Metà mazzo${nome ? `, ${nome}` : ''}: avanti così.`, 2200);
   }
   const deck = h('div', { class: 'v2-deck' });
@@ -655,27 +720,28 @@ function screenCard(step) {
     h('span', { text: icon }), h('span', { text: label }));
 
   return h('div', {},
-    h('p', { class: 'v2-eyebrow', text: `Carta ${step.indice + 1} di ${step.totale}` }),
+    h('p', { class: 'v2-eyebrow', text: LAMPO ? 'Carta' : `Carta ${step.indice + 1} di ${step.totale}` }),
     h('p', { class: 'v2-question', text: CARD_QUESTION }),
     deck,
     h('div', { class: 'v2-swipe-btns' }, btn('no', '✕', 'No'), btn('forse', '?', 'Forse'), btn('si', '✓', 'Sì')),
-    h('p', { class: 'v2-counter', text: rimaste ? `${rimaste} ${rimaste === 1 ? 'carta' : 'carte'} ancora` : 'Ultima carta' }),
+    LAMPO ? h('p', { class: 'v2-counter', text: 'Anche trascinando: destra sì, sinistra no' }) : h('p', { class: 'v2-counter', text: rimaste ? `${rimaste} ${rimaste === 1 ? 'carta' : 'carte'} ancora` : 'Ultima carta' }),
   );
 }
 
 // ─── CAPITOLO 2: LA GIORNATA ───────────────────────────────────
 function sceneHead(sc) {
   return [
-    h('div', { class: 'v2-scene-head' }, h('span', { class: 'v2-scene-ora', text: sc.ora }), h('span', { class: 'v2-scene-titolo', text: sc.titolo })),
+    // Nel test rapido le scene non seguono un orario: l'ora si toglie.
+    h('div', { class: 'v2-scene-head' }, LAMPO ? null : h('span', { class: 'v2-scene-ora', text: sc.ora }), h('span', { class: 'v2-scene-titolo', text: sc.titolo })),
     h('p', { class: 'v2-text', text: sc.testo }),
   ];
 }
 
 function screenScene(step) {
   const sc = sceneContent(state, step.id);
-  const eco = sceneOpening(state, step.id);
+  const eco = LAMPO ? null : sceneOpening(state, step.id); // nel test rapido la conseguenza arriva come riga dopo la scelta
   const wrap = h('div', {},
-    h('p', { class: 'v2-eyebrow', text: `Scena ${step.indice + 1} di ${step.totale}` }),
+    h('p', { class: 'v2-eyebrow', text: LAMPO ? 'Una scena' : `Scena ${step.indice + 1} di ${step.totale}` }),
     eco ? h('p', { class: 'v2-eco', text: eco }) : null,
     ...sceneHead(sc));
 
@@ -839,10 +905,51 @@ function screenDilemma(step) {
     else if (e.key === 'ArrowDown' || e.key === '2') pick(sotto.k, sotto.el);
   };
   return h('div', {},
-    h('p', { class: 'v2-eyebrow', text: `Scelta ${step.indice + 1}` }),
+    h('p', { class: 'v2-eyebrow', text: LAMPO ? 'Due strade' : `Scelta ${step.indice + 1}` }),
     d.intro ? h('p', { class: 'v2-dil-intro', text: d.intro }) : null,
-    h('p', { class: 'v2-question', text: 'Quale tieni?' }),
+    h('p', { class: 'v2-question', text: LAMPO ? 'Quale scegli?' : 'Quale tieni?' }),
     box);
+}
+
+// ─── CURSORE (test rapido) ─────────────────────────────────────
+// Due preferenze agli estremi e un cursore in mezzo: dove ti metti? Il centro
+// è una risposta valida ("dipende"). Le due estremità cambiano lato da un
+// test all'altro, così la posizione non influenza la scelta.
+function screenSlider(step) {
+  const d = dilemmaContent(state, step.id);
+  const [sx, dx] = orderFor(state, 'sld:' + step.id, ['a', 'b']);
+  const invertito = sx === 'b'; // a destra c'è "a": il valore salvato va rovesciato
+  const input = h('input', { type: 'range', class: 'v2-range', min: '0', max: '100', step: '5', value: '50', 'aria-label': `Tra «${d[sx].testo}» e «${d[dx].testo}»` });
+  const stato = h('p', { class: 'v2-slider-stato', 'aria-live': 'polite', text: 'Metà e metà' });
+  const btn = mainButton('Metà e metà', () => {
+    const raw = Number(input.value);
+    respond(step.key, { v: invertito ? 100 - raw : raw, mosso: moved });
+  });
+  let moved = false;
+  const aggiorna = () => {
+    const v = Number(input.value);
+    input.style.setProperty('--pos', v + '%');
+    const forza = Math.abs(v - 50);
+    const lato = v < 50 ? sx : dx;
+    stato.textContent = forza < 8 ? 'Metà e metà' : `${forza >= 35 ? 'Tutto' : 'Più'} verso: ${d[lato].testo}`;
+    btn.textContent = forza < 8 ? 'Metà e metà' : 'Conferma';
+    input.setAttribute('aria-valuetext', stato.textContent);
+  };
+  input.addEventListener('input', () => { moved = true; aggiorna(); });
+  aggiorna();
+  keyHandler = (e) => { if (e.key === 'Enter') btn.click(); };
+  return h('div', {},
+    h('p', { class: 'v2-eyebrow', text: 'Un cursore' }),
+    d.intro ? h('p', { class: 'v2-dil-intro', text: d.intro }) : null,
+    h('p', { class: 'v2-question', text: 'Dove ti metti?' }),
+    h('div', { class: 'v2-slider' },
+      h('div', { class: 'v2-slider-estremi' },
+        h('p', { class: 'v2-slider-estremo sx' }, h('span', { class: 'v2-slider-freccia', text: '◀' }), d[sx].testo),
+        h('p', { class: 'v2-slider-estremo dx' }, h('span', { class: 'v2-slider-freccia', text: '▶' }), d[dx].testo)),
+      input,
+      stato),
+    h('div', { class: 'v2-actions' }, btn),
+  );
 }
 
 // ─── EPILOGO ───────────────────────────────────────────────────
@@ -947,11 +1054,17 @@ function screenReveal() {
   }
   wrap.append(
     h('p', { class: 'v2-teaser', text: 'Nel report completo trovi gli altri due ruoli, quello che non ti aspetti, il perché di ogni scelta con le tue risposte come prova, e come arrivarci.' }),
+    ...(inAnteprima(location.origin) ? [h('p', { class: 'v2-note', id: 'v2-nota-anteprima', text: 'Stai usando una versione di prova del sito: per il report ti chiediamo l\'email e il link ti porta al sito vero, dove ritrovi questo test.' })] : []),
     h('div', { class: 'v2-actions' },
       mainButton('Leggi il report completo →', () => {
         try { localStorage.removeItem(STORE); } catch { /* niente */ }
         window.location.href = 'report.html';
       }),
+      LAMPO && puoAffinare(state) ? h('button', {
+        type: 'button',
+        class: 'v2-link',
+        onclick: () => { affina(state); save(); render(); },
+      }, `Vuoi più precisione? Altre ${AFFINA_MOSSE} mosse (circa 1 minuto)`) : null,
       h('button', {
         type: 'button',
         class: 'v2-link',
@@ -975,6 +1088,7 @@ const SCREENS = {
   scene: screenScene,
   dilemma: screenDilemma,
   background: screenBackground,
+  slider: screenSlider,
   aspirazione: screenAspirazione,
   racconto: screenRacconto,
   reveal: screenReveal,
