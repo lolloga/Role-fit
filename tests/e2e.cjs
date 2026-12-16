@@ -266,6 +266,12 @@ async function actV2(page, { drag = false } = {}) {
     return 'carta ' + v;
   }
   if (await visible(page, '.v2-dil-opt')) { await page.locator('.v2-dil-opt').nth(cardTurn++ % 2).click(); return 'dilemma'; }
+  if (await visible(page, '.v2-range')) {
+    const v = [20, 75, 50, 90, 35][cardTurn++ % 5];
+    await page.locator('.v2-range').evaluate((el, x) => { el.value = String(x); el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+    await page.locator('#v2-stage .v2-main-btn').click();
+    return 'cursore';
+  }
   if (await visible(page, 'input[aria-label="Il tuo nome"]')) { await page.fill('input[aria-label="Il tuo nome"]', 'Giulia'); await page.click('text=Continua'); return 'nome'; }
   if (/in che momento sei\?$/i.test(title)) { await page.locator('.v2-opt').nth(2).click(); return 'momento'; }
   if (await visible(page, '.v2-chip')) {
@@ -300,7 +306,7 @@ async function actV2(page, { drag = false } = {}) {
   if (title === 'Da dove parti?') { await page.locator('.v2-opt').first().click(); return 'studi'; }
   if (await visible(page, 'input[aria-label="Il ruolo che hai in mente"]')) { await page.fill('input[aria-label="Il ruolo che hai in mente"]', 'Product Manager'); await page.click('text=Continua'); return 'aspirazione'; }
   if (await visible(page, 'textarea.v2-textarea')) { await page.fill('textarea.v2-textarea', 'Quando ho organizzato il festival del mio paese.'); await page.click('text=Vedi il risultato'); return 'racconto'; }
-  for (const label of ['Iniziamo', 'Inizia', 'Entra nella giornata', 'Avanti']) {
+  for (const label of ['Iniziamo', 'Partiamo', 'Inizia', 'Entra nella giornata', 'Avanti']) {
     const b = page.locator('#v2-stage .v2-main-btn', { hasText: label });
     if (await b.count() && await b.first().isEnabled()) { await b.first().click(); return 'bottone ' + label; }
   }
@@ -755,6 +761,143 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(!(await H.page.textContent('#hero-test-cta-label')).includes('Riprendi'));
         assert(await H.page.evaluate(() => localStorage.getItem('rf_state') !== null), 'il test classico salvato non va cancellato');
         await H.ctx.close();
+      });
+    }
+
+    if (want('lampo')) {
+      console.log('\nTest rapido Lampo — telefono');
+      cardTurn = 0;
+      const Lp = await newPage(browser, { session: true });
+      const lp = Lp.page;
+      const t0 = Date.now();
+      let passiFatti = [];
+      await t('si apre con una sola schermata chiara, contatore delle mosse e niente scroll orizzontale', async () => {
+        await lp.goto(BASE + '/test-lampo.html');
+        await lp.waitForSelector('text=Partiamo');
+        assert(!(await visible(lp, '.site-nav')), 'menu del sito visibile');
+        assert((await lp.locator('#v2-ora').textContent()) === 'Lampo');
+        assert((await lp.locator('.v2-title').textContent()).includes('4 minuti'));
+        await noOverflow(lp, 'intro lampo');
+        await lp.screenshot({ path: SHOTS + '/lampo-01-intro.png' });
+      });
+      await t('prologo: nome, momento, mondi; nessuna richiesta all\'AI per i testi', async () => {
+        passiFatti = await runV2Until(lp, async () => /^Carta$/.test(await stepTitle(lp)));
+        assert(/^\d+ \/ \d+$/.test(await lp.locator('#v2-ora').textContent()), 'contatore: ' + await lp.locator('#v2-ora').textContent());
+        assert(!Lp.apiLog.some(a => ['carte', 'giornata', 'dilemmi'].includes(a.body.fase)), 'il test rapido non deve chiamare l\'AI per i testi');
+        await lp.screenshot({ path: SHOTS + '/lampo-02-carta.png' });
+      });
+      await t('"Indietro" torna alla mossa prima senza perdere le altre risposte', async () => {
+        await actV2(lp); await lp.waitForTimeout(350);
+        await actV2(lp); await lp.waitForTimeout(350);
+        const prima = await lp.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('rf_lampo_state')).answers).length);
+        await lp.click('#v2-back'); await lp.waitForTimeout(300);
+        const dopo = await lp.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('rf_lampo_state')).answers).length);
+        assert(dopo === prima - 1, `risposte ${prima} → ${dopo}`);
+        await actV2(lp); await lp.waitForTimeout(350);
+        assert(await lp.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('rf_lampo_state')).answers).length) === prima, 'risposta non ripristinata');
+      });
+      await t('ricaricare riprende la stessa mossa; la home propone di riprendere il test rapido', async () => {
+        await runV2Until(lp, async () => (await lp.locator('.v2-range').count()) > 0 || (await lp.locator('.v2-dil-opt').count()) > 0);
+        const testoPrima = await lp.locator('#v2-stage').textContent();
+        const ora = await lp.locator('#v2-ora').textContent();
+        await lp.reload(); await lp.waitForSelector('#v2-stage .v2-screen');
+        assert((await lp.locator('#v2-stage').textContent()) === testoPrima, 'mossa diversa dopo il reload');
+        assert((await lp.locator('#v2-ora').textContent()) === ora, 'contatore diverso');
+        const p2 = await Lp.ctx.newPage();
+        await p2.route('**/js/supabase.js', r => r.fulfill({ contentType: 'application/javascript', body: SUPABASE_MOCK }));
+        await p2.goto(BASE + '/index.html');
+        assert((await p2.locator('#hero-test-cta-label').textContent()) === 'Riprendi il tuo test');
+        assert((await p2.getAttribute('#hero-test-cta', 'href')) === 'test-lampo.html');
+        await p2.close();
+      });
+      await t('cursore: due estremi leggibili, valore descritto a parole, centro = "metà e metà", niente scroll orizzontale', async () => {
+        await runV2Until(lp, () => visible(lp, '.v2-range'));
+        assert(await lp.locator('.v2-slider-estremo').count() === 2);
+        assert((await lp.locator('.v2-slider-stato').textContent()) === 'Metà e metà');
+        assert((await lp.locator('#v2-stage .v2-main-btn').textContent()) === 'Metà e metà');
+        await lp.locator('.v2-range').evaluate((el) => { el.value = '10'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+        assert(/^Tutto verso: /.test(await lp.locator('.v2-slider-stato').textContent()), await lp.locator('.v2-slider-stato').textContent());
+        assert((await lp.locator('#v2-stage .v2-main-btn').textContent()) === 'Conferma');
+        await noOverflow(lp, 'cursore');
+        await lp.screenshot({ path: SHOTS + '/lampo-03-cursore.png' });
+        await lp.locator('#v2-stage .v2-main-btn').click(); await lp.waitForTimeout(350);
+        const st = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')));
+        assert(st.slider.length === 1 && Number.isFinite(st.answers['sld:' + st.slider[0]].v), 'cursore non registrato');
+      });
+      await t('scena con conseguenza: dopo la scelta compare una riga su cosa succede, senza anticipare il verdetto', async () => {
+        await runV2Until(lp, () => visible(lp, '.v2-scene-head'), {}, 80);
+        await lp.screenshot({ path: SHOTS + '/lampo-04-scena.png' });
+        await actV2(lp);
+        await lp.waitForSelector('#v2-toast:not(.hidden)', { timeout: 3000 });
+        const eco = await lp.locator('#v2-toast').textContent();
+        assert(eco.length > 15 && !/%|ruolo|Analisi|Relazione|Metodo/.test(eco), 'riga di conseguenza: ' + eco);
+      });
+      await t('percorso completo: 18-22 mosse (più prologo e ultime), formati vari, risultato con ruolo e percentuale', async () => {
+        await runV2Until(lp, () => visible(lp, '.v2-role-card'), {}, 120);
+        await lp.waitForTimeout(1600);
+        const st = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')));
+        const chiavi = st.trail;
+        const conta = (pre) => chiavi.filter(k => k.startsWith(pre)).length;
+        const nucleo = conta('card:') + conta('dil:') + conta('sld:') + conta('scene:');
+        const totale = chiavi.length;
+        console.log(`      mosse: ${totale} (nucleo ${nucleo}: ${conta('card:')} carte, ${conta('dil:')} duelli, ${conta('sld:')} cursori, ${conta('scene:')} scene), ${((Date.now() - t0) / 1000).toFixed(0)}s di test automatico`);
+        assert(totale >= 18 && totale <= 22, 'mosse totali: ' + totale);
+        assert(conta('card:') >= 2 && conta('dil:') >= 3 && conta('sld:') >= 2 && conta('scene:') >= 3, 'formati poco vari');
+        assert(await visible(lp, '.v2-role-card'), 'risultato mancante');
+        assert(/^\d{2}%$/.test(await lp.locator('.v2-role-pct').textContent()), 'percentuale');
+        const act = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_activities')));
+        assert(act._v2.formato === 'lampo' && act._v2.versione === 2 && act._v2.risultato.ruoli.length === 3, 'payload lampo');
+        assert(act._v2.risultato.fonti && typeof act._v2.risultato.assi.Concretezza === 'number');
+        await noOverflow(lp, 'risultato lampo');
+        await lp.screenshot({ path: SHOTS + '/lampo-05-risultato.png', fullPage: true });
+      });
+      await t('"Più precisione": altre 6 mosse, poi di nuovo il risultato', async () => {
+        const prima = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).trail.length);
+        await lp.click('text=Vuoi più precisione');
+        await runV2Until(lp, () => visible(lp, '.v2-role-card'), {}, 60);
+        const dopo = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).trail.length);
+        assert(dopo === prima + 6, `mosse ${prima} → ${dopo}`);
+        assert(!(await lp.getByText('Vuoi più precisione').count()), 'si può affinare una sola volta');
+      });
+      await t('report: passa dal motore con il formato lampo, ruoli del motore, salvato come versione 2', async () => {
+        await lp.waitForTimeout(1500);
+        const atteso = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_activities'))._v2.risultato);
+        await lp.click('text=Leggi il report completo');
+        await lp.waitForURL('**/report.html');
+        await lp.waitForSelector('#report-content:not(.hidden)', { timeout: 15000 });
+        await lp.waitForTimeout(800);
+        const call = Lp.apiLog.find(a => a.body.fase === 'report_v2');
+        assert(call && call.body.messages[0].content.includes('FORMATO DEL TEST') && call.body.messages[0].content.includes('Test rapido'), 'richiesta senza il formato');
+        const nomi = await lp.locator('#ruoli-list .ruolo-nome').allTextContents();
+        assert(JSON.stringify(nomi) === JSON.stringify(atteso.ruoli.map(x => x.nome)), 'ruoli: ' + nomi.join(', '));
+        assert(await lp.locator('#prove-list li').count() >= 3, 'prove mancanti');
+        const saved = (await lp.evaluate(() => window.__SBLOG)).find(l => l[0] === 'saveReport')[1];
+        assert(saved.report_json.versione_test === 2 && saved.test_history.versione === 2 && saved.test_history.activities._v2.formato === 'lampo', 'non salvato come versione 2 lampo');
+        assert(saved.test_history.answers.some(a => a.id.startsWith('cursore_')), 'risposte dei cursori mancanti');
+        assert(Lp.errors.length === 0, Lp.errors.join(' | '));
+      });
+      await Lp.ctx.close();
+      await t('home: ?test=lampo manda al prototipo anche con un test classico a metà', async () => {
+        const H = await newPage(browser);
+        await H.page.goto(BASE + '/index.html');
+        await H.page.evaluate(() => localStorage.setItem('rf_state', JSON.stringify({ questionCount: 4 })));
+        await H.page.goto(BASE + '/index.html?test=lampo');
+        assert((await H.page.getAttribute('#hero-test-cta', 'href')) === 'test-lampo.html');
+        await H.page.goto(BASE + '/index.html');
+        assert((await H.page.getAttribute('#hero-test-cta', 'href')) === 'test.html', 'senza flag deve restare il test classico');
+        await H.ctx.close();
+      });
+      await t('desktop: lo stesso test funziona con la tastiera sul cursore e senza errori', async () => {
+        cardTurn = 0;
+        const D = await newPage(browser, { mobile: false });
+        await D.page.goto(BASE + '/test-lampo.html');
+        await runV2Until(D.page, () => visible(D.page, '.v2-range'), {}, 80);
+        await D.page.locator('.v2-range').focus();
+        await D.page.keyboard.press('ArrowLeft'); await D.page.keyboard.press('ArrowLeft');
+        assert((await D.page.locator('.v2-range').inputValue()) === '40', 'tastiera: ' + await D.page.locator('.v2-range').inputValue());
+        await D.page.screenshot({ path: SHOTS + '/lampo-06-cursore-desktop.png' });
+        assert(D.errors.length === 0, D.errors.join(' | '));
+        await D.ctx.close();
       });
     }
 
