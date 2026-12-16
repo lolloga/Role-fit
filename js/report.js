@@ -873,7 +873,10 @@ function restartTest() {
 }
 
 // ─── GATE MAGIC LINK ──────────────────────────────────────────
-function showAuthGate() {
+// `bozzaEsistente`: id di una bozza già salvata sul server (arrivando da
+// report.html?draft=... senza sessione in questo browser). In quel caso non se
+// ne crea un'altra: il nuovo magic link riporta alla stessa bozza.
+function showAuthGate(bozzaEsistente = null) {
   document.getElementById('loading-state').classList.add('hidden');
   document.getElementById('auth-gate').classList.remove('hidden');
 
@@ -903,9 +906,9 @@ function showAuthGate() {
 
     // Salviamo gli input del test come bozza: il suo id va nel link, così i dati
     // tornano anche se il magic link si apre in un'altra scheda/browser.
-    let draftId = null;
+    let draftId = bozzaEsistente;
     try {
-      const history = JSON.parse(localStorage.getItem('rf_history') || 'null');
+      const history = bozzaEsistente ? null : JSON.parse(localStorage.getItem('rf_history') || 'null');
       const activities = JSON.parse(localStorage.getItem('rf_activities') || 'null');
       const answers = JSON.parse(localStorage.getItem('rf_answers') || 'null');
       const aspiration = (localStorage.getItem('rf_aspiration') || '').trim() || null;
@@ -1142,8 +1145,16 @@ async function init() {
   // Ritorno dal magic link con bozza (?draft=): recuperiamo gli input del test dal
   // server, non dal localStorage — che potrebbe essere di un altro browser/scheda.
   if (draftId) {
-    if (!session) {
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(draftId)) {
       showLoadingError('Link non valido o scaduto. Torna al test e richiedi di nuovo l\'accesso.');
+      return;
+    }
+    // Senza sessione in QUESTO browser (succede se il link della mail si è aperto
+    // in un altro browser, p.es. nel browser interno dell'app di posta, e la
+    // bozza si riapre altrove): non è un link scaduto, la bozza è sul server.
+    // Si offre di nuovo l'accesso via email e il nuovo link torna alla stessa bozza.
+    if (!session) {
+      showAuthGate(draftId);
       return;
     }
     let draft;

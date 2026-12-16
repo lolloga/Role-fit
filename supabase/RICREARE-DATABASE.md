@@ -15,6 +15,7 @@ si riparte da un database vuoto. Il codice resta uguale.
 2. Incolla tutto il contenuto di `supabase/ricrea-database.sql` e premi **Run**.
 3. Deve finire con "Success". Si esegue **una volta sola**.
 4. Lo script comprende i permessi della Data API (`migration-9-grant.sql`): nei progetti nuovi le tabelle create dal SQL Editor non sono accessibili senza questi GRANT e ogni richiesta risponde "permission denied for table ..." (codice 42501). Su un progetto già creato senza di loro basta eseguire solo `supabase/migration-9-grant.sql`, che si può rieseguire senza danni.
+5. Lo script comprende anche `migration-10-test-history.sql`: la colonna `reports.test_history`, che nel primo progetto era stata aggiunta a mano. Senza, il salvataggio del report risponde 400 (PGRST204). Su un progetto già creato basta eseguire solo quel file.
 
 ## 3. Configura gli accessi (magic link)
 In **Authentication**:

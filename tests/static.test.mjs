@@ -81,9 +81,8 @@ t('non c\'è nessun default privilege (le tabelle future non si espongono da sol
   assert.ok(!/alter default privileges/i.test(grants));
   assert.ok(!/sb_secret_|eyJ[A-Za-z0-9_-]{20,}/.test(read('supabase/migration-9-grant.sql')));
 });
-t('ricrea-database.sql contiene la migrazione 9 come ultimo pezzo', () => {
-  const tutto = read('supabase/ricrea-database.sql');
-  assert.ok(tutto.trimEnd().endsWith(read('supabase/migration-9-grant.sql').trimEnd()));
+t('ricrea-database.sql contiene la migrazione 9', () => {
+  assert.ok(read('supabase/ricrea-database.sql').includes(read('supabase/migration-9-grant.sql').trimEnd()));
 });
 t('ogni tabella usata dal codice ha i permessi nella migrazione', () => {
   const usate = new Set();
@@ -92,6 +91,71 @@ t('ogni tabella usata dal codice ha i permessi nella migrazione', () => {
   usate.delete('cv'); // bucket di storage, ha le sue policy
   const coperte = new Set(Object.keys(permessi('service_role')));
   [...usate].forEach((tab) => assert.ok(coperte.has(tab), `tabella senza GRANT: ${tab}`));
+});
+
+console.log('\nColonne del database');
+// Colonne create da ricrea-database.sql (create table + add column).
+function colonneDelloSchema() {
+  const sql = read('supabase/ricrea-database.sql').replace(/--.*$/gm, '');
+  const out = {};
+  for (const m of sql.matchAll(/create table if not exists public\.([a-z_]+)\s*\(([\s\S]*?)\n\);/g)) {
+    out[m[1]] = new Set();
+    for (const riga of m[2].split('\n')) {
+      const c = riga.trim().match(/^([a-z_]+)\s+(uuid|text|jsonb|integer|boolean|timestamptz)\b/);
+      if (c) out[m[1]].add(c[1]);
+    }
+  }
+  for (const m of sql.matchAll(/alter table public\.([a-z_]+)([\s\S]*?);/g)) {
+    for (const c of m[2].matchAll(/add column if not exists ([a-z_]+)/g)) (out[m[1]] ||= new Set()).add(c[1]);
+  }
+  return out;
+}
+// Colonne che il codice legge o scrive: dai select('a, b') e dagli insert/update/upsert del browser,
+// dai select= delle chiamate REST dei server, più le scritture dei server elencate qui sotto
+// (il corpo delle richieste dei server è un oggetto che non si può leggere in modo affidabile).
+function colonneUsate() {
+  const usate = {};
+  // Le relazioni incluse (company_profiles(company_name)) non sono colonne: si saltano.
+  const aggiungi = (tab, cols) => { (usate[tab] ||= new Set()); cols.forEach((c) => { c = c.trim(); if (/^[a-z_]+$/.test(c)) usate[tab].add(c); }); };
+  for (const f of ['js/supabase.js', 'js/feedback.js']) {
+    const src = read(f);
+    // Il blocco di una query arriva fino al ";" o alla prossima .from(, così le query affiancate non si mescolano.
+    for (const m of src.matchAll(/\.from\('([a-z_]+)'\)((?:(?!\.from\()[\s\S])*?)(?:;|(?=\.from\())/g)) {
+      const blocco = m[2];
+      for (const s of blocco.matchAll(/\.select\('([^'*]+)'/g)) aggiungi(m[1], s[1].split(','));
+      for (const w of blocco.matchAll(/\.(?:insert|update|upsert)\(\{([^}]*)\}/g)) aggiungi(m[1], w[1].split(',').map((x) => x.split(':')[0]));
+    }
+  }
+  // Alcune scritture usano una variabile (es. insert(riga)): le elenchiamo.
+  aggiungi('feedback', ['user_id', 'report_id', 'suggerimenti']);
+  for (const f of fs.readdirSync(path.join(root, 'api')).filter((x) => x.endsWith('.js'))) {
+    for (const m of read('api/' + f).matchAll(/rest\/v1\/([a-z_]+)\?[^`'"]*?select=([a-z_,()]+)/g)) {
+      // company_profiles(company_name) è una relazione inclusa: né lei né le sue colonne sono colonne di questa tabella.
+      aggiungi(m[1], m[2].replace(/[a-z_]+\([^)]*\)/g, '').split(','));
+    }
+  }
+  aggiungi('reports', ['user_id', 'report_json', 'aspiration', 'test_history', 'aspired_role_eval', 'current_role_eval']); // api/cv.js e js/supabase.js
+  aggiungi('profiles', ['cv_path', 'cv_updated_at', 'nome']);                                                           // api/cv.js
+  aggiungi('company_profiles', ['company_name', 'contact_name', 'contact_email']);                                       // api/azienda.js
+  aggiungi('job_requests', ['company_id', 'role_title', 'target_profile', 'test_history', 'status']);                    // api/azienda.js
+  aggiungi('job_matches', ['user_id', 'job_id', 'role_title', 'company_name', 'match', 'viewed_at']);                    // api/azienda.js
+  return usate;
+}
+t('ogni colonna che il codice legge o scrive esiste negli script del database', () => {
+  const schema = colonneDelloSchema();
+  const usate = colonneUsate();
+  assert.ok(Object.keys(usate).length >= 6, 'poche tabelle trovate: ' + Object.keys(usate));
+  const mancanti = [];
+  for (const [tab, cols] of Object.entries(usate)) {
+    if (!schema[tab]) { mancanti.push(`tabella ${tab}`); continue; }
+    for (const c of cols) if (!schema[tab].has(c)) mancanti.push(`${tab}.${c}`);
+  }
+  assert.deepEqual(mancanti, [], 'colonne usate dal codice ma non create: ' + mancanti.join(', '));
+});
+t('reports.test_history è creata da migration-10 e riportata in ricrea-database.sql', () => {
+  assert.match(read('supabase/migration-10-test-history.sql'), /alter table public\.reports add column if not exists test_history jsonb;/);
+  assert.ok(colonneDelloSchema().reports.has('test_history'));
+  assert.ok(read('supabase/ricrea-database.sql').trimEnd().endsWith(read('supabase/migration-10-test-history.sql').trimEnd()));
 });
 
 console.log(`\n${pass} superati, ${fail} falliti`);

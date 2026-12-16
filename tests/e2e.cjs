@@ -646,6 +646,30 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(M.errors.length === 0, M.errors.join(' | '));
         await M.ctx.close();
       });
+      await t('link con ?draft= aperto senza sessione: non è "scaduto", si chiede di nuovo l\'email e il nuovo link torna alla stessa bozza', async () => {
+        const B = await newPage(browser);
+        const id = 'aa55ea5e-5078-47a3-be6f-333fff402115';
+        await B.page.goto(BASE + '/report.html?draft=' + id);
+        await B.page.waitForSelector('#auth-gate:not(.hidden)');
+        assert(!(await B.page.locator('#loading-text').isVisible()), 'compare ancora l\'errore di link scaduto');
+        await B.page.fill('#auth-email', 'giulia@example.com');
+        await B.page.click('#auth-btn');
+        await B.page.waitForSelector('#auth-sent:not(.hidden)');
+        const log = await B.page.evaluate(() => window.__SBLOG);
+        assert(!log.some(l => l[0] === 'createDraft'), 'non deve creare un\'altra bozza');
+        const magic = log.find(l => l[0] === 'magic');
+        assert(magic && magic[1] === 'giulia@example.com' && magic[2] === 'report.html' && magic[3] === id, 'link senza la stessa bozza: ' + JSON.stringify(magic));
+        assert(B.errors.length === 0, B.errors.join(' | '));
+        await B.ctx.close();
+      });
+      await t('?draft= che non è un identificativo valido: errore chiaro, nessun invio', async () => {
+        const B = await newPage(browser);
+        await B.page.goto(BASE + '/report.html?draft=../../x');
+        await B.page.waitForSelector('#loading-text');
+        assert(/Link non valido/.test(await B.page.locator('#loading-text').textContent()));
+        assert(!(await B.page.locator('#auth-gate').isVisible()), 'il form non deve comparire');
+        await B.ctx.close();
+      });
       await t('home: ?test=2 manda al test a capitoli; di base resta il test classico', async () => {
         const H = await newPage(browser);
         await H.page.goto(BASE + '/index.html');
