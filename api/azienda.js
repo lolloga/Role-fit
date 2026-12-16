@@ -140,10 +140,11 @@ async function validaMatchSemantico(job, candidati) {
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.supabase_url;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.supabase_service_role_key;
 
+// Chiave segreta: solo nell'header apikey, mai come "Authorization: Bearer"
+// (non è un JWT: con il Bearer Supabase risponde 403).
 function supabaseHeaders() {
   return {
     apikey: SUPABASE_SERVICE_ROLE_KEY,
-    Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
     'Content-Type': 'application/json',
   };
 }

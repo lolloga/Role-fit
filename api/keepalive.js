@@ -33,7 +33,8 @@ export default async function handler(req, res) {
   const timer = setTimeout(() => controller.abort(), 15000);
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/profiles?select=id&limit=1`, {
-      headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` },
+      // La chiave segreta va solo in apikey: con "Authorization: Bearer" Supabase risponde 403.
+      headers: { apikey: SERVICE_KEY },
       signal: controller.signal,
     });
     if (!r.ok) {
