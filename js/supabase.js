@@ -5,6 +5,7 @@
 // Questi valori sono PUBBLICI per design: la publishable key è pensata per stare
 // nel frontend, la sicurezza dei dati la fanno le Row Level Security policies.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { urlRitorno } from './sito.js';
 
 const SUPABASE_URL = 'https://uotigvgippyrpmpwchhf.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_kNaHcC7rA2MqfgRtcVOdfg_VzhekP0I';
@@ -33,12 +34,15 @@ export async function getSession() {
 // `draftId` (opzionale): se presente, lo aggiungiamo come ?draft=... al redirect,
 // così l'id della bozza viaggia dentro il link e i dati del test si recuperano
 // anche se il link si apre in un'altra scheda/browser.
+//
+// Il ritorno è sempre verso un'origine che Supabase accetta (vedi sito.js): da
+// un'anteprima il link porta al sito ufficiale, dove la bozza (che sta sul
+// server) si ritrova. Un indirizzo fuori lista farebbe ripiegare Supabase sulla
+// home, senza bozza e senza spiegazione.
 export async function signInWithMagicLink(email, redirectTo = 'report.html', draftId = null) {
-  const redirect = new URL(`${location.origin}/${redirectTo}`);
-  if (draftId) redirect.searchParams.set('draft', draftId);
   return sb.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: redirect.toString() },
+    options: { emailRedirectTo: urlRitorno(location.origin, redirectTo, draftId) },
   });
 }
 
@@ -170,7 +174,7 @@ export async function updateProfile(patch) {
 export async function changeEmail(email) {
   const { error } = await sb.auth.updateUser(
     { email },
-    { emailRedirectTo: `${location.origin}/account.html#impostazioni` }
+    { emailRedirectTo: urlRitorno(location.origin, 'account.html#impostazioni') }
   );
   if (error) throw error;
 }

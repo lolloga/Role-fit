@@ -191,3 +191,20 @@ Attriti trovati durante la prova e già corretti:
 4. Sui telefoni bassi (360×640) il pulsante del cursore finiva sotto la piega: la costellazione si rimpicciolisce.
 
 Attriti ancora aperti: la dimensione Leadership è la meno stabile; i testi non sono personalizzati sul mondo scelto; i tempi reali non sono misurati.
+
+## 9. Dopo il risultato: anteprima, magic link e niente vicoli ciechi
+
+Segnalato da Max nella prova sull'anteprima Netlify: dopo il test, il link della mail riportava alla home senza spiegazione.
+
+**Causa.** Il magic link tornava all'indirizzo da cui era stato chiesto (`location.origin`). Supabase accetta come ritorno solo gli indirizzi della sua lista (Redirect URLs: `https://role-fit-beta.vercel.app/**`). Un indirizzo fuori lista, come l'anteprima di Netlify, non dà errore: Supabase ripiega sulla Site URL, cioè la home di produzione, e il parametro `?draft=` si perde. Il test fatto sull'anteprima (che sta nel browser di quell'indirizzo) non si ritrova, e la persona atterra sulla home già loggata senza sapere perché. In più, l'anteprima Netlify non ha le funzioni `/api`, quindi il report non si può generare lì.
+
+**Correzione.**
+1. `js/sito.js` (nuovo): l'elenco delle origini consentite (uguale a quello di Supabase) e `urlRitorno()`. Il link torna **sempre** a un'origine consentita: da un'anteprima porta al sito ufficiale, con `?draft=<id>`. La bozza sta sul server, quindi il test si ritrova anche da un altro indirizzo, browser o telefono. Pagine di ritorno ammesse solo `report.html` e `account.html`; l'id solo se è un uuid. Vale anche per il cambio email.
+2. **Il cancello dice prima cosa succede:** su un'anteprima compare «Stai usando una versione di prova del sito. Il link nella mail ti porta al sito vero: lì trovi il tuo report, con il test che hai appena fatto.» Anche nella schermata del risultato.
+3. **Anteprima più ricca prima dell'email:** il cancello mostra già il risultato (i tre ruoli con la percentuale, le due dimensioni in testa, il nome) e cosa si sblocca con l'email.
+4. **Nessun rimando muto:** `report.html` senza un test su quel browser non rimanda più alla home: spiega («Non troviamo il tuo test su questo browser») e offre «Accedi ai tuoi report» e «Fai il test».
+5. **Se un link atterra comunque sulla home** (per esempio un link chiesto prima di questa correzione): avviso «Accesso fatto ✓» con la spiegazione e le due strade.
+
+**Da fare su Supabase (una volta, facoltativo):** se si vuole che anche le anteprime funzionino per intero, aggiungere il loro indirizzo ai Redirect URLs. Non serve: il link porta comunque al sito ufficiale.
+
+**Provato.** 6 test sulle regole dell'origine (nessun indirizzo fuori lista, pagina e id controllati) e 5 test nel browser con il vero `supabase.js`: da un'origine non consentita il link punta a `https://role-fit-beta.vercel.app/report.html?draft=<id>`, la bozza contiene tutto il test, il cancello mostra il risultato, nessuna schermata senza spiegazione.

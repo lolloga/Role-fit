@@ -15,6 +15,7 @@ import {
 import {
   AXIS_COLORS, CARD_QUESTION, MOMENTI, MONDI, MONDO_NON_SO, BACKGROUND, SCENES,
 } from './v2-items.js';
+import { inAnteprima } from './sito.js';
 import {
   LAMPO_MOTORE, createLampoState, nextLampoStep, answerLampo, undoLampo, progressLampo,
   affina, puoAffinare, ecoUltimaScena, AFFINA_MOSSE,
@@ -1053,6 +1054,7 @@ function screenReveal() {
   }
   wrap.append(
     h('p', { class: 'v2-teaser', text: 'Nel report completo trovi gli altri due ruoli, quello che non ti aspetti, il perché di ogni scelta con le tue risposte come prova, e come arrivarci.' }),
+    ...(inAnteprima(location.origin) ? [h('p', { class: 'v2-note', id: 'v2-nota-anteprima', text: 'Stai usando una versione di prova del sito: per il report ti chiediamo l\'email e il link ti porta al sito vero, dove ritrovi questo test.' })] : []),
     h('div', { class: 'v2-actions' },
       mainButton('Leggi il report completo →', () => {
         try { localStorage.removeItem(STORE); } catch { /* niente */ }

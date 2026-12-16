@@ -845,6 +845,8 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(conta('card:') >= 2 && conta('dil:') >= 3 && conta('sld:') >= 2 && conta('scene:') >= 3, 'formati poco vari');
         assert(await visible(lp, '.v2-role-card'), 'risultato mancante');
         assert(/^\d{2}%$/.test(await lp.locator('.v2-role-pct').textContent()), 'percentuale');
+        assert(/versione di prova/.test(await lp.locator('#v2-nota-anteprima').textContent()), 'manca l\'avviso della versione di prova');
+        assert(!(await lp.locator('#v2-stage').textContent()).includes('null'), 'testo "null" a schermo');
         const act = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_activities')));
         assert(act._v2.formato === 'lampo' && act._v2.versione === 2 && act._v2.risultato.ruoli.length === 3, 'payload lampo');
         assert(act._v2.risultato.fonti && typeof act._v2.risultato.assi.Concretezza === 'number');
@@ -898,6 +900,129 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         await D.page.screenshot({ path: SHOTS + '/lampo-06-cursore-desktop.png' });
         assert(D.errors.length === 0, D.errors.join(' | '));
         await D.ctx.close();
+      });
+    }
+
+    if (want('ritorno')) {
+      console.log('\nDopo il test: anteprima, link e nessun vicolo cieco');
+      // Il vero js/supabase.js, con la libreria di Supabase sostituita da un finto che
+      // registra cosa viene inviato: serve a vedere dove punta davvero il magic link.
+      const STUB_ESM = `
+        export function createClient() {
+          const s = (window.__STUB = window.__STUB || { otp: [], ins: [], rpc: [] });
+          return {
+            auth: { getSession: async () => ({ data: { session: null } }), signInWithOtp: async (a) => { s.otp.push(a); return { error: null }; }, signOut: async () => ({}), updateUser: async () => ({ error: null }) },
+            from: (t) => ({ insert: async (row) => { s.ins.push({ t, row }); return { error: null }; } }),
+            rpc: async (n, a) => { s.rpc.push([n, a]); return { data: null, error: null }; },
+            storage: { from: () => ({}) },
+          };
+        }`;
+      async function paginaReale(browser, init = null) {
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+        if (init) await ctx.addInitScript(init.fn, init.arg);
+        const page = await ctx.newPage();
+        const errors = [];
+        page.on('pageerror', e => errors.push(String(e)));
+        await page.route('**/esm.sh/**', r => r.fulfill({ contentType: 'application/javascript', body: STUB_ESM }));
+        await page.route('**/_vercel/insights/**', r => r.fulfill({ contentType: 'application/javascript', body: '' }));
+        await page.route('**/fonts.googleapis.com/**', r => r.fulfill({ contentType: 'text/css', body: '' }));
+        return { ctx, page, errors };
+      }
+      // Un risultato vero del test rapido, calcolato dal motore.
+      const Lm = await import(require('url').pathToFileURL(ROOT + '/js/lampo-engine.js').href);
+      const Em = await import(require('url').pathToFileURL(ROOT + '/js/v2-engine.js').href);
+      const { CARDS, DILEMMAS } = await import(require('url').pathToFileURL(ROOT + '/js/v2-items.js').href);
+      function risultatoLampo() {
+        const st = Lm.createLampoState({ rand: (() => { let x = 5; return () => (x = (x * 1664525 + 1013904223) % 4294967296) / 4294967296; })() });
+        for (let g = 0; g < 200; g++) {
+          const p = Lm.nextLampoStep(st);
+          if (p.tipo === 'reveal') break;
+          const a = (v) => Lm.answerLampo(st, p.key, { ...v, ms: 2000 });
+          if (p.tipo === 'intro') a({ seen: true });
+          else if (p.tipo === 'nome') a({ v: 'Giulia' });
+          else if (p.tipo === 'momento') a({ v: 'incerto' });
+          else if (p.tipo === 'mondi') a({ v: ['Tecnologia e digitale'] });
+          else if (p.tipo === 'background') a({ v: 'Nessun percorso formale specifico' });
+          else if (p.tipo === 'aspirazione') a({ v: '' });
+          else if (p.tipo === 'card') a({ v: CARDS.find(c => c.id === p.id).asse === 'Analisi' ? 'si' : 'no' });
+          else if (p.tipo === 'dilemma') a({ pick: DILEMMAS.find(d => d.id === p.id).a.asse === 'Analisi' ? 'a' : 'b' });
+          else if (p.tipo === 'slider') a({ v: 20 });
+          else if (p.tipo === 'scene') { const sc = Em.sceneContent(st, p.id); const o = sc.opzioni.map(x => x.id); if (sc.tipo === 'rank') a({ order: o.slice(0, 3) }); else if (sc.tipo === 'pick') a({ pick: o[0] }); else a({ first: o[0], second: o[1] }); }
+        }
+        return Em.buildPayload(st);
+      }
+      const PL = risultatoLampo();
+      const salva = { fn: ([h, act]) => { localStorage.setItem('rf_history', JSON.stringify(h)); localStorage.setItem('rf_activities', JSON.stringify(act)); localStorage.setItem('rf_aspiration', ''); }, arg: [Em.syntheticHistory(PL), { _v2: PL }] };
+
+      await t('da un\'anteprima: il cancello mostra già il risultato (3 ruoli con percentuale) e avvisa che il link porta al sito vero', async () => {
+        const R = await paginaReale(browser, salva);
+        await R.page.goto(BASE + '/report.html');
+        await R.page.waitForSelector('#auth-gate:not(.hidden)');
+        const ruoli = await R.page.locator('#auth-preview li').allTextContents();
+        assert(ruoli.length === 3, 'ruoli in anteprima: ' + ruoli.length);
+        PL.risultato.ruoli.forEach((x, i) => assert(ruoli[i].includes(x.nome) && ruoli[i].includes(x.match + '%'), 'ruolo ' + i + ': ' + ruoli[i]));
+        assert((await R.page.locator('#auth-preview').textContent()).includes('Giulia'), 'manca il nome');
+        const avviso = await R.page.locator('#auth-anteprima').textContent();
+        assert(/versione di prova/.test(avviso) && avviso.includes('role-fit-beta.vercel.app'), 'avviso: ' + avviso);
+        await R.page.screenshot({ path: SHOTS + '/ritorno-01-cancello.png', fullPage: true });
+        await R.ctx.close();
+      });
+      await t('il magic link chiesto da un\'anteprima torna al sito ufficiale con l\'id della bozza; la bozza ha tutto il test', async () => {
+        const R = await paginaReale(browser, salva);
+        await R.page.goto(BASE + '/report.html');
+        await R.page.waitForSelector('#auth-gate:not(.hidden)');
+        await R.page.fill('#auth-email', 'giulia@example.com');
+        await R.page.click('#auth-btn');
+        await R.page.waitForSelector('#auth-sent:not(.hidden)');
+        const stub = await R.page.evaluate(() => window.__STUB);
+        const bozza = stub.ins.find(x => x.t === 'report_drafts');
+        assert(bozza && /^[0-9a-f-]{36}$/.test(bozza.row.id), 'bozza non creata');
+        assert(bozza.row.activities._v2.formato === 'lampo' && bozza.row.activities._v2.risultato.ruoli.length === 3 && bozza.row.history.length === 2, 'bozza incompleta');
+        assert(stub.otp.length === 1 && stub.otp[0].email === 'giulia@example.com');
+        const dove = stub.otp[0].options.emailRedirectTo;
+        assert(dove === 'https://role-fit-beta.vercel.app/report.html?draft=' + bozza.row.id, 'il link punta a: ' + dove);
+        assert(!dove.includes('127.0.0.1') && !dove.includes('netlify'), 'origine non consentita nel link');
+        assert(R.errors.length === 0, R.errors.join(' | '));
+        await R.ctx.close();
+      });
+      await t('senza nessun test su questo browser: spiegazione e due strade, niente rimando muto alla home', async () => {
+        const R = await paginaReale(browser);
+        await R.page.goto(BASE + '/report.html');
+        await R.page.waitForSelector('#no-test:not(.hidden)');
+        await R.page.waitForTimeout(500);
+        assert(R.page.url().endsWith('/report.html'), 'è stato rimandato altrove: ' + R.page.url());
+        assert((await R.page.locator('#no-test').textContent()).includes('Non troviamo il tuo test'));
+        assert((await R.page.locator('#no-test a').evaluateAll(l => l.map(a => a.getAttribute('href')))).join() === 'account.html,test.html');
+        await R.page.screenshot({ path: SHOTS + '/ritorno-02-nessun-test.png' });
+        await R.ctx.close();
+      });
+      await t('un magic link che atterra sulla home (origine non in lista) lo spiega, con le strade possibili', async () => {
+        const R = await newPage(browser, { session: true });
+        await R.page.goto(BASE + '/index.html#access_token=abc&refresh_token=def&type=magiclink');
+        await R.page.waitForSelector('.accesso-avviso');
+        const testo = await R.page.locator('.accesso-avviso').textContent();
+        assert(/Accesso fatto/.test(testo) && /versione di prova/.test(testo), testo);
+        assert((await R.page.locator('.accesso-avviso a').evaluateAll(l => l.map(a => a.getAttribute('href')))).join() === 'account.html,test.html');
+        await R.page.screenshot({ path: SHOTS + '/ritorno-03-home-avviso.png' });
+        await R.page.click('.accesso-avviso button');
+        assert(await R.page.locator('.accesso-avviso').count() === 0, 'non si chiude');
+        await R.page.goto(BASE + '/index.html');
+        await R.page.waitForTimeout(500);
+        assert(await R.page.locator('.accesso-avviso').count() === 0, 'avviso senza link di accesso');
+        await R.ctx.close();
+      });
+      await t('link con la bozza aperto altrove (origine e browser diversi): senza sessione si chiede un nuovo link, verso il sito ufficiale e con la stessa bozza', async () => {
+        const R = await paginaReale(browser);
+        const id = 'aa55ea5e-5078-47a3-be6f-333fff402115';
+        await R.page.goto(BASE + '/report.html?draft=' + id);
+        await R.page.waitForSelector('#auth-gate:not(.hidden)');
+        await R.page.fill('#auth-email', 'giulia@example.com');
+        await R.page.click('#auth-btn');
+        await R.page.waitForSelector('#auth-sent:not(.hidden)');
+        const stub = await R.page.evaluate(() => window.__STUB);
+        assert(!stub.ins.some(x => x.t === 'report_drafts'), 'non deve creare un\'altra bozza');
+        assert(stub.otp[0].options.emailRedirectTo === 'https://role-fit-beta.vercel.app/report.html?draft=' + id, stub.otp[0].options.emailRedirectTo);
+        await R.ctx.close();
       });
     }
 

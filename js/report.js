@@ -1,3 +1,4 @@
+import { inAnteprima, SITO_UFFICIALE } from './sito.js';
 import { getSession, signInWithMagicLink, getAccessToken, saveReport, updateReportEval, getReport, createDraft, claimDraft, deleteDraft, getProfile, uploadCv, saveCvPath, getHistoricalProfile, saveUserName } from './supabase.js';
 import './feedback.js'; // [feedback] carica la sezione feedback (si attiva via evento 'rf-report-shown')
 import { buildReportRequest, mergeReport } from './v2-engine.js';
@@ -872,6 +873,39 @@ function restartTest() {
   window.location.href = 'test.html';
 }
 
+// ─── ANTEPRIMA PRIMA DELL'EMAIL ───────────────────────────────
+// Chi ha fatto il test a capitoli o Lampo ha già un risultato calcolato: lo
+// mostriamo prima di chiedere l'email (tre ruoli con percentuale e le
+// dimensioni in testa), così il cancello non sembra una porta chiusa sul niente.
+function mostraAnteprimaRisultato() {
+  const box = document.getElementById('auth-preview');
+  const payload = getV2Payload();
+  const r = payload?.risultato;
+  if (!box || !r?.ruoli?.length) return;
+  const crea = (tag, testo, classe) => { const el = document.createElement(tag); if (classe) el.className = classe; el.textContent = testo; return el; };
+  const ordinate = Object.entries(r.assi || {}).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => k);
+  const nome = payload.contesto?.nome;
+  box.replaceChildren(
+    crea('div', nome ? `${nome}, il tuo risultato` : 'Il tuo risultato', 'label'),
+    ordinate.length === 2 ? crea('p', `Brilli soprattutto in ${ordinate[0]} e ${ordinate[1]}.`, 'auth-preview-testo') : document.createTextNode(''),
+  );
+  const lista = document.createElement('ol');
+  lista.className = 'auth-preview-ruoli';
+  r.ruoli.forEach((ruolo) => {
+    const li = document.createElement('li');
+    li.append(crea('span', ruolo.nome), crea('strong', `${ruolo.match}%`));
+    lista.append(li);
+  });
+  box.append(lista, crea('p', 'Con l\'email sblocchi il report completo: come funzioni, cosa evitare, il ruolo che non ti aspetti e come arrivarci.', 'auth-preview-nota'));
+  box.classList.remove('hidden');
+}
+
+function mostraNessunTest() {
+  document.getElementById('loading-state').classList.add('hidden');
+  document.getElementById('auth-gate').classList.add('hidden');
+  document.getElementById('no-test')?.classList.remove('hidden');
+}
+
 // ─── GATE MAGIC LINK ──────────────────────────────────────────
 // `bozzaEsistente`: id di una bozza già salvata sul server (arrivando da
 // report.html?draft=... senza sessione in questo browser). In quel caso non se
@@ -879,6 +913,13 @@ function restartTest() {
 function showAuthGate(bozzaEsistente = null) {
   document.getElementById('loading-state').classList.add('hidden');
   document.getElementById('auth-gate').classList.remove('hidden');
+  mostraAnteprimaRisultato();
+  // Su un'anteprima il link della mail porta al sito vero: lo diciamo prima, non dopo.
+  const anteprima = document.getElementById('auth-anteprima');
+  if (anteprima && inAnteprima(location.origin)) {
+    anteprima.textContent = `Stai usando una versione di prova del sito. Il link nella mail ti porta al sito vero (${SITO_UFFICIALE.replace('https://', '')}): lì trovi il tuo report, con il test che hai appena fatto.`;
+    anteprima.classList.remove('hidden');
+  }
 
   const btn = document.getElementById('auth-btn');
   const emailInput = document.getElementById('auth-email');
@@ -1286,7 +1327,10 @@ async function init() {
                      localStorage.getItem('rf_report_saved') !== '1';
 
   if (!session) {
-    if (!hasHandoff) { window.location.href = 'test.html'; return; }
+    // Nessun test su questo browser (fatto altrove, su un'anteprima o su un
+    // altro dispositivo, o dati cancellati): lo spieghiamo invece di
+    // rimandare in silenzio alla home.
+    if (!hasHandoff) { mostraNessunTest(); return; }
     showAuthGate();
     return;
   }

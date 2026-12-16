@@ -1381,3 +1381,17 @@ select:focus-visible {
 }
 .prove-list li::before { content: '◆'; position: absolute; left: 0; top: 1px; font-size: 0.6rem; color: var(--emerald-light); }
 .prove-nota { margin-top: 12px; font-size: 0.82rem; color: #FFD060; line-height: 1.5; }
+
+/* ─── Anteprima del risultato prima dell'email (report.html) ─── */
+.auth-preview { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--card-border); text-align: left; }
+.auth-preview-testo { font-size: 0.95rem; color: var(--text-secondary); margin: 6px 0 12px; }
+.auth-preview-ruoli { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.auth-preview-ruoli li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: var(--radius-md, 12px); background: var(--deep); border: 1px solid var(--card-border); font-size: 0.92rem; }
+.auth-preview-ruoli strong { font-family: var(--font-display); color: var(--emerald-light); }
+.auth-preview-nota { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
+
+/* Avviso dopo l'accesso su una pagina che non è il report (es. home) */
+.accesso-avviso { position: fixed; z-index: 60; left: 12px; right: 12px; top: 12px; max-width: 480px; margin: 0 auto; padding: 14px 16px; border-radius: var(--radius-lg, 16px); background: var(--deep, #0d2918); border: 1px solid var(--emerald-light, #5DCAA5); box-shadow: 0 12px 40px rgba(0,0,0,0.45); font-size: 0.88rem; line-height: 1.5; color: var(--text-primary); }
+.accesso-avviso p { margin: 0 0 10px; }
+.accesso-avviso-azioni { display: flex; flex-wrap: wrap; gap: 8px; }
+.accesso-avviso-azioni a, .accesso-avviso-azioni button { font: inherit; font-size: 0.84rem; padding: 8px 14px; border-radius: 999px; cursor: pointer; text-decoration: none; border: 1px solid var(--emerald-light, #5DCAA5); background: transparent; color: var(--emerald-light, #5DCAA5); }

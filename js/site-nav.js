@@ -12,11 +12,33 @@ function iniziali(email, nome) {
   return (txt || '··').toUpperCase().slice(0, 2);
 }
 
+// Dopo un magic link che atterra sulla home invece che sul report: l'accesso è
+// riuscito, ma il test fatto altrove non si apre da qui. Lo diciamo, con le
+// strade possibili, invece di lasciare la persona senza spiegazione.
+function mostraAvvisoAccesso() {
+  if (document.querySelector('.accesso-avviso')) return;
+  const box = document.createElement('div');
+  box.className = 'accesso-avviso';
+  box.setAttribute('role', 'status');
+  const p = document.createElement('p');
+  p.textContent = 'Accesso fatto ✓. Se avevi appena finito un test, il report si apre dal link che ti arriva per email: se sei finito qui è perché il link è stato chiesto da una versione di prova del sito. Rifai il test dal sito vero, oppure guarda i tuoi report salvati.';
+  const azioni = document.createElement('div');
+  azioni.className = 'accesso-avviso-azioni';
+  const report = Object.assign(document.createElement('a'), { href: 'account.html', textContent: 'I tuoi report' });
+  const test = Object.assign(document.createElement('a'), { href: 'test.html', textContent: 'Fai il test' });
+  const chiudi = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Chiudi' });
+  chiudi.addEventListener('click', () => box.remove());
+  azioni.append(report, test, chiudi);
+  box.append(p, azioni);
+  document.body.append(box);
+}
+
 (async function initSiteNavAuth() {
   const cta = document.getElementById('site-nav-cta');
   if (!cta) return;
   try {
     const session = await getSession();
+    if (session && session.user && window.__rfDaLink) mostraAvvisoAccesso();
     if (session && session.user) {
       cta.textContent = iniziali(session.user.email);
       cta.classList.remove('site-nav-cta');

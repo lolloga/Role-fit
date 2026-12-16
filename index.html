@@ -82,6 +82,13 @@
 </footer>
 
 <script>
+  // Il magic link torna alla home (e non al report) quando l'indirizzo da cui
+  // è stato chiesto non è tra quelli consentiti da Supabase. Segniamo che si
+  // arriva da un link di accesso prima che il client ripulisca l'indirizzo:
+  // js/site-nav.js lo usa per spiegare cosa è successo.
+  window.__rfDaLink = /(^|[#&])access_token=/.test(location.hash);
+</script>
+<script>
   // Quale test apre il pulsante principale.
   // QUOTA_TEST_V2 = quota di visitatori mandati al nuovo test a capitoli:
   // 0 = nessuno (si prova solo da test-v2.html), 0.5 = metà, 1 = tutti.
