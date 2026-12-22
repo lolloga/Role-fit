@@ -148,7 +148,7 @@ function renderResult(ruolo) {
     </div>
     <div class="dizionario-cta">
       <p>Vuoi scoprire se questo ruolo fa davvero per te? Fai il test RoleFit.</p>
-      <a href="test.html" class="btn btn--primary">Fai il test →</a>
+      <a href="test-lampo.html" class="btn btn--primary">Fai il test →</a>
     </div>
   `;
 

@@ -1,7 +1,7 @@
 # RoleFit Lampo — il test in circa 20 mosse
 
-Prototipo del nuovo test, pensato per essere più corto e più piacevole del test attuale senza buttare la misura che c'è già.
-Si prova su `test-lampo.html` (o dalla home con `?test=lampo`). Il test attuale e il test a capitoli restano dove sono: non cambia niente per nessuno finché non lo decide Lorenzo.
+Il test d'ingresso di RoleFit, pensato per essere più corto e più piacevole del test attuale senza buttare la misura che c'è già.
+Dal merge della PR #57 è il test che parte dalla home e da ogni «Fai il test» (sezione 14). Il test a capitoli è l'approfondimento, il test classico la versione precedente. Le sezioni 1-13 raccontano come ci si è arrivati.
 
 ## 1. Audit del test attuale
 
@@ -159,8 +159,8 @@ Ogni risposta ha un punteggio fisso su una o due dimensioni (`js/v2-items.js`); 
 | `js/lampo-engine.js` | il motore: scelta adattiva delle mosse, stop anticipato, indietro, affinamento, tempo stimato |
 | `js/v2-engine.js` | aggiunte piccole e compatibili: cursori nel punteggio, frase di conseguenza condivisa, controlli di qualità per il test rapido, formato nel report |
 | `js/test-v2.js`, `css/test-v2.css` | stesso controller e stessa grafica del test a capitoli, con la modalità `lampo`; nuovo schermo del cursore; avviso (toast) spostato in alto e centrato |
-| `test-lampo.html` | la pagina del prototipo (non indicizzata) |
-| `index.html` | `?test=lampo` apre il prototipo e riprende un Lampo a metà; senza il flag non cambia niente |
+| `test-lampo.html` | la pagina di Lampo |
+| `index.html` | apre Lampo o riprende un Lampo a metà (sezione 14) |
 | `tests/lampo.test.mjs` | 23 test del motore |
 | `tests/sito.test.mjs` | 6 test sull'origine del magic link |
 | `tests/e2e.cjs` | test nel browser del flusso completo (54 in tutto nella suite) |
@@ -336,3 +336,24 @@ Dalla prova di Lorenzo: all'arrivo su una mossa una risposta sembrava già selez
 Ogni opzione ha `aria-pressed` e segue lo stato vero (`segna()` in `js/test-v2.js`). Il focus da tastiera è un contorno bianco. «Indietro» annulla la risposta e riapre la mossa pulita. Nessun cambiamento nel calcolo.
 
 **Prova.** `ONLY=scelte node tests/e2e.cjs` gioca Lampo e capitoli interi, su telefono e computer, e a ogni mossa confronta l'aspetto delle opzioni, `aria-pressed` e focus; dopo il tocco deve risultare scelta solo quella toccata.
+
+## 14. Lampo è il test d'ingresso
+Dalla prova di Lorenzo: da `test-lampo.html`, logo → home → pulsante del test apriva il test classico.
+
+**Causa.** Lampo era un prototipo raggiungibile solo dal suo indirizzo o con `?test=lampo`. Il pulsante della home era scritto con `test.html`, la quota per il test nuovo (`QUOTA_TEST_V2`) era 0, e altri 11 link del sito puntavano a `test.html`.
+
+| Ingresso | Ora |
+|---|---|
+| Logo, ogni pagina | home, che apre Lampo |
+| Home, pulsante principale | sempre Lampo, anche senza JavaScript; se Lampo è a metà lo riprende |
+| Home, riga sotto | «test a capitoli, circa 7 minuti»; capitoli e classico a metà si riprendono da righe con il loro nome |
+| Come funziona, dizionario, storico, profilo, report senza test o «Rifai il test», avviso dopo il magic link | Lampo |
+| Capitoli | link dichiarati: home, come funziona, profilo, risultato di Lampo, `/?test=2` |
+| `/?test=lampo` | ancora valido |
+| `test.html` | rimanda a Lampo, conservando i parametri dell'indirizzo |
+
+**Perché `test.html` non è stato tolto.** I vecchi link devono portare a un test, e un classico a metà non va perso. Resta quindi aperto solo con `?classico=1` (il link di ripresa della home) o se su quel browser ce n'è uno iniziato, sempre con la scritta «test classico, la versione precedente». Report, bozze (`report.html?draft=…`) e profilo non passano da `test.html` e non cambiano: i report vecchi si aprono come prima.
+
+Lampo è ora visibile ai motori di ricerca e `test.html` indica Lampo come pagina ufficiale. Dopo il merge non serve nessun altro cambio. Per tornare indietro si annulla il commit.
+
+**Prova.** `ONLY=ingressi node tests/e2e.cjs`: percorso esatto di Lorenzo su telefono e computer, tutti gli ingressi con clic veri, e un controllo su ogni pagina che nessun link apra il classico.

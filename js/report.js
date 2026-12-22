@@ -870,7 +870,7 @@ function restartTest() {
   localStorage.removeItem('rf_aspiration');
   localStorage.removeItem('rf_report_saved');
   sessionStorage.removeItem('rf_report');
-  window.location.href = 'test.html';
+  window.location.href = 'test-lampo.html';
 }
 
 // ─── ANTEPRIMA PRIMA DELL'EMAIL ───────────────────────────────

@@ -25,7 +25,7 @@ function mostraAvvisoAccesso() {
   const azioni = document.createElement('div');
   azioni.className = 'accesso-avviso-azioni';
   const report = Object.assign(document.createElement('a'), { href: 'account.html', textContent: 'I tuoi report' });
-  const test = Object.assign(document.createElement('a'), { href: 'test.html', textContent: 'Fai il test' });
+  const test = Object.assign(document.createElement('a'), { href: 'test-lampo.html', textContent: 'Fai il test' });
   const chiudi = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Chiudi' });
   chiudi.addEventListener('click', () => box.remove());
   azioni.append(report, test, chiudi);

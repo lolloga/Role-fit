@@ -1167,6 +1167,7 @@ function screenReveal() {
         class: 'v2-link',
         onclick: () => { affina(state); save(); render(); },
       }, `Più precisione ${famigliaInLizza(state) ? 'tra ruoli simili' : `su ${assiDaAffinare(state).join(' e ')}`}: altre ${AFFINA_MOSSE} mosse mirate (circa 1 minuto)`) : null,
+      LAMPO ? h('a', { class: 'v2-link', id: 'v2-capitoli', href: 'test-v2.html' }, 'Vuoi approfondire? Test a capitoli, circa 7 minuti') : null,
       h('button', {
         type: 'button',
         class: 'v2-link',

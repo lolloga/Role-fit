@@ -432,7 +432,7 @@ function setupBanco() {
   if (!REPORTS.length) {
     // Senza un test non c'è un profilo con cui confrontare il ruolo.
     document.getElementById('banco-intro').innerHTML =
-      'Qui potrai scrivere un ruolo e scoprire quanto combacia con il tuo profilo. Serve prima un test: <a href="test.html" style="color:#5DCAA5;">fallo ora →</a>';
+      'Qui potrai scrivere un ruolo e scoprire quanto combacia con il tuo profilo. Serve prima un test: <a href="test-lampo.html" style="color:#5DCAA5;">fallo ora →</a>';
     input.disabled = true;
     document.getElementById('banco-settore').disabled = true;
     btn.disabled = true;
@@ -1228,7 +1228,7 @@ function setupDeleteAccount() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Cancellazione non riuscita');
       await signOut().catch(() => {});
-      ['rf_state', 'rf_answers', 'rf_report', 'rf_report_saved', 'rf_history', 'rf_activities', 'rf_aspiration'].forEach(k => {
+      ['rf_state', 'rf_lampo_state', 'rf_v2_state', 'rf_answers', 'rf_report', 'rf_report_saved', 'rf_history', 'rf_activities', 'rf_aspiration'].forEach(k => {
         try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch { /* storage non disponibile */ }
       });
       window.location.href = 'index.html';

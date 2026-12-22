@@ -2,7 +2,7 @@
 //
 // Uso (Playwright installato globalmente, come negli ambienti cloud):
 //   NODE_PATH=$(npm root -g) node tests/e2e.cjs
-// Variabili: ONLY=v2|v1|lampo|scelte|ritorno|profilo|azienda per una sezione sola,
+// Variabili: ONLY=v2|v1|lampo|ingressi|scelte|ritorno|profilo|azienda per una sezione sola,
 //            CHROME_PATH per usare un Chromium diverso da quello di Playwright.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -420,7 +420,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
       const S = await newPage(browser);
       const { page } = S;
       await t('parte dalla prima domanda, "Cambia risposta" non salta domande, doppio tocco = una risposta', async () => {
-        await page.goto(BASE + '/test.html');
+        await page.goto(BASE + '/test.html?classico=1');
         await page.waitForSelector('#active-question:not(.hidden)');
         await actV1(page); await page.waitForTimeout(500);
         const q2 = await page.locator('#question-text').textContent();
@@ -451,8 +451,9 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         const p2 = await S.ctx.newPage();
         await p2.route('**/js/supabase.js', r => r.fulfill({ contentType: 'application/javascript', body: SUPABASE_MOCK }));
         await p2.goto(BASE + '/index.html');
-        assert((await p2.locator('#hero-test-cta-label').textContent()) === 'Riprendi il tuo test');
-        assert((await p2.getAttribute('#hero-test-cta', 'href')) === 'test.html');
+        assert((await p2.getAttribute('#hero-test-cta', 'href')) === 'test-lampo.html', 'il pulsante principale resta su Lampo');
+        assert(/test classico.*lasciato a metà/.test(await p2.textContent('#hero-altri-test')), 'il classico a metà va offerto per nome');
+        assert(await p2.locator('#hero-altri-test a[href="test.html?classico=1"]').count() === 1);
         await p2.close();
       });
       await t('errore 429 con Riprova; tutte le attività; cancello email con bozza completa', async () => {
@@ -619,8 +620,8 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         const p2 = await V.ctx.newPage();
         await p2.route('**/js/supabase.js', r => r.fulfill({ contentType: 'application/javascript', body: SUPABASE_MOCK }));
         await p2.goto(BASE + '/index.html');
-        assert((await p2.locator('#hero-test-cta-label').textContent()) === 'Riprendi il tuo test');
-        assert((await p2.getAttribute('#hero-test-cta', 'href')) === 'test-v2.html');
+        assert((await p2.getAttribute('#hero-test-cta', 'href')) === 'test-lampo.html', 'il pulsante principale resta su Lampo');
+        assert(/test a capitoli lasciato a metà/.test(await p2.textContent('#hero-altri-test')), 'i capitoli a metà vanno offerti per nome');
         await p2.close();
       });
       await t('la giornata è scritta dall\'AI, risponde alle scelte (eco) e usa il nome; cielo che cambia, imprevisto in due mosse', async () => {
@@ -801,27 +802,6 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(/Link non valido/.test(await B.page.locator('#loading-text').textContent()));
         assert(!(await B.page.locator('#auth-gate').isVisible()), 'il form non deve comparire');
         await B.ctx.close();
-      });
-      await t('home: ?test=2 manda al test a capitoli; di base resta il test classico', async () => {
-        const H = await newPage(browser);
-        await H.page.goto(BASE + '/index.html');
-        assert((await H.page.getAttribute('#hero-test-cta', 'href')) === 'test.html');
-        await H.page.goto(BASE + '/index.html?test=2');
-        assert((await H.page.getAttribute('#hero-test-cta', 'href')) === 'test-v2.html');
-        await H.ctx.close();
-      });
-      await t('home: con un test classico lasciato a metà, ?test=2 apre comunque il test a capitoli', async () => {
-        const H = await newPage(browser);
-        await H.page.goto(BASE + '/index.html');
-        await H.page.evaluate(() => localStorage.setItem('rf_state', JSON.stringify({ questionCount: 4 })));
-        await H.page.goto(BASE + '/index.html');
-        assert((await H.page.getAttribute('#hero-test-cta', 'href')) === 'test.html', 'senza ?test=2 si riprende il classico');
-        assert((await H.page.textContent('#hero-test-cta-label')).includes('Riprendi'));
-        await H.page.goto(BASE + '/index.html?test=2');
-        assert((await H.page.getAttribute('#hero-test-cta', 'href')) === 'test-v2.html', '?test=2 ignorato');
-        assert(!(await H.page.textContent('#hero-test-cta-label')).includes('Riprendi'));
-        assert(await H.page.evaluate(() => localStorage.getItem('rf_state') !== null), 'il test classico salvato non va cancellato');
-        await H.ctx.close();
       });
     }
 
@@ -1058,16 +1038,6 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(D.errors.length === 0, D.errors.join(' | '));
         await D.ctx.close();
       });
-      await t('home: ?test=lampo manda al prototipo anche con un test classico a metà', async () => {
-        const H = await newPage(browser);
-        await H.page.goto(BASE + '/index.html');
-        await H.page.evaluate(() => localStorage.setItem('rf_state', JSON.stringify({ questionCount: 4 })));
-        await H.page.goto(BASE + '/index.html?test=lampo');
-        assert((await H.page.getAttribute('#hero-test-cta', 'href')) === 'test-lampo.html');
-        await H.page.goto(BASE + '/index.html');
-        assert((await H.page.getAttribute('#hero-test-cta', 'href')) === 'test.html', 'senza flag deve restare il test classico');
-        await H.ctx.close();
-      });
       await t('desktop: lo stesso test funziona con la tastiera sul cursore e senza errori', async () => {
         cardTurn = 0;
         const D = await newPage(browser, { mobile: false });
@@ -1079,6 +1049,128 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         await D.page.screenshot({ path: SHOTS + '/lampo-06-cursore-desktop.png' });
         assert(D.errors.length === 0, D.errors.join(' | '));
         await D.ctx.close();
+      });
+    }
+
+    if (want('ingressi')) {
+      console.log('\nIngressi: il test d\'ingresso è sempre Lampo');
+      const eLampo = async (p) => {
+        await p.waitForURL('**/test-lampo.html*'); await p.waitForSelector('#v2-stage .v2-screen');
+        assert(await p.evaluate(() => document.body.dataset.mode) === 'lampo', 'non è Lampo: ' + p.url());
+      };
+      const cta = (p) => p.locator('#hero-test-cta');
+      const metti = (p, o) => p.evaluate((x) => Object.entries(x).forEach(([k, v]) => localStorage.setItem(k, JSON.stringify(v))), o);
+      await t('percorso di Lorenzo: test-lampo.html → logo → home → pulsante del test → parte Lampo (telefono e computer)', async () => {
+        for (const mobile of [true, false]) {
+          const A = await newPage(browser, { mobile });
+          await A.page.goto(BASE + '/test-lampo.html');
+          await A.page.waitForSelector('text=Partiamo');
+          await A.page.click('.v2-logo');
+          await A.page.waitForURL('**/index.html');
+          assert((await A.page.textContent('#hero-test-cta-label')) === 'Scopri il tuo profilo');
+          await A.page.waitForTimeout(700);
+          await A.page.screenshot({ path: `${SHOTS}/ingressi-home-${mobile ? 'telefono' : 'computer'}.png` });
+          await noOverflow(A.page, 'home');
+          await cta(A.page).click();
+          await eLampo(A.page);
+          await A.page.click('text=Partiamo');
+          await A.page.waitForSelector('text=Come ti chiamiamo?');
+          assert(A.errors.length === 0, A.errors.join(' | '));
+          await A.ctx.close();
+        }
+      });
+      await t('Lampo a metà → logo → home: "Riprendi il tuo test" riapre la stessa mossa; "ricomincia da capo" riparte da zero', async () => {
+        cardTurn = 0;
+        const A = await newPage(browser);
+        await A.page.goto(BASE + '/test-lampo.html');
+        await runV2Until(A.page, () => visible(A.page, '.v2-card'), {}, 30);
+        const mossa = await A.page.locator('#v2-stage').textContent();
+        await A.page.click('.v2-logo'); await A.page.waitForURL('**/index.html');
+        assert((await A.page.textContent('#hero-test-cta-label')) === 'Riprendi il tuo test');
+        await cta(A.page).click(); await eLampo(A.page);
+        assert((await A.page.locator('#v2-stage').textContent()) === mossa, 'mossa diversa');
+        await A.page.click('.v2-logo'); await A.page.waitForURL('**/index.html');
+        await A.page.click('text=Oppure ricomincia da capo'); await eLampo(A.page);
+        assert(await visible(A.page, 'text=Partiamo'), 'non riparte da capo');
+        await A.ctx.close();
+      });
+      await t('capitoli e classico lasciati a metà non prendono il posto di Lampo: si riprendono da righe con il loro nome, e nulla si cancella', async () => {
+        const A = await newPage(browser);
+        await A.page.goto(BASE + '/index.html');
+        await metti(A.page, { rf_state: { questionCount: 4 }, rf_v2_state: { trail: ['intro'] }, rf_test_variant: { q: 0, v: 'v1' } });
+        await A.page.reload();
+        const righe = await A.page.locator('#hero-altri-test p').allTextContents();
+        assert(righe.some((x) => /test a capitoli lasciato a metà/.test(x)) && righe.some((x) => /test classico \(la versione precedente\) lasciato a metà/.test(x)), righe.join(' | '));
+        await A.page.screenshot({ path: SHOTS + '/ingressi-home-a-meta.png' });
+        await cta(A.page).click(); await eLampo(A.page);
+        assert(await A.page.evaluate(() => !!localStorage.getItem('rf_state') && !!localStorage.getItem('rf_v2_state')), 'test a metà cancellati');
+        await A.ctx.close();
+      });
+      await t('capitoli: scelta dichiarata dalla home e con ?test=2; ?test=lampo resta valido', async () => {
+        const A = await newPage(browser);
+        await A.page.goto(BASE + '/index.html');
+        assert(/approfondire\?.*test a capitoli/.test(await A.page.textContent('#hero-altri-test')));
+        await A.page.click('#hero-capitoli'); await A.page.waitForSelector('text=il test a capitoli');
+        await A.page.click('.v2-logo'); await A.page.waitForURL('**/index.html');
+        await cta(A.page).click(); await eLampo(A.page);
+        await A.page.goto(BASE + '/index.html?test=2');
+        assert((await cta(A.page).getAttribute('href')) === 'test-v2.html' && (await A.page.textContent('#hero-test-cta-label')) === 'Inizia il test a capitoli', '?test=2 deve dire quale test apre');
+        await A.page.goto(BASE + '/index.html?test=lampo'); await cta(A.page).click(); await eLampo(A.page);
+        await A.ctx.close();
+      });
+      await t('test.html: i vecchi link portano a Lampo; il classico si apre solo se chiesto o già a metà, e dice cos\'è', async () => {
+        const A = await newPage(browser);
+        await A.page.goto(BASE + '/test.html?utm_source=vecchio'); await eLampo(A.page);
+        assert(A.page.url().endsWith('?utm_source=vecchio'), 'parametri persi: ' + A.page.url());
+        await A.page.goto(BASE + '/test.html?classico=1');
+        await A.page.waitForSelector('#active-question:not(.hidden)');
+        assert(/test classico.*versione precedente/.test(await A.page.textContent('#test-classico')));
+        await A.page.screenshot({ path: SHOTS + '/ingressi-classico.png' });
+        for (let i = 0; i < 2; i++) { await actV1(A.page); await A.page.waitForTimeout(500); }
+        const domanda = await A.page.textContent('#question-text');
+        await A.page.goto(BASE + '/test.html');
+        await A.page.waitForSelector('#restore-notice');
+        assert((await A.page.textContent('#question-text')) === domanda && await visible(A.page, '#test-classico'), 'il classico a metà va ripreso, dichiarato');
+        await A.page.click('#test-classico a'); await eLampo(A.page);
+        assert(A.errors.length === 0, A.errors.join(' | '));
+        await A.ctx.close();
+      });
+      await t('tutte le pagine: il logo porta alla home, nessun link apre il classico, ogni "Fai il test" apre Lampo', async () => {
+        const pagine = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+        const A = await newPage(browser, { session: true, reports: true });
+        for (const f of pagine) {
+          await A.page.goto(`${BASE}/${f}${f === 'test.html' ? '?classico=1' : ''}`); await A.page.waitForTimeout(250);
+          const l = await A.page.evaluate(() => ({ logo: document.querySelector('.site-nav-logo, .v2-logo')?.getAttribute('href'), link: [...document.querySelectorAll('a[href]')].map((a) => [a.getAttribute('href'), a.textContent.trim().replace(/\s+/g, ' ')]) }));
+          assert(l.logo === 'index.html', `${f}: logo → ${l.logo}`);
+          l.link.forEach(([h, testo]) => {
+            assert(!/^\/?test\.html/.test(h), `${f}: «${testo}» apre il test classico`);
+            if (/^test-v2\.html/.test(h)) assert(/capitoli/i.test(testo), `${f}: «${testo}» apre i capitoli senza dirlo`);
+            if (/(rifai|fai) il (test|primo)|scopri il tuo profilo/i.test(testo)) assert(h === 'test-lampo.html', `${f}: «${testo}» → ${h}`);
+          });
+        }
+        // link scritti dal codice: nessuno verso il classico, tranne la ripresa dichiarata in home
+        for (const f of [...pagine, ...fs.readdirSync(ROOT + '/js').map((x) => 'js/' + x)].filter((x) => /\.(html|js)$/.test(x))) {
+          const trovati = fs.readFileSync(path.join(ROOT, f), 'utf8').match(/['"]test\.html[^'"]*['"]/g) || [];
+          assert(trovati.every((x) => f === 'index.html' && x.includes('?classico=1')), `${f}: ${trovati}`);
+        }
+        await A.ctx.close();
+      });
+      await t('clic veri dagli altri ingressi: come funziona, dizionario, report senza test, profilo, storico', async () => {
+        const A = await newPage(browser);
+        for (const [url, sel] of [['come-funziona.html', '#per-te a.btn'], ['dizionario.html?q=Data%20Analyst', '.dizionario-cta a'], ['report.html', '#no-test a[href="test-lampo.html"]']]) {
+          await A.page.goto(`${BASE}/${url}`); await A.page.locator(sel).first().click(); await eLampo(A.page);
+        }
+        await A.ctx.close();
+        const B = await newPage(browser, { session: true });
+        for (const [url, sel] of [['account.html', '#pf-empty a.pf-btn'], ['storico.html', '#st-empty a']]) {
+          await B.page.goto(`${BASE}/${url}`); await B.page.locator(sel).first().click(); await eLampo(B.page);
+        }
+        await B.ctx.close();
+        const C = await newPage(browser, { session: true, reports: true });
+        await C.page.goto(BASE + '/account.html');
+        assert(/capitoli/.test(await C.page.locator('#pf-retake').textContent()));
+        await C.page.locator('#pf-retake a.pf-btn').click(); await eLampo(C.page);
+        await C.ctx.close();
       });
     }
 
@@ -1301,7 +1393,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         await R.page.waitForTimeout(500);
         assert(R.page.url().endsWith('/report.html'), 'è stato rimandato altrove: ' + R.page.url());
         assert((await R.page.locator('#no-test').textContent()).includes('Non troviamo il tuo test'));
-        assert((await R.page.locator('#no-test a').evaluateAll(l => l.map(a => a.getAttribute('href')))).join() === 'account.html,test.html');
+        assert((await R.page.locator('#no-test a').evaluateAll(l => l.map(a => a.getAttribute('href')))).join() === 'account.html,test-lampo.html');
         await R.page.screenshot({ path: SHOTS + '/ritorno-02-nessun-test.png' });
         await R.ctx.close();
       });
@@ -1311,7 +1403,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         await R.page.waitForSelector('.accesso-avviso');
         const testo = await R.page.locator('.accesso-avviso').textContent();
         assert(/Accesso fatto/.test(testo) && /versione di prova/.test(testo), testo);
-        assert((await R.page.locator('.accesso-avviso a').evaluateAll(l => l.map(a => a.getAttribute('href')))).join() === 'account.html,test.html');
+        assert((await R.page.locator('.accesso-avviso a').evaluateAll(l => l.map(a => a.getAttribute('href')))).join() === 'account.html,test-lampo.html');
         await R.page.screenshot({ path: SHOTS + '/ritorno-03-home-avviso.png' });
         await R.page.click('.accesso-avviso button');
         assert(await R.page.locator('.accesso-avviso').count() === 0, 'non si chiude');
