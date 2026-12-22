@@ -367,3 +367,9 @@ Correzioni dopo la verifica in produzione della PR #57.
 - **Nome.** Se il profilo ha già un nome vince quello, e la pagina lo dice. Il nome scritto in un test non sostituisce più quello del profilo.
 - **Attesa.** I testi stanno in `js/report-testi.js` e parlano di circa due minuti. Limiti: 240 secondi sul server, 250 nel browser.
 - **Schermate di esempio.** Sulle anteprime si aprono con `report.html?prova=attesa|solo|cumulativo|classico|link-usato|errore` (vedi `js/prova-report.js`).
+
+## 16. Pagina «Come funziona» (dicembre 2026)
+
+Racconta il prodotto a chi arriva: scelte, sette dimensioni, tre ruoli alla pari, approfondimenti, limiti, qualità e numeri, aziende. Le affermazioni sono legate al codice da `tests/come-funziona.test.mjs`: se cambiano dimensioni, fasce o numero di mosse di precisione, il test avvisa che la pagina va aggiornata. Nessuna percentuale di precisione finché non ci sono dati con campione, periodo e metodo.
+
+Il modulo del report non chiede ancora se il ruolo emerso era già tra quelli considerati: serve una colonna nuova nella tabella `feedback`. La pagina lo presenta come prossima domanda.

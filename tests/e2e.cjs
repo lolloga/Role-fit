@@ -931,6 +931,12 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(pct.length === 3 && pct.every((x) => /^circa \d{2}%$/.test(x)), 'percentuali: ' + pct.join(','));
         assert(pct.map((x) => parseInt(x.replace('circa ', ''))).every((v, i, a) => i === 0 || a[i - 1] >= v), 'ordine per compatibilità');
         await controllaTreRuoli(lp);
+        const [spiega] = await Promise.all([lp.context().waitForEvent('page'), lp.click('#v2-come-leggere')]);
+        await spiega.waitForLoadState('domcontentloaded');
+        assert(/come-funziona\.html#leggere-il-risultato$/.test(spiega.url()), 'link dal risultato: ' + spiega.url());
+        assert(await spiega.locator('#leggere-il-risultato h2').isVisible(), 'sezione non visibile');
+        await spiega.close();
+        assert(await visible(lp, '.v2-role-card'), 'il risultato deve restare aperto');
         const testoRisultato = await lp.locator('#v2-stage').textContent();
         assert(!/gli altri due ruoli|sblocc|solo nel report/i.test(testoRisultato), 'effetto paywall nella prima schermata');
         const atteso3 = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_activities'))._v2.risultato.ruoli.map((r) => r.nome));
@@ -1174,6 +1180,105 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(/capitoli/.test(await C.page.locator('#pf-retake').textContent()));
         await C.page.locator('#pf-retake a.pf-btn').click(); await eLampo(C.page);
         await C.ctx.close();
+      });
+    }
+
+    if (want('comefunziona')) {
+      console.log('\nCome funziona: percorsi, tastiera, contrasto');
+      await t('dalla home si arriva alla pagina dal menu e dal link sotto i pulsanti (telefono e computer)', async () => {
+        for (const mobile of [true, false]) {
+          const A = await newPage(browser, { mobile });
+          for (const sel of ['.site-nav-links a[href="come-funziona.html"]', '.hero__come a']) {
+            await A.page.goto(BASE + '/index.html');
+            await A.page.click(sel);
+            await A.page.waitForURL('**/come-funziona.html');
+            assert(/I ruoli vicini/.test(await A.page.locator('h1').textContent()), 'titolo');
+          }
+          assert(await A.page.locator('.site-nav-links [aria-current="page"]').count() === 1, 'pagina attuale non segnalata');
+          await noOverflow(A.page, 'come funziona');
+          const x = await A.page.evaluate(() => ['h1', '#t-passi', '#t-aziende'].map((q) => Math.round(document.querySelector(q).getBoundingClientRect().left)));
+          assert(new Set(x).size === 1, 'titoli non allineati: ' + x);
+          await A.page.screenshot({ path: `${SHOTS}/come-funziona-${mobile ? 'telefono' : 'computer'}.png`, fullPage: true });
+          assert(A.errors.length === 0, A.errors.join(' | '));
+          await A.ctx.close();
+        }
+      });
+      await t('niente scroll orizzontale a 320 px, né con il testo ingrandito al 200%', async () => {
+        const A = await newPage(browser, { mobile: false });
+        for (const [w, px] of [[320, 16], [1280, 32], [390, 24]]) {
+          await A.page.setViewportSize({ width: w, height: 800 });
+          await A.page.goto(BASE + '/come-funziona.html');
+          await A.page.addStyleTag({ content: `html{font-size:${px}px}` });
+          const largo = await A.page.evaluate(() => { const m = document.querySelector('main'); return m.scrollWidth - m.clientWidth; });
+          assert(largo <= 1, `${w}px, carattere ${px}: esce di ${largo}px`);
+        }
+        await A.ctx.close();
+      });
+      await t('contrasto: ogni testo della pagina e dei nuovi link è almeno 4,5 a 1', async () => {
+        const A = await newPage(browser, { session: true, reports: true });
+        for (const [url, zona] of [['come-funziona.html', 'main'], ['index.html', '.hero__come'], ['report.html?id=r-1', '#nota-ruoli']]) {
+          await A.page.goto(`${BASE}/${url}`);
+          await A.page.locator(zona).waitFor();
+          const bassi = await A.page.evaluate((q) => {
+            const rgba = (c) => { const m = c.match(/[\d.]+/g).map(Number); return m.length > 3 ? m : [...m, 1]; };
+            const sopra = (f, b) => [0, 1, 2].map((i) => f[i] * f[3] + b[i] * (1 - f[3]));
+            const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+            const out = []; let n = 0;
+            const radice = document.querySelector(q);
+            for (const el of [radice, ...radice.querySelectorAll('*')]) {
+              if (![...el.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim())) continue;
+              n++;
+              const pila = []; for (let e = el; e; e = e.parentElement) pila.unshift(rgba(getComputedStyle(e).backgroundColor));
+              const fondo = pila.reduce((b, f) => sopra(f, b), [0, 0, 0]);
+              const [a, b] = [lum(sopra(rgba(getComputedStyle(el).color), fondo)), lum(fondo)].sort((x, y) => y - x);
+              const k = (a + 0.05) / (b + 0.05);
+              if (k < 4.5) out.push(`${el.textContent.trim().slice(0, 30)}: ${k.toFixed(2)}`);
+            }
+            return { n, out };
+          }, zona);
+          assert(bassi.n > 0 && bassi.out.length === 0, `${url}: ${bassi.out.join(' | ')}`);
+        }
+        await A.ctx.close();
+      });
+      await t('tastiera: "Vai al contenuto" per primo, focus visibile su ogni link, nomi dei link chiari', async () => {
+        const A = await newPage(browser, { mobile: false });
+        await A.page.goto(BASE + '/come-funziona.html');
+        const fatti = [];
+        for (let i = 0; i < 20; i++) {
+          await A.page.keyboard.press('Tab');
+          const f = await A.page.evaluate(() => { const e = document.activeElement; const c = getComputedStyle(e); return e === document.body ? null : { testo: e.textContent.replace(/\s+/g, ' ').trim(), contorno: c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2 }; });
+          if (!f) break;
+          fatti.push(f);
+          if (i === 0) { await A.page.waitForTimeout(100); assert((await A.page.locator('.cf-salta').boundingBox()).y >= 0, 'salta al contenuto invisibile'); }
+        }
+        assert(fatti[0].testo === 'Vai al contenuto', 'primo: ' + fatti[0].testo);
+        assert(fatti.length >= 9, 'link raggiunti: ' + fatti.length);
+        for (const f of fatti) { assert(f.contorno, 'focus non visibile: ' + f.testo); assert(f.testo.length > 5 && !/^(qui|clicca qui|scopri di più)$/i.test(f.testo), 'nome del link: ' + f.testo); }
+        await A.page.goto(BASE + '/come-funziona.html');
+        await A.page.keyboard.press('Tab'); await A.page.keyboard.press('Enter'); await A.page.keyboard.press('Tab');
+        assert(await A.page.evaluate(() => !!document.activeElement.closest('main')), 'dopo il salto il focus deve essere nel contenuto');
+        await A.ctx.close();
+      });
+      await t('i pulsanti della pagina portano al test rapido, al test a capitoli e alla pagina delle aziende', async () => {
+        const A = await newPage(browser);
+        for (const [sel, url] of [['.cf-hero .btn--primary', 'test-lampo.html'], ['#approfondire a', 'test-v2.html'], ['#per-le-aziende .btn', 'azienda.html']]) {
+          await A.page.goto(BASE + '/come-funziona.html');
+          await A.page.click(sel); await A.page.waitForURL('**/' + url);
+        }
+        await A.page.goto(BASE + '/come-funziona.html');
+        await A.page.click('.cf-hero .btn--rose'); await A.page.waitForTimeout(900);
+        const y = await A.page.evaluate(() => document.querySelector('#t-aziende').getBoundingClientRect().top);
+        assert(y > 60 && y < 400, 'titolo coperto o fuori schermo: ' + y);
+        await A.ctx.close();
+      });
+      await t('dal report: sotto i tre ruoli c\'è l\'invito a verificare e il link alla spiegazione', async () => {
+        const A = await newPage(browser, { session: true, reports: true });
+        await A.page.goto(BASE + '/report.html?id=r-1');
+        await A.page.locator('#nota-ruoli').waitFor();
+        assert(/parla con una persona/.test(await A.page.locator('#nota-ruoli').textContent()));
+        await A.page.locator('#section-ruoli').screenshot({ path: SHOTS + '/report-nota-ruoli.png' });
+        await A.page.click('#nota-ruoli a'); await A.page.waitForURL('**/come-funziona.html#leggere-il-risultato');
+        await A.ctx.close();
       });
     }
 
