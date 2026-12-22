@@ -1177,6 +1177,110 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
       });
     }
 
+    if (want('comefunziona')) {
+      console.log('\nCome funziona: percorsi, tastiera, contrasto');
+      await t('dalla home si arriva alla pagina dal menu, e la home non ha altre spiegazioni (telefono e computer)', async () => {
+        for (const mobile of [true, false]) {
+          const A = await newPage(browser, { mobile });
+          await A.page.goto(BASE + '/index.html');
+          assert(await A.page.locator('main p:visible').count() === 2, 'paragrafi in home: ' + await A.page.locator('main p:visible').count());
+          await A.page.waitForTimeout(900);
+          await A.page.screenshot({ path: `${SHOTS}/home-${mobile ? 'telefono' : 'computer'}.png`, fullPage: true });
+          await A.page.click('.site-nav-links a[href="come-funziona.html"]');
+          await A.page.waitForURL('**/come-funziona.html');
+          assert(/I ruoli vicini/.test(await A.page.locator('h1').textContent()), 'titolo');
+          assert(await A.page.locator('.site-nav-links [aria-current="page"]').count() === 1, 'pagina attuale non segnalata');
+          await noOverflow(A.page, 'come funziona');
+          const x = await A.page.evaluate(() => ['h1', '#t-passi', '#per-le-aziende h2'].map((q) => Math.round(document.querySelector(q).getBoundingClientRect().left)));
+          assert(new Set(x).size === 1, 'titoli non allineati: ' + x);
+          await A.page.screenshot({ path: `${SHOTS}/come-funziona-${mobile ? 'telefono' : 'computer'}.png`, fullPage: true });
+          assert(A.errors.length === 0, A.errors.join(' | '));
+          await A.ctx.close();
+        }
+      });
+      await t('niente scroll orizzontale a 320 px, né con il testo ingrandito al 200%', async () => {
+        const A = await newPage(browser, { mobile: false });
+        for (const [w, px] of [[320, 16], [1280, 32], [390, 24]]) {
+          await A.page.setViewportSize({ width: w, height: 800 });
+          await A.page.goto(BASE + '/come-funziona.html');
+          await A.page.addStyleTag({ content: `html{font-size:${px}px}` });
+          const largo = await A.page.evaluate(() => { const m = document.querySelector('main'); return m.scrollWidth - m.clientWidth; });
+          assert(largo <= 1, `${w}px, carattere ${px}: esce di ${largo}px`);
+        }
+        await A.ctx.close();
+      });
+      await t('contrasto: ogni testo della pagina è almeno 4,5 a 1', async () => {
+        const A = await newPage(browser, { session: true, reports: true });
+        for (const [url, zona] of [['come-funziona.html', 'main']]) {
+          await A.page.goto(`${BASE}/${url}`);
+          await A.page.locator(zona).waitFor();
+          const bassi = await A.page.evaluate((q) => {
+            const rgba = (c) => { const m = c.match(/[\d.]+/g).map(Number); return m.length > 3 ? m : [...m, 1]; };
+            const sopra = (f, b) => [0, 1, 2].map((i) => f[i] * f[3] + b[i] * (1 - f[3]));
+            const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+            const out = []; let n = 0;
+            const radice = document.querySelector(q);
+            for (const el of [radice, ...radice.querySelectorAll('*')]) {
+              if (![...el.childNodes].some((x) => x.nodeType === 3 && x.textContent.trim())) continue;
+              n++;
+              const pila = []; for (let e = el; e; e = e.parentElement) pila.unshift(rgba(getComputedStyle(e).backgroundColor));
+              const fondo = pila.reduce((b, f) => sopra(f, b), [0, 0, 0]);
+              const [a, b] = [lum(sopra(rgba(getComputedStyle(el).color), fondo)), lum(fondo)].sort((x, y) => y - x);
+              const k = (a + 0.05) / (b + 0.05);
+              if (k < 4.5) out.push(`${el.textContent.trim().slice(0, 30)}: ${k.toFixed(2)}`);
+            }
+            return { n, out };
+          }, zona);
+          assert(bassi.n > 0 && bassi.out.length === 0, `${url}: ${bassi.out.join(' | ')}`);
+        }
+        await A.ctx.close();
+      });
+      await t('tastiera: "Vai al contenuto" per primo, focus visibile su ogni link, nomi dei link chiari', async () => {
+        const A = await newPage(browser, { mobile: false });
+        await A.page.goto(BASE + '/come-funziona.html');
+        const fatti = [];
+        for (let i = 0; i < 20; i++) {
+          await A.page.keyboard.press('Tab');
+          const f = await A.page.evaluate(() => { const e = document.activeElement; const c = getComputedStyle(e); return e === document.body ? null : { testo: e.textContent.replace(/\s+/g, ' ').trim(), contorno: c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) >= 2 }; });
+          if (!f) break;
+          fatti.push(f);
+          if (i === 0) { await A.page.waitForTimeout(100); assert((await A.page.locator('.cf-salta').boundingBox()).y >= 0, 'salta al contenuto invisibile'); }
+        }
+        assert(fatti[0].testo === 'Vai al contenuto', 'primo: ' + fatti[0].testo);
+        assert(fatti.length >= 9, 'link raggiunti: ' + fatti.length);
+        for (const f of fatti) { assert(f.contorno, 'focus non visibile: ' + f.testo); assert(f.testo.length > 5 && !/^(qui|clicca qui|scopri di più)$/i.test(f.testo), 'nome del link: ' + f.testo); }
+        await A.page.goto(BASE + '/come-funziona.html');
+        await A.page.keyboard.press('Tab'); await A.page.keyboard.press('Enter'); await A.page.keyboard.press('Tab');
+        assert(await A.page.evaluate(() => !!document.activeElement.closest('main')), 'dopo il salto il focus deve essere nel contenuto');
+        await A.ctx.close();
+      });
+      await t('i pulsanti della pagina portano al test rapido, al test a capitoli e alla pagina delle aziende', async () => {
+        const A = await newPage(browser);
+        for (const [sel, url] of [['#per-te .btn', 'test-lampo.html'], ['#approfondire a', 'test-v2.html'], ['#per-le-aziende .btn', 'azienda.html']]) {
+          await A.page.goto(BASE + '/come-funziona.html');
+          await A.page.click(sel); await A.page.waitForURL('**/' + url);
+        }
+        await A.page.goto(BASE + '/come-funziona.html');
+        for (const [sel, zona] of [['.cf-hero .btn--rose', '#per-le-aziende h2'], ['.cf-hero .btn--primary', '#per-te h2']]) {
+          await A.page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+          await A.page.click(sel); await A.page.waitForTimeout(400);
+          const y = await A.page.evaluate((q) => document.querySelector(q).getBoundingClientRect().top, zona);
+          assert(y > 60 && y < 400, zona + ' coperto o fuori schermo: ' + y);
+        }
+        await A.ctx.close();
+      });
+      await t('risultato del test e report restano com\'erano: nessuna spiegazione aggiunta, dal report si arriva alla pagina dal menu', async () => {
+        const A = await newPage(browser, { session: true, reports: true });
+        await A.page.goto(BASE + '/report.html?id=r-1');
+        await A.page.waitForSelector('#report-content:not(.hidden)');
+        const zona = await A.page.locator('#section-ruoli').evaluate((el) => [...el.children].map((x) => x.id || x.className));
+        assert(JSON.stringify(zona) === JSON.stringify(['report-section-label', 'ruoli-list']), 'sotto i ruoli: ' + zona);
+        assert(await A.page.locator('#report-content a[href*="come-funziona"]').count() === 0, 'link aggiunto nel report');
+        await A.page.click('.site-nav-links a[href="come-funziona.html"]'); await A.page.waitForURL('**/come-funziona.html');
+        await A.ctx.close();
+      });
+    }
+
     if (want('scrittura')) {
       console.log('\nScrittura: niente trattini lunghi davanti alle persone');
       const LUNGHI = /[\u2012-\u2015]/;

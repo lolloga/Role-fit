@@ -23,16 +23,57 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,500&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Solo per questa pagina. I testi usano --text-secondary o più chiaro: --text-muted qui non basta come contrasto. */
+    .cf-salta { position: absolute; left: 16px; top: -60px; z-index: 200; padding: 10px 16px; background: var(--deep); border: 1px solid var(--emerald-light); border-radius: var(--radius-sm); color: var(--text-primary); }
+    .cf-salta:focus { top: 12px; }
+    .cf-hero { min-height: auto; padding: 100px 0 64px; }
+    .cf-hero .container { width: 100%; }
+    .cf-hero .hero__title { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+    .cf-hero .hero__subtitle { max-width: 580px; }
+    .cf .about-section { scroll-margin-top: 70px; }
+    .cf .nuova p { max-width: 600px; margin-top: 14px; }
+    .cf .nuova .label { margin: 0 0 12px; }
+    .cf .nuova h2 em { font-style: italic; color: var(--emerald-light); }
+    .cf .nuova.rosa h2 em, .cf .nuova.rosa .label { color: var(--rose-light); }
+    .cf a.testo { color: var(--emerald-light); text-decoration: underline; text-underline-offset: 3px; }
+    .cf ol, .cf ul { list-style: none; }
+    .cf .about-card h3 { font-size: 1.15rem; line-height: 1.3; margin-bottom: 8px; }
+    .cf .nuova .about-card p { margin-top: 0; font-size: 0.92rem; line-height: 1.65; }
+    .cf-numero { display: block; font-family: var(--font-display); font-size: 1.5rem; line-height: 1; color: var(--emerald-light); margin-bottom: 14px; }
+    .cf-passi { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 600px) { .cf-passi { grid-template-columns: 1fr; } }
+    .cf .cf-visibile { margin-top: 16px; }
+    .cf-dimensioni { margin-top: 28px; border-top: 1px solid var(--card-border); }
+    .cf-dimensioni > div { display: grid; grid-template-columns: 150px 1fr; gap: 4px 20px; padding: 13px 0; border-bottom: 1px solid var(--card-border); }
+    .cf-dimensioni dt { font-family: var(--font-display); font-size: 1.08rem; line-height: 1.5; color: var(--text-primary); }
+    .cf-dimensioni dd { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; }
+    @media (max-width: 600px) { .cf-dimensioni > div { grid-template-columns: 1fr; } }
+    .cf-esempio { margin-top: 28px; padding: 22px 24px; background: var(--card); border: 1px solid var(--card-border); border-left: 3px solid var(--rose); border-radius: var(--radius-md); }
+    .cf-esempio figcaption { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px; }
+    .cf-esempio .riga { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+    .cf-esempio .nome { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; color: var(--text-primary); }
+    .cf-esempio .fascia { font-size: 0.8rem; line-height: 1; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,100,150,0.45); background: rgba(255,100,150,0.28); color: var(--text-primary); }
+    .cf .nuova .cf-esempio p { margin-top: 8px; font-size: 0.92rem; }
+    .cf .nuova .cf-esempio + p { margin-top: 24px; }
+    .cf-lista { margin-top: 24px; display: grid; gap: 14px; }
+    .cf-lista li { padding-left: 18px; border-left: 2px solid var(--rose); color: var(--text-secondary); line-height: 1.65; max-width: 600px; }
+    .cf-lista.verde li { border-color: var(--emerald); }
+    .cf-lista strong { color: var(--text-primary); font-weight: 600; }
+    .cf-sotto { margin-top: 36px; font-size: 1.25rem; }
+    .cf-azione { margin-top: 32px; }
+  </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<a href="#contenuto" class="cf-salta">Vai al contenuto</a>
 
 <nav class="site-nav">
   <div class="container--wide">
     <a href="index.html" class="site-nav-logo">Role<span class="logo-fit">Fit</span></a>
     <div class="site-nav-links">
-      <a href="come-funziona.html"><span class="nav-txt-full">Come funziona</span><span class="nav-txt-short">Come funziona</span></a>
+      <a href="come-funziona.html" aria-current="page"><span class="nav-txt-full">Come funziona</span><span class="nav-txt-short">Come funziona</span></a>
       <a href="dizionario.html"><span class="nav-txt-full">Dizionario dei ruoli</span><span class="nav-txt-short">Dizionario</span></a>
       <a href="chi-siamo.html">Chi siamo</a>
     </div>
@@ -40,17 +81,14 @@
   </div>
 </nav>
 
-<main>
+<main id="contenuto" class="cf" tabindex="-1">
 
-  <section class="hero" style="min-height:auto;padding:100px 0 70px;">
+  <section class="hero cf-hero">
     <div class="container">
-      <div class="hero__eyebrow">Come funziona</div>
-      <h1 class="hero__title" style="font-size:clamp(2.2rem,5vw,3.4rem);">
-        Due test,<br>
-        <em>un solo linguaggio.</em>
-      </h1>
-      <p class="hero__subtitle" style="max-width:560px;">
-        RoleFit misura come funzioni tu e che tipo di persona serve a un'azienda per un ruolo specifico. Le dimensioni sono le stesse, quindi i due profili si possono confrontare con un numero.
+      <p class="hero__eyebrow">Come funziona</p>
+      <h1 class="hero__title">I ruoli vicini<br><em>al tuo modo di lavorare.</em></h1>
+      <p class="hero__subtitle">
+        RoleFit ti aiuta a capire quali sono. È un punto di partenza per ragionarci su: non decide il tuo futuro e non dice chi sei una volta per tutte.
       </p>
       <div class="hero__actions" style="margin-bottom:0;">
         <a href="#per-te" class="btn btn--primary">
@@ -78,38 +116,123 @@
     </div>
   </section>
 
-  <section class="about-section" id="per-te">
+  <section class="about-section nuova" id="per-te" aria-labelledby="t-passi">
     <div class="container">
-      <div class="label" style="margin-bottom:12px;color:var(--emerald-light);">Per te</div>
-      <h2>Capire chi sei, <em style="font-style:italic;color:var(--emerald-light);">prima di scegliere dove andare.</em></h2>
-      <p style="max-width:560px;margin-top:14px;">Il test ti mette davanti a situazioni di lavoro concrete e ti chiede cosa faresti. Intanto sceglie le mosse successive in base a quello che hai già risposto.</p>
-
-      <div class="about-grid" style="margin-top:36px;">
+      <p class="label">Per te</p>
+      <h2 id="t-passi">Dalle tue scelte <em>a tre ruoli.</em></h2>
+      <ol class="about-grid cf-passi">
+        <li class="about-card">
+          <span class="cf-numero" aria-hidden="true">1</span>
+          <h3>Circa venti scelte concrete</h3>
+          <p>Il test rapido parla del lavoro di ogni giorno, per esempio quale messaggio leggi per primo quando la casella è piena. Dura circa 4 minuti. Nessuna risposta è già selezionata, quindi parti sempre da zero.</p>
+        </li>
+        <li class="about-card">
+          <span class="cf-numero" aria-hidden="true">2</span>
+          <h3>Un profilo su sette dimensioni</h3>
+          <p>Ogni scelta sposta qualcosa. Alla fine vedi quanto pesano nel tuo modo di lavorare le persone, i dati, le idee, il metodo e le altre dimensioni che trovi qui sotto.</p>
+        </li>
+        <li class="about-card">
+          <span class="cf-numero" aria-hidden="true">3</span>
+          <h3>Tre ruoli vicini</h3>
+          <p>Per ognuno trovi la fascia di vicinanza e le dimensioni che contano di più. Li vedi subito, prima di lasciarci l'email.</p>
+        </li>
+        <li class="about-card">
+          <span class="cf-numero" aria-hidden="true">4</span>
+          <h3>Il report, se lo vuoi</h3>
+          <p>Ci lasci un'email e lo scriviamo per te. Spiega perché sono usciti quei ruoli, partendo dalle scelte che hai fatto, e come ci si arriva. Più sotto trovi le verifiche da fare di persona prima di decidere.</p>
+        </li>
+      </ol>
+      <div class="about-grid cf-visibile">
         <div class="about-card">
-          <div class="about-card-icon">①</div>
-          <div class="about-card-title">Il test, circa 4 minuti</div>
-          <div class="about-card-text">Una ventina di mosse veloci: carte da scorrere, scelte tra due scenari, cursori e qualche scena di lavoro. Vuoi andare più a fondo? C'è il <a href="test-v2.html" style="color:var(--emerald-light);">test a capitoli</a>: una giornata di lavoro da vivere, circa 7 minuti.</div>
-        </div>
-        <div class="about-card">
-          <div class="about-card-icon">②</div>
-          <div class="about-card-title">Il tuo report</div>
-          <div class="about-card-text">Tre paragrafi su come funzioni e i 3 ruoli più compatibili con te, più uno che non ti aspetti. Se vuoi, puoi guardare anche quelli che non fanno per te, spiegati senza giudizi.</div>
-        </div>
-        <div class="about-card">
-          <div class="about-card-icon">③</div>
           <div class="about-card-title">Le aziende trovano te</div>
           <div class="about-card-text">Se lo scegli, sono le aziende giuste a trovare te: caricando il CV rendi il tuo profilo visibile alle ricerche compatibili, e lo leggiamo insieme alle tue risposte per un profilo ancora più preciso. Senza CV il tuo report resta solo tuo. Puoi rimuoverlo quando vuoi.</div>
         </div>
       </div>
-
-      <div style="margin-top:36px;">
+      <div class="cf-azione">
         <a href="test-lampo.html" class="btn btn--primary">
-          Scopri il tuo profilo
+          Inizia il test rapido
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="about-section nuova" id="dimensioni" aria-labelledby="t-dimensioni">
+    <div class="container">
+      <p class="label">Cosa guardiamo</p>
+      <h2 id="t-dimensioni">Le sette dimensioni</h2>
+      <p>Descrivono come ti muovi quando lavori. Non sono voti: un valore alto o basso cambia i ruoli in cui potresti stare bene, e nessuna combinazione è migliore di un'altra.</p>
+      <dl class="cf-dimensioni">
+        <div><dt>Analisi</dt><dd>Ragionare su dati e logica, scomporre un problema.</dd></div>
+        <div><dt>Relazione</dt><dd>Lavorare attraverso le persone, capirle e convincerle.</dd></div>
+        <div><dt>Creatività</dt><dd>Trovare idee nuove e dare loro una forma.</dd></div>
+        <div><dt>Curiosità</dt><dd>Cercare cose che non conosci e imparare.</dd></div>
+        <div><dt>Leadership</dt><dd>Prendere l'iniziativa e indicare la strada. Un valore basso non è un difetto.</dd></div>
+        <div><dt>Metodo</dt><dd>Pianificare, tenere ordine, curare i dettagli.</dd></div>
+        <div><dt>Concretezza</dt><dd>Stare sul campo, usare le mani, vedere un risultato che si tocca.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="about-section nuova" id="leggere-il-risultato" aria-labelledby="t-risultato">
+    <div class="container">
+      <p class="label">Come leggere il risultato</p>
+      <h2 id="t-risultato">Tre piste <em>alla pari.</em></h2>
+      <p>Prendi i tre ruoli come alternative sensate, anche se uno compare prima degli altri. Quando sono vicini tra loro, qualche punto di differenza conta poco. Può darsi che il lavoro adatto a te sia uno dei tre, oppure uno che gli somiglia.</p>
+      <figure class="cf-esempio">
+        <figcaption>Un esempio inventato, come lo vedresti alla fine del test</figcaption>
+        <div class="riga"><span class="nome">Formatore</span><span class="fascia">molto vicino</span></div>
+        <p>Progetta e conduce percorsi per far crescere le competenze delle persone.</p>
+        <p>Ti avvicinano: Relazione e Curiosità, circa 88%</p>
+      </figure>
+      <p>Le fasce sono tre: molto vicino, vicino e possibile. La percentuale indica quanto le tue risposte somigliano al profilo di quel ruolo. Sulla precisione del test non dice niente.</p>
+    </div>
+  </section>
+
+  <section class="about-section nuova" id="approfondire" aria-labelledby="t-approfondire">
+    <div class="container">
+      <p class="label">Se vuoi andare più a fondo</p>
+      <h2 id="t-approfondire">Bastano sei scelte, <em>o qualche capitolo.</em></h2>
+      <ul class="about-grid">
+        <li class="about-card">
+          <h3>Sei scelte di precisione</h3>
+          <p>Le trovi sotto il risultato del test rapido. Servono a chiarire i punti rimasti incerti, per esempio tra due ruoli che si somigliano. Ci vuole circa un minuto.</p>
+        </li>
+        <li class="about-card">
+          <h3>Il test a capitoli</h3>
+          <p>Attraversi una giornata di lavoro, scena dopo scena. Le dimensioni sono le stesse, ma le scelte sono di più e il profilo si affina. <a href="test-v2.html" class="testo">Apri il test a capitoli, circa 7 minuti</a></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="about-section nuova rosa" id="cosa-non-fa" aria-labelledby="t-limiti">
+    <div class="container">
+      <p class="label">I limiti</p>
+      <h2 id="t-limiti">Cosa RoleFit <em>non fa.</em></h2>
+      <ul class="cf-lista">
+        <li><strong>Non è un test psicologico né clinico</strong> e non fa diagnosi.</li>
+        <li><strong>Non garantisce</strong> di trovare il ruolo giusto per te.</li>
+        <li><strong>Non sostituisce</strong> un orientatore o un selezionatore, che possono ascoltarti e farti domande.</li>
+        <li><strong>Non vale per sempre.</strong> Il risultato dipende dalle risposte che dai in quel momento e può cambiare se rifai il test.</li>
+      </ul>
+      <h3 class="cf-sotto">Prima di decidere, prova nel mondo vero</h3>
+      <ul class="cf-lista verde">
+        <li>Parla con una persona che fa già quel lavoro e chiedile com'è una giornata normale.</li>
+        <li>Leggi qualche annuncio per quel ruolo e guarda se le attività ti incuriosiscono.</li>
+        <li>Se puoi, provalo in piccolo, con un progetto breve o una giornata accanto a chi lo fa.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="about-section nuova" id="qualita" aria-labelledby="t-qualita">
+    <div class="container">
+      <p class="label">Qualità e numeri</p>
+      <h2 id="t-qualita">Quanto è preciso? <em>Lo stiamo misurando.</em></h2>
+      <p>Prima di pubblicare numeri sulla precisione vogliamo i riscontri di persone vere. In fondo al report chiediamo a chi ha fatto il test se si riconosce nel risultato e se lo consiglierebbe. La prossima domanda che vogliamo aggiungere è se il ruolo emerso era già tra quelli che considerava.</p>
+      <p>Quando avremo dati sufficienti li pubblicheremo qui, indicando quante persone hanno risposto, in che periodo e con quale metodo. Fino ad allora non troverai percentuali di precisione su questo sito.</p>
     </div>
   </section>
 

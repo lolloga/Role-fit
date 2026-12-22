@@ -367,3 +367,14 @@ Correzioni dopo la verifica in produzione della PR #57.
 - **Nome.** Se il profilo ha già un nome vince quello, e la pagina lo dice. Il nome scritto in un test non sostituisce più quello del profilo.
 - **Attesa.** I testi stanno in `js/report-testi.js` e parlano di circa due minuti. Limiti: 240 secondi sul server, 250 nel browser.
 - **Schermate di esempio.** Sulle anteprime si aprono con `report.html?prova=attesa|solo|cumulativo|classico|link-usato|errore` (vedi `js/prova-report.js`).
+
+## 16. Pagina «Come funziona» (dicembre 2026)
+
+Tutta la spiegazione del test sta qui: scelte, sette dimensioni, tre ruoli alla pari, approfondimenti, limiti, qualità e numeri. Home, risultato del test e report restano senza spiegazioni: la pagina si raggiunge dal menu.
+
+`tests/come-funziona.test.mjs` controlla due cose:
+
+- le affermazioni della pagina coincidono con il codice (dimensioni, fasce, numero di mosse di precisione);
+- home, pagina aziende e parti per le aziende di Come funziona sono identiche alle copie in `tests/fixtures/approvate`. Se Lorenzo chiede una modifica, si aggiorna la copia nello stesso commit.
+
+Da correggere a parte, solo su richiesta: `azienda.html` e le parti per le aziende di Come funziona parlano ancora di 6 dimensioni, ma il test ne misura 7. Il modulo del report non chiede ancora se il ruolo emerso era già tra quelli considerati: serve una colonna nuova nella tabella `feedback`.
