@@ -1,4 +1,4 @@
-export const maxDuration = 60;
+export const maxDuration = 240; // stessa generazione del report: vedi api/claude.js
 
 import { PROMPT_REPORT, PROMPT_REPORT_V2 } from './claude.js';
 import { buildReportRequest, mergeReport } from '../js/v2-engine.js';
@@ -134,7 +134,7 @@ export default async function handler(req, res) {
           max_tokens: 7000,
           temperature: 0.6,
           system: PROMPT_REPORT_V2,
-          messages: [{ role: 'user', content: buildReportRequest(payloadV2, { cvText }) }],
+          messages: [{ role: 'user', content: buildReportRequest(payloadV2, { cvText, nome: lastReport.test_history?.contesto?.nome || null }) }],
         }),
       });
       const v2Data = await v2Response.json();

@@ -2,7 +2,7 @@
 //
 // Uso (Playwright installato globalmente, come negli ambienti cloud):
 //   NODE_PATH=$(npm root -g) node tests/e2e.cjs
-// Variabili: ONLY=v2|v1|lampo|ingressi|scrittura|scelte|ritorno|profilo|azienda per una sezione sola,
+// Variabili: ONLY=v2|v1|lampo|ingressi|scrittura|riapertura|scelte|ritorno|profilo|azienda per una sezione sola,
 //            CHROME_PATH per usare un Chromium diverso da quello di Playwright.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -111,6 +111,9 @@ export async function saveReport(r) {
 export async function updateReportEval(id, p) { log.push(['updateReportEval', id, p]); }
 export async function listReports() { return cfg.reportsList || (cfg.reports ? [REPORT_ROW()] : []); }
 export async function getReport(id) { return REPORT_ROW(); }
+export async function getLatestReport() { return cfg.reportsList ? cfg.reportsList[0] || null : cfg.reports ? REPORT_ROW() : null; }
+export async function getReportByDraft() { return null; }
+export async function countTestsBefore() { return 0; }
 export async function getLastTestHistory() { return null; }
 export async function getHistoricalProfile() { return []; }
 const PROFILE = { nome: cfg.nome || null, email: 'test@example.com', marketing_consent: !!cfg.marketing, cv_path: cfg.cv ? 'u-1/cv.pdf' : null, cv_updated_at: cfg.cv ? '2026-09-20T10:00:00Z' : null };
@@ -122,7 +125,7 @@ export async function uploadCv() { return 'u-1/cv.pdf'; }
 export async function saveCvPath() {}
 export async function removeCv() { log.push(['removeCv']); }
 export async function createDraft(d) { log.push(['createDraft', d]); return { id: 'd-1' }; }
-export async function claimDraft(id) { log.push(['claimDraft', id]); return cfg.draft || null; }
+export async function claimDraft(id) { log.push(['claimDraft', id]); return cfg.draft ? { id, ...cfg.draft } : null; }
 export async function deleteDraft(id) { log.push(['deleteDraft', id]); }
 let SAVED = (cfg.saved || []).map((r, i) => ({ id: 's-' + i, created_at: '2026-09-15T10:00:00Z', updated_at: '2026-09-15T10:00:00Z', fonte: 'banco', settore: null, match: null, nota: null, ...r }));
 const key = (r) => (r.nome || '').trim().toLowerCase() + '|' + (r.settore || '').trim().toLowerCase();
@@ -1193,7 +1196,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
             insert: (v) => { log.push([tabella, v]); nuova = { id: 'r-nuovo', ...v }; return c; },
             single: () => { una = true; return c; }, maybeSingle: () => { una = true; return c; },
             then: (ok, ko) => { const dati = nuova ? [nuova] : tabella === 'reports' ? RIGHE : tabella === 'profiles' ? [{ nome: 'Giulia', email: 'test@example.com' }] : []; return Promise.resolve({ data: una ? dati[0] || null : dati, error: null }).then(ok, ko); },
-          }; for (const m of ['select', 'eq', 'order', 'limit', 'update', 'upsert', 'delete', 'not', 'in']) c[m] = () => c; return c; };
+          }; for (const m of ['select', 'eq', 'order', 'limit', 'update', 'upsert', 'delete', 'not', 'in', 'is', 'lt']) c[m] = () => c; return c; };
           export const createClient = () => ({ from: catena, rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session } }), getUser: async () => ({ data: { user: session && session.user } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), signOut: async () => ({}) } });` }));
         return A;
       };
@@ -1244,6 +1247,213 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
           for (const f of fs.readdirSync(ROOT).filter((x) => x.endsWith('.html'))) { await A.page.goto(`${BASE}/${f}${f === 'test.html' ? '?classico=1' : ''}`); await A.page.waitForTimeout(250); await pulita(A.page, f); }
           await A.ctx.close();
         }
+      });
+    }
+
+    if (want('riapertura')) {
+      console.log('\nRiapertura del report, provenienza e attesa');
+      const { RISULTATO } = await import('./fixtures/report-esempio.mjs');
+      const DID = 'aa55ea5e-5078-47a3-be6f-333fff402115';
+      const ANNUNCIATI = ['Product Manager', 'Brand manager', 'Business developer'];
+      const V2 = { versione: 2, formato: 'lampo', contesto: { nome: 'Verifica', nomeNuovo: true, mondi: ['Tecnologia e digitale'], lavora: false }, risultato: { ...RISULTATO, ruoli: RISULTATO.ruoli.map((x, i) => ({ ...x, nome: ANNUNCIATI[i] })), tensioni: [], prove: RISULTATO.prove.map((x) => ({ asse: 'Relazione', segno: 1, ...x })) } };
+      const BOZZA_DB = { id: DID, history: [{ role: 'user', content: 'Test completato' }], activities: { _v2: V2, _answers: [{ id: 'nome', question: 'Come ti chiamiamo?', answer: 'Verifica' }] }, aspiration: null };
+      // Il report di un test classico più vecchio, con altri ruoli e l'altro nome.
+      const VECCHIO = { id: 'r-vecchio', user_id: 'u-1', created_at: '2026-10-05T10:00:00Z', aspiration: null, test_history: { history: [], activities: {}, answers: [] },
+        report_json: { ...MOCK_REPORT, chi_sei: { ...MOCK_REPORT.chi_sei, come_funzioni: 'Memo, anche stavolta parti dalle persone.' }, ruoli: ['Data Storyteller', 'Content Strategist', 'Operations & Process Analyst'].map((nome, i) => ({ ...MOCK_REPORT.ruoli[i], nome, match: [93, 87, 81][i] })) } };
+      // js/supabase.js è quello VERO. Il database finto sta in localStorage, così resta dopo una
+      // ricarica, applica i filtri e risponde come quello vero: per una bozza che non esiste
+      // restituisce una riga con tutti i campi vuoti, non null.
+      const conDb = async ({ reports = [], drafts = [], nome = 'Memo', guasto = false } = {}) => {
+        const A = await newPage(browser, { session: true });
+        await A.page.unroute('**/js/supabase.js');
+        await A.ctx.addInitScript((db) => { if (!localStorage.getItem('__db')) localStorage.setItem('__db', JSON.stringify(db)); }, { reports, report_drafts: drafts, profiles: [{ id: 'u-1', nome, email: 'test@example.com', cv_path: null }] });
+        await A.page.route('https://esm.sh/**', (rt) => rt.fulfill({ contentType: 'application/javascript', headers: { 'access-control-allow-origin': '*' }, body: `
+          const leggi = () => JSON.parse(localStorage.getItem('__db')); const scrivi = (d) => localStorage.setItem('__db', JSON.stringify(d));
+          const session = { access_token: 'tok', user: { id: 'u-1', email: 'test@example.com', created_at: '2026-09-01T10:00:00Z' } };
+          const campo = (r, k) => { const [c, j] = k.split('->>'); if (!j) return r[c] ?? null; const v = r[c] && r[c][j]; return v == null ? null : typeof v === 'object' ? JSON.stringify(v) : String(v); };
+          const catena = (tab) => { const filtri = []; let una = false, sel = '*', ordine = null, max = null, conta = false, op = null, val = null; const c = {
+            select(x = '*', o = {}) { sel = x; conta = !!o.count; return c; }, insert(v) { op = 'insert'; val = v; return c; }, update(v) { op = 'update'; val = v; return c; },
+            eq(k, v) { filtri.push((r) => campo(r, k) === v); return c; }, lt(k, v) { filtri.push((r) => campo(r, k) < v); return c; }, is(k) { filtri.push((r) => campo(r, k) === null); return c; },
+            order(k, o = {}) { ordine = [k, o.ascending !== false]; return c; }, limit(n) { max = n; return c; }, single() { una = 's'; return c; }, maybeSingle() { una = 'm'; return c; },
+            then(ok, ko) { return Promise.resolve(esegui()).then(ok, ko); } };
+            const esegui = () => { const db = leggi();
+              if (${guasto} && tab === 'reports') return { data: null, error: { code: '500', message: 'guasto' } };
+              if (op === 'insert') { const n = { id: 'r-' + (db[tab].length + 1), created_at: new Date().toISOString(), ...val }; (db[tab] ||= []).push(n); scrivi(db); return { data: una ? n : [n], error: null }; }
+              let righe = (db[tab] ||= []).filter((r) => filtri.every((f) => f(r)));
+              if (op === 'update') { righe.forEach((r) => Object.assign(r, val)); scrivi(db); return { data: null, error: null }; }
+              if (conta) return { count: righe.length, data: null, error: null };
+              if (ordine) righe.sort((a, b) => (a[ordine[0]] < b[ordine[0]] ? -1 : 1) * (ordine[1] ? 1 : -1));
+              if (max) righe = righe.slice(0, max);
+              sel.split(',').map((x) => x.trim().match(/^(\\w+):(.+->>.+)$/)).filter(Boolean).forEach(([, alias, k]) => { righe = righe.map((r) => ({ ...r, [alias]: campo(r, k) })); });
+              if (una) return righe.length ? { data: righe[0], error: null } : una === 'm' ? { data: null, error: null } : { data: null, error: { code: 'PGRST116', message: '0 rows' } };
+              return { data: righe, error: null }; };
+            return c; };
+          export const createClient = () => ({ from: catena, rpc: async (f, { p_id }) => { const db = leggi();
+              if (f === 'claim_report_draft') return { data: db.report_drafts.find((d) => d.id === p_id) || { id: null, history: null, activities: null, aspiration: null, created_at: null }, error: null };
+              if (f === 'delete_report_draft') { db.report_drafts = db.report_drafts.filter((d) => d.id !== p_id); scrivi(db); } return { data: null, error: null }; },
+            auth: { getSession: async () => ({ data: { session } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) } });` }));
+        A.db = () => A.page.evaluate(() => JSON.parse(localStorage.getItem('__db')));
+        A.ruoli = () => A.page.locator('#ruoli-list .ruolo-nome').allTextContents();
+        A.pronto = () => A.page.waitForSelector('#report-content:not(.hidden)', { timeout: 10000 });
+        A.chiamate = () => A.apiLog.filter((a) => /^report/.test(a.body.fase || '')).length;
+        A.sano = async (dove) => { const x = await A.page.locator('body').innerText(); assert(!/andato storto|undefined|null|\[object/.test(x), `${dove}: errore generico o testo rotto`); return x; };
+        return A;
+      };
+      const RECENTE = { id: 'r-recente', user_id: 'u-1', created_at: '2026-12-20T10:00:00Z', aspiration: null, test_history: { versione: 2, history: BOZZA_DB.history, activities: { _v2: V2 }, answers: [] },
+        report_json: { ...MOCK_REPORT, versione_test: 2, ruoli: ANNUNCIATI.map((nome, i) => ({ ...MOCK_REPORT.ruoli[i], nome })) } };
+      const stesse = (a, b, msg) => assert(JSON.stringify(a) === JSON.stringify(b), `${msg}: ${a.join(', ')}`);
+
+      await t('dal link al report: i ruoli annunciati nell\'attesa sono quelli del report e di quello salvato; nome e test precedenti sono spiegati', async () => {
+        const A = await conDb({ reports: [VECCHIO], drafts: [BOZZA_DB] });
+        let libera; const fermo = new Promise((ok) => { libera = ok; });
+        await A.page.route('**/api/claude', async (rt) => { await fermo; await rt.fallback(); });
+        await A.page.goto(`${BASE}/report.html?draft=${DID}`);
+        await A.page.waitForFunction(() => /Memo/.test(document.getElementById('loading-contesto').textContent), null, { timeout: 8000 });
+        const attesa = await A.page.locator('#loading-contesto').innerText();
+        assert(attesa.includes('Product Manager, Brand manager e Business developer. Li ritrovi uguali nel report.'), attesa);
+        assert(/tengo conto anche del test che avevi già fatto con questo account/.test(attesa), attesa);
+        assert(/Nel test hai scritto Verifica\. Nel report uso Memo/.test(attesa), attesa);
+        assert(/circa due minuti/.test(await A.page.locator('#loading-text').textContent()), 'attesa senza una durata onesta');
+        await noOverflow(A.page, 'attesa');
+        await A.page.screenshot({ path: SHOTS + '/riapertura-01-attesa.png' });
+        libera(); await A.pronto();
+        stesse(await A.ruoli(), ANNUNCIATI, 'ruoli a schermo');
+        const nota = await A.page.locator('#report-contesto').innerText();
+        assert(/Report del test rapido, scritto il .+ per Memo/.test(nota) && /vengono solo da questo test/.test(nota) && /avevi scritto Verifica/.test(nota), nota);
+        await A.page.waitForURL('**/report.html?id=*', { timeout: 8000 });
+        await A.page.waitForTimeout(300);
+        const db = await A.db(); const salvato = db.reports.find((x) => x.id !== 'r-vecchio');
+        stesse(salvato.report_json.ruoli.map((x) => x.nome), ANNUNCIATI, 'ruoli salvati');
+        assert(salvato.test_history.bozza === DID && salvato.test_history.contesto.precedenti === 1, 'contesto non salvato: ' + JSON.stringify(salvato.test_history.contesto));
+        assert(db.report_drafts.length === 0, 'bozza non consumata');
+        assert(db.profiles[0].nome === 'Memo', 'il nome del profilo è stato cambiato in ' + db.profiles[0].nome);
+        const richiesta = A.apiLog.find((a) => a.body.fase === 'report_v2').body.messages[0].content;
+        assert(richiesta.includes('Nome: Memo') && richiesta.includes('"Verifica"'), 'nome sbagliato nella richiesta');
+        await noOverflow(A.page, 'report');
+        await A.page.screenshot({ path: SHOTS + '/riapertura-02-provenienza.png' });
+
+        await A.page.reload(); await A.pronto();
+        stesse(await A.ruoli(), ANNUNCIATI, 'dopo la ricarica');
+        assert(/avevi scritto Verifica/.test(await A.page.locator('#report-contesto').innerText()), 'provenienza persa con la ricarica');
+        await A.page.goto(`${BASE}/report.html?draft=${DID}`); await A.pronto();
+        stesse(await A.ruoli(), ANNUNCIATI, 'riaprendo il link già usato');
+        assert(!(await A.page.locator('#report-avviso').isVisible()), 'è proprio il suo report: niente avviso');
+        await A.page.goto(`${BASE}/report.html`); await A.pronto();
+        stesse(await A.ruoli(), ANNUNCIATI, 'senza parametri');
+        await A.sano('riaperture');
+        assert(A.chiamate() === 1 && (await A.db()).reports.length === 2, `report riscritto: ${A.chiamate()} chiamate`);
+        assert(A.errors.length === 0, A.errors.join(' | '));
+        await A.ctx.close();
+      });
+      await t('link con bozza già consumata e report salvato prima di questa versione: si apre il più recente, con un avviso; poi anche senza parametri', async () => {
+        const A = await conDb({ reports: [VECCHIO, RECENTE] });
+        await A.page.goto(`${BASE}/report.html?draft=${DID}`); await A.pronto();
+        stesse(await A.ruoli(), ANNUNCIATI, 'ruoli');
+        const avviso = await A.page.locator('#report-avviso').innerText();
+        assert(/non è più attivo/.test(avviso) && /20 dicembre 2026/.test(avviso) && /Storico/.test(avviso), avviso);
+        await A.page.waitForFunction(() => /può tenere conto anche del test/.test(document.getElementById('report-contesto').textContent), null, { timeout: 5000 });
+        await A.page.screenshot({ path: SHOTS + '/riapertura-03-link-usato.png' });
+        assert(await A.page.evaluate(() => localStorage.getItem('rf_history')) === null, 'la bozza vuota è finita nel browser');
+        for (const url of ['report.html', 'report.html?draft=non-valida']) { await A.page.goto(`${BASE}/${url}`); await A.pronto(); stesse(await A.ruoli(), ANNUNCIATI, url); await A.sano(url); }
+        assert(A.chiamate() === 0, 'ha chiamato l\'AI');
+        assert(A.errors.length === 0, A.errors.join(' | '));
+        await A.ctx.close();
+      });
+      await t('browser già rovinato dal vecchio errore ("null" al posto del test): report.html riapre l\'ultimo report', async () => {
+        const A = await conDb({ reports: [RECENTE] });
+        await A.page.goto(BASE + '/index.html');
+        await A.page.evaluate(() => { localStorage.setItem('rf_history', 'null'); localStorage.setItem('rf_activities', '{}'); localStorage.removeItem('rf_report_saved'); });
+        await A.page.goto(BASE + '/report.html'); await A.pronto();
+        stesse(await A.ruoli(), ANNUNCIATI, 'ruoli'); await A.sano('ripristino');
+        await A.ctx.close();
+      });
+      await t('dallo Storico si riapre proprio il report scelto, con la sua data e la spiegazione che è di un altro test', async () => {
+        const A = await conDb({ reports: [VECCHIO, RECENTE] });
+        await A.page.goto(BASE + '/storico.html');
+        await A.page.locator('.st-card', { hasText: 'Data Storyteller' }).click();
+        await A.page.waitForURL('**/report.html?id=r-vecchio'); await A.pronto();
+        stesse(await A.ruoli(), ['Data Storyteller', 'Content Strategist', 'Operations & Process Analyst'], 'ruoli');
+        assert(/Report del test classico, scritto il 5 ottobre 2026/.test(await A.page.locator('#report-contesto').innerText()), 'provenienza');
+        await A.page.reload(); await A.pronto(); await A.sano('storico');
+        assert(A.errors.length === 0, A.errors.join(' | '));
+        await A.ctx.close();
+      });
+      await t('sessione attiva senza report, report inesistente, database che non risponde: spiegazione chiara e strada per lo Storico', async () => {
+        const A = await conDb();
+        await A.page.goto(`${BASE}/report.html?draft=${DID}`);
+        await A.page.waitForSelector('#no-test:not(.hidden)');
+        assert(/Non hai ancora/.test(await A.sano('nessun report')), 'manca la spiegazione');
+        await A.page.goto(BASE + '/report.html?id=r-altro');
+        await A.page.waitForSelector('#loading-azioni:not(.hidden)');
+        assert(/Storico/.test(await A.page.locator('#loading-text').textContent()) && !(await A.page.locator('#loading-riprova').isVisible()), 'report inesistente');
+        await A.ctx.close();
+        const B = await conDb({ guasto: true });
+        await B.page.goto(BASE + '/report.html');
+        await B.page.waitForSelector('#loading-azioni:not(.hidden)');
+        await B.sano('guasto');
+        assert(await B.page.locator('#loading-riprova').isVisible() && await B.page.locator('#loading-storico').getAttribute('href') === 'storico.html', 'mancano le azioni');
+        await B.page.screenshot({ path: SHOTS + '/riapertura-04-guasto.png' });
+        await B.ctx.close();
+      });
+      await t('attesa lunga: i messaggi restano veri oltre i 90 secondi e oltre i due minuti; poi il report arriva', async () => {
+        const A = await conDb({ drafts: [BOZZA_DB] });
+        let libera; const fermo = new Promise((ok) => { libera = ok; });
+        await A.page.route('**/api/claude', async (rt) => { await fermo; await rt.fallback(); });
+        await A.page.clock.install();
+        await A.page.goto(`${BASE}/report.html?draft=${DID}`);
+        await A.page.waitForFunction(() => /Li ritrovi uguali/.test(document.getElementById('loading-contesto').textContent));
+        const visti = [];
+        for (const [avanti, atteso, tempo] of [[45, /arriva tutto insieme/, /^4\d s$/], [55, /Due minuti sono normali/, /^1 min 4\d s$/], [30, /Due minuti sono normali/, /^2 min 1\d s$/], [40, /più del solito/, /^2 min 5\d s$/], [50, /potrai riprovare/, /^3 min 4\d s$/]]) {
+          await A.page.clock.fastForward(avanti * 1000);
+          const [testo, passato] = [await A.page.locator('#loading-text').textContent(), await A.page.locator('#loading-elapsed').textContent()];
+          visti.push(`${passato}: ${testo}`);
+          assert(atteso.test(testo) && tempo.test(passato), visti.join(' / '));
+        }
+        libera(); await A.pronto();
+        stesse(await A.ruoli(), ANNUNCIATI, 'ruoli');
+        await A.ctx.close();
+      });
+      await t('il server va oltre il suo limite (pagina 504): messaggio chiaro, "Riprova" scrive il report con la stessa bozza', async () => {
+        const A = await conDb({ drafts: [BOZZA_DB] });
+        let guasti = 1;
+        await A.page.route('**/api/claude', (rt) => (guasti-- > 0 ? rt.fulfill({ status: 504, contentType: 'text/plain', body: 'FUNCTION_INVOCATION_TIMEOUT' }) : rt.fallback()));
+        await A.page.goto(`${BASE}/report.html?draft=${DID}`);
+        await A.page.waitForSelector('#loading-riprova:not(.hidden)');
+        assert(/Il test è salvato/.test(await A.sano('504')), 'messaggio');
+        assert((await A.db()).report_drafts.length === 1, 'bozza persa');
+        await A.page.click('#loading-riprova'); await A.pronto();
+        stesse(await A.ruoli(), ANNUNCIATI, 'ruoli');
+        await A.ctx.close();
+      });
+      await t('schermate di esempio (?prova=): solo sulle anteprime, senza accesso, AI o database; sul sito ufficiale non esistono', async () => {
+        const A = await newPage(browser);
+        for (const [caso, atteso] of [['attesa&da=100', /Due minuti sono normali[\s\S]+Li ritrovi uguali/], ['solo', /vengono tutti da questo test/], ['cumulativo', /Il racconto invece tiene conto anche dei 2 test[\s\S]+avevi scritto Verifica/], ['classico', /riguarda tutto il tuo profilo[\s\S]+Data Storyteller/], ['link-usato', /non è più attivo/], ['errore', /puoi riprovare senza rifarlo/]]) {
+          await A.page.goto(`${BASE}/report.html?prova=${caso}`);
+          await A.page.waitForFunction((re) => new RegExp(re).test(document.body.innerText), atteso.source, { timeout: 5000 });
+          await noOverflow(A.page, caso);
+          assert(!/[\u2012-\u2015]/.test(await A.page.locator('body').innerText()), 'trattino lungo in ' + caso);
+          await A.page.screenshot({ path: `${SHOTS}/prova-${caso.split('&')[0]}.png` });
+        }
+        assert(A.apiLog.length === 0 && (await A.page.evaluate(() => window.__SBLOG)).length === 0, 'la prova non deve chiamare niente');
+        assert(A.errors.length === 0, A.errors.join(' | '));
+        const TIPI = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
+        const UFFICIALE = 'https://role-fit-beta.vercel.app';
+        await A.page.route((u) => u.origin === UFFICIALE && !/supabase\.js|_vercel/.test(u.pathname), (rt) => { const f = path.join(ROOT, new URL(rt.request().url()).pathname); return fs.existsSync(f) ? rt.fulfill({ contentType: TIPI[path.extname(f)] || 'text/plain', body: fs.readFileSync(f) }) : rt.fulfill({ status: 404, body: '' }); });
+        await A.page.goto(`${UFFICIALE}/report.html?prova=cumulativo`);
+        await A.page.waitForSelector('#no-test:not(.hidden)');
+        assert(!(await A.page.locator('#report-content').isVisible()), 'la prova si apre sul sito ufficiale');
+        await A.ctx.close();
+      });
+      await t('test fatto da chi ha già l\'accesso: il primo report dice che viene da un solo test; il nome va sul profilo se mancava', async () => {
+        const A = await conDb({ nome: null });
+        await A.page.goto(BASE + '/index.html');
+        await A.page.evaluate((b) => { localStorage.setItem('rf_history', JSON.stringify(b.history)); localStorage.setItem('rf_activities', JSON.stringify({ _v2: b.activities._v2 })); localStorage.setItem('rf_answers', JSON.stringify(b.activities._answers)); }, BOZZA_DB);
+        await A.page.goto(BASE + '/report.html'); await A.pronto();
+        const nota = await A.page.locator('#report-contesto').innerText();
+        assert(/vengono tutti da questo test/.test(nota) && !/avevi scritto/.test(nota), nota);
+        await A.page.waitForURL('**/report.html?id=*'); await A.page.waitForTimeout(300);
+        assert((await A.db()).profiles[0].nome === 'Verifica', 'nome non salvato');
+        await A.ctx.close();
       });
     }
 

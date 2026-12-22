@@ -1300,11 +1300,16 @@ export function syntheticHistory(payload) {
 
 // Messaggio per l'AI che scrive il report (fase "report_v2"). Numeri e ruoli
 // sono già decisi: l'AI li spiega, non li cambia.
-export function buildReportRequest(payload, { storico = null, cvText = null } = {}) {
+// `nome`: il nome del profilo, se la persona ne ha già uno. Vince su quello
+// scritto nel test, così il report e lo storico parlano della stessa persona.
+export function buildReportRequest(payload, { storico = null, cvText = null, nome: nomeProfilo = null } = {}) {
   const { contesto: c, risultato: r } = payload;
+  const nome = (nomeProfilo || '').trim() || c.nome;
+  const altroNome = nome && c.nome && nome.toLowerCase() !== c.nome.trim().toLowerCase() ? c.nome.trim() : null;
   const blocchi = [];
   blocchi.push(`PERSONA\n${[
-    c.nome ? `Nome: ${c.nome}` : 'Nome: non indicato (non inventarlo)',
+    nome ? `Nome: ${nome}` : 'Nome: non indicato (non inventarlo)',
+    altroNome ? `Nel test ha scritto il nome "${altroNome}": è la stessa persona. Chiamala sempre ${nome} e non commentare la differenza.` : null,
     c.momentoTesto ? `Momento professionale: ${c.momentoTesto}` : null,
     c.background ? `Formazione: ${c.background}` : null,
     c.mondi.length ? `Mondi che la incuriosiscono: ${c.mondi.join(', ')}` : 'Mondi: non ancora chiari',

@@ -357,3 +357,13 @@ Dalla prova di Lorenzo: da `test-lampo.html`, logo → home → pulsante del tes
 Lampo è ora visibile ai motori di ricerca e `test.html` indica Lampo come pagina ufficiale. Dopo il merge non serve nessun altro cambio. Per tornare indietro si annulla il commit.
 
 **Prova.** `ONLY=ingressi node tests/e2e.cjs`: percorso esatto di Lorenzo su telefono e computer, tutti gli ingressi con clic veri, e un controllo su ogni pagina che nessun link apra il classico.
+
+## 15. Riaprire il report, da dove viene, quanto si aspetta (dicembre 2026)
+
+Correzioni dopo la verifica in produzione della PR #57.
+
+- **Riapertura.** Per una bozza già usata `claim_report_draft` non risponde `null`: restituisce una riga con tutti i campi vuoti. Il sito la prendeva per buona, scriveva `null` al posto del test nel browser e da lì falliva anche `report.html` senza parametri. Ora la riga vuota viene riconosciuta in `claimDraft`. Dopo il salvataggio l'indirizzo diventa `report.html?id=...`, il report ricorda da quale bozza è nato (`test_history.bozza`) e, con la sessione attiva, senza niente da elaborare si apre l'ultimo report salvato.
+- **Provenienza.** Sotto il titolo c'è scritto quale test, di quando, con quale nome e se il racconto usa anche i test precedenti. Nel test rapido e a capitoli ruoli e percentuali vengono solo dal test appena fatto; nel classico li decide l'AI guardando anche lo storico, quindi il report riguarda tutto il profilo. I dati stanno in `test_history.contesto`.
+- **Nome.** Se il profilo ha già un nome vince quello, e la pagina lo dice. Il nome scritto in un test non sostituisce più quello del profilo.
+- **Attesa.** I testi stanno in `js/report-testi.js` e parlano di circa due minuti. Limiti: 240 secondi sul server, 250 nel browser.
+- **Schermate di esempio.** Sulle anteprime si aprono con `report.html?prova=attesa|solo|cumulativo|classico|link-usato|errore` (vedi `js/prova-report.js`).

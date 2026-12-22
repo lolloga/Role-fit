@@ -1,7 +1,8 @@
 import { inAnteprima, SITO_UFFICIALE } from './sito.js';
 import { pulisciDati } from './pulizia-testo.js';
-import { getSession, signInWithMagicLink, getAccessToken, saveReport, updateReportEval, getReport, createDraft, claimDraft, deleteDraft, getProfile, uploadCv, saveCvPath, getHistoricalProfile, saveUserName } from './supabase.js';
+import { getSession, signInWithMagicLink, getAccessToken, saveReport, updateReportEval, getReport, getLatestReport, getReportByDraft, countTestsBefore, createDraft, claimDraft, deleteDraft, getProfile, uploadCv, saveCvPath, getHistoricalProfile, saveUserName } from './supabase.js';
 import './feedback.js'; // [feedback] carica la sezione feedback (si attiva via evento 'rf-report-shown')
+import { messaggioAttesa, tempoTrascorso, righeAttesa, infoReport, descriviReport, avvisoLinkUsato, nomiDiversi } from './report-testi.js';
 import { buildReportRequest, mergeReport, testoFascia, testoSpinte, notaRuoli } from './v2-engine.js';
 
 // id del report salvato su Supabase per la sessione corrente (null finché non salvato).
@@ -27,12 +28,24 @@ function esc(str) {
 // Tempo massimo di attesa della chiamata di generazione: senza questo, una
 // richiesta che si blocca lato server (o una rete che non risponde più)
 // lascia l'utente a guardare l'animazione di caricamento all'infinito, senza
-// mai vedere un errore né la possibilità di riprovare. Il valore è alto
-// apposta: la generazione del report può impiegare più di un minuto quando
-// il modello è più lento del solito, e in quei casi va comunque a buon
-// fine — un limite troppo stretto interromperebbe generazioni che
-// altrimenti sarebbero riuscite.
-const GENERATE_TIMEOUT_MS = 120000;
+// mai vedere un errore né la possibilità di riprovare. In produzione una
+// generazione normale ha impiegato circa due minuti, quindi il limite sta ben
+// sopra, e poco oltre quello del server (maxDuration in api/claude.js).
+const GENERATE_TIMEOUT_MS = 250000;
+
+const ERRORE_REPORT = 'Non siamo riusciti a finire il tuo report. Il test è salvato, quindi puoi riprovare senza rifarlo.';
+
+// Un errore con un testo già pronto per la persona.
+const errorePerUtente = (testo) => Object.assign(new Error(testo), { perUtente: true });
+
+// La conversazione del test lasciata nel browser, o null se non c'è o non è
+// valida. Prima di questa versione una bozza già usata poteva scriverci "null".
+function leggiConversazione() {
+  try {
+    const h = JSON.parse(localStorage.getItem('rf_history') || 'null');
+    return Array.isArray(h) && h.length ? h : null;
+  } catch { return null; }
+}
 
 // Riassunto compatto dello storico dei test precedenti (assi, ruoli
 // suggeriti, ultima narrazione "come funzioni", ruolo attuale/aspirato
@@ -71,38 +84,48 @@ function buildHistoricalSummary(history) {
 // nuovo report — in caso di dubbio, niente contesto extra, il report si
 // genera comunque come sempre.
 async function fetchCumulativeContext() {
-  let summary = null;
-  let cvText = null;
-  let history = null;
+  const vuoto = { summary: null, cvText: null, history: null, nome: '' };
   try {
-    const session = await getSession();
-    if (!session) return { summary, cvText, history };
-    try {
-      history = await getHistoricalProfile();
-      summary = buildHistoricalSummary(history);
-    } catch (e) {
-      console.error('Recupero storico dei test precedenti fallito:', e);
-    }
-    try {
-      const profile = await getProfile();
-      if (profile?.cv_path) {
-        const token = await getAccessToken();
-        const res = await fetch('/api/cv-context', {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (res.ok) {
-          const data = await res.json();
-          cvText = data?.text || null;
-        }
-      }
-    } catch (e) {
-      console.error('Recupero contesto CV fallito:', e);
-    }
+    if (!(await getSession())) return vuoto;
   } catch (e) {
     console.error('Controllo storico/CV fallito:', e);
+    return vuoto;
   }
-  return { summary, cvText, history };
+  // Storico e profilo (con il CV) non dipendono l'uno dall'altro: insieme.
+  const [history, { nome, cvText }] = await Promise.all([
+    getHistoricalProfile().catch((e) => { console.error('Recupero storico dei test precedenti fallito:', e); return null; }),
+    leggiProfiloECv(),
+  ]);
+  return { summary: buildHistoricalSummary(history), cvText, history, nome };
+}
+
+async function leggiProfiloECv() {
+  let nome = '';
+  let cvText = null;
+  try {
+    const profile = await getProfile();
+    nome = (profile?.nome || '').trim();
+    if (profile?.cv_path) {
+      const token = await getAccessToken();
+      const res = await fetch('/api/cv-context', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) cvText = (await res.json())?.text || null;
+    }
+  } catch (e) {
+    console.error('Recupero contesto CV fallito:', e);
+  }
+  return { nome, cvText };
+}
+
+// Il nome scritto nel test appena fatto ('' se non è stato chiesto o è saltato).
+function nomeDelTest(payloadV2) {
+  if (payloadV2) return (payloadV2.contesto?.nome || '').trim();
+  try {
+    const answers = JSON.parse(localStorage.getItem('rf_answers') || '[]');
+    return String((Array.isArray(answers) ? answers : []).find((a) => a.id === 'nome')?.answer || '').trim();
+  } catch { return ''; }
 }
 
 // Confronto strutturato (non scritto dall'AI) tra gli assi del report appena
@@ -174,18 +197,19 @@ async function callReportApi(messages, fase) {
     });
   } catch (e) {
     if (e.name === 'AbortError') {
-      throw new Error('La generazione sta impiegando troppo tempo. Ricarica la pagina per riprovare.');
+      throw errorePerUtente('Il report ci sta mettendo troppo e abbiamo interrotto l\'attesa. Il tuo test è salvato, puoi riprovare.');
     }
     throw e;
   } finally {
     clearTimeout(timeout);
   }
 
+  if (response.status === 429) {
+    throw errorePerUtente('Ci sono state troppe richieste in poco tempo. Il tuo test è salvato: aspetta qualche minuto e riprova.');
+  }
+  // Se il server supera il suo limite di tempo risponde con una pagina di errore, non con JSON.
   const data = await response.json();
 
-  if (response.status === 429) {
-    throw new Error('Troppe richieste in poco tempo. Aspetta qualche minuto e ricarica la pagina per riprovare.');
-  }
   if (!data.content || !data.content[0] || !data.content[0].text) {
     throw new Error('Risposta API vuota o non valida');
   }
@@ -217,21 +241,23 @@ async function callReportApi(messages, fase) {
 }
 
 // ─── GENERA REPORT ───────────────────────────────────────────
-async function generateReport(cumulativeContext) {
+// `payloadV2` è lo stesso oggetto usato per annunciare i ruoli nell'attesa: letto
+// una volta sola, così i ruoli annunciati e quelli del report non possono divergere.
+async function generateReport(cumulativeContext, payloadV2) {
   // Test a capitoli: l'AI scrive il racconto, i numeri restano quelli del motore.
-  const payloadV2 = getV2Payload();
   if (payloadV2) {
     const content = buildReportRequest(payloadV2, {
       storico: cumulativeContext?.summary || null,
       cvText: cumulativeContext?.cvText || null,
+      nome: cumulativeContext?.nome || null,
     });
     const parsed = await callReportApi([{ role: 'user', content }], 'report_v2');
     if (!parsed) return null;
     return { report: mergeReport(parsed, payloadV2) };
   }
 
-  const history = JSON.parse(localStorage.getItem('rf_history') || '[]');
-  const activities = JSON.parse(localStorage.getItem('rf_activities') || '{}');
+  const history = leggiConversazione() || [];
+  const activities = JSON.parse(localStorage.getItem('rf_activities') || '{}') || {};
 
   const activitiesSummary = Object.entries(activities)
     .map(([k, v]) => `Attività "${k}": ${JSON.stringify(v)}`)
@@ -243,6 +269,10 @@ async function generateReport(cumulativeContext) {
   }
   if (cumulativeContext?.cvText) {
     priorParts.push(`Il candidato ha già caricato il proprio CV sul profilo RoleFit. Ecco un estratto testuale (possibili imperfezioni di formattazione dovute all'estrazione automatica):\n\n"""\n${cumulativeContext.cvText}\n"""\n\nUsalo secondo le istruzioni già ricevute su come trattare il CV nel report.`);
+  }
+  const nomeTest = nomeDelTest(null);
+  if (nomiDiversi(nomeTest, cumulativeContext?.nome)) {
+    priorParts.push(`Nel test la persona ha scritto il nome "${nomeTest}", ma sul suo profilo si chiama "${cumulativeContext.nome}": è la stessa persona. Chiamala sempre ${cumulativeContext.nome} e non commentare la differenza.`);
   }
   const priorBlock = priorParts.length ? `\n\n${priorParts.join('\n\n---\n\n')}` : '';
 
@@ -260,7 +290,7 @@ async function generateReport(cumulativeContext) {
 // ─── VALUTA RUOLO ATTUALE ─────────────────────────────────────
 async function valutaRuoloAttuale(ruoloInput) {
   const report = JSON.parse(sessionStorage.getItem('rf_report') || '{}');
-  const history = JSON.parse(localStorage.getItem('rf_history') || '[]');
+  const history = leggiConversazione() || [];
 
   const messages = [
     ...history,
@@ -311,7 +341,7 @@ Ricorda: è il ruolo che ricopre ORA. Sii onesto e concreto su cosa funziona, co
 // ─── VALUTA RUOLO ASPIRATO ────────────────────────────────────
 async function valutaRuoloAspirato(ruoloInput) {
   const report = JSON.parse(sessionStorage.getItem('rf_report') || '{}');
-  const history = JSON.parse(localStorage.getItem('rf_history') || '[]');
+  const history = leggiConversazione() || [];
 
   const messages = [
     ...history,
@@ -764,7 +794,7 @@ async function mostraRuoloAspirato(ruoloInput) {
 function checkWorksCurrently() {
   const payloadV2 = getV2Payload();
   if (payloadV2) return !!payloadV2.contesto?.lavora;
-  const history = JSON.parse(localStorage.getItem('rf_history') || '[]');
+  const history = leggiConversazione() || [];
   const opzioniLavoro = [
     'Ho iniziato a lavorare ma non sono sicuro che sia la strada giusta',
     'Lavoro da anni ma sento che qualcosa non torna',
@@ -932,6 +962,19 @@ function mostraNessunTest() {
   document.getElementById('no-test')?.classList.remove('hidden');
 }
 
+// Sessione attiva ma nessun report salvato su questo account.
+function mostraNessunReport(linkUsato) {
+  mostraNessunTest();
+  const titolo = document.getElementById('no-test-titolo');
+  if (titolo) titolo.innerHTML = 'Non hai ancora<br><em>un report salvato.</em>';
+  const testo = document.getElementById('no-test-testo');
+  if (testo) {
+    testo.textContent = `${linkUsato ? 'Il link che hai aperto non è più attivo e su' : 'Su'} questo account non ci sono report. Se hai usato un'altra email, esci dal profilo e accedi con quella. Altrimenti puoi fare il test adesso.`;
+  }
+  const accedi = document.getElementById('no-test-accedi');
+  if (accedi) accedi.textContent = 'Vai al tuo profilo';
+}
+
 // ─── GATE MAGIC LINK ──────────────────────────────────────────
 // `bozzaEsistente`: id di una bozza già salvata sul server (arrivando da
 // report.html?draft=... senza sessione in questo browser). In quel caso non se
@@ -1008,12 +1051,89 @@ function showAuthGate(bozzaEsistente = null) {
   setTimeout(() => emailInput.focus(), 100);
 }
 
-function showLoadingError(msg) {
+// Un problema non lascia mai la persona su una frase e basta: può riprovare, se
+// serve a qualcosa, oppure andare dove i suoi report ci sono di sicuro.
+function showLoadingError(msg, { riprova = false } = {}) {
   stopLoadingTimer();
   document.getElementById('auth-gate').classList.add('hidden');
   document.getElementById('loading-state').classList.remove('hidden');
+  document.querySelector('#loading-state .ai-orb')?.classList.add('hidden');
+  document.getElementById('loading-contesto')?.classList.add('hidden');
+  const elapsed = document.getElementById('loading-elapsed');
+  if (elapsed) elapsed.textContent = '';
   const p = document.getElementById('loading-text');
   if (p) p.textContent = msg;
+  const btn = document.getElementById('loading-riprova');
+  if (btn) {
+    btn.classList.toggle('hidden', !riprova);
+    btn.onclick = () => location.reload();
+  }
+  document.getElementById('loading-azioni')?.classList.remove('hidden');
+}
+
+// ─── DA DOVE VIENE IL REPORT ──────────────────────────────────
+// Sotto il titolo: quale test, di quando, con quale nome, e se il racconto usa
+// anche i test precedenti dello stesso account.
+function mostraProvenienza(info) {
+  const box = document.getElementById('report-contesto');
+  if (!box) return;
+  const d = descriviReport(info);
+  const riga = (testo, classe) => { const p = document.createElement('p'); if (classe) p.className = classe; p.textContent = testo; return p; };
+  const collega = (testo, href) => { const a = document.createElement('a'); a.href = href; a.textContent = testo; return a; };
+  box.replaceChildren(riga(d.titolo, 'titolo'), ...d.righe.map((t) => riga(t)));
+  if (d.cambiaNome) box.lastChild.append(' ', collega('Cambia nome', 'account.html#impostazioni'));
+  if (d.altri) { const p = riga(''); p.append(collega('Vedi tutti i tuoi report nello Storico', 'storico.html')); box.append(p); }
+  box.classList.remove('hidden');
+}
+
+function mostraAvviso(testo) {
+  const box = document.getElementById('report-avviso');
+  if (!box) return;
+  const a = document.createElement('a');
+  a.href = 'storico.html';
+  a.textContent = 'Gli altri sono nello Storico.';
+  box.replaceChildren(testo + ' ', a);
+  box.classList.remove('hidden');
+}
+
+// Dopo il salvataggio l'indirizzo punta al report salvato: ricaricare la pagina
+// riapre quello, senza ripassare dalla bozza (che a quel punto non c'è più).
+function indirizzoDelReport(id) {
+  try {
+    const url = new URL(location.href);
+    url.search = `?id=${encodeURIComponent(id)}`;
+    url.hash = '';
+    window.history.replaceState(null, '', url);
+  } catch { /* l'indirizzo resta quello di prima: init sa comunque riaprire il report */ }
+}
+
+// Mostra una riga già salvata, da qualsiasi strada si arrivi.
+async function apriRiga(row, { avviso = '' } = {}) {
+  currentReportId = row.id;
+  renderSavedReport(row);
+  if (avviso) mostraAvviso(avviso);
+  const info = infoReport(row);
+  mostraProvenienza(info);
+  // [feedback] report salvato mostrato: attiva la sezione feedback per questo report
+  window.dispatchEvent(new CustomEvent('rf-report-shown', { detail: { reportId: row.id } }));
+  if (info.precedenti === null && !info.cv && row.created_at) {
+    try { mostraProvenienza({ ...info, precedenti: await countTestsBefore(row.created_at) }); } catch (e) { console.error('Conteggio dei test precedenti fallito:', e); }
+  }
+}
+
+// Con la sessione attiva e nessun test da elaborare, la pagina riapre l'ultimo
+// report salvato. `linkUsato`: si arriva da un link la cui bozza non c'è più.
+async function apriUltimoReport({ linkUsato = false } = {}) {
+  let row;
+  try {
+    row = await getLatestReport();
+  } catch (e) {
+    console.error('Recupero dell\'ultimo report fallito:', e);
+    showLoadingError('In questo momento non riusciamo a leggere i tuoi report. Quelli salvati ci sono ancora: riprova tra poco, oppure cercali nello Storico.', { riprova: true });
+    return;
+  }
+  if (!row) { mostraNessunReport(linkUsato); return; }
+  await apriRiga(row, { avviso: linkUsato ? avvisoLinkUsato(row.created_at) : '' });
 }
 
 // ─── RIVEDI UN REPORT SALVATO (report.html?id=...) ────────────
@@ -1148,19 +1268,20 @@ async function persistReport(payload, { draftId = null } = {}) {
     localStorage.setItem('rf_report_saved', '1');
     clearPending();
     hideSaveErrorBanner();
+    indirizzoDelReport(saved.id);
     if (pendingAspiredEval) {
       updateReportEval(currentReportId, { aspired_role_eval: pendingAspiredEval }).catch(() => {});
       pendingAspiredEval = null;
     }
 
-    // Se il test ha appena chiesto il nome (era sconosciuto, e l'utente l'ha
-    // dato), lo salviamo sul profilo una volta per tutte: da qui in poi
-    // test.js lo leggerà da lì invece di richiederlo di nuovo. Se l'utente
-    // l'ha saltato, o se il profilo lo aveva già, questa voce di solito non
-    // c'è nemmeno tra le risposte — nessun danno a provarci comunque.
+    // Il nome scritto nel test va sul profilo solo se il profilo non ne ha già
+    // uno: chi rifà il test senza accedere lo riscrive ogni volta, e non deve
+    // cambiare per sbaglio quello che aveva scelto.
     const nomeAnswer = Array.isArray(payload.test_history?.answers) ? payload.test_history.answers.find((a) => a.id === 'nome') : null;
-    if (nomeAnswer?.answer) {
-      saveUserName(nomeAnswer.answer.trim()).catch((e) => console.error('Salvataggio nome fallito (non bloccante):', e));
+    if (nomeAnswer?.answer?.trim()) {
+      getProfile()
+        .then((profilo) => ((profilo?.nome || '').trim() ? null : saveUserName(nomeAnswer.answer.trim())))
+        .catch((e) => console.error('Salvataggio nome fallito (non bloccante):', e));
     }
     // [feedback] report appena generato e salvato: attiva la sezione feedback per questo report
     window.dispatchEvent(new CustomEvent('rf-report-shown', { detail: { reportId: saved.id } }));
@@ -1188,37 +1309,36 @@ async function resumePending(p) {
   } catch { /* niente */ }
   document.getElementById('auth-gate')?.classList.add('hidden');
   renderReport({ report: p.report_json });
+  mostraProvenienza(infoReport({ report_json: p.report_json, test_history: p.test_history }));
   return persistReport({ report_json: p.report_json, aspiration: p.aspiration || null, test_history: p.test_history }, { draftId: p.draftId || null });
 }
 
-// Un contatore reale + frasi che cambiano in base a quanto tempo è passato,
-// invece di una rotazione vaga senza riferimenti: l'utente sa sempre se
-// l'attesa è nella norma o se sta durando più del solito, senza dover
-// indovinare se qualcosa si è bloccato.
+// Il tempo passato davvero, letto dall'orologio: un contatore a scatti
+// rallenta quando la scheda resta in secondo piano e direbbe meno del vero.
 let loadingTimerInterval = null;
 
-function startLoadingTimer() {
+function startLoadingTimer(da = 0) {
   const elapsedEl = document.getElementById('loading-elapsed');
   const textEl = document.getElementById('loading-text');
   if (!elapsedEl || !textEl) return;
   stopLoadingTimer();
-  let seconds = 0;
-  elapsedEl.textContent = '';
-  textEl.textContent = 'Sto leggendo le tue risposte...';
+  const inizio = Date.now() - da * 1000;
+  const aggiorna = () => {
+    const secondi = (Date.now() - inizio) / 1000;
+    elapsedEl.textContent = tempoTrascorso(secondi);
+    const testo = messaggioAttesa(secondi);
+    if (textEl.textContent !== testo) textEl.textContent = testo;
+  };
+  aggiorna();
+  loadingTimerInterval = setInterval(aggiorna, 1000);
+}
 
-  loadingTimerInterval = setInterval(() => {
-    seconds += 1;
-    elapsedEl.textContent = seconds + 's';
-    if (seconds === 10) {
-      textEl.textContent = 'Sto costruendo il tuo profilo...';
-    } else if (seconds === 30) {
-      textEl.textContent = 'Ci vuole di solito tra 30 e 90 secondi.';
-    } else if (seconds === 60) {
-      textEl.textContent = 'Ancora un po\', stiamo mettendo insieme tutte le tue risposte.';
-    } else if (seconds === 100) {
-      textEl.textContent = 'Sta impiegando più del solito, ma sta ancora lavorando: capita con i profili più ricchi.';
-    }
-  }, 1000);
+function mostraContestoAttesa(dati) {
+  const box = document.getElementById('loading-contesto');
+  if (!box) return;
+  const righe = righeAttesa(dati);
+  box.replaceChildren(...righe.map((t) => { const p = document.createElement('p'); p.textContent = t; return p; }));
+  box.classList.toggle('hidden', !righe.length);
 }
 
 function stopLoadingTimer() {
@@ -1238,13 +1358,13 @@ async function generateAndSave(draftId = null) {
   try {
     startLoadingTimer();
     const payloadV2 = getV2Payload();
-    if (payloadV2?.risultato?.ruoli?.length) {
-      const nomi = payloadV2.risultato.ruoli.map((r) => r.nome);
-      const textEl = document.getElementById('loading-text');
-      if (textEl) textEl.textContent = `Sto scrivendo il tuo report: ${nomi.slice(0, -1).join(', ')} e ${nomi[nomi.length - 1]}.`;
-    }
+    const ruoli = (payloadV2?.risultato?.ruoli || []).map((x) => x.nome);
+    const nomeTest = nomeDelTest(payloadV2);
+    mostraContestoAttesa({ ruoli });
     const cumulativeContext = await fetchCumulativeContext();
-    const data = await generateReport(cumulativeContext);
+    const precedenti = cumulativeContext.history?.length || 0;
+    mostraContestoAttesa({ ruoli, precedenti, nomeTest, nomeProfilo: cumulativeContext.nome });
+    const data = await generateReport(cumulativeContext, payloadV2);
     stopLoadingTimer();
     if (!data) throw new Error('Report non valido');
     renderReport(data);
@@ -1253,19 +1373,24 @@ async function generateAndSave(draftId = null) {
     let payload;
     try {
       const aspiration = (localStorage.getItem('rf_aspiration') || '').trim() || null;
-      const history = JSON.parse(localStorage.getItem('rf_history') || '[]');
+      const history = leggiConversazione() || [];
       // Conversazione completa del test (domande + risposte + attività interattive):
       // serve per valutazioni future basate sulle risposte grezze.
       const test_history = {
-        ...(getV2Payload() ? { versione: 2 } : {}),
+        ...(payloadV2 ? { versione: 2 } : {}),
+        // Da quale link è nato, per ritrovarlo se il link si riapre.
+        ...(draftId ? { bozza: draftId } : {}),
+        // Cosa c'è dentro questo report, per poterlo spiegare anche dopo.
+        contesto: { nome: cumulativeContext.nome || nomeTest, nome_test: nomeTest, precedenti },
         history,
-        activities: JSON.parse(localStorage.getItem('rf_activities') || '{}'),
+        activities: payloadV2 ? { _v2: payloadV2 } : JSON.parse(localStorage.getItem('rf_activities') || '{}'),
         // answers: elenco pulito domanda/risposta con il flag "indiretta" —
         // usato per mostrare alle aziende solo le domande non personali.
         answers: JSON.parse(localStorage.getItem('rf_answers') || '[]'),
         savedAt: new Date().toISOString(),
       };
       payload = { report_json: data.report, aspiration, test_history };
+      mostraProvenienza(infoReport({ ...payload, created_at: test_history.savedAt }));
       // Da qui il report è al sicuro nel browser fino al salvataggio.
       writePending({ ...payload, draftId, h: fingerprint(history) });
     } catch (e) {
@@ -1277,16 +1402,35 @@ async function generateAndSave(draftId = null) {
   } catch (err) {
     stopLoadingTimer();
     console.error('Errore generazione report:', err);
-    document.getElementById('loading-text').textContent =
-      err?.message && /ricarica la pagina/i.test(err.message)
-        ? err.message
-        : 'Qualcosa è andato storto. Ricarica la pagina per riprovare.';
+    showLoadingError(err?.perUtente ? err.message : ERRORE_REPORT, { riprova: true });
     return false;
   }
 }
 
+// Schermate di esempio, solo sulle anteprime (vedi js/prova-report.js).
+async function mostraProva(caso, da) {
+  const { RIGHE, ATTESA } = await import('./prova-report.js');
+  if (caso === 'attesa') {
+    startLoadingTimer(Math.min(400, Math.max(0, Number(da) || 0)));
+    mostraContestoAttesa(ATTESA);
+    return;
+  }
+  if (caso === 'errore') {
+    showLoadingError(ERRORE_REPORT, { riprova: true });
+    return;
+  }
+  const row = RIGHE[caso] || RIGHE.cumulativo;
+  renderSavedReport(row);
+  mostraProvenienza(infoReport(row));
+  if (caso === 'link-usato') mostraAvviso(avvisoLinkUsato(row.created_at));
+}
+
 async function init() {
   const params = new URLSearchParams(location.search);
+  if (params.has('prova') && inAnteprima(location.origin)) {
+    await mostraProva(params.get('prova'), params.get('da'));
+    return;
+  }
   const viewId = params.get('id');
   const draftId = params.get('draft');
   const session = await getSession();
@@ -1295,14 +1439,10 @@ async function init() {
   if (viewId) {
     if (!session) { showAuthGate(); return; }
     try {
-      const row = await getReport(viewId);
-      currentReportId = row.id;
-      renderSavedReport(row);
-      // [feedback] report salvato mostrato: attiva la sezione feedback per questo report
-      window.dispatchEvent(new CustomEvent('rf-report-shown', { detail: { reportId: row.id } }));
+      await apriRiga(await getReport(viewId));
     } catch (e) {
       console.error('Report non trovato:', e);
-      showLoadingError('Report non trovato o non accessibile.');
+      showLoadingError('Non troviamo questo report nel tuo account. Nello Storico trovi tutti quelli salvati.');
     }
     return;
   }
@@ -1311,7 +1451,8 @@ async function init() {
   // server, non dal localStorage — che potrebbe essere di un altro browser/scheda.
   if (draftId) {
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(draftId)) {
-      showLoadingError('Link non valido o scaduto. Torna al test e richiedi di nuovo l\'accesso.');
+      if (session) { await apriUltimoReport({ linkUsato: true }); return; }
+      showLoadingError('Link non valido o scaduto. Se hai già un report, lo trovi nello Storico dopo l\'accesso.');
       return;
     }
     // Senza sessione in QUESTO browser (succede se il link della mail si è aperto
@@ -1325,16 +1466,24 @@ async function init() {
     // Report già generato per questa bozza ma non salvato: si salva così com'è.
     const pendente = readPending();
     if (pendente && pendente.draftId === draftId) { await resumePending(pendente); return; }
+    // Questa bozza è già diventata un report: si riapre quello, senza riscriverlo.
+    try {
+      const fatto = await getReportByDraft(draftId);
+      if (fatto) { indirizzoDelReport(fatto.id); await apriRiga(fatto); return; }
+    } catch (e) {
+      console.error('Ricerca del report di questa bozza fallita:', e);
+    }
     let draft;
     try {
       draft = await claimDraft(draftId);
     } catch (e) {
       console.error('Recupero bozza fallito:', e);
-      showLoadingError('Non riesco a recuperare il tuo test. Riprova.');
+      showLoadingError('In questo momento non riusciamo a recuperare il tuo test. È ancora salvato: riprova tra poco.', { riprova: true });
       return;
     }
-    // Bozza non trovata: link scaduto, mai creato, o già ripulito dalla manutenzione.
-    if (!draft) { showLoadingError('Link non valido o scaduto. Torna al test e richiedi di nuovo l\'accesso.'); return; }
+    // Bozza già usata, scaduta o mai creata, ma la sessione c'è: si mostra
+    // l'ultimo report salvato e si spiega perché.
+    if (!Array.isArray(draft?.history) || !draft.history.length) { await apriUltimoReport({ linkUsato: true }); return; }
 
     const { _answers: draftAnswers, ...draftActivities } = draft.activities || {};
     localStorage.setItem('rf_history', JSON.stringify(draft.history));
@@ -1349,7 +1498,8 @@ async function init() {
   }
 
   // Modalità "genera nuovo report" dal test appena fatto.
-  const hasHandoff = !!localStorage.getItem('rf_history') &&
+  const conversazione = leggiConversazione();
+  const hasHandoff = !!conversazione &&
                      localStorage.getItem('rf_report_saved') !== '1';
 
   if (!session) {
@@ -1364,12 +1514,12 @@ async function init() {
   // Report già generato da questo stesso test ma non ancora salvato: si salva
   // così com'è invece di rigenerarlo.
   const pendente = readPending();
-  if (pendente && pendente.h === fingerprint(JSON.parse(localStorage.getItem('rf_history') || '[]'))) {
+  if (pendente && pendente.h === fingerprint(conversazione || [])) {
     await resumePending(pendente);
     return;
   }
 
-  if (!hasHandoff) { window.location.href = 'account.html'; return; }
+  if (!hasHandoff) { await apriUltimoReport(); return; }
 
   await generateAndSave();
 }

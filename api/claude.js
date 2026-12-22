@@ -1,7 +1,8 @@
-// La generazione del report (fase 'report', max_tokens 8000) può impiegare
-// più di un minuto quando il modello è più lento del solito: 30s era troppo
-// stretto e rischiava di far interrompere a Vercel la funzione a metà.
-export const maxDuration = 60;
+// La generazione del report (max_tokens 7000-8000) in produzione ha impiegato
+// circa due minuti: con un limite di 60s Vercel può interrompere la funzione a
+// metà. Il piano Hobby arriva a 300s. Il browser aspetta un po' di più
+// (GENERATE_TIMEOUT_MS in js/report.js), così l'errore arriva sempre da qui.
+export const maxDuration = 240;
 
 import { clientIp, isSameOrigin, rateLimit, validateMessages } from './_guard.js';
 import { STILE_UMANO } from './_stile.js';
@@ -633,6 +634,7 @@ IL RUOLO BONUS: "testo" spiega perché ha lo stesso DNA della persona in un mond
 I RUOLI CHE NON FANNO PER TE: per ciascuno "perche_no", 1-2 frasi che tolgono un peso, mai critiche, ancorate alle prove. Varia l'attacco da un ruolo all'altro.
 
 STORICO E CV
+- Il profilo, le prove e i RUOLI ricevuti vengono solo dal test di oggi. Non nominare i ruoli suggeriti nei test precedenti e non dire quante volte la persona ha fatto il test o quante visite ha fatto.
 - Storico: se il profilo è cambiato rispetto ai test precedenti, notalo in come_funzioni con una lettura onesta del possibile perché. Se è coerente, puoi parlare con più sicurezza.
 - CV: usalo per come_si_entra, per i settori e per confrontare i ruoli con il percorso reale. Non cambia la lettura della persona.
 
