@@ -16,6 +16,18 @@
        Stessa idea della costellazione di account.html, in scala ridotta:
        riportare l'attenzione già sul report verso profilo e CV, invece di
        contare su un link generico nel menu che nessuno nota. */
+    /* ─── ATTESA E PROVENIENZA DEL REPORT ───────────────────── */
+    .attesa-testo { color: var(--text-secondary); font-size: 1rem; line-height: 1.6; font-family: var(--font-display); font-style: italic; text-align: center; max-width: 440px; }
+    .attesa-contesto { max-width: 440px; text-align: center; font-size: 0.86rem; line-height: 1.6; color: var(--text-muted); }
+    .attesa-contesto p { margin: 0 0 10px; }
+    .attesa-azioni { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .report-contesto { margin-top: 24px; padding: 16px 18px; border: 1px solid var(--card-border); border-radius: var(--radius-md); background: var(--card); font-size: 0.86rem; line-height: 1.65; color: var(--text-secondary); text-align: left; }
+    .report-contesto p { margin: 0 0 8px; color: var(--text-secondary); font-size: 0.86rem; }
+    .report-contesto p:last-child { margin-bottom: 0; }
+    .report-contesto p.titolo { color: var(--text-primary); font-weight: 600; }
+    .report-contesto a, .report-avviso a { color: var(--emerald-light); }
+    .report-avviso { margin-bottom: 24px; border-color: rgba(255,208,96,0.4); font-size: 0.88rem; line-height: 1.6; color: var(--text-secondary); }
+
     .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     @media (max-width: 640px) { .next-grid { grid-template-columns: 1fr; } }
 
@@ -70,8 +82,13 @@
           <div class="ai-particle"></div>
         </div>
       </div>
-      <p style="color:var(--text-muted);font-size:0.9rem;font-family:var(--font-display);font-style:italic;" id="loading-text">Sto costruendo il tuo report...</p>
-      <p style="color:var(--text-faint);font-size:0.78rem;font-family:var(--font-mono);" id="loading-elapsed"></p>
+      <p class="attesa-testo" id="loading-text" role="status">Un attimo...</p>
+      <p style="color:var(--text-muted);font-size:0.82rem;font-family:var(--font-mono);" id="loading-elapsed"></p>
+      <div id="loading-contesto" class="attesa-contesto hidden"></div>
+      <div id="loading-azioni" class="attesa-azioni hidden">
+        <button type="button" class="btn btn--primary hidden" id="loading-riprova">Riprova</button>
+        <a href="storico.html" class="btn btn--ghost" id="loading-storico">Vai allo Storico</a>
+      </div>
     </div>
 
     <!-- Gate magic link: mostrato quando il report è pronto ma l'utente non è loggato -->
@@ -108,14 +125,16 @@
     <div id="no-test" class="hidden" style="min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;">
       <div class="card" style="max-width:420px;width:100%;text-align:center;">
         <div class="label" style="margin-bottom:12px;">Nessun test da mostrare</div>
-        <h2 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:10px;">Non troviamo il tuo test<br><em>su questo browser.</em></h2>
-        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:20px;line-height:1.6;">Il test resta sul dispositivo e sul sito dove l'hai fatto. Se hai chiesto il link per email, aprilo da lì: ti porta al tuo report da qualsiasi dispositivo. Oppure accedi per vedere i report già salvati, o rifai il test.</p>
-        <a href="account.html" class="btn btn--primary" style="width:100%;margin-bottom:10px;">Accedi ai tuoi report</a>
+        <h2 id="no-test-titolo" style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:10px;">Non troviamo il tuo test<br><em>su questo browser.</em></h2>
+        <p id="no-test-testo" style="font-size:0.9rem;color:var(--text-muted);margin-bottom:20px;line-height:1.6;">Il test resta sul dispositivo e sul sito dove l'hai fatto. Se hai chiesto il link per email, aprilo da lì: ti porta al tuo report da qualsiasi dispositivo. Oppure accedi per vedere i report già salvati, o rifai il test.</p>
+        <a href="account.html" id="no-test-accedi" class="btn btn--primary" style="width:100%;margin-bottom:10px;">Accedi ai tuoi report</a>
         <a href="test-lampo.html" class="btn" style="width:100%;">Fai il test</a>
       </div>
     </div>
 
     <div id="report-content" class="hidden">
+
+      <div id="report-avviso" class="card report-avviso hidden" role="status"></div>
 
       <div id="save-error-banner" class="hidden card" style="border-color:var(--rose);background:rgba(255,100,150,0.06);margin-bottom:24px;">
         <p style="color:var(--rose-light);font-size:0.9rem;line-height:1.6;margin:0;">
@@ -128,6 +147,7 @@
       <div class="report-header">
         <div class="label" style="margin-bottom:12px;">Il tuo report RoleFit</div>
         <h1>Ecco chi sei,<br><em>professionalmente.</em></h1>
+        <div id="report-contesto" class="report-contesto hidden"></div>
       </div>
 
       <div class="report-section" id="section-chi-sei">
@@ -218,7 +238,7 @@
             <p id="next-cv-done" class="hidden next-meta" style="color:var(--emerald-light);">✓ CV caricato, <a id="next-cv-done-link" href="#" style="color:var(--emerald-light);">vedi il report aggiornato →</a></p>
             <div class="next-foot" id="next-cv-foot">
               <button class="btn btn--ghost" id="next-cv-btn">Carica il CV</button>
-              <span class="next-meta" id="next-cv-status">meno di un minuto</span>
+              <span class="next-meta" id="next-cv-status">circa due minuti</span>
             </div>
           </div>
         </div>

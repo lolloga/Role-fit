@@ -124,6 +124,32 @@ export async function getLastTestHistory() {
   return data?.test_history || null;
 }
 
+// L'ultimo report salvato, completo. null se non ce n'è nessuno.
+export async function getLatestReport() {
+  const { data, error } = await sb.from('reports').select('*').order('created_at', { ascending: false }).limit(1).maybeSingle();
+  if (error) throw error;
+  return pulisciReport(data || null);
+}
+
+// Il report nato da una certa bozza (l'id viaggia nel link email e resta in
+// test_history.bozza). null se la bozza non ha ancora un report, o se è stato
+// salvato prima che l'id venisse registrato.
+export async function getReportByDraft(draftId) {
+  const { data, error } = await sb.from('reports').select('*').eq('test_history->>bozza', draftId)
+    .order('created_at', { ascending: false }).limit(1).maybeSingle();
+  if (error) throw error;
+  return pulisciReport(data || null);
+}
+
+// Quanti test c'erano prima di una certa data. Le versioni riscritte con il CV
+// non sono test in più e non contano.
+export async function countTestsBefore(created_at) {
+  const { count, error } = await sb.from('reports').select('id', { count: 'exact', head: true })
+    .lt('created_at', created_at).is('test_history->>cv_used', null);
+  if (error) throw error;
+  return count || 0;
+}
+
 // Storico dei test più recenti (fino a `limit`), usato per costruire un
 // profilo cumulativo che si affina test dopo test — sia nelle domande
 // adattive (test.js) sia nel report (report.js). Solo i campi derivati
@@ -135,11 +161,13 @@ export async function getHistoricalProfile(limit = 5) {
   if (!session) return null;
   const { data, error } = await sb
     .from('reports')
-    .select('created_at, report_json, current_role_eval, aspiration')
+    .select('created_at, report_json, current_role_eval, aspiration, con_cv:test_history->>cv_used')
     .order('created_at', { ascending: false })
     .limit(limit);
   if (error) throw error;
-  return (data || []).map(pulisciReport);
+  // La versione riscritta con il CV nasce dallo stesso test: contarla come un
+  // test in più farebbe dire al report "è la terza volta" a chi ne ha fatti due.
+  return (data || []).filter((r) => r.con_cv !== 'true').map(pulisciReport);
 }
 
 // ─── CV ────────────────────────────────────────────────────────
@@ -315,11 +343,16 @@ export async function createDraft({ history, activities = null, aspiration = nul
 // se la generazione del report fallisce subito dopo, il link resta valido e
 // ricaricare la pagina recupera di nuovo la stessa bozza, invece di perderla.
 // Restituisce { history, activities, aspiration } oppure null se non esiste
-// (link scaduto o mai creato).
+// (link scaduto, mai creato, o bozza già usata).
+//
+// Attenzione: per una bozza che non esiste il database NON risponde null, ma una
+// riga con tutti i campi vuoti ({"id":null,"history":null,...}), perché la
+// funzione restituisce un tipo composto. Va riconosciuta qui, altrimenti sembra
+// una bozza valida senza domande.
 export async function claimDraft(id) {
   const { data, error } = await sb.rpc('claim_report_draft', { p_id: id });
   if (error) throw error;
-  return data || null;
+  return data?.id && Array.isArray(data.history) && data.history.length ? data : null;
 }
 
 // Cancella la bozza: va chiamata SOLO dopo che il report è stato generato e
