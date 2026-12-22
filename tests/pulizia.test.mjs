@@ -87,14 +87,14 @@ const senzaCommenti = (s, html) => {
   x = x.replace(/\/\*[\s\S]*?\*\//g, '');
   return x.replace(/(^|[\s;{},)])\/\/[^\n]*/gm, '$1');
 };
-t('nessun trattino lungo nei testi di pagine, script e server (i commenti nel codice non contano)', () => {
+t('nessun trattino lungo nei testi di pagine, stili, script e server (i commenti nel codice non contano)', () => {
   const file = [
     ...fs.readdirSync(root).filter((f) => f.endsWith('.html')),
-    ...['js', 'api'].flatMap((d) => fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith('.js')).map((f) => `${d}/${f}`)),
+    ...['js', 'api', 'css'].flatMap((d) => fs.readdirSync(path.join(root, d)).filter((f) => /\.(js|css)$/.test(f)).map((f) => `${d}/${f}`)),
   ];
   assert.ok(file.length > 30);
   const trovati = file.flatMap((f) => senzaCommenti(fs.readFileSync(path.join(root, f), 'utf8'), f.endsWith('.html'))
-    .split('\n').filter((l) => LUNGHI.test(l) || /&[mn]dash;/.test(l)).map((l) => `${f}: ${l.trim().slice(0, 120)}`));
+    .split('\n').filter((l) => LUNGHI.test(l) || /&[mn]dash;|\\0*201[2-5]/.test(l)).map((l) => `${f}: ${l.trim().slice(0, 120)}`));
   assert.deepEqual(trovati, []);
 });
 

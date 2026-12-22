@@ -466,7 +466,7 @@ function renderReport(data, { savedView = false } = {}) {
       if (items) {
         settoriHtml = `
       <div class="ruolo-detail">
-        <div class="ruolo-detail-label">Dove brilla per te</div>
+        <div class="ruolo-detail-label">In quali settori</div>
         ${items}
         <div style="font-size:0.72rem;color:var(--text-muted);font-style:italic;margin-top:8px;">Sono esempi per darti un punto di partenza. Controlla sempre quali posizioni sono aperte.</div>
       </div>`;
@@ -482,7 +482,7 @@ function renderReport(data, { savedView = false } = {}) {
         </div>
       </div>
       <div class="ruolo-detail">
-        <div class="ruolo-detail-label">Perché ti si addice</div>
+        <div class="ruolo-detail-label">Perché può fare per te</div>
         <div class="ruolo-detail-text">${esc(ruolo.perche)}</div>
       </div>
       <div class="ruolo-detail">

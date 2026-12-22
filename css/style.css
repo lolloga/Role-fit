@@ -326,7 +326,7 @@ p { color: var(--text-secondary); line-height: 1.75; }
 }
 .path-list { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 10px; }
 .path-list li { font-size: 0.9rem; color: var(--text-secondary); display: flex; gap: 10px; align-items: baseline; }
-.path-list li::before { content: "—"; color: var(--tint); flex-shrink: 0; }
+.path-list li::before { content: "•"; color: var(--tint); flex-shrink: 0; }
 .path-cta {
   font-size: 0.9rem;
   font-weight: 600;
