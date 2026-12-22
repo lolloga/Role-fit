@@ -1,6 +1,8 @@
+import { inAnteprima, SITO_UFFICIALE } from './sito.js';
+import { pulisciDati } from './pulizia-testo.js';
 import { getSession, signInWithMagicLink, getAccessToken, saveReport, updateReportEval, getReport, createDraft, claimDraft, deleteDraft, getProfile, uploadCv, saveCvPath, getHistoricalProfile, saveUserName } from './supabase.js';
 import './feedback.js'; // [feedback] carica la sezione feedback (si attiva via evento 'rf-report-shown')
-import { buildReportRequest, mergeReport } from './v2-engine.js';
+import { buildReportRequest, mergeReport, testoFascia, testoSpinte, notaRuoli } from './v2-engine.js';
 
 // id del report salvato su Supabase per la sessione corrente (null finché non salvato).
 // Serve per ri-persistere le valutazioni ruolo attuale/aspirato calcolate dopo.
@@ -403,7 +405,7 @@ function renderRuoloAspirato(ruoloInput, data) {
 
 // ─── RENDER REPORT ───────────────────────────────────────────
 function renderReport(data, { savedView = false } = {}) {
-  const report = data.report;
+  const report = pulisciDati(data.report); // nessun trattino lungo a schermo
 
   const chiSeiEl = document.getElementById('chi-sei-text');
   ['come_funzioni', 'cosa_ti_alimenta', 'di_cosa_hai_bisogno'].forEach(key => {
@@ -464,9 +466,9 @@ function renderReport(data, { savedView = false } = {}) {
       if (items) {
         settoriHtml = `
       <div class="ruolo-detail">
-        <div class="ruolo-detail-label">Dove brilla per te</div>
+        <div class="ruolo-detail-label">In quali settori</div>
         ${items}
-        <div style="font-size:0.72rem;color:var(--text-muted);font-style:italic;margin-top:8px;">Esempi orientativi per darti un punto di partenza — verifica sempre le posizioni effettivamente aperte.</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);font-style:italic;margin-top:8px;">Sono esempi per darti un punto di partenza. Controlla sempre quali posizioni sono aperte.</div>
       </div>`;
       }
     }
@@ -480,7 +482,7 @@ function renderReport(data, { savedView = false } = {}) {
         </div>
       </div>
       <div class="ruolo-detail">
-        <div class="ruolo-detail-label">Perché ti si addice</div>
+        <div class="ruolo-detail-label">Perché può fare per te</div>
         <div class="ruolo-detail-text">${esc(ruolo.perche)}</div>
       </div>
       <div class="ruolo-detail">
@@ -869,7 +871,65 @@ function restartTest() {
   localStorage.removeItem('rf_aspiration');
   localStorage.removeItem('rf_report_saved');
   sessionStorage.removeItem('rf_report');
-  window.location.href = 'test.html';
+  window.location.href = 'test-lampo.html';
+}
+
+// ─── ANTEPRIMA PRIMA DELL'EMAIL ───────────────────────────────
+// Chi ha fatto il test a capitoli o Lampo ha già un risultato calcolato: lo
+// mostriamo prima di chiedere l'email (tre ruoli con percentuale e le
+// dimensioni in testa), così il cancello non sembra una porta chiusa sul niente.
+function mostraAnteprimaRisultato() {
+  const box = document.getElementById('auth-preview');
+  const payload = getV2Payload();
+  const r = payload?.risultato;
+  if (!box || !r?.ruoli?.length) return;
+  const crea = (tag, testo, classe) => { const el = document.createElement(tag); if (classe) el.className = classe; el.textContent = testo; return el; };
+  const ordinate = Object.entries(r.assi || {}).sort((a, b) => b[1] - a[1]);
+  const nome = payload.contesto?.nome;
+  box.replaceChildren(
+    crea('div', nome ? `${nome}, il tuo risultato` : 'Il tuo risultato', 'label'),
+    ordinate.length >= 2 ? crea('p', `Nelle tue scelte tornano spesso ${ordinate[0][0]} e ${ordinate[1][0]}.`, 'auth-preview-testo') : document.createTextNode(''),
+  );
+  // Le sette dimensioni, tutte: una barra per ognuna.
+  const dim = document.createElement('div');
+  dim.className = 'auth-preview-dim';
+  ordinate.forEach(([k, v]) => {
+    const riga = document.createElement('div');
+    riga.className = 'auth-preview-riga';
+    const barra = document.createElement('span');
+    barra.className = 'auth-preview-barra';
+    const riempi = document.createElement('i');
+    riempi.style.width = `${Math.max(4, Math.min(100, v))}%`;
+    barra.append(riempi);
+    riga.append(crea('span', k, 'auth-preview-nome'), barra, crea('span', String(v), 'auth-preview-valore'));
+    dim.append(riga);
+  });
+  // I tre ruoli alla pari: fascia, cosa si fa, le due dimensioni che spingono.
+  const lista = document.createElement('ol');
+  lista.className = 'auth-preview-ruoli';
+  r.ruoli.forEach((ruolo) => {
+    const li = document.createElement('li');
+    const testa = document.createElement('div');
+    testa.className = 'auth-preview-ruolo-testa';
+    testa.append(crea('span', ruolo.nome), crea('strong', testoFascia(ruolo) || `circa ${ruolo.match}%`));
+    li.append(testa);
+    if (ruolo.desc) li.append(crea('p', ruolo.desc, 'auth-preview-desc'));
+    if (ruolo.fascia) li.append(crea('p', [testoSpinte(ruolo), `circa ${ruolo.match}%`].filter(Boolean).join(' · '), 'auth-preview-spinte'));
+    lista.append(li);
+  });
+  box.append(
+    dim,
+    crea('p', notaRuoli(payload.formato), 'auth-preview-testo'),
+    lista,
+    crea('p', 'Il risultato è questo, e resta tuo. Il report completo (come funzioni, cosa evitare, il ruolo che non ti aspetti, come arrivarci) lo scriviamo per te e lo mandiamo a un indirizzo che ci dici. Così lo ritrovi anche da un altro dispositivo.', 'auth-preview-nota'),
+  );
+  box.classList.remove('hidden');
+}
+
+function mostraNessunTest() {
+  document.getElementById('loading-state').classList.add('hidden');
+  document.getElementById('auth-gate').classList.add('hidden');
+  document.getElementById('no-test')?.classList.remove('hidden');
 }
 
 // ─── GATE MAGIC LINK ──────────────────────────────────────────
@@ -879,6 +939,13 @@ function restartTest() {
 function showAuthGate(bozzaEsistente = null) {
   document.getElementById('loading-state').classList.add('hidden');
   document.getElementById('auth-gate').classList.remove('hidden');
+  mostraAnteprimaRisultato();
+  // Su un'anteprima il link della mail porta al sito vero: lo diciamo prima, non dopo.
+  const anteprima = document.getElementById('auth-anteprima');
+  if (anteprima && inAnteprima(location.origin)) {
+    anteprima.textContent = `Stai usando una versione di prova del sito. Il link nella mail ti porta al sito vero (${SITO_UFFICIALE.replace('https://', '')}) e lì trovi il tuo report, con il test che hai appena fatto.`;
+    anteprima.classList.remove('hidden');
+  }
 
   const btn = document.getElementById('auth-btn');
   const emailInput = document.getElementById('auth-email');
@@ -1147,7 +1214,7 @@ function startLoadingTimer() {
     } else if (seconds === 30) {
       textEl.textContent = 'Ci vuole di solito tra 30 e 90 secondi.';
     } else if (seconds === 60) {
-      textEl.textContent = 'Ancora un po\' — il tuo profilo ha diversi segnali da mettere insieme.';
+      textEl.textContent = 'Ancora un po\', stiamo mettendo insieme tutte le tue risposte.';
     } else if (seconds === 100) {
       textEl.textContent = 'Sta impiegando più del solito, ma sta ancora lavorando: capita con i profili più ricchi.';
     }
@@ -1286,7 +1353,10 @@ async function init() {
                      localStorage.getItem('rf_report_saved') !== '1';
 
   if (!session) {
-    if (!hasHandoff) { window.location.href = 'test.html'; return; }
+    // Nessun test su questo browser (fatto altrove, su un'anteprima o su un
+    // altro dispositivo, o dati cancellati): lo spieghiamo invece di
+    // rimandare in silenzio alla home.
+    if (!hasHandoff) { mostraNessunTest(); return; }
     showAuthGate();
     return;
   }

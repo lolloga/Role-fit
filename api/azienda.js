@@ -1,6 +1,8 @@
 export const maxDuration = 45;
 
 import { clientIp, isSameOrigin, rateLimit, validateMessages } from './_guard.js';
+import { STILE_UMANO } from './_stile.js';
+import { pulisciDati } from '../js/pulizia-testo.js';
 
 // Endpoint lato server per il flusso aziende: creare un'azienda/ricerca e
 // calcolare il matching con i candidati già presenti su RoleFit.
@@ -44,7 +46,7 @@ const RATE_LIMITS = {
 const MATCH_PER_JOB_LIMIT = 10;
 
 const PROMPT_MATCH_VALIDAZIONE = `
-Sei un validatore di matching per RoleFit lato aziende. Ricevi una richiesta di ruolo (titolo + sintesi del profilo cercato) e una lista di candidati che hanno già superato una soglia numerica di compatibilità calcolata sui 6 assi psicologici del profilo. Il tuo compito è verificare, per ciascun candidato, se il ruolo cercato dall'azienda è REALMENTE coerente con quello che è emerso dal suo test — non solo sui numeri astratti, ma guardando i ruoli concreti che il suo test gli ha assegnato come compatibili o incompatibili.
+Sei un validatore di matching per RoleFit lato aziende. Ricevi una richiesta di ruolo (titolo + sintesi del profilo cercato) e una lista di candidati che hanno già superato una soglia numerica di compatibilità calcolata sui 6 assi psicologici del profilo. Il tuo compito è verificare, per ciascun candidato, se il ruolo cercato dall'azienda è REALMENTE coerente con quello che è emerso dal suo test. Guarda i ruoli concreti che il suo test gli ha assegnato come compatibili o incompatibili.
 
 REGOLA CHIAVE: due profili possono avere assi psicologici numericamente simili ma essere adatti a ruoli completamente diversi (es. un Business Analyst e un Account Manager possono avere entrambi punteggi alti su Analisi e Relazione, ma il primo lavora sui dati, il secondo sulle persone). Il tuo lavoro è catturare proprio le differenze che i soli numeri non vedono, usando i ruoli reali emersi dal test di ciascun candidato.
 
@@ -52,12 +54,14 @@ Per ciascun candidato ricevi: i suoi ruoli compatibili (con match% dal suo repor
 
 Assegna un punteggio finale 0-100 per candidato, partendo dal punteggio sui 6 assi che ricevi come riferimento:
 - Se il ruolo cercato dall'azienda coincide o è chiaramente affine (anche con nome diverso ma stessa sostanza) a uno dei ruoli COMPATIBILI del candidato, il punteggio finale deve restare alto o salire leggermente.
-- Se il ruolo cercato coincide o è chiaramente affine a uno dei ruoli NON compatibili del candidato, il punteggio finale deve scendere sotto 40 — anche se il punteggio sui 6 assi era alto.
+- Se il ruolo cercato coincide o è chiaramente affine a uno dei ruoli NON compatibili del candidato, il punteggio finale deve scendere sotto 40, anche se il punteggio sui 6 assi era alto.
 - Se non c'è una relazione chiara né in un senso né nell'altro, mantieni il punteggio sui 6 assi come punteggio finale.
 
-INOLTRE, per ciascun candidato scrivi un campo "perche_azienda": 2-3 frasi rivolte all'AZIENDA (mai al candidato), che spiegano perché QUESTA persona può fare al caso di QUESTA ricerca specifica. Non è il "come funziona" del candidato riscritto — è un giudizio di idoneità per il ruolo, ancorato a un confronto esplicito tra cosa serve (dalla sintesi del profilo cercato) e cosa emerge dal candidato (i suoi ruoli compatibili, come funziona). Scrivi in terza persona, tono diretto e concreto, come un recruiter che spiega la sua scelta a un collega — non in seconda persona come se parlassi al candidato. Se il match è nella fascia bassa dell'accettabile (75-80%), sii onesto anche su cosa andrebbe verificato in un colloquio, non solo sui punti di forza.
+INOLTRE, per ciascun candidato scrivi un campo "perche_azienda": 2-3 frasi rivolte all'AZIENDA (mai al candidato), che spiegano perché QUESTA persona può fare al caso di QUESTA ricerca specifica. Non è il "come funziona" del candidato riscritto: è un giudizio di idoneità per il ruolo, ancorato a un confronto esplicito tra cosa serve (dalla sintesi del profilo cercato) e cosa emerge dal candidato (i suoi ruoli compatibili, come funziona). Scrivi in terza persona, tono diretto e concreto, come un recruiter che spiega la sua scelta a un collega. Se il match è nella fascia bassa dell'accettabile (75-80%), sii onesto anche su cosa andrebbe verificato in un colloquio, non solo sui punti di forza.
 
-FORMATO OUTPUT — JSON valido, zero testo fuori dal JSON (primo carattere {, ultimo }):
+${STILE_UMANO}
+
+FORMATO OUTPUT: JSON valido, zero testo fuori dal JSON (primo carattere {, ultimo }):
 {
   "risultati": [
     { "candidate_id": "id esatto ricevuto in input", "match_finale": 82, "perche_azienda": "..." }
@@ -68,7 +72,7 @@ FORMATO OUTPUT — JSON valido, zero testo fuori dal JSON (primo carattere {, ul
 function parseRisultati(text) {
   const start = text.indexOf('{');
   const end = text.lastIndexOf('}');
-  const parsed = JSON.parse(text.substring(start, end + 1));
+  const parsed = pulisciDati(JSON.parse(text.substring(start, end + 1)));
   return new Map(
     parsed.risultati.map((r) => [r.candidate_id, { match: r.match_finale, perche: r.perche_azienda || null }])
   );
@@ -190,7 +194,7 @@ function validTargetProfile(tp) {
     if (tp.assi[key] === null || tp.assi[key] === '' || !Number.isFinite(v) || v < 0 || v > 100) return null;
     assi[key] = Math.round(v);
   }
-  return { sintesi, assi };
+  return { sintesi: pulisciDati(sintesi), assi };
 }
 
 async function loadJob(job_id) {
@@ -366,7 +370,7 @@ async function calcolaMatch(body, res) {
 
   const job = await loadJob(job_id);
   if (!job) return res.status(404).json({ error: 'Ricerca non trovata' });
-  const publicJob = { id: job.id, role_title: job.role_title, target_profile: job.target_profile };
+  const publicJob = { id: job.id, role_title: job.role_title, target_profile: pulisciDati(job.target_profile) };
 
   const shortlist = await computeShortlist(job);
   if (shortlist.length === 0) {
@@ -463,10 +467,11 @@ async function dettaglioCandidato(body, res) {
   const qaLog = qaDisponibile
     ? answers
         .filter((a) => a.indiretta === false && a.id !== 'nome')
-        .map((a) => ({ domanda: a.question, risposta: a.answer }))
+        .map((a) => pulisciDati({ domanda: a.question, risposta: a.answer }))
     : [];
 
-  const rj = report.report_json || {};
+  // I profili salvati prima del divieto possono avere ancora trattini lunghi.
+  const rj = pulisciDati(report.report_json || {});
   return res.status(200).json({
     nome: candidato.nome,
     email: candidato.email,

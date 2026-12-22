@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as E from '../js/v2-engine.js';
 import { CARDS, DILEMMAS, BACKGROUND } from '../js/v2-items.js';
+import { REPORT_SPORCO } from './fixtures/report-trattini.mjs';
 
 process.env.SUPABASE_URL = 'https://sb.test';
 process.env.SUPABASE_ANON_KEY = 'anon';
@@ -13,6 +14,8 @@ process.env.ANTHROPIC_API_KEY = 'sk-test';
 const guard = await import('../api/_guard.js');
 const claudeMod = await import('../api/claude.js');
 const claude = claudeMod.default;
+const { STILE_UMANO } = await import('../api/_stile.js');
+const LUNGHI = /[\u2012-\u2015]/;
 const azienda = (await import('../api/azienda.js')).default;
 const account = (await import('../api/account.js')).default;
 const cv = (await import('../api/cv.js')).default;
@@ -179,6 +182,32 @@ await t('prompt aziende: chiede 7 dimensioni, Concretezza compresa', () => {
   })();
 });
 
+await t('ogni prompt che scrive per le persone contiene il divieto dei trattini lunghi e le regole di stile, e non li usa', async () => {
+  for (const x of ['U+2014', 'U+2013', 'due punti a effetto', 'non X, ma Y', 'elenchi di tre', 'quindi, però, infatti, intanto, alla fine, soprattutto', 'Varia:', 'gonfiature']) assert.ok(STILE_UMANO.includes(x), x);
+  assert.ok(!LUNGHI.test(STILE_UMANO));
+  const fasi = ['test', 'report', 'dizionario', 'compatibilita', 'azienda_test', 'azienda_report', 'carte', 'giornata', 'dilemmi', 'report_v2'];
+  for (const fase of fasi) {
+    const r = res();
+    await claude(req({ fase, messages: one('x') }, { auth: 'Bearer good' }), r);
+    assert.equal(r.statusCode, 200, fase);
+    const sistema = typeof lastAnthropic.system === 'string' ? lastAnthropic.system : lastAnthropic.system[0].text;
+    assert.ok(sistema.includes(STILE_UMANO), `${fase}: mancano le regole di stile`);
+    assert.ok(!LUNGHI.test(sistema), `${fase}: il prompt usa i trattini che vieta`);
+  }
+});
+await t('report con trattini lunghi: il server lo restituisce pulito, anche se il JSON è rovinato', async () => {
+  const prima = globalThis.fetch;
+  for (const testo of [JSON.stringify(REPORT_SPORCO), 'Ecco: ' + JSON.stringify(REPORT_SPORCO), JSON.stringify(REPORT_SPORCO).replace('"match":91,', '"match":91 ')]) {
+    stubFetch(async (url) => (url.includes('anthropic') ? { body: { content: [{ type: 'text', text: testo }] } } : { body: { id: U1 } }));
+    const r = res();
+    await claude(req({ fase: 'report_v2', messages: one('x') }, { auth: 'Bearer good' }), r);
+    const uscita = r.body.content[0].text;
+    assert.ok(LUNGHI.test(testo) && !LUNGHI.test(uscita), uscita.slice(0, 200));
+    if (!testo.includes('"match":91 ')) assert.equal(JSON.parse(uscita).report.ruoli[0].match, 91);
+  }
+  globalThis.fetch = prima;
+});
+
 console.log('\napi/azienda.js');
 const profiles = [{ id: U1, nome: 'Anna', email: 'anna@example.com' }, { id: U2, nome: null, email: 'bruno@example.com' }];
 const reports = [
@@ -229,6 +258,24 @@ await t('match e dettaglio funzionano anche se job_matches non esiste ancora', a
   jobMatchesDown = false;
   assert.equal(r.statusCode, 200);
   assert.equal(r.body.email, 'anna@example.com');
+});
+await t('testi per le aziende: motivo del match, sintesi, riepilogo e domande escono senza trattini lunghi, anche se salvati prima', async () => {
+  const L = '\u2014';
+  const sporchi = [{ ...reports[0], report_json: { ...reports[0].report_json, riepilogo_aziende: `Ascolta prima ${L} poi decide.` }, test_history: { answers: [{ id: 'q1', question: `Venerdì ${L} due ore libere?`, answer: 'I dati', indiretta: false }] } }];
+  let prompt = '';
+  stubFetch((url, opts) => {
+    if (url.includes('/rest/v1/job_requests?id=eq.')) return { body: [{ id: JOB, role_title: 'Junior BDM', target_profile: { sintesi: `Serve metodo ${L} e calma.`, assi: assi(72) }, company_profiles: { company_name: 'CBRE' } }] };
+    if (url.includes('/rest/v1/reports?')) return { body: sporchi };
+    if (url.includes('anthropic')) { prompt = JSON.parse(opts.body).system; return { body: { content: [{ text: JSON.stringify({ risultati: [{ candidate_id: U1, match_finale: 88, perche_azienda: `Regge il ritmo ${L} e lo spiega bene.` }] }) }] } }; }
+    return aziendaSupabase(url, opts);
+  });
+  const m = res(); await azienda(req({ action: 'match', job_id: JOB }), m);
+  const d = res(); await azienda(req({ action: 'dettaglio_candidato', user_id: U1, job_id: JOB }), d);
+  stubFetch(aziendaSupabase);
+  assert.equal(m.body.candidates[0].perche_azienda, 'Regge il ritmo, e lo spiega bene.');
+  assert.equal(d.body.report.riepilogo_aziende, 'Ascolta prima, poi decide.');
+  assert.ok(!LUNGHI.test(JSON.stringify([m.body, d.body])));
+  assert.ok(prompt.includes(STILE_UMANO) && !LUNGHI.test(prompt), 'il prompt per le aziende ha le stesse regole');
 });
 await t('dettaglio: fuori shortlist → 404; dentro: email, CV, solo risposte non personali, "profilo aperto" registrato', async () => {
   let r = res(); await azienda(req({ action: 'dettaglio_candidato', user_id: U3, job_id: JOB }), r); assert.equal(r.statusCode, 404);
@@ -331,6 +378,15 @@ await t('report del test a capitoli: il CV entra nel racconto, numeri e ruoli re
   assert.equal(inserted.report_json.versione_test, 2);
   assert.equal(inserted.test_history.versione, 2);
   assert.equal(inserted.aspiration, 'Copywriter');
+});
+await t('rigenerazione con il CV: il report salvato non ha trattini lunghi', async () => {
+  inserted = null;
+  stubFetch(cvSupabase(payloadV2(), { aiText: JSON.stringify(REPORT_SPORCO) }));
+  const r = res();
+  await cv(req({}, { auth: 'Bearer good' }), r);
+  assert.equal(r.statusCode, 200, JSON.stringify(r.body));
+  assert.ok(inserted.report_json.chi_sei.come_funzioni.startsWith('Giulia, davanti all\'imprevisto'));
+  assert.ok(!LUNGHI.test(JSON.stringify(inserted.report_json)));
 });
 await t('report del test a capitoli: risposta dell\'AI illeggibile → 500, niente salvato', async () => {
   inserted = null;

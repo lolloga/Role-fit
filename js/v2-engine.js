@@ -14,9 +14,9 @@
 import {
   AXES, AXIS_INFO, CARDS, SCENES, DILEMMAS, DILEMMI_MIN, DILEMMI_MAX,
   MOMENTI, MOMENTI_LAVORO, CARD_QUESTION, CARTE_PER_ASSE, GIORNATA,
-  NOMI_CAST, RUOLI_CAST, SPUNTI, MONDO_NON_SO,
+  NOMI_CAST, RUOLI_CAST, SPUNTI, MONDO_NON_SO, FAMIGLIE,
 } from './v2-items.js';
-import { ROLES } from './v2-roles.js';
+import { ROLES, RUOLI_SPIEGARE } from './v2-roles.js';
 
 export { AXES };
 export const ENGINE_VERSION = '2.1';
@@ -32,6 +32,7 @@ const WEIGHTS = {
   energia: 0.9,
   drain: 0.9,
   dilemma: 0.9,
+  slider: 0.85,
 };
 // I testi riscritti dall'AI pesano un po' meno di quelli scritti da noi: la
 // dimensione di ogni opzione è fissa, ma le parole che la esprimono no.
@@ -121,9 +122,10 @@ export function nextStep(state) {
   }
 
   if (!a.cap2) return { key: 'cap2', capitolo: 'giornata', tipo: 'capitolo', numero: 2 };
-  for (let i = 0; i < SCENES.length; i++) {
-    const s = SCENES[i];
-    if (!a['scene:' + s.id]) return { key: 'scene:' + s.id, capitolo: 'giornata', tipo: 'scene', id: s.id, indice: i, totale: SCENES.length };
+  const scenePerGiornata = SCENES.filter((x) => !x.soloLampo);
+  for (let i = 0; i < scenePerGiornata.length; i++) {
+    const s = scenePerGiornata[i];
+    if (!a['scene:' + s.id]) return { key: 'scene:' + s.id, capitolo: 'giornata', tipo: 'scene', id: s.id, indice: i, totale: scenePerGiornata.length };
   }
 
   if (!a.cap3) return { key: 'cap3', capitolo: 'dilemmi', tipo: 'capitolo', numero: 3 };
@@ -167,7 +169,7 @@ export function undo(state) {
 
 // Stima di avanzamento 0-1 (i dilemmi sono 4-6: contiamo 5).
 export function progress(state) {
-  const totale = 3 + state.ordineCarte.length + SCENES.length + 5 + 3;
+  const totale = 3 + state.ordineCarte.length + SCENES.filter((x) => !x.soloLampo).length + 5 + 3;
   const fatti = state.trail.length;
   return clamp(fatti / totale, 0, 1);
 }
@@ -190,6 +192,8 @@ export function contextOf(state) {
     background: a.background?.v || null,
     aspirazione: (a.aspirazione?.v || '').trim() || null,
     racconto: (a.racconto?.v || '').trim() || null,
+    spiegare: segnaleSpiegare(state),
+    famiglie: sceltaFamiglie(state),
   };
 }
 
@@ -356,18 +360,25 @@ function sceltaGuida(scena, ans, sc) {
 export function sceneOpening(state, id) {
   const i = SCENES.findIndex((s) => s.id === id);
   if (i <= 0) return null;
-  const prev = SCENES[i - 1];
-  const ans = state.answers?.['scene:' + prev.id];
-  if (!ans) return null;
-  const sc = sceneContent(state, prev.id);
+  return sceneEco(state, SCENES[i - 1].id, id);
+}
+
+// La conseguenza (una frase) della scelta fatta in una scena già giocata.
+// `perId`: scena che la mostra subito dopo, per non ripetere il nome se
+// quella scena chiama già la persona per nome.
+export function sceneEco(state, prevId, perId = null) {
+  const prev = SCENE_BY_ID[prevId];
+  const ans = state.answers?.['scene:' + prevId];
+  if (!prev || !ans) return null;
+  const sc = sceneContent(state, prevId);
   const optId = sceltaGuida(prev, ans, sc);
   const std = prev.opzioni.find((o) => o.id === optId);
   if (!std) return null;
-  const ai = state.scenes?.[prev.id];
+  const ai = state.scenes?.[prevId];
   const raw = sc.fonte === 'ai' ? ai.opzioni.find((o) => o.asse === std.asse)?.eco : std.eco;
   if (!raw) return null;
   const ctx = personaCtx(state);
-  const giaNominata = ctx.nome && sceneContent(state, id).testo.includes(ctx.nome);
+  const giaNominata = perId && ctx.nome && sceneContent(state, perId).testo.includes(ctx.nome);
   return personalizza(raw, giaNominata ? { ...ctx, nome: null } : ctx) || null;
 }
 
@@ -570,7 +581,7 @@ export function collectEvidence(state) {
 
   for (const s of SCENES) {
     const ans = a['scene:' + s.id];
-    if (!ans) continue;
+    if (!ans || s.soloAffina) continue; // le scene di famiglia dicono quale mestiere, non misurano dimensioni
     const sc = sceneContent(state, s.id);
     const opt = (id) => sc.opzioni.find((o) => o.id === id);
     const f = sc.fonte === 'ai' ? AI_FACTOR : 1;
@@ -622,6 +633,21 @@ export function collectEvidence(state) {
     ev.push({ asse: win.asse, e: 0.8, w, src: { tipo: 'dilemma', id, scelta: ans.pick, vince: true } });
     ev.push({ asse: lose.asse, e: -0.6, w, src: { tipo: 'dilemma', id, scelta: ans.pick, vince: false } });
   }
+
+  // Cursori (test rapido): lo stesso confronto tra due dimensioni dei dilemmi,
+  // ma con una posizione da 0 (tutto a sinistra, "a") a 100 (tutto a destra,
+  // "b"). Il centro non dà nessun segnale: è un "dipende" onesto.
+  for (const id of state.slider || []) {
+    const d = DIL_BY_ID[id];
+    const ans = a['sld:' + id];
+    const v = Number(ans?.v);
+    if (!d || !ans || !Number.isFinite(v)) continue;
+    const sc = clamp((50 - v) / 50, -1, 1); // > 0: pende verso "a"
+    const [pro, contro] = sc >= 0 ? [d.a, d.b] : [d.b, d.a];
+    const m = Math.abs(sc);
+    ev.push({ asse: pro.asse, e: 0.8 * m, w: WEIGHTS.slider, src: { tipo: 'slider', id, v, verso: sc >= 0 ? 'a' : 'b', forza: m, vince: true } });
+    ev.push({ asse: contro.asse, e: -0.6 * m, w: WEIGHTS.slider, src: { tipo: 'slider', id, v, verso: sc >= 0 ? 'a' : 'b', forza: m, vince: false } });
+  }
   return ev;
 }
 
@@ -642,7 +668,7 @@ export function computeProfile(state) {
     const se = nEff ? sd / Math.sqrt(nEff) : 1;
     // Con pochi segnali il punteggio resta vicino al centro invece di
     // saltare agli estremi per una risposta sola.
-    const shrink = W / (W + 1.5);
+    const shrink = W / (W + (state.shrinkK ?? 1.5));
     const score = Math.round(clamp(50 + 50 * clamp(m * 1.15, -1, 1) * shrink, 3, 97));
     const conf = W >= 6 && se <= 0.2 ? 'alta' : W >= 3.5 && se <= 0.3 ? 'media' : 'bassa';
     stats[k] = { score, conf, W: round2(W), m: round2(m), se: round2(se), n: list.length };
@@ -668,15 +694,41 @@ export function assessQuality(state, stats) {
   const a = state.answers;
   const segnali = [];
   const cards = CARDS.map((c) => a['card:' + c.id]).filter(Boolean);
-  const ms = cards.map((x) => x.ms).filter((x) => Number.isFinite(x)).sort((x, y) => x - y);
-  if (ms.length >= 10) {
+  // Test rapido: poche carte, quindi la velocità si misura su tutte le risposte.
+  const rapido = state.formato === 'lampo';
+  const tutte = rapido ? Object.entries(a).filter(([k]) => /^(card|dil|sld|scene):/.test(k)).map(([, x]) => x) : cards;
+  const ms = tutte.map((x) => x.ms).filter((x) => Number.isFinite(x)).sort((x, y) => x - y);
+  if (ms.length >= (rapido ? 12 : 10)) {
     const mediana = ms[Math.floor(ms.length / 2)];
-    if (mediana < 700) segnali.push('veloce');
+    if (mediana < (rapido ? 900 : 700)) segnali.push('veloce');
   }
-  if (cards.length >= 14) {
+  // Test rapido: chi sceglie sempre dallo stesso lato (la prima opzione, o
+  // sempre la seconda, o il cursore sempre dalla stessa parte), o mette ogni
+  // cursore al centro, non sta dicendo cosa preferisce. I lati cambiano a ogni
+  // test: dalla stessa parte per caso, con 8 o più scelte, capita meno di 1 volta su 100.
+  if (rapido) {
+    const lati = [];
+    state.dilemmi.forEach((id) => {
+      if (a['dil:' + id]) lati.push(a['dil:' + id].pick === orderFor(state, 'dil:' + id, ['a', 'b'])[0] ? 'primo' : 'secondo');
+    });
+    let centrati = 0;
+    let cursori = 0;
+    (state.slider || []).forEach((id) => {
+      const v = Number(a['sld:' + id]?.v);
+      if (!Number.isFinite(v)) return;
+      cursori++;
+      if (Math.abs(v - 50) <= 5) { centrati++; return; }
+      const raw = orderFor(state, 'sld:' + id, ['a', 'b'])[0] === 'b' ? 100 - v : v; // 0 = tutto a sinistra
+      lati.push(raw < 50 ? 'primo' : 'secondo');
+    });
+    const primi = lati.filter((x) => x === 'primo').length;
+    const stessoLato = lati.length >= 8 && (primi / lati.length >= 0.9 || primi / lati.length <= 0.1);
+    if (stessoLato || (cursori >= 3 && centrati === cursori)) segnali.push('uniforme');
+  }
+  if (cards.length >= (rapido ? 6 : 14)) {
     const conta = {};
     cards.forEach((x) => { conta[x.v] = (conta[x.v] || 0) + 1; });
-    if (Math.max(...Object.values(conta)) / cards.length >= 0.86) segnali.push('uniforme');
+    if (Math.max(...Object.values(conta)) / cards.length >= (rapido ? 1 : 0.86)) segnali.push('uniforme');
   }
   const misurati = AXES.filter((k) => stats[k].W >= 3);
   if (misurati.length >= 5) {
@@ -713,13 +765,17 @@ export function dilemmaNeeded(state) {
 // prova in questo capitolo, così i dilemmi non insistono sempre sulle stesse.
 export function pickDilemma(state) {
   const p = computeProfile(state);
-  const usati = new Set(state.dilemmi);
+  const gia = [...state.dilemmi, ...(state.slider || [])];
+  const usati = new Set(gia);
   const uso = {};
-  state.dilemmi.forEach((id) => {
+  const coppie = {};
+  const chiaveCoppia = (d) => [d.a.asse, d.b.asse].sort().join('|');
+  gia.forEach((id) => {
     const d = DIL_BY_ID[id];
     if (!d) return;
     uso[d.a.asse] = (uso[d.a.asse] || 0) + 1;
     uso[d.b.asse] = (uso[d.b.asse] || 0) + 1;
+    coppie[chiaveCoppia(d)] = (coppie[chiaveCoppia(d)] || 0) + 1;
   });
   const incertezza = (k) => Math.min(1, p.stats[k].se / 0.3) + (p.stats[k].W < 5 ? 0.3 : 0);
   const top = [...AXES].sort((x, y) => p.assi[y] - p.assi[x]).slice(0, 4);
@@ -733,6 +789,7 @@ export function pickDilemma(state) {
     let s = incertezza(x) + incertezza(y);
     if (top.includes(x) && top.includes(y) && Math.abs(p.assi[x] - p.assi[y]) <= 10) s += 0.6;
     s -= 0.45 * ((uso[x] || 0) + (uso[y] || 0));
+    s -= 0.6 * (coppie[chiaveCoppia(d)] || 0); // le coppie extra non ripetono una coppia di dimensioni già giocata
     if (s > bestScore) { bestScore = s; best = d.id; }
   }
   return best;
@@ -815,7 +872,72 @@ export function contextBonus(role, contesto) {
   let b = mondi.includes(role.area) ? 2 : 0;
   const bg = AREE_PER_BACKGROUND[contesto.background] || [];
   if (contesto.momento !== 'cambio' && bg.includes(role.area)) b += 1;
+  b += bonusSpiegare(role, contesto.spiegare);
+  b += bonusFamiglia(role, contesto.famiglie);
   return b;
+}
+
+// ─── SPIEGARE E SCRIVERE ───────────────────────────────────────
+// Segnale dalle carte (c61-c64), dai duelli e dai cursori su "spiegarlo agli
+// altri" e "trovare le parole" (e02, e03), e dalla scelta di cosa fare davanti
+// a chi non è del mestiere. Serve almeno 2 segnali: da un solo "sì" non si
+// conclude niente. m va da -1 (non fa per te) a +1 (è proprio quello che ti piace).
+const CARTE_SPIEGARE = new Set(['c61', 'c62', 'c63', 'c64']);
+const DUELLI_SPIEGARE = { e02: 'b', e03: 'b' }; // lato che dice "spiegare/scrivere"
+export function segnaleSpiegare(state) {
+  const a = state.answers || {};
+  const valori = [];
+  for (const id of CARTE_SPIEGARE) {
+    const r = a['card:' + id];
+    if (r) valori.push(r.v === 'si' ? 1 : r.v === 'forse' ? 0.2 : -1);
+  }
+  for (const [id, lato] of Object.entries(DUELLI_SPIEGARE)) {
+    const d = a['dil:' + id];
+    if (d && (d.pick === 'a' || d.pick === 'b')) valori.push(d.pick === lato ? 0.8 : -0.5);
+    const sl = a['sld:' + id];
+    const v = Number(sl?.v);
+    if (sl && Number.isFinite(v)) valori.push(clamp(((lato === 'b' ? v - 50 : 50 - v) / 50) * 0.9, -0.9, 0.9));
+  }
+  if (valori.length < 2) return { m: 0, n: valori.length };
+  return { m: Math.round((sum(valori) / valori.length) * 100) / 100, n: valori.length };
+}
+// ─── FAMIGLIE DI RUOLI ─────────────────────────────────────────
+// Scelte fatte nelle scene "cosa fai di giorno in giorno" di "più precisione"
+// (FAMIGLIE in v2-items.js): { idScena: idOpzione }.
+export function sceltaFamiglie(state) {
+  const out = {};
+  for (const f of FAMIGLIE) {
+    for (const sc of f.scene) {
+      const pick = state.answers?.['scene:' + sc.id]?.pick;
+      if (pick) out[sc.id] = pick;
+    }
+  }
+  return out;
+}
+// Un piccolo vantaggio ai ruoli dell'opzione scelta, un piccolo sconto agli
+// altri della famiglia. Volutamente basso: con valori più alti (+4 / −1,5) la
+// simulazione peggiorava se la risposta era incerta (docs/PERSONAS-100.md, 2b).
+export const BONUS_FAMIGLIA = { scelto: 2, scartato: -0.7 };
+export function bonusFamiglia(role, famiglie) {
+  if (!famiglie) return 0;
+  let b = 0;
+  for (const f of FAMIGLIE) {
+    if (!f.ruoli.includes(role.id)) continue;
+    for (const sc of f.scene) {
+      const pick = famiglie[sc.id];
+      if (!pick) continue;
+      const o = sc.opzioni.find((x) => x.id === pick);
+      if (!o) continue;
+      b += o.ruoli.includes(role.id) ? BONUS_FAMIGLIA.scelto : BONUS_FAMIGLIA.scartato;
+    }
+  }
+  return b;
+}
+
+// Da -3 a +4 punti grezzi (come un mondo scelto, +2, o poco più).
+export function bonusSpiegare(role, sig) {
+  if (!sig || sig.n < 2 || !RUOLI_SPIEGARE.has(role.id)) return 0;
+  return clamp(sig.m * 4, -3, 4);
 }
 
 // La percentuale mostrata: nessun ruolo è "perfetto", quindi la parte alta
@@ -837,8 +959,48 @@ export function rankRoles(assi, confidenza, contesto = null, { attenzione = fals
     .sort((x, y) => y.raw - x.raw || x.role.nome.localeCompare(y.role.nome));
 }
 
-function roleOut(x) {
-  return { id: x.role.id, nome: x.role.nome, match: x.match, area: x.role.area, desc: x.role.desc };
+// Fasce di vicinanza: si leggono sulla percentuale mostrata, così fascia e
+// numero non si contraddicono mai (nemmeno con risposte frettolose, dove la
+// percentuale è più prudente). 3-4 punti non sono una differenza vera: per
+// questo i tre ruoli si presentano alla pari.
+export const FASCE = [
+  { id: 'molto', testo: 'molto vicino', da: 87 },
+  { id: 'vicino', testo: 'vicino', da: 83 },
+  { id: 'possibile', testo: 'possibile', da: 0 },
+];
+export function fasciaDi(match) { return FASCE.find((f) => match >= f.da); }
+
+// Testi condivisi tra la schermata del risultato e il cancello prima
+// dell'email. I report salvati prima delle fasce non le hanno: testo vuoto.
+export function testoFascia(r) { return FASCE.find((f) => f.id === r.fascia)?.testo || ''; }
+export function testoSpinte(r) {
+  return r.spinte?.length ? `Ti ${r.spinte.length > 1 ? 'avvicinano' : 'avvicina'}: ${r.spinte.join(' e ')}` : '';
+}
+export function notaRuoli(formato) {
+  const inizio = 'Prendili come tre piste alla pari, perché pochi punti di differenza contano poco.';
+  return formato === 'lampo'
+    ? `${inizio} È un test rapido, quindi il ruolo giusto per te può essere uno qualsiasi dei tre, o uno simile.`
+    : `${inizio} Il ruolo giusto per te può essere uno qualsiasi dei tre, o uno simile.`;
+}
+
+// Le due dimensioni che avvicinano di più la persona a un ruolo: quelle che il
+// ruolo chiede con forza (60 o più) e dove la persona è vicina a quel livello.
+export function spinteDi(assi, role) {
+  const punti = AXES.map((k, i) => {
+    const richiesta = role.assi[i];
+    const vicino = Math.max(0, 1 - Math.abs((assi[k] ?? 50) - richiesta) / 40);
+    return { k, p: richiesta >= 60 ? richiesta * vicino : 0, richiesta, vicino };
+  });
+  const forti = punti.filter((x) => x.p > 0).sort((a, b) => b.p - a.p).slice(0, 2);
+  if (forti.length >= 2) return forti.map((x) => x.k);
+  const resto = punti.filter((x) => x.p === 0 && x.vicino > 0.5).sort((a, b) => b.richiesta - a.richiesta);
+  return [...forti, ...resto].slice(0, 2).map((x) => x.k);
+}
+
+function roleOut(x, assi = null) {
+  const out = { id: x.role.id, nome: x.role.nome, match: x.match, area: x.role.area, desc: x.role.desc, fascia: fasciaDi(x.match).id };
+  if (assi) out.spinte = spinteDi(assi, x.role);
+  return out;
 }
 
 // I 3 ruoli principali: i più compatibili, ma con un piccolo sconto per chi
@@ -857,6 +1019,9 @@ export function pickRoles(ranked) {
     }
     top.push(best);
   }
+  // La scelta tiene conto della varietà di aree, ma l'ordine mostrato è per
+  // compatibilità: un 88% non deve stare sopra un 89%.
+  top.sort((x, y) => (y.raw ?? y.match) - (x.raw ?? x.match));
   const bonus = ranked.find((x) => x.role.bonus) || null;
   const mismatch = [];
   const aree = new Set(top.map((t) => t.role.area));
@@ -891,17 +1056,20 @@ export function describeEvidence(state, x) {
     if (s.pos < 0) return null;
     const ord = s.pos === 0 ? 'per primo' : s.pos === 1 ? 'per secondo' : 'per terzo';
     const da = o.mittente ? ` di ${o.mittente.split(',')[0].trim()}` : '';
-    return `Alle ${sc.ora}, tra i messaggi, hai aperto ${ord} quello${da}: «${o.testo}»`;
+    const dove = state.formato === 'lampo' ? 'Nella scena della posta' : `Alle ${sc.ora}, tra i messaggi`;
+    return `${dove}, hai aperto ${ord} quello${da}: «${o.testo}»`;
   }
   if (s.tipo === 'pick') {
     const { sc, o } = sceneOption(state, s.scena, s.opzione);
-    return s.scelta ? `Alle ${sc.ora} («${sc.titolo}») hai scelto «${o.testo}»` : null;
+    const quando = state.formato === 'lampo' ? `Nella scena «${sc.titolo}»` : `Alle ${sc.ora} («${sc.titolo}»)`;
+    return s.scelta ? `${quando} hai scelto «${o.testo}»` : null;
   }
   if (s.tipo === 'twostep') {
     const { sc, o } = sceneOption(state, s.scena, s.opzione);
-    if (s.pos === 0) return `Davanti all'imprevisto delle ${sc.ora}, la tua prima mossa è stata «${o.testo}»`;
-    if (s.pos === 1) return `Davanti all'imprevisto delle ${sc.ora}, la tua seconda mossa è stata «${o.testo}»`;
-    return `Davanti all'imprevisto delle ${sc.ora} hai lasciato per ultimo «${o.testo}»`;
+    const imprevisto = state.formato === 'lampo' ? 'Davanti all\'imprevisto' : `Davanti all'imprevisto delle ${sc.ora}`;
+    if (s.pos === 0) return `${imprevisto}, la tua prima mossa è stata «${o.testo}»`;
+    if (s.pos === 1) return `${imprevisto}, la tua seconda mossa è stata «${o.testo}»`;
+    return `${imprevisto} hai lasciato per ultimo «${o.testo}»`;
   }
   if (s.tipo === 'budget') {
     const { o } = sceneOption(state, s.scena, s.opzione);
@@ -916,6 +1084,13 @@ export function describeEvidence(state, x) {
   if (s.tipo === 'drain') {
     const { o } = sceneOption(state, s.scena, s.opzione, true);
     return `A fine giornata ti ha tolto energia «${o.testo.charAt(0).toLowerCase() + o.testo.slice(1)}»`;
+  }
+  if (s.tipo === 'slider') {
+    if (!s.vince || s.forza < 0.4) return null;
+    const d = dilemmaContent(state, s.id);
+    const verso = d[s.verso].testo;
+    const altra = d[s.verso === 'a' ? 'b' : 'a'].testo;
+    return `Tra «${altra}» e «${verso}» hai spostato il cursore ${s.forza >= 0.8 ? 'tutto' : 'più'} verso la seconda`;
   }
   if (s.tipo === 'dilemma') {
     const d = dilemmaContent(state, s.id);
@@ -995,10 +1170,10 @@ export function computeResult(state) {
     assi: profile.assi,
     assi_confidenza: profile.confidenza,
     qualita: profile.qualita,
-    ruoli: top.map(roleOut),
-    bonus: bonus ? roleOut(bonus) : null,
-    mismatch: mismatch.map(roleOut),
-    candidati: ranked.filter((x) => !x.role.bonus).slice(0, 10).map(roleOut),
+    ruoli: top.map((x) => roleOut(x, profile.assi)),
+    bonus: bonus ? roleOut(bonus, profile.assi) : null,
+    mismatch: mismatch.map((x) => roleOut(x)),
+    candidati: ranked.filter((x) => !x.role.bonus).slice(0, 10).map((x) => roleOut(x)),
     prove: buildProve(state, profile, ev),
     tensioni: buildTensioni(ev),
     // Quanto del test è stato scritto dall'AI per questa persona.
@@ -1035,18 +1210,18 @@ export function buildAnswers(state) {
     const sc = sceneContent(state, s.id);
     const t = (id, list = sc.opzioni) => list.find((o) => o.id === id)?.testo || '';
     let risposta = '';
-    if (s.tipo === 'rank') risposta = (ans.order || []).map((id, i) => `${i + 1}. ${t(id)}`).join(' — ');
+    if (s.tipo === 'rank') risposta = (ans.order || []).map((id, i) => `${i + 1}. ${t(id)}`).join('; ');
     else if (s.tipo === 'pick') risposta = t(ans.pick);
-    else if (s.tipo === 'twostep') risposta = `Prima: ${t(ans.first)} — Poi: ${t(ans.second)}`;
+    else if (s.tipo === 'twostep') risposta = `Prima: ${t(ans.first)}. Poi: ${t(ans.second)}`;
     else if (s.tipo === 'budget') {
       risposta = sc.opzioni
         .filter((o) => (ans.tokens?.[o.id] || 0) > 0)
         .sort((x, y) => (ans.tokens[y.id] || 0) - (ans.tokens[x.id] || 0))
         .map((o) => `${o.testo} (${ans.tokens[o.id]})`).join('; ');
     } else if (s.tipo === 'energia') {
-      risposta = `Energia: ${(ans.energia || []).map((id) => t(id)).join('; ')} — Fatica: ${t(ans.drain, sc.opzioni2)}`;
+      risposta = `Energia: ${(ans.energia || []).map((id) => t(id)).join('; ')}. Fatica: ${t(ans.drain, sc.opzioni2)}`;
     }
-    out.push({ id: 'scena_' + s.id, question: `${sc.ora} · ${sc.titolo}. ${sc.domanda}`, answer: risposta, indiretta: false });
+    out.push({ id: 'scena_' + s.id, question: `${state.formato === 'lampo' ? '' : sc.ora + ' · '}${sc.titolo}. ${sc.domanda}`, answer: risposta, indiretta: false });
   }
 
   state.dilemmi.forEach((id) => {
@@ -1054,6 +1229,15 @@ export function buildAnswers(state) {
     const ans = a['dil:' + id];
     if (!d || !ans) return;
     out.push({ id: 'dilemma_' + id, question: `Scelta difficile: «${d.a.testo}» oppure «${d.b.testo}»?`, answer: d[ans.pick]?.testo || '', indiretta: false });
+  });
+
+  (state.slider || []).forEach((id) => {
+    const d = dilemmaContent(state, id);
+    const ans = a['sld:' + id];
+    if (!d || !ans || !Number.isFinite(Number(ans.v))) return;
+    const v = Number(ans.v);
+    const risposta = v === 50 ? 'Metà e metà' : v < 50 ? `Più verso: ${d.a.testo}` : `Più verso: ${d.b.testo}`;
+    out.push({ id: 'cursore_' + id, question: `Cursore: «${d.a.testo}» oppure «${d.b.testo}»?`, answer: risposta, indiretta: false });
   });
 
   if (ctx.background) out.push({ id: 'background', question: 'Qual è il tuo background formativo?', answer: ctx.background, indiretta: false });
@@ -1073,8 +1257,10 @@ export function buildPayload(state) {
     contesto: contextOf(state),
     risultato: computeResult(state),
     risposte: state.answers,
+    formato: state.formato || 'capitoli',
     ordineCarte: state.ordineCarte,
     dilemmi: state.dilemmi,
+    slider: state.slider || [],
     seed: state.seed ?? null,
     cast: castOf(state),
     spunto: state.spunto || null,
@@ -1122,7 +1308,14 @@ export function buildReportRequest(payload, { storico = null, cvText = null } = 
     c.momentoTesto ? `Momento professionale: ${c.momentoTesto}` : null,
     c.background ? `Formazione: ${c.background}` : null,
     c.mondi.length ? `Mondi che la incuriosiscono: ${c.mondi.join(', ')}` : 'Mondi: non ancora chiari',
+    c.spiegare?.n >= 2 && Math.abs(c.spiegare.m) >= 0.4
+      ? `Spiegare e scrivere: ${c.spiegare.m > 0 ? 'le piace molto (carte e scelte dedicate)' : 'non le piace (carte e scelte dedicate)'}`
+      : null,
   ].filter(Boolean).join('\n')}`);
+
+  if (payload.formato === 'lampo') {
+    blocchi.push('FORMATO DEL TEST\nTest rapido di circa 20 mosse (carte da scorrere, scelte tra due scenari, cursori tra due preferenze, qualche scena di lavoro), non la giornata in sette scene. Ignora ogni riferimento alla "giornata di lavoro": cita le scelte concrete come mosse fatte durante il test. Le scelte sono poche ma tutte nette: scrivi con sicurezza sulle dimensioni con confidenza alta o media e con più prudenza sulle altre.');
+  }
 
   blocchi.push(`PROFILO MISURATO (calcolato dalle risposte: non modificarlo, non citarne i numeri)\n${AXES.map((k) => `- ${k} (${AXIS_INFO[k]}): ${r.assi[k]}/100, confidenza ${r.assi_confidenza[k]}`).join('\n')}`);
 
@@ -1134,7 +1327,7 @@ export function buildReportRequest(payload, { storico = null, cvText = null } = 
   }
   if (r.qualita?.nota) blocchi.push(`QUALITÀ DELLE RISPOSTE\n${r.qualita.nota} Scrivi con più prudenza del solito.`);
 
-  blocchi.push(`RUOLI (già scelti dal motore: usa ESATTAMENTE questi nomi, in quest'ordine)\n${r.ruoli.map((x, i) => `${i + 1}. ${x.nome} — ${x.desc}`).join('\n')}\nBonus: ${r.bonus ? `${r.bonus.nome} — ${r.bonus.desc}` : 'nessuno'}\nNon fanno per lei/lui:\n${r.mismatch.map((x) => `- ${x.nome} — ${x.desc}`).join('\n')}`);
+  blocchi.push(`RUOLI (già scelti dal motore: usa ESATTAMENTE questi nomi, in quest'ordine; sono tre ruoli vicini presentati alla pari: non dire che uno è "il migliore" e non trattare le percentuali come misure precise)\n${r.ruoli.map((x, i) => `${i + 1}. ${x.nome}${x.fascia ? ` (${(FASCE.find((f) => f.id === x.fascia) || {}).testo || ''}${x.spinte?.length ? `; ti avvicinano: ${x.spinte.join(' e ')}` : ''})` : ''}: ${x.desc}`).join('\n')}\nBonus: ${r.bonus ? `${r.bonus.nome}: ${r.bonus.desc}` : 'nessuno'}\nNon fanno per lei/lui:\n${r.mismatch.map((x) => `- ${x.nome}: ${x.desc}`).join('\n')}`);
 
   if (c.aspirazione) blocchi.push(`RUOLO A CUI ASPIRA (valutato a parte: qui serve solo come contesto)\n${c.aspirazione}`);
   if (c.racconto) blocchi.push(`UN MOMENTO IN CUI IL TEMPO È VOLATO (scritto dalla persona, privato: usalo con delicatezza, mai nel riepilogo per le aziende)\n"""\n${c.racconto.slice(0, 1200)}\n"""`);

@@ -1,0 +1,2198 @@
+{
+ "commit": "f96e264",
+ "seme": 2026,
+ "ripetizioni": {
+  "lampo": 20,
+  "capitoli": 6
+ },
+ "aggregato": {
+  "sessioni": {
+   "lampoCompleta": 0.8308823529411765,
+   "capitoliCompleta": 0.6029411764705882,
+   "mosseLampo": 20.42450980392157,
+   "mosseAff": 6,
+   "mosseCap": 45,
+   "minLampo": 2.1516117994100457,
+   "minAff": 2.770903048180929,
+   "minCap": 4.267707317073171,
+   "stessaArea3": 0.03388525860980787,
+   "scartoTop1Top3": 2.899050060142074,
+   "compatMediana": 89,
+   "accordoTop1": 0.3529411764705884,
+   "accordoTop3": 0.40849673202614406
+  },
+  "precisione": {
+   "lampo": {
+    "top1": 0.41733774693822695,
+    "top3": 0.6687915255413601,
+    "top10": 0.9316515578012426,
+    "area": 0.8864364946421331,
+    "corr": 0.8587876089914762
+   },
+   "aff": {
+    "top1": 0.46910112359550543,
+    "top3": 0.7353932584269665,
+    "top10": 0.955056179775281,
+    "area": 0.908426966292135,
+    "corr": 0.8919608878426581
+   },
+   "capitoli": {
+    "top1": 0.6196629213483146,
+    "top3": 0.8616104868913859,
+    "top10": 0.9971910112359551,
+    "area": 0.9734082397003746,
+    "corr": 0.9398716574343033
+   },
+   "nNormali": 89,
+   "nBonus": 13,
+   "bonusLampoVicini": 0.773076923076923,
+   "bonusAffVicini": 0.8269230769230769,
+   "bonusCapVicini": 0.9230769230769229,
+   "bonusSlotOk": 0.8269230769230769
+  }
+ },
+ "personas": {
+  "1": {
+   "nome": "Giulia Ferri",
+   "ruolo": "copywriter",
+   "lampo": {
+    "top1": 0.8,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.9,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.8333333333333334,
+   "scartoTop1Top3": 3.45
+  },
+  "2": {
+   "nome": "Matteo Greco",
+   "ruolo": "sviluppatore-software",
+   "lampo": {
+    "top1": 0.16666666666666666,
+    "top3": 0.3888888888888889,
+    "top10": 0.9444444444444444
+   },
+   "precisione": {
+    "top1": 0.1,
+    "top3": 0.4,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 0.16666666666666666,
+    "top3": 0.16666666666666666,
+    "top10": 1
+   },
+   "accordoTop1": 0.5,
+   "scartoTop1Top3": 2.2222222222222223
+  },
+  "3": {
+   "nome": "Sofia Moretti",
+   "ruolo": "psicologo",
+   "lampo": {
+    "top1": 0.6923076923076923,
+    "top3": 1,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.7,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.6666666666666666,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 3.076923076923077
+  },
+  "4": {
+   "nome": "Davide Rinaldi",
+   "ruolo": "analista-finanziario",
+   "lampo": {
+    "top1": 0.13333333333333333,
+    "top3": 0.5333333333333333,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.3,
+    "top3": 0.5,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.3333333333333333,
+    "top3": 0.3333333333333333,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 2.3333333333333335
+  },
+  "5": {
+   "nome": "Chiara Bellini",
+   "ruolo": "ui-designer",
+   "lampo": {
+    "top1": 0.6470588235294118,
+    "top3": 1,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.65,
+    "top3": 1,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.6666666666666666,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 4.882352941176471
+  },
+  "6": {
+   "nome": "Luca Fontana",
+   "ruolo": "funzionario-pubblico",
+   "lampo": {
+    "top1": 0.35714285714285715,
+    "top3": 0.5714285714285714,
+    "top10": 0.9285714285714286
+   },
+   "precisione": {
+    "top1": 0.25,
+    "top3": 0.75,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 3.142857142857143
+  },
+  "7": {
+   "nome": "Elena Conti",
+   "ruolo": "compliance",
+   "lampo": {
+    "top1": 0.6875,
+    "top3": 0.9375,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.8,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 1,
+   "scartoTop1Top3": 1.9375
+  },
+  "8": {
+   "nome": "Andrea Barbieri",
+   "ruolo": "hr-generalist",
+   "lampo": {
+    "top1": 0.6470588235294118,
+    "top3": 0.7058823529411765,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.5,
+    "top3": 0.85,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 1.7647058823529411
+  },
+  "9": {
+   "nome": "Marta Esposito",
+   "ruolo": "marketing-specialist",
+   "lampo": {
+    "top1": 0.3125,
+    "top3": 0.6875,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.6,
+    "top3": 0.85,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 0.5,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 2.6875
+  },
+  "10": {
+   "nome": "Simone Galli",
+   "ruolo": "ricercatore-mercato",
+   "lampo": {
+    "top1": 0.2777777777777778,
+    "top3": 0.6111111111111112,
+    "top10": 0.8333333333333334
+   },
+   "precisione": {
+    "top1": 0.25,
+    "top3": 0.5,
+    "top10": 0.9
+   },
+   "capitoli": {
+    "top1": 0.5,
+    "top3": 0.5,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 2.388888888888889
+  },
+  "11": {
+   "nome": "Irene Costa",
+   "ruolo": "analista-gis",
+   "lampo": {
+    "top1": 0,
+    "top3": 0.7222222222222222,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 0.65,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 2.2222222222222223
+  },
+  "12": {
+   "nome": "Federico Lombardi",
+   "ruolo": "ingegnere-produzione",
+   "lampo": {
+    "top1": 0.4117647058823529,
+    "top3": 0.5294117647058824,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.5,
+    "top3": 0.8,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 0.5,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 3.764705882352941
+  },
+  "13": {
+   "nome": "Valentina Marini",
+   "ruolo": "educatore",
+   "lampo": {
+    "top1": 0.7692307692307693,
+    "top3": 0.8461538461538461,
+    "top10": 0.9230769230769231
+   },
+   "precisione": {
+    "top1": 0.9,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.8333333333333334,
+   "scartoTop1Top3": 5.461538461538462
+  },
+  "14": {
+   "nome": "Nicola De Luca",
+   "ruolo": "contabile",
+   "lampo": {
+    "top1": 0.25,
+    "top3": 0.5,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.25,
+    "top3": 0.4,
+    "top10": 0.9
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 1.5
+  },
+  "15": {
+   "nome": "Francesca Mancini",
+   "ruolo": "brand-manager",
+   "lampo": {
+    "top1": 0.375,
+    "top3": 0.5625,
+    "top10": 0.9375
+   },
+   "precisione": {
+    "top1": 0.5,
+    "top3": 0.75,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 0.5,
+    "top3": 0.5,
+    "top10": 0.75
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 3.3125
+  },
+  "16": {
+   "nome": "Tommaso Riva",
+   "ruolo": "logistica",
+   "lampo": {
+    "top1": 0.375,
+    "top3": 0.5,
+    "top10": 0.875
+   },
+   "precisione": {
+    "top1": 0.15,
+    "top3": 0.65,
+    "top10": 0.9
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 1.75
+  },
+  "17": {
+   "nome": "Alice Serra",
+   "ruolo": "curatore-museale",
+   "lampo": {
+    "top1": 0,
+    "top3": 0.7,
+    "top10": 0.95
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 0.8,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 2.5
+  },
+  "18": {
+   "nome": "Lorenzo Pellegrini",
+   "ruolo": "architetto",
+   "lampo": {
+    "top1": 0.1875,
+    "top3": 0.5,
+    "top10": 0.875
+   },
+   "precisione": {
+    "top1": 0.25,
+    "top3": 0.55,
+    "top10": 0.85
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 0.25,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 2.375
+  },
+  "19": {
+   "nome": "Beatrice Rossi",
+   "ruolo": "social-media-manager",
+   "lampo": {
+    "top1": 0.21052631578947367,
+    "top3": 0.3157894736842105,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.3,
+    "top3": 0.45,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 2.473684210526316
+  },
+  "20": {
+   "nome": "Stefano Ricci",
+   "ruolo": "consulente-innovazione",
+   "lampo": {
+    "top1": 0.45,
+    "top3": 0.6,
+    "top10": 0.8
+   },
+   "precisione": {
+    "top1": 0.4,
+    "top3": 0.7,
+    "top10": 0.85
+   },
+   "capitoli": {
+    "top1": 0.6,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 3.15
+  },
+  "21": {
+   "nome": "Paola Gatti",
+   "ruolo": "formatore",
+   "lampo": {
+    "top1": 0.4117647058823529,
+    "top3": 0.7647058823529411,
+    "top10": 0.8235294117647058
+   },
+   "precisione": {
+    "top1": 0.5,
+    "top3": 0.85,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 0.5,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 1.7647058823529411
+  },
+  "22": {
+   "nome": "Roberto Fabbri",
+   "ruolo": "solution-architect",
+   "lampo": {
+    "top1": 0.2777777777777778,
+    "top3": 0.6111111111111112,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.05,
+    "top3": 0.4,
+    "top10": 0.9
+   },
+   "capitoli": {
+    "top1": 0.6,
+    "top3": 0.8,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 2.3333333333333335
+  },
+  "23": {
+   "nome": "Silvia Monti",
+   "ruolo": "recruiter",
+   "lampo": {
+    "top1": 0.4117647058823529,
+    "top3": 0.7058823529411765,
+    "top10": 0.8823529411764706
+   },
+   "precisione": {
+    "top1": 0.45,
+    "top3": 0.8,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.6666666666666666,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 2.5294117647058822
+  },
+  "24": {
+   "nome": "Giorgio Piras",
+   "ruolo": "elettricista",
+   "lampo": {
+    "top1": 0.35714285714285715,
+    "top3": 0.5714285714285714,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.4,
+    "top3": 0.75,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 0.5,
+    "top3": 0.8333333333333334,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 3.857142857142857
+  },
+  "25": {
+   "nome": "Anna Caruso",
+   "ruolo": "mediatore-culturale",
+   "lampo": {
+    "top1": 0,
+    "top3": 0.47058823529411764,
+    "top10": 0.9411764705882353
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 0.65,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 0.8,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 1.588235294117647
+  },
+  "26": {
+   "nome": "Paolo Benedetti",
+   "ruolo": "operations-manager",
+   "lampo": {
+    "top1": 0.6842105263157895,
+    "top3": 0.9473684210526315,
+    "top10": 0.9473684210526315
+   },
+   "precisione": {
+    "top1": 0.8,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.8333333333333334,
+   "scartoTop1Top3": 3.526315789473684
+  },
+  "27": {
+   "nome": "Laura Vitale",
+   "ruolo": "infermiere",
+   "lampo": {
+    "top1": 0.13333333333333333,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.35,
+    "top3": 0.8,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 2.8666666666666667
+  },
+  "28": {
+   "nome": "Marco Sala",
+   "ruolo": "data-scientist",
+   "lampo": {
+    "top1": 0.1111111111111111,
+    "top3": 0.8333333333333334,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.05,
+    "top3": 0.85,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 1.6111111111111112
+  },
+  "29": {
+   "nome": "Eleonora Pagani",
+   "ruolo": "giornalista",
+   "lampo": {
+    "top1": 0.47368421052631576,
+    "top3": 0.5789473684210527,
+    "top10": 0.8421052631578947
+   },
+   "precisione": {
+    "top1": 0.45,
+    "top3": 0.55,
+    "top10": 0.85
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 3.3684210526315788
+  },
+  "30": {
+   "nome": "Daniele Cattaneo",
+   "ruolo": "ingegnere-progettista",
+   "lampo": {
+    "top1": 0.1875,
+    "top3": 0.5,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.35,
+    "top3": 0.5,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.75,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 2.9375
+  },
+  "31": {
+   "nome": "Michela Orlando",
+   "ruolo": "chef",
+   "lampo": {
+    "top1": 0.875,
+    "top3": 0.9375,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.95,
+    "top3": 1,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 1,
+   "scartoTop1Top3": 7
+  },
+  "32": {
+   "nome": "Alessio Neri",
+   "ruolo": "perito-assicurativo",
+   "lampo": {
+    "top1": 0,
+    "top3": 0.3125,
+    "top10": 0.75
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 0.5,
+    "top10": 0.85
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 2.0625
+  },
+  "33": {
+   "nome": "Camilla Longo",
+   "ruolo": "europrogettista",
+   "lampo": {
+    "top1": 0.4444444444444444,
+    "top3": 0.6111111111111112,
+    "top10": 0.7777777777777778
+   },
+   "precisione": {
+    "top1": 0.4,
+    "top3": 0.55,
+    "top10": 0.65
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.5,
+   "scartoTop1Top3": 2.5
+  },
+  "34": {
+   "nome": "Riccardo Colombo",
+   "ruolo": "devops",
+   "lampo": {
+    "top1": 0.42105263157894735,
+    "top3": 0.8421052631578947,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.55,
+    "top3": 0.9,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.5,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "accordoTop1": 0.5,
+   "scartoTop1Top3": 2.8421052631578947
+  },
+  "35": {
+   "nome": "Veronica Testa",
+   "ruolo": "nutrizionista",
+   "lampo": {
+    "top1": 0.26666666666666666,
+    "top3": 0.4,
+    "top10": 0.9333333333333333
+   },
+   "precisione": {
+    "top1": 0.35,
+    "top3": 0.55,
+    "top10": 0.9
+   },
+   "capitoli": {
+    "top1": 0.5,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 3.2
+  },
+  "36": {
+   "nome": "Fabio Marchetti",
+   "ruolo": "business-developer",
+   "lampo": {
+    "top1": 0.4666666666666667,
+    "top3": 0.8666666666666667,
+    "top10": 0.9333333333333333
+   },
+   "precisione": {
+    "top1": 0.65,
+    "top3": 0.8,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 0.8,
+    "top3": 0.8,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 4.533333333333333
+  },
+  "37": {
+   "nome": "Ilaria Bruno",
+   "ruolo": "assistente-sociale",
+   "lampo": {
+    "top1": 0.6666666666666666,
+    "top3": 0.8888888888888888,
+    "top10": 0.9444444444444444
+   },
+   "precisione": {
+    "top1": 0.7,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.5,
+   "scartoTop1Top3": 2.2222222222222223
+  },
+  "38": {
+   "nome": "Enrico Basile",
+   "ruolo": "commercialista",
+   "lampo": {
+    "top1": 0.5,
+    "top3": 0.625,
+    "top10": 0.9375
+   },
+   "precisione": {
+    "top1": 0.45,
+    "top3": 0.65,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.3333333333333333,
+    "top3": 0.3333333333333333,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 2.0625
+  },
+  "39": {
+   "nome": "Cristina Fabbro",
+   "ruolo": "farmacista",
+   "lampo": {
+    "top1": 0.75,
+    "top3": 0.75,
+    "top10": 0.875
+   },
+   "precisione": {
+    "top1": 0.6,
+    "top3": 0.7,
+    "top10": 0.9
+   },
+   "capitoli": {
+    "top1": 0.6666666666666666,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 2.9375
+  },
+  "40": {
+   "nome": "Gianluca Ferrara",
+   "ruolo": "avvocato",
+   "lampo": {
+    "top1": 0.17647058823529413,
+    "top3": 0.4117647058823529,
+    "top10": 0.7647058823529411
+   },
+   "precisione": {
+    "top1": 0.2,
+    "top3": 0.5,
+    "top10": 0.9
+   },
+   "capitoli": {
+    "top1": 0.75,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 1.8823529411764706
+  },
+  "41": {
+   "nome": "Rebecca Silvestri",
+   "ruolo": "account-manager",
+   "lampo": {
+    "top1": 0.16666666666666666,
+    "top3": 0.3888888888888889,
+    "top10": 0.8888888888888888
+   },
+   "precisione": {
+    "top1": 0.2,
+    "top3": 0.45,
+    "top10": 0.9
+   },
+   "capitoli": {
+    "top1": 0.2,
+    "top3": 0.2,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 2.2222222222222223
+  },
+  "42": {
+   "nome": "Massimo Grassi",
+   "ruolo": "tecnico-cantiere",
+   "lampo": {
+    "top1": 0.375,
+    "top3": 0.625,
+    "top10": 0.9375
+   },
+   "precisione": {
+    "top1": 0.5,
+    "top3": 0.8,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.5,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 4.1875
+  },
+  "43": {
+   "nome": "Serena Pellegrino",
+   "ruolo": "formatore",
+   "lampo": {
+    "top1": 0.4444444444444444,
+    "top3": 0.5555555555555556,
+    "top10": 0.8888888888888888
+   },
+   "precisione": {
+    "top1": 0.6,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.6666666666666666,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 2.111111111111111
+  },
+  "44": {
+   "nome": "Claudio Rizzo",
+   "ruolo": "project-manager",
+   "lampo": {
+    "top1": 0.55,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.7,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.8333333333333334,
+   "scartoTop1Top3": 2.5
+  },
+  "45": {
+   "nome": "Monica Leone",
+   "ruolo": "ricercatore",
+   "lampo": {
+    "top1": 0.5,
+    "top3": 0.875,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.65,
+    "top3": 1,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.8333333333333334,
+   "scartoTop1Top3": 2.25
+  },
+  "46": {
+   "nome": "Gabriele Fiore",
+   "ruolo": "fisioterapista",
+   "lampo": {
+    "top1": 0.4375,
+    "top3": 0.6875,
+    "top10": 0.875
+   },
+   "precisione": {
+    "top1": 0.5,
+    "top3": 0.65,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 3.3125
+  },
+  "47": {
+   "nome": "Arianna Villa",
+   "ruolo": "product-manager",
+   "lampo": {
+    "top1": 0.5294117647058824,
+    "top3": 0.9411764705882353,
+    "top10": 0.9411764705882353
+   },
+   "precisione": {
+    "top1": 0.7,
+    "top3": 1,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.8333333333333334,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 4.647058823529412
+  },
+  "48": {
+   "nome": "Pietro Sanna",
+   "ruolo": "restauratore",
+   "lampo": {
+    "top1": 0,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 2.5833333333333335
+  },
+  "49": {
+   "nome": "Lucrezia Bianco",
+   "ruolo": "risk-analyst",
+   "lampo": {
+    "top1": 0.0625,
+    "top3": 0.125,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 0.35,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 1.375
+  },
+  "50": {
+   "nome": "Edoardo Palmieri",
+   "ruolo": "europrogettista",
+   "lampo": {
+    "top1": 0.6,
+    "top3": 0.6,
+    "top10": 0.9333333333333333
+   },
+   "precisione": {
+    "top1": 0.55,
+    "top3": 0.7,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.75,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 3.6
+  },
+  "51": {
+   "nome": "Greta Santoro",
+   "ruolo": "performance-marketing",
+   "lampo": {
+    "top1": 0.42857142857142855,
+    "top3": 0.8571428571428571,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.7,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.75,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 1.7857142857142858
+  },
+  "52": {
+   "nome": "Vincenzo Amato",
+   "ruolo": "agronomo",
+   "lampo": {
+    "top1": 0.4117647058823529,
+    "top3": 0.7058823529411765,
+    "top10": 0.9411764705882353
+   },
+   "precisione": {
+    "top1": 0.5,
+    "top3": 0.85,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 0.3333333333333333,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 3.823529411764706
+  },
+  "53": {
+   "nome": "Barbara Coppola",
+   "ruolo": "ufficio-stampa",
+   "lampo": {
+    "top1": 0.47368421052631576,
+    "top3": 0.8421052631578947,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.7,
+    "top3": 0.9,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 2.5789473684210527
+  },
+  "54": {
+   "nome": "Samuele Parisi",
+   "ruolo": "pilota-droni",
+   "lampo": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 2.933333333333333
+  },
+  "55": {
+   "nome": "Noemi Barone",
+   "ruolo": "content-strategist",
+   "lampo": {
+    "top1": 0.11764705882352941,
+    "top3": 0.29411764705882354,
+    "top10": 0.8235294117647058
+   },
+   "precisione": {
+    "top1": 0.15,
+    "top3": 0.3,
+    "top10": 0.85
+   },
+   "capitoli": {
+    "top1": 0.5,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 2.7058823529411766
+  },
+  "56": {
+   "nome": "Michele Cirillo",
+   "ruolo": "buyer",
+   "lampo": {
+    "top1": 0.7368421052631579,
+    "top3": 0.7894736842105263,
+    "top10": 0.9473684210526315
+   },
+   "precisione": {
+    "top1": 0.6,
+    "top3": 0.8,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 0.6666666666666666,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 3.526315789473684
+  },
+  "57": {
+   "nome": "Rita Messina",
+   "ruolo": "educatore",
+   "lampo": {
+    "top1": 0.6666666666666666,
+    "top3": 0.8,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.8,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 4.733333333333333
+  },
+  "58": {
+   "nome": "Valerio Donati",
+   "ruolo": "consulente-esg",
+   "lampo": {
+    "top1": 0.05263157894736842,
+    "top3": 0.2631578947368421,
+    "top10": 0.47368421052631576
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 0.25,
+    "top10": 0.5
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 0.25,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 2.1052631578947367
+  },
+  "59": {
+   "nome": "Teresa Giordano",
+   "ruolo": "medico",
+   "lampo": {
+    "top1": 0.16666666666666666,
+    "top3": 0.5,
+    "top10": 0.7777777777777778
+   },
+   "precisione": {
+    "top1": 0.1,
+    "top3": 0.35,
+    "top10": 0.85
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 3.2222222222222223
+  },
+  "60": {
+   "nome": "Cesare Bonetti",
+   "ruolo": "hotel-manager",
+   "lampo": {
+    "top1": 0.5333333333333333,
+    "top3": 0.8666666666666667,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.65,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 1.9333333333333333
+  },
+  "61": {
+   "nome": "Marina Pace",
+   "ruolo": "travel-designer",
+   "lampo": {
+    "top1": 0,
+    "top3": 0.2777777777777778,
+    "top10": 0.8333333333333334
+   },
+   "precisione": {
+    "top1": 0.1,
+    "top3": 0.5,
+    "top10": 0.8
+   },
+   "capitoli": {
+    "top1": 0.3333333333333333,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 2.888888888888889
+  },
+  "62": {
+   "nome": "Alberto Zanetti",
+   "ruolo": "ingegnere-progettista",
+   "lampo": {
+    "top1": 0.3888888888888889,
+    "top3": 0.6111111111111112,
+    "top10": 0.7777777777777778
+   },
+   "precisione": {
+    "top1": 0.5,
+    "top3": 0.7,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.5,
+   "scartoTop1Top3": 2.6666666666666665
+  },
+  "63": {
+   "nome": "Federica Marchi",
+   "ruolo": "psicologo",
+   "lampo": {
+    "top1": 0.4444444444444444,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.5,
+    "top3": 0.8,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.75,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 2.9444444444444446
+  },
+  "64": {
+   "nome": "Antonio Sorrentino",
+   "ruolo": "tecnico-it",
+   "lampo": {
+    "top1": 0.4444444444444444,
+    "top3": 0.5555555555555556,
+    "top10": 0.8333333333333334
+   },
+   "precisione": {
+    "top1": 0.55,
+    "top3": 0.7,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 0.5,
+    "top3": 0.5,
+    "top10": 1
+   },
+   "accordoTop1": 0.5,
+   "scartoTop1Top3": 2.9444444444444446
+  },
+  "65": {
+   "nome": "Carlotta Rossetti",
+   "ruolo": "art-director",
+   "lampo": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.95,
+    "top3": 1,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 1,
+   "scartoTop1Top3": 6.3076923076923075
+  },
+  "66": {
+   "nome": "Dario Mele",
+   "ruolo": "consulente-management",
+   "lampo": {
+    "top1": 0.058823529411764705,
+    "top3": 0.4117647058823529,
+    "top10": 0.6470588235294118
+   },
+   "precisione": {
+    "top1": 0.05,
+    "top3": 0.5,
+    "top10": 0.75
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 1.9411764705882353
+  },
+  "67": {
+   "nome": "Angela Rao",
+   "ruolo": "ux-researcher",
+   "lampo": {
+    "top1": 0.875,
+    "top3": 1,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.95,
+    "top3": 1,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.8333333333333334,
+   "scartoTop1Top3": 4
+  },
+  "68": {
+   "nome": "Mauro Fabiani",
+   "ruolo": "responsabile-qualita",
+   "lampo": {
+    "top1": 0.6666666666666666,
+    "top3": 0.8888888888888888,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.65,
+    "top3": 0.85,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.75,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.8333333333333334,
+   "scartoTop1Top3": 2.6666666666666665
+  },
+  "69": {
+   "nome": "Debora Silvestri",
+   "ruolo": "guida-naturalistica",
+   "lampo": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.5,
+   "scartoTop1Top3": 4.9411764705882355
+  },
+  "70": {
+   "nome": "Salvatore Costanzo",
+   "ruolo": "ai-engineer",
+   "lampo": {
+    "top1": 0.25,
+    "top3": 0.5,
+    "top10": 0.9375
+   },
+   "precisione": {
+    "top1": 0.45,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 1.9375
+  },
+  "71": {
+   "nome": "Roberta Piazza",
+   "ruolo": "event-manager",
+   "lampo": {
+    "top1": 0.26666666666666666,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.45,
+    "top3": 0.85,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 3.8
+  },
+  "72": {
+   "nome": "Emanuele Loi",
+   "ruolo": "qa-tester",
+   "lampo": {
+    "top1": 0.6842105263157895,
+    "top3": 0.8947368421052632,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.7,
+    "top3": 0.9,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.6,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 2.210526315789474
+  },
+  "73": {
+   "nome": "Ginevra Mazza",
+   "ruolo": "curatore-museale",
+   "lampo": {
+    "top1": 0,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 0.7,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.5,
+   "scartoTop1Top3": 2.9375
+  },
+  "74": {
+   "nome": "Franco Bianchi",
+   "ruolo": "auditor",
+   "lampo": {
+    "top1": 0.2,
+    "top3": 0.55,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.1,
+    "top3": 0.7,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 1.65
+  },
+  "75": {
+   "nome": "Jessica Murgia",
+   "ruolo": "hotel-manager",
+   "lampo": {
+    "top1": 0.46153846153846156,
+    "top3": 0.7692307692307693,
+    "top10": 0.8461538461538461
+   },
+   "precisione": {
+    "top1": 0.45,
+    "top3": 0.75,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 0.5,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 2.8461538461538463
+  },
+  "76": {
+   "nome": "Leonardo Cassano",
+   "ruolo": "controller",
+   "lampo": {
+    "top1": 0.25,
+    "top3": 0.5,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.4,
+    "top3": 0.65,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 0.5,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 1.625
+  },
+  "77": {
+   "nome": "Mara Donato",
+   "ruolo": "customer-success",
+   "lampo": {
+    "top1": 0.35714285714285715,
+    "top3": 0.7142857142857143,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.3,
+    "top3": 0.8,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.6666666666666666,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 1.4285714285714286
+  },
+  "78": {
+   "nome": "Fulvio Ferri",
+   "ruolo": "store-manager",
+   "lampo": {
+    "top1": 0.625,
+    "top3": 0.75,
+    "top10": 0.9375
+   },
+   "precisione": {
+    "top1": 0.6,
+    "top3": 0.85,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 3.8125
+  },
+  "79": {
+   "nome": "Aurora Gallo",
+   "ruolo": "divulgatore",
+   "lampo": {
+    "top1": 0,
+    "top3": 0.8823529411764706,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.8333333333333334,
+   "scartoTop1Top3": 3.764705882352941
+  },
+  "80": {
+   "nome": "Manuel Greco",
+   "ruolo": "cybersecurity",
+   "lampo": {
+    "top1": 0.058823529411764705,
+    "top3": 0.5882352941176471,
+    "top10": 0.9411764705882353
+   },
+   "precisione": {
+    "top1": 0.15,
+    "top3": 0.5,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 1.6470588235294117
+  },
+  "81": {
+   "nome": "Tiziana Conte",
+   "ruolo": "career-coach",
+   "lampo": {
+    "top1": 0.35294117647058826,
+    "top3": 0.47058823529411764,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.4,
+    "top3": 0.55,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.6666666666666666,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 2.235294117647059
+  },
+  "82": {
+   "nome": "Gaia Marino",
+   "ruolo": "organizzatore-festival",
+   "lampo": {
+    "top1": 0,
+    "top3": 0.8,
+    "top10": 0.9333333333333333
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 0.9,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 2.933333333333333
+  },
+  "83": {
+   "nome": "Nadia Ferraro",
+   "ruolo": "commercialista",
+   "lampo": {
+    "top1": 0.5789473684210527,
+    "top3": 0.6842105263157895,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.65,
+    "top3": 0.7,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 1.631578947368421
+  },
+  "84": {
+   "nome": "Kevin Bassi",
+   "ruolo": "sommelier",
+   "lampo": {
+    "top1": 0,
+    "top3": 0.75,
+    "top10": 0.9375
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 0.85,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 0.6,
+    "top10": 0.8
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 4.375
+  },
+  "85": {
+   "nome": "Manola Cecchi",
+   "ruolo": "office-manager",
+   "lampo": {
+    "top1": 0.4,
+    "top3": 0.6666666666666666,
+    "top10": 0.8666666666666667
+   },
+   "precisione": {
+    "top1": 0.55,
+    "top3": 0.8,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 2.466666666666667
+  },
+  "86": {
+   "nome": "Piero Valenti",
+   "ruolo": "attuario",
+   "lampo": {
+    "top1": 0.16666666666666666,
+    "top3": 0.2777777777777778,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.3,
+    "top3": 0.45,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 3.0555555555555554
+  },
+  "87": {
+   "nome": "Chiara D'Angelo",
+   "ruolo": "ux-designer",
+   "lampo": {
+    "top1": 0.35294117647058826,
+    "top3": 0.7058823529411765,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.35,
+    "top3": 0.85,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.5,
+   "scartoTop1Top3": 2.0588235294117645
+  },
+  "88": {
+   "nome": "Gennaro Esposito",
+   "ruolo": "founder",
+   "lampo": {
+    "top1": 0.5625,
+    "top3": 0.6875,
+    "top10": 0.9375
+   },
+   "precisione": {
+    "top1": 0.45,
+    "top3": 0.85,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 4.4375
+  },
+  "89": {
+   "nome": "Sabrina Testi",
+   "ruolo": "business-analyst",
+   "lampo": {
+    "top1": 0.1111111111111111,
+    "top3": 0.2777777777777778,
+    "top10": 0.7777777777777778
+   },
+   "precisione": {
+    "top1": 0.15,
+    "top3": 0.3,
+    "top10": 0.75
+   },
+   "capitoli": {
+    "top1": 0.3333333333333333,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 1.5
+  },
+  "90": {
+   "nome": "Ettore Longhi",
+   "ruolo": "data-analyst",
+   "lampo": {
+    "top1": 0.47368421052631576,
+    "top3": 0.8421052631578947,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.65,
+    "top3": 0.85,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 2.3157894736842106
+  },
+  "91": {
+   "nome": "Ludovica Bernardi",
+   "ruolo": "data-scientist",
+   "lampo": {
+    "top1": 0.2777777777777778,
+    "top3": 0.7222222222222222,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.3,
+    "top3": 0.85,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.6666666666666666,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0,
+   "scartoTop1Top3": 1.5
+  },
+  "92": {
+   "nome": "Armando Cesari",
+   "ruolo": "operations-manager",
+   "lampo": {
+    "top1": 0.3125,
+    "top3": 0.75,
+    "top10": 0.9375
+   },
+   "precisione": {
+    "top1": 0.25,
+    "top3": 0.85,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 3.375
+  },
+  "93": {
+   "nome": "Daria Valentini",
+   "ruolo": "videomaker",
+   "lampo": {
+    "top1": 0.7058823529411765,
+    "top3": 1,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.95,
+    "top3": 1,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 6.0588235294117645
+  },
+  "94": {
+   "nome": "Raffaele Tedesco",
+   "ruolo": "commerciale",
+   "lampo": {
+    "top1": 0.5555555555555556,
+    "top3": 0.8888888888888888,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.7,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.5,
+   "scartoTop1Top3": 5.333333333333333
+  },
+  "95": {
+   "nome": "Elisa Moro",
+   "ruolo": "insegnante",
+   "lampo": {
+    "top1": 0.0625,
+    "top3": 0.6875,
+    "top10": 0.9375
+   },
+   "precisione": {
+    "top1": 0.15,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.3333333333333333,
+    "top3": 0.6666666666666666,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 1.625
+  },
+  "96": {
+   "nome": "Domenico Russo",
+   "ruolo": "avvocato",
+   "lampo": {
+    "top1": 0.625,
+    "top3": 0.625,
+    "top10": 0.625
+   },
+   "precisione": {
+    "top1": 0.55,
+    "top3": 0.65,
+    "top10": 0.85
+   },
+   "capitoli": {
+    "top1": 0.6,
+    "top3": 0.8,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 2.0625
+  },
+  "97": {
+   "nome": "Cinzia Pastore",
+   "ruolo": "fundraiser",
+   "lampo": {
+    "top1": 0.6875,
+    "top3": 0.875,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.85,
+    "top3": 0.85,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.6666666666666666,
+   "scartoTop1Top3": 2.8125
+  },
+  "98": {
+   "nome": "Tobia Pinna",
+   "ruolo": "game-designer",
+   "lampo": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.8333333333333334,
+   "scartoTop1Top3": 4.4
+  },
+  "99": {
+   "nome": "Antonella Gentile",
+   "ruolo": "tecnico-laboratorio",
+   "lampo": {
+    "top1": 0.35714285714285715,
+    "top3": 0.6428571428571429,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0.5,
+    "top3": 0.75,
+    "top10": 0.95
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.5,
+   "scartoTop1Top3": 2.5
+  },
+  "100": {
+   "nome": "Luigi Sartori",
+   "ruolo": "consulente-finanziario",
+   "lampo": {
+    "top1": 0.7333333333333333,
+    "top3": 0.8666666666666667,
+    "top10": 0.9333333333333333
+   },
+   "precisione": {
+    "top1": 0.65,
+    "top3": 0.95,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0.75,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.5,
+   "scartoTop1Top3": 2.1333333333333333
+  },
+  "101": {
+   "nome": "Yasmin Haddad",
+   "ruolo": "mediatore-culturale",
+   "lampo": {
+    "top1": 0,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "precisione": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 0,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.3333333333333333,
+   "scartoTop1Top3": 2.8333333333333335
+  },
+  "102": {
+   "nome": "Pasquale Vitiello",
+   "ruolo": "manutentore",
+   "lampo": {
+    "top1": 0.17647058823529413,
+    "top3": 0.5882352941176471,
+    "top10": 0.9411764705882353
+   },
+   "precisione": {
+    "top1": 0.35,
+    "top3": 0.75,
+    "top10": 1
+   },
+   "capitoli": {
+    "top1": 1,
+    "top3": 1,
+    "top10": 1
+   },
+   "accordoTop1": 0.16666666666666666,
+   "scartoTop1Top3": 2.9411764705882355
+  }
+ }
+}

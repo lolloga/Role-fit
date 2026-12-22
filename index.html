@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RoleFit — Trova la tua direzione professionale</title>
+  <title>RoleFit | Trova la tua direzione professionale</title>
   <meta name="description" content="RoleFit ti aiuta a capire in quale direzione professionale stai andando, e ti mette in contatto con le aziende che cercano davvero un profilo come il tuo.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://role-fit-beta.vercel.app/">
@@ -11,12 +11,12 @@
   <meta property="og:site_name" content="RoleFit">
   <meta property="og:locale" content="it_IT">
   <meta property="og:url" content="https://role-fit-beta.vercel.app/">
-  <meta property="og:title" content="RoleFit — Scopri il ruolo più adatto a te">
-  <meta property="og:description" content="Un test adattivo di 15 minuti che capisce come ragioni e ti mostra i ruoli più in linea con te. Gratis, con un report personale.">
+  <meta property="og:title" content="RoleFit | Scopri il ruolo più adatto a te">
+  <meta property="og:description" content="Circa 20 mosse veloci, 4 minuti: capisci come funzioni e quali ruoli sono più in linea con te. Gratis, con un report personale.">
   <meta property="og:image" content="https://role-fit-beta.vercel.app/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="RoleFit — Il tuo lavoro, il mio obiettivo.">
+  <meta property="og:image:alt" content="RoleFit. Il tuo lavoro, il mio obiettivo.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +57,7 @@
       </p>
 
       <div class="hero__actions">
-        <a href="test.html" class="btn btn--primary" id="hero-test-cta">
+        <a href="test-lampo.html" class="btn btn--primary" id="hero-test-cta">
           <span id="hero-test-cta-label">Scopri il tuo profilo</span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -69,6 +69,9 @@
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
+      </div>
+      <div class="hero__altri" id="hero-altri-test">
+        <p>Il test per te: circa 20 mosse, 4 minuti. Vuoi approfondire? C'è anche il <a href="test-v2.html" id="hero-capitoli">test a capitoli, circa 7 minuti</a>.</p>
       </div>
     </div>
   </section>
@@ -82,53 +85,55 @@
 </footer>
 
 <script>
-  // Quale test apre il pulsante principale.
-  // QUOTA_TEST_V2 = quota di visitatori mandati al nuovo test a capitoli:
-  // 0 = nessuno (si prova solo da test-v2.html), 0.5 = metà, 1 = tutti.
-  // L'assegnazione resta la stessa sullo stesso dispositivo finché la quota
-  // non cambia, così chi torna ritrova lo stesso test. ?test=2 forza il nuovo.
-  var QUOTA_TEST_V2 = 0;
-
+  // Il magic link torna alla home (e non al report) quando l'indirizzo da cui
+  // è stato chiesto non è tra quelli consentiti da Supabase. Segniamo che si
+  // arriva da un link di accesso prima che il client ripulisca l'indirizzo:
+  // js/site-nav.js lo usa per spiegare cosa è successo.
+  window.__rfDaLink = /(^|[#&])access_token=/.test(location.hash);
+</script>
+<script>
+  // Il pulsante principale apre sempre Lampo, il test d'ingresso (l'indirizzo è
+  // già nel link: vale anche senza JavaScript). Qui si aggiunge solo:
+  // - Lampo lasciato a metà: il pulsante lo riprende;
+  // - test a capitoli o classico lasciati a metà: una riga a parte, che dice
+  //   quale test è. Non prendono mai il posto del pulsante principale;
+  // - ?test=2 (link esplicito): il pulsante apre il test a capitoli e lo dice.
+  // ?test=lampo resta valido: porta dove porta già la home.
   (function () {
     var cta = document.getElementById('hero-test-cta');
     var label = document.getElementById('hero-test-cta-label');
+    var altri = document.getElementById('hero-altri-test');
     function leggi(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-    try {
-      var forzaV2 = /[?&]test=2(\b|$)/.test(location.search);
-      var v2 = leggi('rf_v2_state');
-      var v1 = leggi('rf_state');
-      var inCorso = null;
-      if (v2 && v2.trail && v2.trail.length > 0) inCorso = { href: 'test-v2.html', chiave: 'rf_v2_state' };
-      // Con ?test=2 si chiede il test a capitoli: un test classico lasciato
-      // a metà su questo dispositivo non deve riportare al vecchio test.
-      else if (!forzaV2 && v1 && v1.questionCount > 0) inCorso = { href: 'test.html', chiave: 'rf_state' };
+    function iniziato(s) { return !!(s && s.trail && s.trail.length > 0); }
+    function riga(testo, link, href) {
+      var p = document.createElement('p');
+      var a = document.createElement('a');
+      a.href = href;
+      a.textContent = link;
+      p.append(testo, a);
+      altri.append(p);
+      return a;
+    }
+    var lampo = iniziato(leggi('rf_lampo_state'));
+    var capitoli = iniziato(leggi('rf_v2_state'));
+    var classico = leggi('rf_state');
 
-      if (inCorso) {
-        // Un test lasciato a metà non si cancella più aprendo la home: si
-        // offre di riprenderlo (su mobile capita spesso di uscire e rientrare).
-        cta.href = inCorso.href;
-        label.textContent = 'Riprendi il tuo test';
-        var restart = document.createElement('a');
-        restart.href = inCorso.href;
-        restart.textContent = 'oppure ricomincia da capo';
-        restart.style.cssText = 'display:block;margin-top:14px;font-size:0.85rem;color:var(--text-muted);';
-        restart.addEventListener('click', function () { localStorage.removeItem(inCorso.chiave); });
-        document.querySelector('.hero__actions').after(restart);
-        return;
-      }
-
-      var variante = null;
-      if (forzaV2) variante = 'v2';
-      else {
-        var salvata = leggi('rf_test_variant');
-        if (salvata && salvata.q === QUOTA_TEST_V2) variante = salvata.v;
-        else {
-          variante = Math.random() < QUOTA_TEST_V2 ? 'v2' : 'v1';
-          localStorage.setItem('rf_test_variant', JSON.stringify({ q: QUOTA_TEST_V2, v: variante }));
-        }
-      }
-      if (variante === 'v2') cta.href = 'test-v2.html';
-    } catch (e) { /* storage non disponibile: il pulsante resta sul test classico */ }
+    if (/[?&]test=2(\b|$)/.test(location.search)) {
+      cta.href = 'test-v2.html';
+      label.textContent = capitoli ? 'Riprendi il test a capitoli' : 'Inizia il test a capitoli';
+      altri.replaceChildren();
+      riga('Circa 7 minuti. Hai meno tempo? ', 'Lampo, circa 4 minuti', 'test-lampo.html');
+      return;
+    }
+    if (lampo) {
+      // Un test lasciato a metà non si cancella aprendo la home: si offre di
+      // riprenderlo (su telefono capita spesso di uscire e rientrare).
+      label.textContent = 'Riprendi il tuo test';
+      riga('', 'Oppure ricomincia da capo', 'test-lampo.html')
+        .addEventListener('click', function () { localStorage.removeItem('rf_lampo_state'); });
+    }
+    if (capitoli) riga('Hai un test a capitoli lasciato a metà: ', 'riprendilo', 'test-v2.html');
+    if (classico && classico.questionCount > 0) riga('Hai un test classico (la versione precedente) lasciato a metà: ', 'riprendilo', 'test.html?classico=1');
   })();
 </script>
 <script src="js/hero-signal.js"></script>

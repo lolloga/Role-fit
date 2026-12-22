@@ -4,6 +4,7 @@ import { PROMPT_REPORT, PROMPT_REPORT_V2 } from './claude.js';
 import { buildReportRequest, mergeReport } from '../js/v2-engine.js';
 import { envReady, serviceHeaders, getUserFromToken, extractCvText } from './_cv-shared.js';
 import { rateLimit } from './_guard.js';
+import { pulisciDati } from '../js/pulizia-testo.js';
 
 // Endpoint lato server per il CV del candidato: dopo l'upload (fatto dal
 // browser direttamente su Supabase Storage, protetto da RLS scoped alla
@@ -39,7 +40,8 @@ function parseReportJson(text) {
 
 // Salva il report rigenerato come NUOVO report (lo storico resta intatto) e
 // aggiorna la data del CV sul profilo.
-async function saveRegenerated(userId, lastReport, reportJson) {
+async function saveRegenerated(userId, lastReport, reportGrezzo) {
+  const reportJson = pulisciDati(reportGrezzo); // niente trattini lunghi nel report salvato
   const insertRes = await fetch(`${SUPABASE_URL}/rest/v1/reports`, {
     method: 'POST',
     headers: { ...serviceHeaders(), Prefer: 'return=representation' },
@@ -169,7 +171,7 @@ export default async function handler(req, res) {
       ...history,
       {
         role: 'user',
-        content: `Il candidato ha caricato il proprio CV in PDF dopo aver già completato il test. Ecco il testo estratto automaticamente dal PDF (potrebbero esserci imperfezioni di formattazione dovute all'estrazione):\n\n"""\n${cvText}\n"""\n\nREGOLA FONDAMENTALE SU COME USARE QUESTO CV: il test misura chi è questa persona (attitudini, cosa la energizza, di cosa ha bisogno) attraverso scenari pensati per far emergere pattern autentici. Il CV racconta invece cosa questa persona HA FATTO — spesso per percorso professionale o necessità, non per attitudine naturale. Un ruolo attuale o passato molto analitico NON significa che la persona abbia naturalmente alta "Analisi" e bassa "Relazione": potrebbe semplicemente ricoprire un ruolo che le sta stretto, ed è proprio questo disallineamento che il test è progettato per far emergere, non per nasconderlo dietro il CV.\n\nUsa quindi il CV così:\n- Per gli ASSI e per il blocco CHI SEI: restano ancorati PRIMARIAMENTE ai segnali del test. Il CV può rafforzare un pattern se lo conferma, ma non deve mai ribaltarlo o attenuarlo solo perché il lavoro attuale o passato richiede altro.\n- Per i RUOLI SUGGERITI, "come si entra" e "dove brilla per te": qui il CV è preziosissimo, usalo per rendere concreto il percorso (esperienze reali, competenze già dimostrate, settori già frequentati) invece di restare generico.\n- Se il ruolo più recente nel CV diverge dai ruoli che il profilo del test suggerisce, trattalo come il "ruolo attuale" già previsto dalla struttura del report: nomina esplicitamente il confronto (cosa guadagnerebbe, cosa perderebbe cambiando), non come prova che il test si sbagliava.\n\nRigenera il report finale integrando il CV con tutto ciò che è emerso dal test, rispettando questa regola.\n\nRiepilogo attività interattive:\n${activitiesSummary}\n\nGenera il report completo in JSON.`,
+        content: `Il candidato ha caricato il proprio CV in PDF dopo aver già completato il test. Ecco il testo estratto automaticamente dal PDF (potrebbero esserci imperfezioni di formattazione dovute all'estrazione):\n\n"""\n${cvText}\n"""\n\nREGOLA FONDAMENTALE SU COME USARE QUESTO CV: il test misura chi è questa persona (attitudini, cosa la energizza, di cosa ha bisogno) attraverso scenari pensati per far emergere pattern autentici. Il CV racconta invece cosa questa persona HA FATTO, spesso per percorso professionale o necessità, non per attitudine naturale. Un ruolo attuale o passato molto analitico NON significa che la persona abbia naturalmente alta "Analisi" e bassa "Relazione": potrebbe semplicemente ricoprire un ruolo che le sta stretto, ed è proprio questo disallineamento che il test è progettato per far emergere, non per nasconderlo dietro il CV.\n\nUsa quindi il CV così:\n- Per gli ASSI e per il blocco CHI SEI: restano ancorati PRIMARIAMENTE ai segnali del test. Il CV può rafforzare un pattern se lo conferma, ma non deve mai ribaltarlo o attenuarlo solo perché il lavoro attuale o passato richiede altro.\n- Per i RUOLI SUGGERITI, "come si entra" e "dove brilla per te": qui il CV è preziosissimo, usalo per rendere concreto il percorso (esperienze reali, competenze già dimostrate, settori già frequentati) invece di restare generico.\n- Se il ruolo più recente nel CV diverge dai ruoli che il profilo del test suggerisce, trattalo come il "ruolo attuale" già previsto dalla struttura del report: nomina esplicitamente il confronto (cosa guadagnerebbe, cosa perderebbe cambiando), non come prova che il test si sbagliava.\n\nRigenera il report finale integrando il CV con tutto ciò che è emerso dal test, rispettando questa regola.\n\nRiepilogo attività interattive:\n${activitiesSummary}\n\nGenera il report completo in JSON.`,
       },
     ];
 

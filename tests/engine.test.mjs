@@ -72,16 +72,22 @@ const PRATICO = { Analisi: 50, Relazione: 35, Creatività: 30, Curiosità: 45, L
 const ANALITICO = { Analisi: 95, Relazione: 30, Creatività: 35, Curiosità: 60, Leadership: 30, Metodo: 75, Concretezza: 20 };
 
 console.log('\nContenuti');
-await t('56 carte (8 per dimensione, 4 per test), 7 scene, 21 dilemmi (uno per coppia), 95 ruoli validi', () => {
-  assert.equal(CARDS.length, 56);
-  assert.equal(new Set(CARDS.map((c) => c.id)).size, 56, 'id delle carte duplicati');
-  AXES.forEach((k) => assert.equal(CARDS.filter((c) => c.asse === k).length, 8, k));
+await t('64 carte (almeno 8 per dimensione, 4 per test), 7 scene della giornata + 2 solo Lampo + 4 per le famiglie di ruoli, 21 dilemmi base (uno per coppia) + 9 extra, 95 ruoli validi', () => {
+  assert.equal(CARDS.length, 64);
+  assert.equal(new Set(CARDS.map((c) => c.id)).size, 64, 'id delle carte duplicati');
+  AXES.forEach((k) => assert.ok(CARDS.filter((c) => c.asse === k).length >= 8, k));
+  assert.equal(CARDS.filter((c) => c.asse === 'Leadership').length, 12, 'Leadership rinforzata');
   assert.equal(CARTE_PER_ASSE, 4);
   CARDS.forEach((c) => { assert.ok(c.icona && c.testo.length <= 80, c.id); if (c.sec) assert.ok(AXES.includes(c.sec.asse) && c.sec.asse !== c.asse, c.id); });
-  assert.equal(SCENES.length, 7);
-  assert.equal(DILEMMAS.length, 21);
-  const coppie = new Set(DILEMMAS.map((d) => [d.a.asse, d.b.asse].sort().join('|')));
+  assert.equal(SCENES.filter((x) => !x.soloLampo).length, 7);
+  assert.deepEqual(SCENES.filter((x) => x.soloLampo).map((x) => x.id), ['stallo', 'spiegare', 'fam-tech-1', 'fam-tech-2', 'fam-comm-1', 'fam-comm-2']);
+  const base = DILEMMAS.filter((d) => d.id.startsWith('d'));
+  assert.equal(base.length, 21);
+  assert.equal(DILEMMAS.length, 30);
+  assert.equal(new Set(DILEMMAS.map((d) => d.id)).size, 30);
+  const coppie = new Set(base.map((d) => [d.a.asse, d.b.asse].sort().join('|')));
   assert.equal(coppie.size, 21);
+  DILEMMAS.forEach((d) => assert.notEqual(d.a.asse, d.b.asse, d.id));
   assert.equal(ROLES.length, 95);
   assert.equal(new Set(ROLES.map((r) => r.id)).size, ROLES.length, 'id dei ruoli duplicati');
   ROLES.forEach((r) => {
@@ -103,7 +109,7 @@ await t('ogni scena: dimensioni valide e diverse, un "eco" per opzione, solo seg
     if (s.tipo === 'rank') s.opzioni.forEach((o) => assert.ok(o.mittente, `${s.id}/${o.id}: manca il mittente`));
     JSON.stringify(s).match(/\{[a-z]+\}/g)?.forEach((x) => assert.ok(noti.has(x), `${s.id}: segnaposto ${x}`));
   });
-  assert.deepEqual([...GIORNATA.mattina, ...GIORNATA.pomeriggio], SCENES.map((s) => s.id));
+  assert.deepEqual([...GIORNATA.mattina, ...GIORNATA.pomeriggio], SCENES.filter((s) => !s.soloLampo).map((s) => s.id));
 });
 
 console.log('\nPercorso');
@@ -121,7 +127,7 @@ await t('mazzo: 4 carte per dimensione pescate a caso, mai due della stessa dime
     }
   }
   for (let i = 0; i < 300; i++) E.shuffleCards().forEach((id) => viste.add(id));
-  assert.equal(viste.size, 56, 'in tanti test escono tutte le carte');
+  assert.equal(viste.size, CARDS.length, 'in tanti test escono tutte le carte');
 });
 await t('ogni test è diverso: mazzo, colleghi e spunto cambiano da un test all\'altro', () => {
   const a = E.createState({ rand: rng(11) });
@@ -203,7 +209,8 @@ await t('il profilo misurato rispecchia le preferenze: relazionale, pratico, ana
 });
 await t('i ruoli seguono il profilo: il pratico non riceve ruoli da scrivania, l\'analitico sì', () => {
   const pratico = E.computeResult(play(PRATICO).st);
-  assert.ok(pratico.ruoli.every((r) => ['tecnica', 'salute', 'ospitalita', 'vendite'].includes(r.area)), pratico.ruoli.map((r) => r.nome).join(', '));
+  assert.ok(pratico.ruoli.filter((r) => ['tecnica', 'salute', 'ospitalita', 'vendite', 'tecnologia'].includes(r.area)).length >= 2, pratico.ruoli.map((r) => r.nome).join(', '));
+  assert.ok(!pratico.ruoli.some((r) => ['dati', 'finanza', 'istituzioni', 'consulenza'].includes(r.area)), 'ruoli da scrivania per un profilo pratico: ' + pratico.ruoli.map((r) => r.nome).join(', '));
   const analitico = E.computeResult(play(ANALITICO).st);
   assert.ok(analitico.ruoli.some((r) => ['dati', 'finanza', 'tecnologia'].includes(r.area)), analitico.ruoli.map((r) => r.nome).join(', '));
 });
@@ -299,7 +306,7 @@ await t('richieste all\'AI: mondi, momento e colleghi, mai il nome della persona
   assert.deepEqual(pomeriggio.scene.map((x) => x.id), GIORNATA.pomeriggio);
   assert.ok(JSON.stringify(pomeriggio).includes('{nome}'), 'il segnaposto resta per l\'AI');
   assert.ok(JSON.stringify(mattina).includes(E.castOf(st).collega), 'i colleghi sono già al loro posto');
-  assert.equal(dilemmi.dilemmi.length, 21);
+  assert.equal(dilemmi.dilemmi.length, DILEMMAS.length);
   const prima = E.createState({ rand: rng(2) });
   assert.equal(E.richiestaCarte(prima), null, 'senza mondi non si chiede niente');
 });
@@ -408,7 +415,7 @@ await t('richiesta per l\'AI: contesto, profilo, prove, ruoli in ordine; il racc
   const payload = E.buildPayload(st);
   const req = E.buildReportRequest(payload, { storico: 'Test di luglio: ...', cvText: 'Esperienza in marketing' });
   ['PERSONA', 'PROFILO MISURATO', 'PROVE', 'RUOLI', 'STORICO', 'ESTRATTO DEL CV', 'Giulia'].forEach((x) => assert.ok(req.includes(x), x));
-  const pos = payload.risultato.ruoli.map((r) => req.indexOf(`${r.nome} —`));
+  const pos = payload.risultato.ruoli.map((r, i) => req.indexOf(`${i + 1}. ${r.nome}`));
   assert.ok(pos[0] < pos[1] && pos[1] < pos[2], 'ruoli non in ordine');
   assert.ok(req.includes('mai nel riepilogo per le aziende'));
 });

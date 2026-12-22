@@ -1,22 +1,34 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <script>
+    // Il test d'ingresso è Lampo. Chi arriva qui da un vecchio link va lì; il
+    // classico si apre solo se lo si chiede (?classico=1, il link della home per
+    // riprenderlo) o se su questo browser ce n'è uno a metà, che non va perso.
+    (function () {
+      var chiesto = /[?&]classico=1(&|$)/.test(location.search);
+      var aMeta = false;
+      try { var s = JSON.parse(localStorage.getItem('rf_state') || 'null'); aMeta = !!(s && s.questionCount > 0); } catch (e) { /* niente da riprendere */ }
+      if (!chiesto && !aMeta) location.replace('test-lampo.html' + location.search + location.hash);
+    })();
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RoleFit — Il test</title>
+  <title>RoleFit | Test classico</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Un test adattivo di 15 minuti: domande, piccoli giochi e scenari per capire quali ruoli sono più in linea con te.">
-  <link rel="canonical" href="https://role-fit-beta.vercel.app/test.html">
+  <meta name="description" content="Una ventina di mosse veloci per scoprire i ruoli più in linea con te, in circa 4 minuti.">
+  <!-- Versione precedente: i motori di ricerca devono proporre Lampo. -->
+  <link rel="canonical" href="https://role-fit-beta.vercel.app/test-lampo.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RoleFit">
   <meta property="og:locale" content="it_IT">
-  <meta property="og:url" content="https://role-fit-beta.vercel.app/test.html">
-  <meta property="og:title" content="RoleFit — Il test">
-  <meta property="og:description" content="Un test adattivo di 15 minuti: domande, piccoli giochi e scenari per capire quali ruoli sono più in linea con te.">
+  <meta property="og:url" content="https://role-fit-beta.vercel.app/test-lampo.html">
+  <meta property="og:title" content="RoleFit | Il test">
+  <meta property="og:description" content="Una ventina di mosse veloci per scoprire i ruoli più in linea con te, in circa 4 minuti.">
   <meta property="og:image" content="https://role-fit-beta.vercel.app/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="RoleFit — Il tuo lavoro, il mio obiettivo.">
+  <meta property="og:image:alt" content="RoleFit. Il tuo lavoro, il mio obiettivo.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +48,7 @@
 <div class="progress-bar-wrap">
   <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
 </div>
+<p class="test-classico" id="test-classico">Questo è il <strong>test classico</strong>, la versione precedente (circa 15 minuti). Il test di oggi è <a href="test-lampo.html">Lampo, circa 4 minuti →</a></p>
 <div class="test-page">
   <div class="container">
     <div class="test-header">

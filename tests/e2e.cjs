@@ -2,7 +2,7 @@
 //
 // Uso (Playwright installato globalmente, come negli ambienti cloud):
 //   NODE_PATH=$(npm root -g) node tests/e2e.cjs
-// Variabili: ONLY=v2|v1|profilo|azienda per una sezione sola,
+// Variabili: ONLY=v2|v1|lampo|ingressi|scrittura|scelte|ritorno|profilo|azienda per una sezione sola,
 //            CHROME_PATH per usare un Chromium diverso da quello di Playwright.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const PORT = 8765;
+const PORT = Number(process.env.PORT) || 8765; // PORT diversa per far girare più sezioni insieme
 const BASE = `http://127.0.0.1:${PORT}`;
 const SHOTS = process.env.SHOTS || path.join(require('os').tmpdir(), 'rolefit-shots');
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -19,9 +19,69 @@ const want = (section) => !ONLY || ONLY.split(',').includes(section);
 
 let pass = 0, fail = 0;
 const failures = [];
+// Che cosa risulta "scelto" nella mossa a schermo: per l'occhio (classe e stile a
+// confronto con le altre opzioni), per chi usa un lettore di schermo (aria) e per il focus.
+const OPZIONI = '.v2-opt, .v2-chip, .v2-dil-opt, .v2-swipe-btn, .v2-slider-estremo, .v2-slider-meta';
+const statoScelte = (page) => page.evaluate((sel) => {
+  const stage = document.getElementById('v2-stage');
+  const ops = [...stage.querySelectorAll(sel)];
+  const nome = (el) => el.textContent.trim().slice(0, 40);
+  const stile = (el) => [el, el.querySelector('span')].filter(Boolean).map((x) => {
+    const c = getComputedStyle(x);
+    return [c.borderTopColor, c.borderTopStyle, c.borderTopWidth, c.backgroundColor, c.backgroundImage, c.boxShadow, c.outlineStyle, c.opacity, c.fontWeight, c.color, x === el ? '' : c.width].join(' ');
+  }).join(' | ');
+  const gruppi = {};
+  ops.forEach((el) => { (gruppi[el.classList[0]] ||= []).push(el); });
+  const diverse = Object.values(gruppi).filter((g) => g.length > 1).flatMap((g) => {
+    const conta = {}; g.forEach((el) => { conta[stile(el)] = (conta[stile(el)] || 0) + 1; });
+    const comune = Object.entries(conta).sort((x, y) => y[1] - x[1])[0][0];
+    return new Set(g.map(stile)).size > 1 ? g.filter((el) => stile(el) !== comune).map(nome) : [];
+  });
+  const range = stage.querySelector('.v2-range');
+  const testo = stage.querySelector('.v2-input, .v2-textarea');
+  const formato = range ? 'cursore' : stage.querySelector('.v2-swipe-btn') ? 'carta' : stage.querySelector('.v2-dil-opt') ? 'duello'
+    : stage.querySelector('.v2-chip') ? 'settori' : stage.querySelector('.v2-budget') ? 'gettoni' : testo ? 'testo'
+      : stage.querySelector('.v2-scene-head') ? (stage.querySelector('.v2-conta') ? 'scena in ordine' : 'scena') : ops.length ? 'elenco' : 'altro';
+  return {
+    formato, n: ops.length, titolo: stage.querySelector('.v2-title, .v2-question')?.textContent || '',
+    accese: ops.filter((el) => el.classList.contains('is-on')).map(nome),
+    aria: [...stage.querySelectorAll('[aria-pressed="true"], [aria-checked="true"], [aria-selected="true"], input:checked')].map(nome),
+    senzaAria: ops.filter((el) => !el.hasAttribute('aria-pressed')).map(nome),
+    diverse,
+    focus: ops.includes(document.activeElement) || document.activeElement === range ? nome(document.activeElement) || 'cursore' : null,
+    sotto: ops.filter((el) => el.matches(':hover')).map(nome), // il puntatore è rimasto qui dal tocco di prima
+    cursore: range ? { neutro: range.classList.contains('is-neutro'), v: range.value, aria: range.getAttribute('aria-valuetext'), conferma: !stage.querySelector('.v2-main-btn').disabled } : null,
+    gettoni: [...stage.querySelectorAll('.v2-budget output')].map((x) => x.textContent).join(''),
+    testo: testo ? testo.value : '',
+  };
+}, OPZIONI);
+const difettiArrivo = (s) => [
+  s.accese.length && `già accese: ${s.accese}`, s.aria.length && `aria già scelte: ${s.aria}`, s.senzaAria.length && `senza aria-pressed: ${s.senzaAria}`,
+  s.diverse.length && `aspetto diverso dalle altre: ${s.diverse}`, s.focus && `focus automatico su: ${s.focus}`,
+  s.cursore && (!s.cursore.neutro || s.cursore.conferma || !/^Nessuna scelta/.test(s.cursore.aria)) && `cursore che sembra già risposto: ${JSON.stringify(s.cursore)}`,
+  /[1-9]/.test(s.gettoni) && 'gettoni già assegnati', s.testo && `testo già scritto: ${s.testo}`,
+].filter(Boolean);
+
+// Schermata del risultato: tre ruoli alla pari, con fascia e due dimensioni, senza "il più vicino".
+async function controllaTreRuoli(page) {
+  const testo = await page.locator('#v2-stage').textContent();
+  if (/più vicino a te|anche vicino/i.test(testo)) throw new Error('il risultato non deve indicare un ruolo "più vicino"');
+  if (!/alla pari/.test(testo)) throw new Error('manca la nota "alla pari"');
+  const attesi = await page.evaluate(() => JSON.parse(localStorage.getItem('rf_activities'))._v2.risultato.ruoli);
+  const fasce = await page.locator('.v2-role-fascia').allTextContents();
+  const spinte = await page.locator('.v2-role-spinte').allTextContents();
+  const nomi = { molto: 'molto vicino', vicino: 'vicino', possibile: 'possibile' };
+  attesi.forEach((r, i) => {
+    if (fasce[i] !== nomi[r.fascia]) throw new Error('fascia ' + i + ': ' + fasce[i]);
+    if (r.spinte.length !== 2 || !r.spinte.every((k) => spinte[i].includes(k))) throw new Error('dimensioni ' + i + ': ' + spinte[i]);
+  });
+  const altezze = await page.locator('.v2-role-name').evaluateAll((els) => els.map((e) => getComputedStyle(e).fontSize));
+  if (new Set(altezze).size !== 1) throw new Error('i tre ruoli devono avere lo stesso peso: ' + altezze);
+}
+
 async function t(name, fn) {
   try { await fn(); pass++; console.log('  ✓', name); }
-  catch (e) { fail++; failures.push(name); console.log('  ✗', name, '\n    ', (e.message || String(e)).split('\n')[0]); }
+  catch (e) { fail++; failures.push(name); console.log('  ✗', name, '\n    ', (e.message || String(e)).split('\n').slice(0, /difetti:/.test(e.message) ? 16 : 1).join('\n')); }
 }
 function assert(cond, msg) { if (!cond) throw new Error(msg || 'asserzione fallita'); }
 
@@ -266,6 +326,12 @@ async function actV2(page, { drag = false } = {}) {
     return 'carta ' + v;
   }
   if (await visible(page, '.v2-dil-opt')) { await page.locator('.v2-dil-opt').nth(cardTurn++ % 2).click(); return 'dilemma'; }
+  if (await visible(page, '.v2-range')) {
+    const v = [20, 75, 50, 90, 35][cardTurn++ % 5];
+    await page.locator('.v2-range').evaluate((el, x) => { el.value = String(x); el.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+    await page.locator('#v2-stage .v2-main-btn').click();
+    return 'cursore';
+  }
   if (await visible(page, 'input[aria-label="Il tuo nome"]')) { await page.fill('input[aria-label="Il tuo nome"]', 'Giulia'); await page.click('text=Continua'); return 'nome'; }
   if (/in che momento sei\?$/i.test(title)) { await page.locator('.v2-opt').nth(2).click(); return 'momento'; }
   if (await visible(page, '.v2-chip')) {
@@ -300,7 +366,7 @@ async function actV2(page, { drag = false } = {}) {
   if (title === 'Da dove parti?') { await page.locator('.v2-opt').first().click(); return 'studi'; }
   if (await visible(page, 'input[aria-label="Il ruolo che hai in mente"]')) { await page.fill('input[aria-label="Il ruolo che hai in mente"]', 'Product Manager'); await page.click('text=Continua'); return 'aspirazione'; }
   if (await visible(page, 'textarea.v2-textarea')) { await page.fill('textarea.v2-textarea', 'Quando ho organizzato il festival del mio paese.'); await page.click('text=Vedi il risultato'); return 'racconto'; }
-  for (const label of ['Iniziamo', 'Inizia', 'Entra nella giornata', 'Avanti']) {
+  for (const label of ['Iniziamo', 'Partiamo', 'Inizia', 'Entra nella giornata', 'Avanti']) {
     const b = page.locator('#v2-stage .v2-main-btn', { hasText: label });
     if (await b.count() && await b.first().isEnabled()) { await b.first().click(); return 'bottone ' + label; }
   }
@@ -354,7 +420,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
       const S = await newPage(browser);
       const { page } = S;
       await t('parte dalla prima domanda, "Cambia risposta" non salta domande, doppio tocco = una risposta', async () => {
-        await page.goto(BASE + '/test.html');
+        await page.goto(BASE + '/test.html?classico=1');
         await page.waitForSelector('#active-question:not(.hidden)');
         await actV1(page); await page.waitForTimeout(500);
         const q2 = await page.locator('#question-text').textContent();
@@ -385,8 +451,9 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         const p2 = await S.ctx.newPage();
         await p2.route('**/js/supabase.js', r => r.fulfill({ contentType: 'application/javascript', body: SUPABASE_MOCK }));
         await p2.goto(BASE + '/index.html');
-        assert((await p2.locator('#hero-test-cta-label').textContent()) === 'Riprendi il tuo test');
-        assert((await p2.getAttribute('#hero-test-cta', 'href')) === 'test.html');
+        assert((await p2.getAttribute('#hero-test-cta', 'href')) === 'test-lampo.html', 'il pulsante principale resta su Lampo');
+        assert(/test classico.*lasciato a metà/.test(await p2.textContent('#hero-altri-test')), 'il classico a metà va offerto per nome');
+        assert(await p2.locator('#hero-altri-test a[href="test.html?classico=1"]').count() === 1);
         await p2.close();
       });
       await t('errore 429 con Riprova; tutte le attività; cancello email con bozza completa', async () => {
@@ -553,8 +620,8 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         const p2 = await V.ctx.newPage();
         await p2.route('**/js/supabase.js', r => r.fulfill({ contentType: 'application/javascript', body: SUPABASE_MOCK }));
         await p2.goto(BASE + '/index.html');
-        assert((await p2.locator('#hero-test-cta-label').textContent()) === 'Riprendi il tuo test');
-        assert((await p2.getAttribute('#hero-test-cta', 'href')) === 'test-v2.html');
+        assert((await p2.getAttribute('#hero-test-cta', 'href')) === 'test-lampo.html', 'il pulsante principale resta su Lampo');
+        assert(/test a capitoli lasciato a metà/.test(await p2.textContent('#hero-altri-test')), 'i capitoli a metà vanno offerti per nome');
         await p2.close();
       });
       await t('la giornata è scritta dall\'AI, risponde alle scelte (eco) e usa il nome; cielo che cambia, imprevisto in due mosse', async () => {
@@ -610,7 +677,8 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
       await t('risultato: costellazione grande, primo ruolo con percentuale, passaggio al report pronto', async () => {
         assert(await vp.locator('#v2-stars-wrap.is-big').count() === 1, 'costellazione non ingrandita');
         assert((await vp.locator('.v2-title').textContent()).startsWith('Giulia, ecco'), 'manca il nome nel titolo');
-        assert(/^\d{2}%$/.test(await vp.locator('.v2-role-pct').textContent()), 'percentuale');
+        assert((await vp.locator('.v2-role-card').count()) === 3 && (await vp.locator('.v2-role-pct').allTextContents()).every((x) => /^circa \d{2}%$/.test(x)), 'tre ruoli con percentuale');
+        await controllaTreRuoli(vp);
         const h = await vp.evaluate(() => ({
           act: JSON.parse(localStorage.getItem('rf_activities')),
           hist: JSON.parse(localStorage.getItem('rf_history')),
@@ -619,7 +687,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         }));
         const r = h.act._v2.risultato;
         assert(h.act._v2.versione === 2 && r.ruoli.length === 3 && typeof r.assi.Concretezza === 'number', 'payload incompleto');
-        assert((await vp.locator('.v2-role-name').textContent()) === r.ruoli[0].nome, 'ruolo diverso da quello del motore');
+        assert((await vp.locator('.v2-role-name').allTextContents()).join('|') === r.ruoli.map((x) => x.nome).join('|'), 'ruolo diverso da quello del motore');
         assert(h.hist.length === 2 && h.hist[0].role === 'user', 'storia sintetica');
         assert(h.ans.some(a => a.id === 'nome' && a.answer === 'Giulia'), 'nome mancante nelle risposte');
         assert(h.asp === 'Product Manager', 'aspirazione');
@@ -735,26 +803,700 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(!(await B.page.locator('#auth-gate').isVisible()), 'il form non deve comparire');
         await B.ctx.close();
       });
-      await t('home: ?test=2 manda al test a capitoli; di base resta il test classico', async () => {
-        const H = await newPage(browser);
-        await H.page.goto(BASE + '/index.html');
-        assert((await H.page.getAttribute('#hero-test-cta', 'href')) === 'test.html');
-        await H.page.goto(BASE + '/index.html?test=2');
-        assert((await H.page.getAttribute('#hero-test-cta', 'href')) === 'test-v2.html');
-        await H.ctx.close();
+    }
+
+    if (want('lampo')) {
+      console.log('\nTest rapido Lampo — telefono');
+      cardTurn = 0;
+      const Lp = await newPage(browser, { session: true });
+      const lp = Lp.page;
+      const t0 = Date.now();
+      let passiFatti = [];
+      await t('si apre con una sola schermata chiara, contatore delle mosse e niente scroll orizzontale', async () => {
+        await lp.goto(BASE + '/test-lampo.html');
+        await lp.waitForSelector('text=Partiamo');
+        assert(!(await visible(lp, '.site-nav')), 'menu del sito visibile');
+        assert((await lp.locator('#v2-ora').textContent()) === 'Lampo');
+        assert((await lp.locator('.v2-title').textContent()).includes('4 minuti'));
+        await noOverflow(lp, 'intro lampo');
+        await lp.screenshot({ path: SHOTS + '/lampo-01-intro.png' });
       });
-      await t('home: con un test classico lasciato a metà, ?test=2 apre comunque il test a capitoli', async () => {
-        const H = await newPage(browser);
-        await H.page.goto(BASE + '/index.html');
-        await H.page.evaluate(() => localStorage.setItem('rf_state', JSON.stringify({ questionCount: 4 })));
-        await H.page.goto(BASE + '/index.html');
-        assert((await H.page.getAttribute('#hero-test-cta', 'href')) === 'test.html', 'senza ?test=2 si riprende il classico');
-        assert((await H.page.textContent('#hero-test-cta-label')).includes('Riprendi'));
-        await H.page.goto(BASE + '/index.html?test=2');
-        assert((await H.page.getAttribute('#hero-test-cta', 'href')) === 'test-v2.html', '?test=2 ignorato');
-        assert(!(await H.page.textContent('#hero-test-cta-label')).includes('Riprendi'));
-        assert(await H.page.evaluate(() => localStorage.getItem('rf_state') !== null), 'il test classico salvato non va cancellato');
-        await H.ctx.close();
+      await t('prologo: nome, momento, mondi; nessuna richiesta all\'AI per i testi', async () => {
+        passiFatti = await runV2Until(lp, async () => /^Carta$/.test(await stepTitle(lp)));
+        assert(/^Mossa \d+$/.test(await lp.locator('#v2-ora').textContent()), 'contatore: ' + await lp.locator('#v2-ora').textContent());
+        assert(/circa 20/.test(await lp.locator('#v2-cap').textContent()), 'manca "circa 20 mosse": ' + await lp.locator('#v2-cap').textContent());
+        assert(!/\d+ ?\/ ?\d+/.test(await lp.locator('.v2-top').textContent()), 'denominatore nell\'intestazione');
+        assert(!Lp.apiLog.some(a => ['carte', 'giornata', 'dilemmi'].includes(a.body.fase)), 'il test rapido non deve chiamare l\'AI per i testi');
+        await lp.screenshot({ path: SHOTS + '/lampo-02-carta.png' });
+      });
+      await t('"Indietro" torna alla mossa prima senza perdere le altre risposte', async () => {
+        await actV2(lp); await lp.waitForTimeout(350);
+        await actV2(lp); await lp.waitForTimeout(350);
+        const prima = await lp.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('rf_lampo_state')).answers).length);
+        await lp.click('#v2-back'); await lp.waitForTimeout(300);
+        const dopo = await lp.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('rf_lampo_state')).answers).length);
+        assert(dopo === prima - 1, `risposte ${prima} → ${dopo}`);
+        await actV2(lp); await lp.waitForTimeout(350);
+        assert(await lp.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('rf_lampo_state')).answers).length) === prima, 'risposta non ripristinata');
+      });
+      await t('ricaricare riprende la stessa mossa; la home propone di riprendere il test rapido', async () => {
+        await runV2Until(lp, async () => (await lp.locator('.v2-range').count()) > 0 || (await lp.locator('.v2-dil-opt').count()) > 0);
+        const testoPrima = await lp.locator('#v2-stage').textContent();
+        const ora = await lp.locator('#v2-ora').textContent();
+        await lp.reload(); await lp.waitForSelector('#v2-stage .v2-screen');
+        assert((await lp.locator('#v2-stage').textContent()) === testoPrima, 'mossa diversa dopo il reload');
+        assert((await lp.locator('#v2-ora').textContent()) === ora, 'contatore diverso');
+        const p2 = await Lp.ctx.newPage();
+        await p2.route('**/js/supabase.js', r => r.fulfill({ contentType: 'application/javascript', body: SUPABASE_MOCK }));
+        await p2.goto(BASE + '/index.html');
+        assert((await p2.locator('#hero-test-cta-label').textContent()) === 'Riprendi il tuo test');
+        assert((await p2.getAttribute('#hero-test-cta', 'href')) === 'test-lampo.html');
+        await p2.close();
+      });
+      await t('cursore: estremi leggibili e toccabili, direzione chiara, "Metà e metà" una volta sola, niente scroll orizzontale', async () => {
+        await runV2Until(lp, () => visible(lp, '.v2-range'));
+        assert(await lp.locator('button.v2-slider-estremo').count() === 2, 'estremi non toccabili');
+        const frecce = await lp.locator('.v2-slider-freccia').allTextContents();
+        assert(frecce.join('') === '◀▶', 'frecce: ' + frecce.join(''));
+        const sx = await lp.locator('.v2-slider-estremo.sx').boundingBox();
+        const dx = await lp.locator('.v2-slider-estremo.dx').boundingBox();
+        assert(sx.x < dx.x && sx.height >= 44 && dx.height >= 44, 'estremi troppo piccoli o nell\'ordine sbagliato');
+        assert(/^Muovi il cursore/.test(await lp.locator('.v2-slider-stato').textContent()), await lp.locator('.v2-slider-stato').textContent());
+        const conferma = lp.locator('#v2-stage .v2-main-btn');
+        assert((await conferma.textContent()) === 'Conferma' && await conferma.isDisabled(), 'un cursore non toccato non si può confermare');
+        const risposte = () => lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).slider.length);
+        const nPrima = await risposte();
+        await lp.keyboard.press('Enter'); await lp.locator('.v2-range').click(); await lp.waitForTimeout(400); // tocco sul pollice, che resta al centro
+        assert(await risposte() === nPrima && (await statoScelte(lp)).cursore.neutro, 'Invio o un tocco al centro non sono una risposta');
+        assert((await lp.locator('.v2-slider-meta').boundingBox()).height >= 44, '"Metà e metà" troppo piccolo');
+        await lp.screenshot({ path: SHOTS + '/lampo-03a-cursore-neutro.png' });
+        assert(((await lp.locator('#v2-stage').textContent()).match(/Metà e metà/g) || []).length === 1, '"Metà e metà" ripetuto');
+        await lp.locator('.v2-range').evaluate((el) => { el.value = '10'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+        assert(/^Tutto verso: /.test(await lp.locator('.v2-slider-stato').textContent()), await lp.locator('.v2-slider-stato').textContent());
+        assert((await lp.locator('#v2-stage .v2-main-btn').textContent()) === 'Conferma');
+        assert((await conferma.isEnabled()) && !(await statoScelte(lp)).accese.length, 'spostato in parte: si conferma, nessun pulsante acceso');
+        await noOverflow(lp, 'cursore');
+        await lp.screenshot({ path: SHOTS + '/lampo-03-cursore.png' });
+        await lp.locator('#v2-stage .v2-main-btn').click(); await lp.waitForTimeout(350);
+        const st = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')));
+        assert(st.slider.length === 1 && Number.isFinite(st.answers['sld:' + st.slider[0]].v), 'cursore non registrato');
+      });
+      await t('scena con conseguenza: dopo la scelta compare una riga su cosa succede, senza anticipare il verdetto', async () => {
+        await runV2Until(lp, () => visible(lp, '.v2-scene-head'), {}, 80);
+        await lp.screenshot({ path: SHOTS + '/lampo-04-scena.png' });
+        await actV2(lp);
+        await lp.waitForSelector('#v2-toast:not(.hidden)', { timeout: 3000 });
+        const eco = await lp.locator('#v2-toast').textContent();
+        assert(eco.length > 15 && !/%|ruolo|Analisi|Relazione|Metodo/.test(eco), 'riga di conseguenza: ' + eco);
+      });
+      await t('cursore: UN tocco su un estremo risponde e avanza (niente secondo tocco); un doppio tocco non registra due volte', async () => {
+        for (const lato of ['dx', 'sx']) {
+          await runV2Until(lp, () => visible(lp, '.v2-range'), {}, 80);
+          const chiave = await lp.evaluate(() => { const s = JSON.parse(localStorage.getItem('rf_lampo_state')); return s.slider.length; });
+          const testoEstremo = await lp.locator(`.v2-slider-estremo.${lato}`).textContent();
+          await lp.locator(`.v2-slider-estremo.${lato}`).dblclick();
+          await lp.waitForTimeout(700);
+          const dopo = await lp.evaluate(() => { const s = JSON.parse(localStorage.getItem('rf_lampo_state')); return { n: s.slider.length, ultimo: s.answers['sld:' + s.slider[s.slider.length - 1]] }; });
+          assert(dopo.n === chiave + 1, `un tocco sull'estremo ${lato} deve registrare una risposta: ${chiave} → ${dopo.n}`);
+          assert(dopo.ultimo.mosso === true && (dopo.ultimo.v === 0 || dopo.ultimo.v === 100), 'valore: ' + JSON.stringify(dopo.ultimo));
+          const ancora = await lp.locator('.v2-slider-estremo').count();
+          const stessa = ancora ? (await lp.locator(`.v2-slider-estremo.${lato}`).textContent()) === testoEstremo : false;
+          assert(!stessa, 'la schermata è rimasta ferma dopo il tocco sull\'estremo');
+        }
+        // "Metà e metà" avanza al primo tocco
+        await runV2Until(lp, () => visible(lp, '.v2-range'), {}, 80);
+        const n0 = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).slider.length);
+        await lp.locator('.v2-slider-meta').click();
+        await lp.waitForTimeout(500);
+        assert(await lp.evaluate(() => { const s = JSON.parse(localStorage.getItem('rf_lampo_state')); const r = s.answers['sld:' + s.slider.at(-1)]; return r.v === 50 && r.mosso === true; }), '"Metà e metà" deve valere 50, scelto apposta');
+        assert(await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).slider.length) === n0 + 1, '"Metà e metà" non avanza al primo tocco');
+      });
+      await t('percorso completo: 18-22 mosse (più prologo e ultime), formati vari, risultato con ruolo e percentuale', async () => {
+        await runV2Until(lp, () => visible(lp, '.v2-role-card'), {}, 120);
+        await lp.waitForTimeout(1600);
+        const st = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')));
+        const chiavi = st.trail;
+        const conta = (pre) => chiavi.filter(k => k.startsWith(pre)).length;
+        const nucleo = conta('card:') + conta('dil:') + conta('sld:') + conta('scene:');
+        const totale = chiavi.length;
+        console.log(`      mosse: ${totale} (nucleo ${nucleo}: ${conta('card:')} carte, ${conta('dil:')} duelli, ${conta('sld:')} cursori, ${conta('scene:')} scene), ${((Date.now() - t0) / 1000).toFixed(0)}s di test automatico`);
+        assert(totale >= 18 && totale <= 22, 'mosse totali: ' + totale);
+        assert(conta('card:') >= 2 && conta('dil:') >= 3 && conta('sld:') >= 2 && conta('scene:') >= 3, 'formati poco vari');
+        assert(await visible(lp, '.v2-role-card'), 'risultato mancante');
+        assert((await lp.locator('.v2-role-card').count()) === 3, 'la prima schermata del risultato deve mostrare i tre ruoli, ora: ' + await lp.locator('.v2-role-card').count());
+        const pct = await lp.locator('.v2-role-pct').allTextContents();
+        assert(pct.length === 3 && pct.every((x) => /^circa \d{2}%$/.test(x)), 'percentuali: ' + pct.join(','));
+        assert(pct.map((x) => parseInt(x.replace('circa ', ''))).every((v, i, a) => i === 0 || a[i - 1] >= v), 'ordine per compatibilità');
+        await controllaTreRuoli(lp);
+        const testoRisultato = await lp.locator('#v2-stage').textContent();
+        assert(!/gli altri due ruoli|sblocc|solo nel report/i.test(testoRisultato), 'effetto paywall nella prima schermata');
+        const atteso3 = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_activities'))._v2.risultato.ruoli.map((r) => r.nome));
+        for (const n of atteso3) assert(testoRisultato.includes(n), 'manca il ruolo ' + n);
+        assert(/versione di prova/.test(await lp.locator('#v2-nota-anteprima').textContent()), 'manca l\'avviso della versione di prova');
+        assert(!(await lp.locator('#v2-stage').textContent()).includes('null'), 'testo "null" a schermo');
+        const act = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_activities')));
+        assert(act._v2.formato === 'lampo' && act._v2.versione === 2 && act._v2.risultato.ruoli.length === 3, 'payload lampo');
+        assert(act._v2.risultato.fonti && typeof act._v2.risultato.assi.Concretezza === 'number');
+        await noOverflow(lp, 'risultato lampo');
+        await lp.screenshot({ path: SHOTS + '/lampo-05-risultato.png', fullPage: true });
+      });
+      await t('"Più precisione": altre 6 mosse, poi di nuovo il risultato', async () => {
+        const prima = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).trail.length);
+        const etichetta = await lp.locator('#v2-stage .v2-link', { hasText: 'Più precisione' }).textContent();
+        assert(/^Più precisione (su \S+ e \S+|tra ruoli simili): altre 6 mosse mirate/.test(etichetta), 'etichetta: ' + etichetta);
+        await lp.locator('#v2-stage .v2-link', { hasText: 'Più precisione' }).click();
+        await lp.waitForTimeout(300);
+        assert((await lp.locator('#v2-ora').textContent()) === 'Più precisione', 'intestazione: ' + await lp.locator('#v2-ora').textContent());
+        assert(/^Mossa 1 di 6$/.test(await lp.locator('#v2-cap').textContent()), await lp.locator('#v2-cap').textContent());
+        assert(await lp.locator('#v2-progress-fill').evaluate((el) => parseFloat(el.style.width)) < 20, 'la barra non riparte');
+        await runV2Until(lp, () => visible(lp, '.v2-role-card'), {}, 60);
+        const dopo = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).trail.length);
+        assert(dopo === prima + 6, `mosse ${prima} → ${dopo}`);
+        assert(!(await lp.locator('#v2-stage .v2-link', { hasText: 'Più precisione' }).count()), 'si può affinare una sola volta');
+      });
+      await t('report: passa dal motore con il formato lampo, ruoli del motore, salvato come versione 2', async () => {
+        await lp.waitForTimeout(1500);
+        const atteso = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_activities'))._v2.risultato);
+        await lp.click('text=Leggi il report completo');
+        await lp.waitForURL('**/report.html');
+        await lp.waitForSelector('#report-content:not(.hidden)', { timeout: 15000 });
+        await lp.waitForTimeout(800);
+        const call = Lp.apiLog.find(a => a.body.fase === 'report_v2');
+        assert(call && call.body.messages[0].content.includes('FORMATO DEL TEST') && call.body.messages[0].content.includes('Test rapido'), 'richiesta senza il formato');
+        const nomi = await lp.locator('#ruoli-list .ruolo-nome').allTextContents();
+        assert(JSON.stringify(nomi) === JSON.stringify(atteso.ruoli.map(x => x.nome)), 'ruoli: ' + nomi.join(', '));
+        assert(await lp.locator('#prove-list li').count() >= 3, 'prove mancanti');
+        const saved = (await lp.evaluate(() => window.__SBLOG)).find(l => l[0] === 'saveReport')[1];
+        assert(saved.report_json.versione_test === 2 && saved.test_history.versione === 2 && saved.test_history.activities._v2.formato === 'lampo', 'non salvato come versione 2 lampo');
+        assert(saved.test_history.answers.some(a => a.id.startsWith('cursore_')), 'risposte dei cursori mancanti');
+        assert(Lp.errors.length === 0, Lp.errors.join(' | '));
+      });
+      await Lp.ctx.close();
+      await t('selezioni multiple: conteggio "x di 3", stato scelto ben visibile, limite rispettato (settori e posta)', async () => {
+        cardTurn = 0;
+        const S = await newPage(browser);
+        await S.page.goto(BASE + '/test-lampo.html');
+        await runV2Until(S.page, () => visible(S.page, '.v2-chip'), {}, 30);
+        const conta = () => S.page.locator('.v2-conta').textContent();
+        assert((await conta()).includes('Fino a 3'), await conta());
+        const chip = (n) => S.page.locator('.v2-chip').nth(n);
+        const sfondo = (n) => chip(n).evaluate((el) => getComputedStyle(el).backgroundColor);
+        const prima = await sfondo(0);
+        await chip(0).click(); await chip(1).click();
+        await S.page.waitForTimeout(400); // le transizioni dei colori finiscono
+        assert((await conta()).trim() === '2 di 3 scelti', await conta());
+        const scelto = await sfondo(0);
+        assert(scelto !== prima && scelto !== (await sfondo(5)), 'lo stato scelto non si distingue: ' + scelto);
+        assert((await chip(0).getAttribute('aria-pressed')) === 'true' && (await chip(5).getAttribute('aria-pressed')) === 'false');
+        const peso = await chip(0).evaluate((el) => getComputedStyle(el).fontWeight);
+        assert(Number(peso) >= 600, 'testo non in evidenza: ' + peso);
+        await chip(2).click();
+        assert((await conta()).includes('3 di 3'), await conta());
+        assert(await chip(3).isDisabled(), 'il quarto settore non dovrebbe essere selezionabile');
+        await chip(1).click();
+        assert((await conta()).includes('2 di 3') && !(await chip(3).isDisabled()), 'togliendone uno si può sceglierne un altro');
+        await S.page.waitForTimeout(300);
+        await S.page.screenshot({ path: SHOTS + '/lampo-08-settori.png' });
+        await S.page.locator('#v2-stage .v2-main-btn').click();
+        // la posta: tre messaggi in ordine
+        await runV2Until(S.page, async () => (await visible(S.page, '.v2-scene-head')) && /Toccane tre/.test(await S.page.locator('.v2-question').textContent()), {}, 60);
+        const opt = (n) => S.page.locator('.v2-opt').nth(n);
+        assert((await S.page.locator('.v2-conta').textContent()).includes('0 di 3'), await S.page.locator('.v2-conta').textContent());
+        await opt(2).click(); await opt(0).click();
+        await S.page.waitForTimeout(400);
+        assert((await S.page.locator('.v2-conta').textContent()).includes('2 di 3'), await S.page.locator('.v2-conta').textContent());
+        assert((await opt(2).locator('.v2-opt-badge').textContent()) === '1' && (await opt(0).locator('.v2-opt-badge').textContent()) === '2', 'numeri d\'ordine');
+        const bordo = (n) => opt(n).evaluate((el) => getComputedStyle(el).boxShadow);
+        assert((await bordo(2)) !== 'none' && (await bordo(2)) !== (await bordo(4)), 'messaggio scelto poco evidente');
+        assert(await S.page.locator('#v2-stage .v2-main-btn').isDisabled(), 'Avanti attivo con due messaggi su tre');
+        await opt(4).click();
+        assert((await S.page.locator('.v2-conta').textContent()).includes('3 di 3'));
+        assert(await S.page.locator('#v2-stage .v2-main-btn').isEnabled());
+        await S.page.screenshot({ path: SHOTS + '/lampo-09-posta.png' });
+        assert(S.errors.length === 0, S.errors.join(' | '));
+        await S.ctx.close();
+      });
+      await t('computer: costellazione a sinistra e mossa a destra, schermata piena (non una colonna stretta con due fasce vuote)', async () => {
+        cardTurn = 0;
+        const D = await newPage(browser, { mobile: false });
+        await D.page.setViewportSize({ width: 1440, height: 900 });
+        await D.page.goto(BASE + '/test-lampo.html');
+        await runV2Until(D.page, () => visible(D.page, '.v2-card'), {}, 40);
+        const stelle = await D.page.locator('#v2-stars-wrap').boundingBox();
+        const mossa = await D.page.locator('#v2-stage .v2-screen').boundingBox();
+        assert(stelle.x === 0 && stelle.width > 1440 * 0.38 && stelle.width < 1440 * 0.46, 'colonna stelle: ' + JSON.stringify(stelle));
+        assert(mossa.x >= stelle.x + stelle.width - 2, 'la mossa non sta a destra delle stelle');
+        assert(mossa.x + mossa.width < 1440 && mossa.width > 400, 'larghezza mossa: ' + mossa.width);
+        assert(stelle.height > 500, 'costellazione piccola: ' + stelle.height);
+        await noOverflow(D.page, 'desktop');
+        await D.page.screenshot({ path: SHOTS + '/lampo-07-desktop.png' });
+        // anche il test a capitoli prende lo stesso layout senza rompersi
+        await D.page.goto(BASE + '/test-v2.html');
+        await D.page.waitForSelector('text=Iniziamo');
+        const intro = await D.page.locator('#v2-stage .v2-screen').boundingBox();
+        assert(intro.x > 1440 * 0.38, 'capitoli: contenuto non a destra');
+        assert(D.errors.length === 0, D.errors.join(' | '));
+        await D.ctx.close();
+      });
+      await t('desktop: lo stesso test funziona con la tastiera sul cursore e senza errori', async () => {
+        cardTurn = 0;
+        const D = await newPage(browser, { mobile: false });
+        await D.page.goto(BASE + '/test-lampo.html');
+        await runV2Until(D.page, () => visible(D.page, '.v2-range'), {}, 80);
+        await D.page.locator('.v2-range').focus();
+        await D.page.keyboard.press('ArrowLeft'); await D.page.keyboard.press('ArrowLeft');
+        assert((await D.page.locator('.v2-range').inputValue()) === '40', 'tastiera: ' + await D.page.locator('.v2-range').inputValue());
+        await D.page.screenshot({ path: SHOTS + '/lampo-06-cursore-desktop.png' });
+        assert(D.errors.length === 0, D.errors.join(' | '));
+        await D.ctx.close();
+      });
+    }
+
+    if (want('ingressi')) {
+      console.log('\nIngressi: il test d\'ingresso è sempre Lampo');
+      const eLampo = async (p) => {
+        await p.waitForURL('**/test-lampo.html*'); await p.waitForSelector('#v2-stage .v2-screen');
+        assert(await p.evaluate(() => document.body.dataset.mode) === 'lampo', 'non è Lampo: ' + p.url());
+      };
+      const cta = (p) => p.locator('#hero-test-cta');
+      const metti = (p, o) => p.evaluate((x) => Object.entries(x).forEach(([k, v]) => localStorage.setItem(k, JSON.stringify(v))), o);
+      await t('percorso di Lorenzo: test-lampo.html → logo → home → pulsante del test → parte Lampo (telefono e computer)', async () => {
+        for (const mobile of [true, false]) {
+          const A = await newPage(browser, { mobile });
+          await A.page.goto(BASE + '/test-lampo.html');
+          await A.page.waitForSelector('text=Partiamo');
+          await A.page.click('.v2-logo');
+          await A.page.waitForURL('**/index.html');
+          assert((await A.page.textContent('#hero-test-cta-label')) === 'Scopri il tuo profilo');
+          await A.page.waitForTimeout(700);
+          await A.page.screenshot({ path: `${SHOTS}/ingressi-home-${mobile ? 'telefono' : 'computer'}.png` });
+          await noOverflow(A.page, 'home');
+          await cta(A.page).click();
+          await eLampo(A.page);
+          await A.page.click('text=Partiamo');
+          await A.page.waitForSelector('text=Come ti chiamiamo?');
+          assert(A.errors.length === 0, A.errors.join(' | '));
+          await A.ctx.close();
+        }
+      });
+      await t('Lampo a metà → logo → home: "Riprendi il tuo test" riapre la stessa mossa; "ricomincia da capo" riparte da zero', async () => {
+        cardTurn = 0;
+        const A = await newPage(browser);
+        await A.page.goto(BASE + '/test-lampo.html');
+        await runV2Until(A.page, () => visible(A.page, '.v2-card'), {}, 30);
+        const mossa = await A.page.locator('#v2-stage').textContent();
+        await A.page.click('.v2-logo'); await A.page.waitForURL('**/index.html');
+        assert((await A.page.textContent('#hero-test-cta-label')) === 'Riprendi il tuo test');
+        await cta(A.page).click(); await eLampo(A.page);
+        assert((await A.page.locator('#v2-stage').textContent()) === mossa, 'mossa diversa');
+        await A.page.click('.v2-logo'); await A.page.waitForURL('**/index.html');
+        await A.page.click('text=Oppure ricomincia da capo'); await eLampo(A.page);
+        assert(await visible(A.page, 'text=Partiamo'), 'non riparte da capo');
+        await A.ctx.close();
+      });
+      await t('capitoli e classico lasciati a metà non prendono il posto di Lampo: si riprendono da righe con il loro nome, e nulla si cancella', async () => {
+        const A = await newPage(browser);
+        await A.page.goto(BASE + '/index.html');
+        await metti(A.page, { rf_state: { questionCount: 4 }, rf_v2_state: { trail: ['intro'] }, rf_test_variant: { q: 0, v: 'v1' } });
+        await A.page.reload();
+        const righe = await A.page.locator('#hero-altri-test p').allTextContents();
+        assert(righe.some((x) => /test a capitoli lasciato a metà/.test(x)) && righe.some((x) => /test classico \(la versione precedente\) lasciato a metà/.test(x)), righe.join(' | '));
+        await A.page.screenshot({ path: SHOTS + '/ingressi-home-a-meta.png' });
+        await cta(A.page).click(); await eLampo(A.page);
+        assert(await A.page.evaluate(() => !!localStorage.getItem('rf_state') && !!localStorage.getItem('rf_v2_state')), 'test a metà cancellati');
+        await A.ctx.close();
+      });
+      await t('capitoli: scelta dichiarata dalla home e con ?test=2; ?test=lampo resta valido', async () => {
+        const A = await newPage(browser);
+        await A.page.goto(BASE + '/index.html');
+        assert(/approfondire\?.*test a capitoli/.test(await A.page.textContent('#hero-altri-test')));
+        await A.page.click('#hero-capitoli'); await A.page.waitForSelector('text=il test a capitoli');
+        await A.page.click('.v2-logo'); await A.page.waitForURL('**/index.html');
+        await cta(A.page).click(); await eLampo(A.page);
+        await A.page.goto(BASE + '/index.html?test=2');
+        assert((await cta(A.page).getAttribute('href')) === 'test-v2.html' && (await A.page.textContent('#hero-test-cta-label')) === 'Inizia il test a capitoli', '?test=2 deve dire quale test apre');
+        await A.page.goto(BASE + '/index.html?test=lampo'); await cta(A.page).click(); await eLampo(A.page);
+        await A.ctx.close();
+      });
+      await t('test.html: i vecchi link portano a Lampo; il classico si apre solo se chiesto o già a metà, e dice cos\'è', async () => {
+        const A = await newPage(browser);
+        await A.page.goto(BASE + '/test.html?utm_source=vecchio'); await eLampo(A.page);
+        assert(A.page.url().endsWith('?utm_source=vecchio'), 'parametri persi: ' + A.page.url());
+        await A.page.goto(BASE + '/test.html?classico=1');
+        await A.page.waitForSelector('#active-question:not(.hidden)');
+        assert(/test classico.*versione precedente/.test(await A.page.textContent('#test-classico')));
+        await A.page.screenshot({ path: SHOTS + '/ingressi-classico.png' });
+        for (let i = 0; i < 2; i++) { await actV1(A.page); await A.page.waitForTimeout(500); }
+        const domanda = await A.page.textContent('#question-text');
+        await A.page.goto(BASE + '/test.html');
+        await A.page.waitForSelector('#restore-notice');
+        assert((await A.page.textContent('#question-text')) === domanda && await visible(A.page, '#test-classico'), 'il classico a metà va ripreso, dichiarato');
+        await A.page.click('#test-classico a'); await eLampo(A.page);
+        assert(A.errors.length === 0, A.errors.join(' | '));
+        await A.ctx.close();
+      });
+      await t('tutte le pagine: il logo porta alla home, nessun link apre il classico, ogni "Fai il test" apre Lampo', async () => {
+        const pagine = fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+        const A = await newPage(browser, { session: true, reports: true });
+        for (const f of pagine) {
+          await A.page.goto(`${BASE}/${f}${f === 'test.html' ? '?classico=1' : ''}`); await A.page.waitForTimeout(250);
+          const l = await A.page.evaluate(() => ({ logo: document.querySelector('.site-nav-logo, .v2-logo')?.getAttribute('href'), link: [...document.querySelectorAll('a[href]')].map((a) => [a.getAttribute('href'), a.textContent.trim().replace(/\s+/g, ' ')]) }));
+          assert(l.logo === 'index.html', `${f}: logo → ${l.logo}`);
+          l.link.forEach(([h, testo]) => {
+            assert(!/^\/?test\.html/.test(h), `${f}: «${testo}» apre il test classico`);
+            if (/^test-v2\.html/.test(h)) assert(/capitoli/i.test(testo), `${f}: «${testo}» apre i capitoli senza dirlo`);
+            if (/(rifai|fai) il (test|primo)|scopri il tuo profilo/i.test(testo)) assert(h === 'test-lampo.html', `${f}: «${testo}» → ${h}`);
+          });
+        }
+        // link scritti dal codice: nessuno verso il classico, tranne la ripresa dichiarata in home
+        for (const f of [...pagine, ...fs.readdirSync(ROOT + '/js').map((x) => 'js/' + x)].filter((x) => /\.(html|js)$/.test(x))) {
+          const trovati = fs.readFileSync(path.join(ROOT, f), 'utf8').match(/['"]test\.html[^'"]*['"]/g) || [];
+          assert(trovati.every((x) => f === 'index.html' && x.includes('?classico=1')), `${f}: ${trovati}`);
+        }
+        await A.ctx.close();
+      });
+      await t('clic veri dagli altri ingressi: come funziona, dizionario, report senza test, profilo, storico', async () => {
+        const A = await newPage(browser);
+        for (const [url, sel] of [['come-funziona.html', '#per-te a.btn'], ['dizionario.html?q=Data%20Analyst', '.dizionario-cta a'], ['report.html', '#no-test a[href="test-lampo.html"]']]) {
+          await A.page.goto(`${BASE}/${url}`); await A.page.locator(sel).first().click(); await eLampo(A.page);
+        }
+        await A.ctx.close();
+        const B = await newPage(browser, { session: true });
+        for (const [url, sel] of [['account.html', '#pf-empty a.pf-btn'], ['storico.html', '#st-empty a']]) {
+          await B.page.goto(`${BASE}/${url}`); await B.page.locator(sel).first().click(); await eLampo(B.page);
+        }
+        await B.ctx.close();
+        const C = await newPage(browser, { session: true, reports: true });
+        await C.page.goto(BASE + '/account.html');
+        assert(/capitoli/.test(await C.page.locator('#pf-retake').textContent()));
+        await C.page.locator('#pf-retake a.pf-btn').click(); await eLampo(C.page);
+        await C.ctx.close();
+      });
+    }
+
+    if (want('scrittura')) {
+      console.log('\nScrittura: niente trattini lunghi davanti alle persone');
+      const LUNGHI = /[\u2012-\u2015]/;
+      const { BOZZA, RISULTATO } = await import('./fixtures/report-esempio.mjs');
+      const { GREZZO } = await import('./esempio-report.mjs');
+      const vecchio = JSON.parse(JSON.stringify(GREZZO));
+      const riga = { id: 'r-vecchio', created_at: '2026-09-20T10:00:00Z', report_json: vecchio, aspiration: null, aspired_role_eval: { match: 71, titolo: 'Ti ci ritrovi \u2014 in parte', descrizione: 'Il contatto c\'è \u2014 ti mancherebbe un po\' di varietà.' }, test_history: { answers: [] } };
+      // Qui js/supabase.js è quello VERO: di finto c'è solo la libreria che parla con il database.
+      const conDatabase = async (righe, session = true) => {
+        const A = await newPage(browser, { session });
+        await A.page.unroute('**/js/supabase.js');
+        await A.page.route('https://esm.sh/**', (r) => r.fulfill({ contentType: 'application/javascript', headers: { 'access-control-allow-origin': '*' }, body: `
+          const RIGHE = ${JSON.stringify(righe)};
+          const log = (window.__DB = []);
+          const session = ${session ? "{ access_token: 'tok', user: { id: 'u-1', email: 'test@example.com', created_at: '2026-09-01T10:00:00Z' } }" : 'null'};
+          const catena = (tabella) => { let una = false; let nuova = null; const c = {
+            insert: (v) => { log.push([tabella, v]); nuova = { id: 'r-nuovo', ...v }; return c; },
+            single: () => { una = true; return c; }, maybeSingle: () => { una = true; return c; },
+            then: (ok, ko) => { const dati = nuova ? [nuova] : tabella === 'reports' ? RIGHE : tabella === 'profiles' ? [{ nome: 'Giulia', email: 'test@example.com' }] : []; return Promise.resolve({ data: una ? dati[0] || null : dati, error: null }).then(ok, ko); },
+          }; for (const m of ['select', 'eq', 'order', 'limit', 'update', 'upsert', 'delete', 'not', 'in']) c[m] = () => c; return c; };
+          export const createClient = () => ({ from: catena, rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session } }), getUser: async () => ({ data: { user: session && session.user } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), signOut: async () => ({}) } });` }));
+        return A;
+      };
+      const testoPagina = (p) => p.evaluate(() => [document.title, document.body.innerText, ...[...document.querySelectorAll('body *')].flatMap((e) => ['::before', '::after'].map((k) => getComputedStyle(e, k).content)).filter((c) => c !== 'none' && c !== 'normal'), ...[...document.querySelectorAll('meta[content]')].map((m) => m.content), ...[...document.querySelectorAll('[placeholder],[aria-label],[title],[alt]')].flatMap((e) => ['placeholder', 'aria-label', 'title', 'alt'].map((k) => e.getAttribute(k) || ''))].join('\n'));
+      const pulita = async (p, dove) => { const x = await testoPagina(p); const m = x.match(/.{0,50}[\u2012-\u2015].{0,50}/); assert(!m, `${dove}: «${m}»`); return x; };
+      const attivita = { _v2: { versione: 2, formato: 'lampo', contesto: { nome: 'Giulia', mondi: ['Tecnologia e digitale'] }, risultato: { ...RISULTATO, tensioni: [], prove: RISULTATO.prove.map((x) => ({ asse: 'Relazione', segno: 1, ...x })) } } };
+      const finito = (p) => p.evaluate((a) => { localStorage.setItem('rf_activities', JSON.stringify(a)); localStorage.setItem('rf_history', JSON.stringify([{ role: 'user', content: 'Test completato' }])); localStorage.setItem('rf_answers', '[]'); }, attivita);
+
+      await t('report appena generato con trattini lunghi: a schermo e nel database arriva pulito', async () => {
+        const A = await conDatabase([]);
+        await A.page.route('**/api/claude', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ content: [{ type: 'text', text: JSON.stringify(BOZZA) }] }) }));
+        await A.page.goto(BASE + '/index.html'); await finito(A.page);
+        await A.page.goto(BASE + '/report.html');
+        await A.page.waitForSelector('#report-content:not(.hidden)', { timeout: 15000 });
+        await A.page.waitForFunction(() => (window.__DB || []).some((x) => x[0] === 'reports'), null, { timeout: 8000 });
+        const x = await pulita(A.page, 'report nuovo');
+        assert(x.includes('Con i giornalisti succede qualcosa di simile. Prima capisci'), 'testo atteso mancante');
+        const salvato = await A.page.evaluate(() => window.__DB.find((r) => r[0] === 'reports')[1].report_json);
+        assert(LUNGHI.test(JSON.stringify(BOZZA)) && !LUNGHI.test(JSON.stringify(salvato)), 'salvato con trattini');
+        assert(salvato.ruoli[0].match === 88 && salvato.assi.Relazione === 93, 'numeri cambiati');
+        assert(A.errors.length === 0, A.errors.join(' | '));
+        await A.ctx.close();
+      });
+      await t('report salvato prima della regola: report, profilo e storico lo mostrano pulito', async () => {
+        const A = await conDatabase([riga]);
+        await A.page.goto(BASE + '/report.html?id=r-vecchio');
+        await A.page.waitForSelector('#report-content:not(.hidden)', { timeout: 15000 });
+        await A.page.waitForTimeout(500);
+        const x = await pulita(A.page, 'report salvato');
+        assert(x.includes('stage di 6-12 mesi'), 'intervallo di numeri rovinato');
+        await A.page.screenshot({ path: SHOTS + '/scrittura-report.png', fullPage: true });
+        for (const f of ['account.html', 'storico.html']) { await A.page.goto(`${BASE}/${f}`); await A.page.waitForTimeout(700); await pulita(A.page, f); }
+        assert(A.errors.length === 0, A.errors.join(' | '));
+        await A.ctx.close();
+      });
+      await t('cancello email: compare senza login e i suoi testi sono puliti', async () => {
+        const A = await conDatabase([], false);
+        await A.page.goto(BASE + '/index.html'); await finito(A.page);
+        await A.page.goto(BASE + '/report.html');
+        await A.page.waitForSelector('input[type="email"]:visible', { timeout: 8000 });
+        await pulita(A.page, 'cancello');
+        await A.page.screenshot({ path: SHOTS + '/scrittura-cancello.png' });
+        await A.ctx.close();
+      });
+      await t('tutte le pagine, con e senza login: titolo, anteprime social, testi ed etichette senza trattini lunghi', async () => {
+        for (const cfg of [{}, { session: true, reports: true }]) {
+          const A = await newPage(browser, cfg);
+          for (const f of fs.readdirSync(ROOT).filter((x) => x.endsWith('.html'))) { await A.page.goto(`${BASE}/${f}${f === 'test.html' ? '?classico=1' : ''}`); await A.page.waitForTimeout(250); await pulita(A.page, f); }
+          await A.ctx.close();
+        }
+      });
+    }
+
+    if (want('scelte')) {
+      console.log('\nNessuna risposta già scelta');
+      cardTurn = 0;
+      // Lorenzo, 22 dicembre: all'arrivo una risposta sembrava già scelta. Si gioca tutto il
+      // test con tocchi veri, lasciando il puntatore dov'è, e si controlla ogni mossa.
+      // I quattro percorsi girano insieme, ognuno nel suo browser separato.
+      await Promise.all([['Lampo, telefono', 'test-lampo', true], ['Lampo, computer', 'test-lampo', false], ['capitoli, telefono', 'test-v2', true], ['capitoli, computer', 'test-v2', false]].map(async ([nome, file, mobile]) => {
+        await t(`nessuna risposta già scelta all'arrivo, e dopo il tocco solo quella toccata: ogni formato (${nome})`, async () => {
+          const N = await newPage(browser, { mobile });
+          const pg = N.page;
+          const tocca = async (loc) => { await loc.scrollIntoViewIfNeeded(); if (mobile) await loc.tap(); else await loc.click(); };
+          await pg.goto(`${BASE}/${file}.html`);
+          await pg.waitForSelector('#v2-stage .v2-screen');
+          const visti = {}; const sopra = {}; const difetti = [];
+          let giro = 0;
+          const arrivo = async () => {
+            await pg.waitForTimeout(520); // fine dell'ingresso e delle transizioni
+            const s = await statoScelte(pg);
+            visti[s.formato] = (visti[s.formato] || 0) + 1;
+            if (s.sotto.length) sopra[s.formato] = (sopra[s.formato] || 0) + 1;
+            difettiArrivo(s).forEach((d) => difetti.push(`${s.formato} «${s.titolo.slice(0, 30)}»: ${d}`));
+            return s;
+          };
+          // Tocca e legge subito lo stato, prima che la mossa avanzi.
+          const nudo = (x) => x.replace(/^[✓\d]+/, '').slice(0, 36); // dopo il tocco compare il numero d'ordine o la spunta
+          const scegli = async (loc, s) => {
+            const atteso = (await loc.textContent()).trim().slice(0, 40);
+            await loc.scrollIntoViewIfNeeded();
+            await pg.evaluate((sel) => {
+              window.__scelta = null;
+              document.getElementById('v2-stage').addEventListener('click', (e) => {
+                const el = e.target.closest(sel); if (!el) return;
+                const n = (x) => x.textContent.trim().slice(0, 40);
+                queueMicrotask(() => { window.__scelta = { accese: [...document.querySelectorAll('#v2-stage .is-on')].map(n), aria: [...document.querySelectorAll('#v2-stage [aria-pressed="true"]')].map(n) }; });
+              }, { once: true });
+            }, OPZIONI);
+            await tocca(loc);
+            const d = await pg.evaluate(() => window.__scelta);
+            for (const k of ['accese', 'aria']) if (!d || d[k].length !== 1 || nudo(d[k][0]) !== nudo(atteso)) difetti.push(`${s.formato} «${s.titolo.slice(0, 30)}»: dopo il tocco su «${atteso}» ${k} = ${JSON.stringify(d && d[k])}`);
+          };
+          const main = () => pg.locator('#v2-stage .v2-main-btn');
+          for (let i = 0; i < 90; i++) {
+            if (await visible(pg, '.v2-role-card')) break;
+            const s = await arrivo();
+            giro++;
+            const op = (sel) => pg.locator('#v2-stage ' + sel);
+            if (s.formato === 'carta') await scegli(op('.v2-swipe-btn').nth(giro % 3), s);
+            else if (s.formato === 'duello') await scegli(op('.v2-dil-opt').nth(giro % 2), s);
+            else if (s.formato === 'cursore') await scegli([op('.v2-slider-estremo.sx'), op('.v2-slider-estremo.dx'), op('.v2-slider-meta')][giro % 3], s);
+            else if (s.formato === 'settori') { await scegli(op('.v2-chip').nth(2), s); await tocca(main()); }
+            else if (s.formato === 'gettoni') { while (await main().isDisabled()) await tocca(op('.v2-budget-row button[data-op="+"]:not([disabled])').first()); await tocca(main()); }
+            else if (s.formato === 'testo') { if (/chiamiamo/.test(s.titolo)) { await op('.v2-input').fill('Giulia'); await tocca(main()); } else await tocca(op('.v2-link')); }
+            else if (s.n && await main().count()) { // più scelte, poi "Avanti"
+              await scegli(op('.v2-opt').nth(1), s);
+              for (const k of [0, 2]) if (await main().isDisabled()) await tocca(op('.v2-opt').nth(k));
+              await tocca(main());
+            } else if (s.n) await scegli(op('.v2-opt').nth(giro % s.n), s);
+            else await tocca(main());
+          }
+          assert(await visible(pg, '.v2-role-card'), 'risultato non raggiunto');
+          const attesi = file === 'test-lampo' ? ['testo', 'elenco', 'settori', 'carta', 'duello', 'cursore', 'scena', 'scena in ordine'] : ['testo', 'elenco', 'settori', 'carta', 'scena', 'scena in ordine', 'gettoni', 'duello'];
+          console.log(`      mosse viste: ${JSON.stringify(visti)}; arrivi con il puntatore già sopra una risposta: ${JSON.stringify(sopra)}`);
+          assert(difetti.length === 0, `${difetti.length} difetti:\n        ` + [...new Set(difetti)].slice(0, 14).join('\n        '));
+          attesi.forEach((f) => assert(visti[f], 'formato non incontrato: ' + f));
+          assert(mobile || Object.values(sopra).reduce((x, y) => x + y, 0) >= 3, 'la prova vale solo se il puntatore resta sopra qualche risposta');
+          assert(N.errors.length === 0, N.errors.join(' | '));
+          await N.ctx.close();
+        });
+      }));
+      await t('mouse e tastiera: passare sopra o arrivare con Tab non accende una risposta; "Indietro" riapre la mossa pulita', async () => {
+        const M = await newPage(browser, { mobile: false });
+        const pg = M.page;
+        await pg.goto(BASE + '/test-lampo.html');
+        await runV2Until(pg, () => visible(pg, '.v2-slider-estremo'), {}, 60);
+        await pg.waitForTimeout(500);
+        assert(!(await pg.evaluate(() => document.body.classList.contains('v2-mouse'))), 'evidenza del mouse attiva prima che il mouse si muova');
+        const bordo = () => pg.locator('.v2-slider-estremo.dx').evaluate((el) => getComputedStyle(el).borderTopColor);
+        const fermo = await bordo();
+        await pg.locator('.v2-slider-estremo.sx').hover(); await pg.locator('.v2-slider-estremo.dx').hover(); await pg.waitForTimeout(300);
+        const sopra = await bordo();
+        const [r, g, b] = sopra.match(/[\d.]+/g).map(Number);
+        assert(sopra !== fermo && r === g && g === b, 'il passaggio del mouse deve vedersi, in grigio: ' + sopra);
+        let s = await statoScelte(pg);
+        assert(!s.accese.length && !s.aria.length && s.cursore.neutro, 'il passaggio del mouse ha acceso qualcosa');
+        await pg.locator('.v2-slider-estremo.sx').focus();
+        s = await statoScelte(pg);
+        assert(!s.accese.length && !s.aria.length, 'il focus ha acceso qualcosa');
+        const quanti = () => pg.evaluate(() => { const x = JSON.parse(localStorage.getItem('rf_lampo_state')); return x.slider.map((id) => x.answers['sld:' + id].v); });
+        const n = (await quanti()).length;
+        await pg.keyboard.press('Enter'); await pg.waitForTimeout(700);
+        const v = await quanti();
+        assert(v.length === n + 1 && [0, 100].includes(v.at(-1)), 'Invio su un estremo deve scegliere quell\'estremo: ' + v);
+        await pg.locator('#v2-back').click(); await pg.waitForTimeout(600);
+        assert(!difettiArrivo(await statoScelte(pg)).length, 'dopo "Indietro": ' + difettiArrivo(await statoScelte(pg)));
+        assert(M.errors.length === 0, M.errors.join(' | '));
+        await M.ctx.close();
+      });
+    }
+
+    if (want('ritorno')) {
+      console.log('\nDopo il test: anteprima, link e nessun vicolo cieco');
+      // Il vero js/supabase.js, con la libreria di Supabase sostituita da un finto che
+      // registra cosa viene inviato: serve a vedere dove punta davvero il magic link.
+      const STUB_ESM = `
+        export function createClient() {
+          const s = (window.__STUB = window.__STUB || { otp: [], ins: [], rpc: [] });
+          return {
+            auth: { getSession: async () => ({ data: { session: null } }), signInWithOtp: async (a) => { s.otp.push(a); return { error: null }; }, signOut: async () => ({}), updateUser: async () => ({ error: null }) },
+            from: (t) => ({ insert: async (row) => { s.ins.push({ t, row }); return { error: null }; } }),
+            rpc: async (n, a) => { s.rpc.push([n, a]); return { data: null, error: null }; },
+            storage: { from: () => ({}) },
+          };
+        }`;
+      async function paginaReale(browser, init = null) {
+        const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+        if (init) await ctx.addInitScript(init.fn, init.arg);
+        const page = await ctx.newPage();
+        const errors = [];
+        page.on('pageerror', e => errors.push(String(e)));
+        await page.route('**/esm.sh/**', r => r.fulfill({ contentType: 'application/javascript', body: STUB_ESM }));
+        await page.route('**/_vercel/insights/**', r => r.fulfill({ contentType: 'application/javascript', body: '' }));
+        await page.route('**/fonts.googleapis.com/**', r => r.fulfill({ contentType: 'text/css', body: '' }));
+        return { ctx, page, errors };
+      }
+      // Un risultato vero del test rapido, calcolato dal motore.
+      const Lm = await import(require('url').pathToFileURL(ROOT + '/js/lampo-engine.js').href);
+      const Em = await import(require('url').pathToFileURL(ROOT + '/js/v2-engine.js').href);
+      const { CARDS, DILEMMAS } = await import(require('url').pathToFileURL(ROOT + '/js/v2-items.js').href);
+      function risultatoLampo() {
+        const st = Lm.createLampoState({ rand: (() => { let x = 5; return () => (x = (x * 1664525 + 1013904223) % 4294967296) / 4294967296; })() });
+        for (let g = 0; g < 200; g++) {
+          const p = Lm.nextLampoStep(st);
+          if (p.tipo === 'reveal') break;
+          const a = (v) => Lm.answerLampo(st, p.key, { ...v, ms: 2000 });
+          if (p.tipo === 'intro') a({ seen: true });
+          else if (p.tipo === 'nome') a({ v: 'Giulia' });
+          else if (p.tipo === 'momento') a({ v: 'incerto' });
+          else if (p.tipo === 'mondi') a({ v: ['Tecnologia e digitale'] });
+          else if (p.tipo === 'background') a({ v: 'Nessun percorso formale specifico' });
+          else if (p.tipo === 'aspirazione') a({ v: '' });
+          else if (p.tipo === 'card') a({ v: CARDS.find(c => c.id === p.id).asse === 'Analisi' ? 'si' : 'no' });
+          else if (p.tipo === 'dilemma') a({ pick: DILEMMAS.find(d => d.id === p.id).a.asse === 'Analisi' ? 'a' : 'b' });
+          else if (p.tipo === 'slider') a({ v: 20 });
+          else if (p.tipo === 'scene') { const sc = Em.sceneContent(st, p.id); const o = sc.opzioni.map(x => x.id); if (sc.tipo === 'rank') a({ order: o.slice(0, 3) }); else if (sc.tipo === 'pick') a({ pick: o[0] }); else a({ first: o[0], second: o[1] }); }
+        }
+        return Em.buildPayload(st);
+      }
+      const PL = risultatoLampo();
+      const salva = { fn: ([h, act]) => { localStorage.setItem('rf_history', JSON.stringify(h)); localStorage.setItem('rf_activities', JSON.stringify(act)); localStorage.setItem('rf_aspiration', ''); }, arg: [Em.syntheticHistory(PL), { _v2: PL }] };
+
+      await t('da un\'anteprima: il cancello mostra già il risultato (3 ruoli con percentuale) e avvisa che il link porta al sito vero', async () => {
+        const R = await paginaReale(browser, salva);
+        await R.page.goto(BASE + '/report.html');
+        await R.page.waitForSelector('#auth-gate:not(.hidden)');
+        const ruoli = await R.page.locator('#auth-preview li').allTextContents();
+        assert(ruoli.length === 3, 'ruoli in anteprima: ' + ruoli.length);
+        PL.risultato.ruoli.forEach((x, i) => assert(ruoli[i].includes(x.nome) && ruoli[i].includes(x.match + '%'), 'ruolo ' + i + ': ' + ruoli[i]));
+        PL.risultato.ruoli.forEach((x, i) => assert(ruoli[i].includes(Em.testoFascia(x)) && x.spinte.length === 2 && x.spinte.every((k) => ruoli[i].includes(k)), 'fascia e dimensioni ' + i + ': ' + ruoli[i]));
+        assert(/alla pari/.test(await R.page.locator('#auth-preview').textContent()), 'il cancello deve presentare i tre ruoli alla pari');
+        assert((await R.page.locator('#auth-preview').textContent()).includes('Giulia'), 'manca il nome');
+        assert(await R.page.locator('.auth-preview-riga').count() === 7, 'le sette dimensioni devono esserci tutte');
+        const desc = await R.page.locator('.auth-preview-desc').allTextContents();
+        assert(desc.length === 3 && desc.every((d) => d.length > 15), 'una riga su cosa fa ogni ruolo');
+        const gate = await R.page.locator('#auth-gate').textContent();
+        assert(!/sblocc|premium|a pagamento|solo con l.email/i.test(gate), 'linguaggio da paywall');
+        assert(/Il risultato è questo, e resta tuo/.test(gate), 'manca la frase che dice che il risultato è già suo');
+        assert(!(await R.page.locator('#auth-gate [style*="blur"]').count()), 'contenuto sfocato');
+        const avviso = await R.page.locator('#auth-anteprima').textContent();
+        assert(/versione di prova/.test(avviso) && avviso.includes('role-fit-beta.vercel.app'), 'avviso: ' + avviso);
+        await R.page.screenshot({ path: SHOTS + '/ritorno-01-cancello.png', fullPage: true });
+        await R.ctx.close();
+      });
+      await t('computer: il cancello usa due colonne (risultato a sinistra, email a destra), senza scroll orizzontale; su telefono resta una colonna', async () => {
+        const R = await paginaReale(browser, salva);
+        await R.page.setViewportSize({ width: 1440, height: 900 });
+        await R.page.goto(BASE + '/report.html');
+        await R.page.waitForSelector('#auth-gate:not(.hidden)');
+        await R.page.waitForTimeout(200);
+        const anteprima = await R.page.locator('#auth-preview').boundingBox();
+        const form = await R.page.locator('#auth-form').boundingBox();
+        const carta = await R.page.locator('.auth-card').boundingBox();
+        assert(carta.width > 850 && carta.width <= 970, 'carta larga: ' + carta.width);
+        assert(form.x >= anteprima.x + anteprima.width - 2, 'la mail non sta a destra del risultato');
+        assert(Math.abs((carta.x + carta.width / 2) - 720) < 8, 'carta non centrata');
+        assert(!(await R.page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), 'scroll orizzontale');
+        await R.page.screenshot({ path: SHOTS + '/ritorno-02-cancello-desktop.png' });
+        await R.page.setViewportSize({ width: 390, height: 844 });
+        await R.page.waitForTimeout(200);
+        const a2 = await R.page.locator('#auth-preview').boundingBox();
+        const f2 = await R.page.locator('#auth-form').boundingBox();
+        assert(f2.y > a2.y + a2.height - 2 && f2.x < 60, 'su telefono deve restare in colonna');
+        assert(R.errors.length === 0, R.errors.join(' | '));
+        await R.ctx.close();
+      });
+      await t('il magic link chiesto da un\'anteprima torna al sito ufficiale con l\'id della bozza; la bozza ha tutto il test', async () => {
+        const R = await paginaReale(browser, salva);
+        await R.page.goto(BASE + '/report.html');
+        await R.page.waitForSelector('#auth-gate:not(.hidden)');
+        await R.page.fill('#auth-email', 'giulia@example.com');
+        await R.page.click('#auth-btn');
+        await R.page.waitForSelector('#auth-sent:not(.hidden)');
+        const stub = await R.page.evaluate(() => window.__STUB);
+        const bozza = stub.ins.find(x => x.t === 'report_drafts');
+        assert(bozza && /^[0-9a-f-]{36}$/.test(bozza.row.id), 'bozza non creata');
+        assert(bozza.row.activities._v2.formato === 'lampo' && bozza.row.activities._v2.risultato.ruoli.length === 3 && bozza.row.history.length === 2, 'bozza incompleta');
+        assert(stub.otp.length === 1 && stub.otp[0].email === 'giulia@example.com');
+        const dove = stub.otp[0].options.emailRedirectTo;
+        assert(dove === 'https://role-fit-beta.vercel.app/report.html?draft=' + bozza.row.id, 'il link punta a: ' + dove);
+        assert(!dove.includes('127.0.0.1') && !dove.includes('netlify'), 'origine non consentita nel link');
+        assert(R.errors.length === 0, R.errors.join(' | '));
+        await R.ctx.close();
+      });
+      await t('senza nessun test su questo browser: spiegazione e due strade, niente rimando muto alla home', async () => {
+        const R = await paginaReale(browser);
+        await R.page.goto(BASE + '/report.html');
+        await R.page.waitForSelector('#no-test:not(.hidden)');
+        await R.page.waitForTimeout(500);
+        assert(R.page.url().endsWith('/report.html'), 'è stato rimandato altrove: ' + R.page.url());
+        assert((await R.page.locator('#no-test').textContent()).includes('Non troviamo il tuo test'));
+        assert((await R.page.locator('#no-test a').evaluateAll(l => l.map(a => a.getAttribute('href')))).join() === 'account.html,test-lampo.html');
+        await R.page.screenshot({ path: SHOTS + '/ritorno-02-nessun-test.png' });
+        await R.ctx.close();
+      });
+      await t('un magic link che atterra sulla home (origine non in lista) lo spiega, con le strade possibili', async () => {
+        const R = await newPage(browser, { session: true });
+        await R.page.goto(BASE + '/index.html#access_token=abc&refresh_token=def&type=magiclink');
+        await R.page.waitForSelector('.accesso-avviso');
+        const testo = await R.page.locator('.accesso-avviso').textContent();
+        assert(/Accesso fatto/.test(testo) && /versione di prova/.test(testo), testo);
+        assert((await R.page.locator('.accesso-avviso a').evaluateAll(l => l.map(a => a.getAttribute('href')))).join() === 'account.html,test-lampo.html');
+        await R.page.screenshot({ path: SHOTS + '/ritorno-03-home-avviso.png' });
+        await R.page.click('.accesso-avviso button');
+        assert(await R.page.locator('.accesso-avviso').count() === 0, 'non si chiude');
+        await R.page.goto(BASE + '/index.html');
+        await R.page.waitForTimeout(500);
+        assert(await R.page.locator('.accesso-avviso').count() === 0, 'avviso senza link di accesso');
+        await R.ctx.close();
+      });
+      await t('link con la bozza aperto altrove (origine e browser diversi): senza sessione si chiede un nuovo link, verso il sito ufficiale e con la stessa bozza', async () => {
+        const R = await paginaReale(browser);
+        const id = 'aa55ea5e-5078-47a3-be6f-333fff402115';
+        await R.page.goto(BASE + '/report.html?draft=' + id);
+        await R.page.waitForSelector('#auth-gate:not(.hidden)');
+        await R.page.fill('#auth-email', 'giulia@example.com');
+        await R.page.click('#auth-btn');
+        await R.page.waitForSelector('#auth-sent:not(.hidden)');
+        const stub = await R.page.evaluate(() => window.__STUB);
+        assert(!stub.ins.some(x => x.t === 'report_drafts'), 'non deve creare un\'altra bozza');
+        assert(stub.otp[0].options.emailRedirectTo === 'https://role-fit-beta.vercel.app/report.html?draft=' + id, stub.otp[0].options.emailRedirectTo);
+        await R.ctx.close();
       });
     }
 

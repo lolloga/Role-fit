@@ -172,6 +172,18 @@ export const CARDS = [
   { id: 'c54', icona: '🍳', testo: 'Preparare qualcosa con le mani, dall\'inizio alla fine', asse: 'Concretezza' },
   { id: 'c55', icona: '🧰', testo: 'Risolvere sul posto un problema pratico, tra persone e attrezzi', asse: 'Concretezza' },
   { id: 'c56', icona: '🌿', testo: 'Passare la giornata all\'aperto e in movimento', asse: 'Concretezza' },
+
+  // Aggiunte per il test rapido (Lampo): la Leadership era la dimensione meno
+  // stabile, e "spiegare e scrivere" non aveva carte sue. Ognuna pesa su una
+  // dimensione sola (più, in piccola parte, una seconda).
+  { id: 'c57', icona: '📌', testo: 'Assegnare i compiti e controllare che ognuno sappia cosa fare', asse: 'Leadership', sec: { asse: 'Metodo', peso: 0.3 } },
+  { id: 'c58', icona: '🪧', testo: 'Prendere una decisione difficile e spiegarla al gruppo', asse: 'Leadership', sec: { asse: 'Relazione', peso: 0.3 } },
+  { id: 'c59', icona: '🤵', testo: 'Rappresentare il gruppo davanti a un cliente importante', asse: 'Leadership', sec: { asse: 'Relazione', peso: 0.3 } },
+  { id: 'c60', icona: '🛑', testo: 'Dire di no a una richiesta per proteggere le priorità del gruppo', asse: 'Leadership' },
+  { id: 'c61', icona: '🗣️', testo: 'Spiegare un tema difficile in modo che lo capisca chiunque', asse: 'Relazione', sec: { asse: 'Creatività', peso: 0.4 } },
+  { id: 'c62', icona: '📝', testo: 'Scrivere una guida chiara che qualcuno userà davvero', asse: 'Creatività', sec: { asse: 'Metodo', peso: 0.3 } },
+  { id: 'c63', icona: '🎤', testo: 'Raccontare un risultato complesso a persone che non sono del mestiere', asse: 'Creatività', sec: { asse: 'Relazione', peso: 0.4 } },
+  { id: 'c64', icona: '✒️', testo: 'Trovare le parole giuste per un messaggio importante', asse: 'Creatività' },
 ];
 
 // ─── CAPITOLO 2 · LA TUA GIORNATA ───────────────────────────────
@@ -296,6 +308,35 @@ export const SCENES = [
   },
 ];
 
+// Scene in più, solo per il test rapido (soloLampo: il test a capitoli non le
+// mostra): una sulla Leadership e una sul "spiegare e scrivere".
+SCENES.push(
+  {
+    id: 'stallo', ora: '14:30', tipo: 'pick', soloLampo: true,
+    titolo: 'Il gruppo è fermo',
+    testo: '{collega}, {capo} e altre due persone discutono da due ore su quale strada scegliere: nessuno cede.',
+    domanda: 'Cosa fai?',
+    opzioni: [
+      { id: 'a', testo: 'Propongo una direzione e chiedo chi ci sta', asse: 'Leadership', eco: 'Il gruppo ha una direzione: qualcuno la contesta, ma si riparte.' },
+      { id: 'b', testo: 'Chiedo a ciascuno cosa lo preoccupa davvero', asse: 'Relazione', eco: 'Ognuno ha detto la sua paura: il clima è già più leggero.' },
+      { id: 'c', testo: 'Metto sul tavolo i dati per confrontare le due strade', asse: 'Analisi', eco: 'Con i numeri davanti, le due strade sembrano meno lontane.' },
+      { id: 'd', testo: 'Propongo una terza strada a cui nessuno aveva pensato', asse: 'Creatività', eco: 'La terza strada ha fatto cadere la tensione: ora se ne parla.' },
+    ],
+  },
+  {
+    id: 'spiegare', ora: '16:00', tipo: 'pick', soloLampo: true,
+    titolo: 'Spiegarlo a chi non è del mestiere',
+    testo: 'Devi presentare un risultato complesso a persone che non conoscono l\'argomento.',
+    domanda: 'Da dove cominci?',
+    opzioni: [
+      { id: 'a', testo: 'Scrivo una storia che parte da un esempio concreto', asse: 'Creatività', eco: 'L\'esempio concreto ha fatto sorridere la sala: adesso ascoltano.' },
+      { id: 'b', testo: 'Chiedo a loro cosa vogliono sapere e parto da lì', asse: 'Relazione', eco: 'Le loro domande hanno guidato tutto: nessuno si è perso.' },
+      { id: 'c', testo: 'Preparo uno schema di tre punti chiari', asse: 'Metodo', eco: 'Tre punti, in ordine: tutti sanno dove siete arrivati.' },
+      { id: 'd', testo: 'Scelgo i pochi dati che contano e li rendo semplici', asse: 'Analisi', eco: 'Pochi numeri, ben scelti: il messaggio è chiaro.' },
+    ],
+  },
+);
+
 // La giornata viene scritta dall'AI in due metà, in parallelo: la mattina
 // serve per prima, il pomeriggio ha più tempo per arrivare.
 export const GIORNATA = {
@@ -331,5 +372,95 @@ export const DILEMMAS = [
   { id: 'd21', a: { testo: 'Un piano perfetto sulla carta', asse: 'Metodo' }, b: { testo: 'Un risultato concreto, anche se imperfetto', asse: 'Concretezza' } },
 ];
 
+// Coppie in più per il test rapido: un secondo duello per le dimensioni con
+// meno segnale (Leadership) e tre sul "spiegare e scrivere", che nelle prime
+// coppie non c'era. Ogni test pesca al massimo una volta da ciascuna coppia di
+// dimensioni quando può (vedi la penalità in pickDilemma).
+DILEMMAS.push(
+  { id: 'e01', a: { testo: 'Spiegare a voce un tema difficile a un gruppo', asse: 'Relazione' }, b: { testo: 'Scrivere con calma un testo che lo spieghi bene', asse: 'Creatività' } },
+  { id: 'e02', a: { testo: 'Scoprire cosa dicono davvero i numeri', asse: 'Analisi' }, b: { testo: 'Trovare le parole per farlo capire a tutti', asse: 'Creatività' } },
+  { id: 'e03', a: { testo: 'Approfondire un tema da solo, fino in fondo', asse: 'Curiosità' }, b: { testo: 'Spiegarlo agli altri in modo che lo capiscano', asse: 'Relazione' } },
+  { id: 'e04', a: { testo: 'Prendermi la responsabilità di decidere', asse: 'Leadership' }, b: { testo: 'Preparare i dati perché decida chi ha l\'ultima parola', asse: 'Analisi' } },
+  { id: 'e05', a: { testo: 'Convincere il gruppo a seguire la mia proposta', asse: 'Leadership' }, b: { testo: 'Ascoltare ognuno finché emerge una soluzione condivisa', asse: 'Relazione' } },
+  { id: 'e06', a: { testo: 'Decidere la linea e guidare il gruppo', asse: 'Leadership' }, b: { testo: 'Dare forma alle idee che il gruppo sceglie', asse: 'Creatività' } },
+  { id: 'e07', a: { testo: 'Guidare un progetto nuovo, anche senza tutte le risposte', asse: 'Leadership' }, b: { testo: 'Studiare il tema da esperto, senza guidare nessuno', asse: 'Curiosità' } },
+  { id: 'e08', a: { testo: 'Muovermi per primo e correggere strada facendo', asse: 'Leadership' }, b: { testo: 'Preparare ogni passaggio prima di partire', asse: 'Metodo' } },
+  { id: 'e09', a: { testo: 'Rappresentare il gruppo con il cliente', asse: 'Leadership' }, b: { testo: 'Seguire io i lavori in prima persona', asse: 'Concretezza' } },
+);
+
 export const DILEMMI_MIN = 4;
 export const DILEMMI_MAX = 6;
+
+// ─── FAMIGLIE DI RUOLI CHE SI CONFONDONO ────────────────────────
+// Alcuni ruoli hanno quasi lo stesso profilo sulle 7 dimensioni (chi
+// programma, chi difende i sistemi e chi analizza dati; chi scrive testi, chi
+// gestisce i canali e chi progetta l'aspetto). Le 7 dimensioni da sole non
+// li separano. Con "più precisione", se due o più dei tre ruoli sono della
+// stessa famiglia, le prime mosse sono scene su COSA si fa di giorno in
+// giorno: ogni risposta dà un piccolo vantaggio (+2) ai ruoli di quella
+// scelta e toglie un poco (−0,7) agli altri della famiglia. Vedi
+// bonusFamiglia in v2-engine.js. Compaiono solo in "più precisione": mai nel
+// test a capitoli né nelle prime 20 mosse. Dicono QUALE mestiere, non com'è
+// fatta la persona: non entrano nel calcolo delle 7 dimensioni. "asse" è la
+// dimensione che più distingue i ruoli di quell'opzione dal resto della
+// famiglia (dai profili in v2-roles.js): serve solo alla simulazione.
+const famiglia = (id, nome, ruoli, scene) => ({ id, nome, ruoli, scene });
+export const FAMIGLIE = [
+  famiglia('tecnologia', 'Tecnologia e dati', [
+    'sviluppatore-software', 'sviluppatore-frontend', 'qa-tester', 'devops', 'cybersecurity', 'ai-engineer', 'data-scientist', 'data-analyst', 'solution-architect', 'tecnico-it',
+  ], [
+    {
+      id: 'fam-tech-1', titolo: 'Un sistema ha un problema serio',
+      testo: 'Un servizio importante rallenta e a volte si ferma. Tutti guardano te.',
+      domanda: 'Cosa ti attira di più?',
+      opzioni: [
+        { id: 'a', testo: 'Costruire la parte che manca, riga dopo riga', asse: 'Creatività', ruoli: ['sviluppatore-software', 'sviluppatore-frontend'], eco: 'Hai aperto l\'editor: in un\'ora il pezzo mancante è al suo posto.' },
+        { id: 'b', testo: 'Cercare dove qualcuno potrebbe attaccarlo, e chiudere i buchi', asse: 'Metodo', ruoli: ['cybersecurity', 'qa-tester'], eco: 'Hai provato a romperlo in tre modi: due hanno funzionato, ora sono chiusi.' },
+        { id: 'c', testo: 'Studiare i dati per capire perché succede e cosa succederà', asse: 'Analisi', ruoli: ['data-scientist', 'data-analyst', 'ai-engineer'], eco: 'Nei numeri c\'era uno schema: ora si può prevedere quando succede.' },
+        { id: 'd', testo: 'Disegnare come le parti devono stare insieme per reggere nel tempo', asse: 'Concretezza', ruoli: ['solution-architect', 'devops', 'tecnico-it'], eco: 'Hai ridisegnato il collegamento tra i pezzi: ora regge anche con più utenti.' },
+      ],
+    },
+    {
+      id: 'fam-tech-2', titolo: 'La giornata che ti piacerebbe in un team tecnico',
+      testo: 'Immagina una settimana intera di lavoro tra computer e colleghi.',
+      domanda: 'Quale giornata ti somiglia di più?',
+      opzioni: [
+        { id: 'a', testo: 'Ore di codice, in silenzio, a far funzionare una cosa nuova', asse: 'Creatività', ruoli: ['sviluppatore-software', 'sviluppatore-frontend', 'ai-engineer'], eco: 'Il tempo è volato: a fine giornata c\'è una funzione in più.' },
+        { id: 'b', testo: 'Provare a bucare, testare, scoprire cosa si rompe prima degli altri', asse: 'Metodo', ruoli: ['cybersecurity', 'qa-tester'], eco: 'Hai trovato un difetto che nessuno aveva visto: il team ti ringrazia.' },
+        { id: 'c', testo: 'Fare ipotesi sui dati, provare modelli, leggere i risultati', asse: 'Analisi', ruoli: ['data-scientist', 'data-analyst'], eco: 'Il modello funziona meglio di ieri: è il momento di capire perché.' },
+        { id: 'd', testo: 'Tenere in piedi i sistemi e aiutare chi li usa', asse: 'Relazione', ruoli: ['devops', 'tecnico-it', 'solution-architect'], eco: 'Tutto ha girato: nessuno si è accorto di nulla, ed è il tuo successo.' },
+      ],
+    },
+  ]),
+  famiglia('comunicazione', 'Comunicazione e contenuti', [
+    'copywriter', 'content-strategist', 'social-media-manager', 'giornalista', 'ufficio-stampa', 'art-director', 'videomaker', 'ux-designer', 'marketing-specialist', 'brand-manager',
+  ], [
+    {
+      id: 'fam-comm-1', titolo: 'Un messaggio da far arrivare a tante persone',
+      testo: 'Un prodotto nuovo deve farsi conoscere in due settimane.',
+      domanda: 'Cosa ti piace fare di più?',
+      opzioni: [
+        { id: 'a', testo: 'Scrivere il testo giusto, parola per parola', asse: 'Curiosità', ruoli: ['copywriter', 'giornalista', 'ufficio-stampa'], eco: 'Dopo quattro versioni la frase finalmente suona vera.' },
+        { id: 'b', testo: 'Scegliere i canali, pubblicare ogni giorno e guardare come va', asse: 'Analisi', ruoli: ['social-media-manager', 'marketing-specialist'], eco: 'Il post della sera ha avuto più risposte di quelli della settimana.' },
+        { id: 'c', testo: 'Costruire un piano di contenuti per mesi, con temi e obiettivi', asse: 'Leadership', ruoli: ['content-strategist', 'brand-manager'], eco: 'Il piano ha un filo: ogni contenuto rimanda al successivo.' },
+        { id: 'd', testo: 'Disegnare come appare e come si usa: immagini, schermate, video', asse: 'Concretezza', ruoli: ['art-director', 'videomaker', 'ux-designer'], eco: 'La prima bozza visiva ha fatto dire a tutti: «Ecco, è questo».' },
+      ],
+    },
+    {
+      id: 'fam-comm-2', titolo: 'La giornata ideale in un team creativo',
+      testo: 'Immagina di lavorare in un\'agenzia di comunicazione.',
+      domanda: 'Quale giornata ti somiglia di più?',
+      opzioni: [
+        { id: 'a', testo: 'In silenzio a scrivere e riscrivere finché il testo suona giusto', asse: 'Curiosità', ruoli: ['copywriter', 'giornalista'], eco: 'Alle sei il testo era finalmente fatto: lo rileggi e lo lasci stare.' },
+        { id: 'b', testo: 'A rispondere ai commenti e a seguire cosa funziona, ora per ora', asse: 'Relazione', ruoli: ['social-media-manager', 'ufficio-stampa'], eco: 'Hai colto in tempo un commento che stava diventando un caso: l\'hai chiuso bene.' },
+        { id: 'c', testo: 'A parlare con le persone per capire cosa vogliono e portarlo al team', asse: 'Analisi', ruoli: ['content-strategist', 'marketing-specialist', 'brand-manager'], eco: 'Dalle conversazioni è uscita un\'idea che non c\'era in nessun piano.' },
+        { id: 'd', testo: 'A provare idee visive e rifarle dieci volte', asse: 'Concretezza', ruoli: ['art-director', 'ux-designer', 'videomaker'], eco: 'La decima versione è quella buona: la scarti, torni alla settima.' },
+      ],
+    },
+  ]),
+];
+for (const f of FAMIGLIE) {
+  for (const s of f.scene) {
+    SCENES.push({ ora: '·', tipo: 'pick', soloLampo: true, soloAffina: true, famiglia: f.id, ...s });
+  }
+}

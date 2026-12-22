@@ -177,7 +177,7 @@ const STANDARD_QUESTIONS = [
     text: 'Quanti anni hai?',
     context: 'Ci aiuta a calibrare il report sulla tua fase di vita.',
     type: 'multiple_choice',
-    options: ['Meno di 22', '22–26', '27–32', '33–40', 'Più di 40']
+    options: ['Meno di 22', '22-26', '27-32', '33-40', 'Più di 40']
   },
   {
     id: 'momento',
@@ -223,7 +223,7 @@ const STANDARD_QUESTIONS = [
   {
     id: 'mondi',
     text: 'In quale settore ti incuriosirebbe di più lavorare?',
-    context: 'Scegline uno o due. Non serve esserci già dentro — basta che ti attiri.',
+    context: 'Scegline uno o due. Non serve esserci già dentro, basta che ti attiri.',
     type: 'multi_select',
     maxSelect: 2,
     options: [
@@ -391,11 +391,11 @@ function buildWelcomeBackTeaser(history, nome) {
   const saluto = nome ? `Bentornato, ${nome}.` : 'Bentornato.';
   const topRuolo = (latest?.report_json?.ruoli || [])[0];
   if (topRuolo?.nome) {
-    return `${saluto} L'ultima volta il profilo più vicino a te era ${topRuolo.nome} — oggi verifichiamo se regge ancora, o se qualcosa è cambiato.`;
+    return `${saluto} L'ultima volta il profilo più vicino a te era ${topRuolo.nome}. Oggi vediamo se regge ancora o se qualcosa è cambiato.`;
   }
   const comeFunzioni = latest?.report_json?.chi_sei?.come_funzioni;
   if (comeFunzioni) {
-    return `${saluto} L'ultima volta era emerso questo: “${comeFunzioni}” — vediamo cosa resta vero oggi.`;
+    return `${saluto} L'ultima volta era emerso questo: “${comeFunzioni}”. Vediamo cosa resta vero oggi.`;
   }
   return `${saluto} Riprendiamo da dove eravamo rimasti.`;
 }
@@ -791,7 +791,7 @@ function renderMultiSelect(container, questionData) {
 
   const counter = document.createElement('div');
   counter.style.cssText = 'font-size:0.82rem;color:var(--text-muted);margin-bottom:14px;';
-  counter.textContent = `0 / ${maxSelect} — puoi sceglierne anche solo uno`;
+  counter.textContent = `0 / ${maxSelect}, puoi sceglierne anche solo uno`;
 
   const grid = document.createElement('div');
   grid.className = 'options-grid';
@@ -800,7 +800,7 @@ function renderMultiSelect(container, questionData) {
 
   const refresh = () => {
     counter.textContent = selected.size === 0
-      ? `0 / ${maxSelect} — puoi sceglierne anche solo uno`
+      ? `0 / ${maxSelect}, puoi sceglierne anche solo uno`
       : `${selected.size} / ${maxSelect} selezionati`;
     const full = selected.size >= maxSelect;
     buttons.forEach((b, i) => {
@@ -1166,7 +1166,7 @@ function showActivity(activityId) {
     dilemma: {
       eyebrow: 'Attività 3 di 4',
       title: 'Il Dilemma Impossibile',
-      subtitle: 'Scelte difficili. Non esiste la risposta giusta — scegli quella che senti più tua.',
+      subtitle: 'Scelte difficili. Non esiste la risposta giusta, scegli quella che senti più tua.',
       render: (c) => renderDilemma(c, pickVariant('dilemma'))
     },
     costruisci: {
@@ -1467,7 +1467,7 @@ function showSmonta() {
   const content = document.getElementById('activity-content');
 
   const annunci = [
-    `Account Manager — Zona Roma
+    `Account Manager, Zona Roma
 Siamo una realtà in forte crescita nel settore dei servizi digitali B2B. Cerchiamo una persona che costruisca relazioni durature con i clienti.
 Cosa farai:
 • Gestire e sviluppare un portafoglio clienti esistente
@@ -1480,7 +1480,7 @@ Cosa cerchiamo:
 • Autonomia e spirito d'iniziativa
 • Disponibilità a trasferte nella zona assegnata`,
 
-    `UX Designer — Milano (Ibrido)
+    `UX Designer, Milano (Ibrido)
 Studio di design cerca un designer che metta le persone al centro di ogni progetto. Lavorerai su prodotti digitali usati da milioni di persone.
 Cosa farai:
 • Condurre ricerche utenti e trasformarle in insight
@@ -1493,7 +1493,7 @@ Cosa cerchiamo:
 • Curiosità genuina per il comportamento umano
 • Capacità di argomentare le tue scelte di design`,
 
-    `Policy Officer — Roma
+    `Policy Officer, Roma
 Ente istituzionale cerca un profilo analitico per supportare lo sviluppo di politiche pubbliche su temi di innovazione e digitale.
 Cosa farai:
 • Analizzare normative e scenari di policy
@@ -1506,7 +1506,7 @@ Cosa cerchiamo:
 • Interesse per il funzionamento delle istituzioni
 • Inglese professionale`,
 
-    `Content Strategist — Remote
+    `Content Strategist, Remote
 Startup cerca qualcuno che sappia raccontare storie complesse in modo semplice e costruire una presenza editoriale distintiva.
 Cosa farai:
 • Definire la strategia editoriale e il tono di voce
@@ -1519,7 +1519,7 @@ Cosa cerchiamo:
 • Autonomia nella gestione delle priorità
 • Capacità di lavorare su più progetti in parallelo`,
 
-    `Data Analyst — Milano
+    `Data Analyst, Milano
 Azienda retail cerca un profilo che trasformi i dati in decisioni concrete.
 Cosa farai:
 • Estrarre e analizzare dati da fonti multiple
@@ -1532,7 +1532,7 @@ Cosa cerchiamo:
 • Mentalità analitica e attenzione al dettaglio
 • Capacità di comunicare insight a un pubblico non tecnico`,
 
-    `HR Business Partner — Torino
+    `HR Business Partner, Torino
 Azienda manifatturiera cerca un HRBP che affianchi i manager nei momenti che contano davvero.
 Cosa farai:
 • Supportare i manager su performance, sviluppo e conflitti
@@ -1545,7 +1545,7 @@ Cosa cerchiamo:
 • Orientamento alle persone senza perdere di vista il business
 • Laurea in psicologia, scienze della formazione o economia`,
 
-    `Product Manager — Milano
+    `Product Manager, Milano
 Scale-up B2B cerca un PM che bilanci visione di prodotto e pragmatismo operativo.
 Cosa farai:
 • Definire la roadmap e prioritizzare le funzionalità
@@ -1558,7 +1558,7 @@ Cosa cerchiamo:
 • Comunicazione chiara con profili tecnici e non tecnici
 • Ossessione per il problema dell'utente, non per la soluzione`,
 
-    `Sustainability Specialist — Roma
+    `Sustainability Specialist, Roma
 Gruppo assicurativo cerca un profilo che trasformi la sostenibilità da obbligo normativo a leva competitiva.
 Cosa farai:
 • Sviluppare e implementare la strategia ESG
@@ -1571,7 +1571,7 @@ Cosa cerchiamo:
 • Passione genuina per i temi ambientali e sociali
 • Laurea in economia, ingegneria o scienze ambientali`,
 
-    `Software Engineer Backend — Full Remote
+    `Software Engineer Backend, Full Remote
 Fintech cerca uno sviluppatore che costruisca infrastrutture che reggano milioni di transazioni.
 Cosa farai:
 • Progettare e sviluppare API e microservizi
@@ -1584,7 +1584,7 @@ Cosa cerchiamo:
 • Mentalità orientata alla qualità e alla manutenibilità
 • Capacità di lavorare in autonomia in un contesto distribuito`,
 
-    `Talent Acquisition Specialist — Milano
+    `Talent Acquisition Specialist, Milano
 Agenzia di headhunting cerca un recruiter che ami le persone quanto i numeri.
 Cosa farai:
 • Gestire end-to-end i processi di selezione
@@ -1597,7 +1597,7 @@ Cosa cerchiamo:
 • Energia, proattività e resistenza allo stress
 • Orientamento ai risultati con un tocco umano`,
 
-    `Giornalista Digitale — Roma
+    `Giornalista Digitale, Roma
 Testata online cerca un giornalista curioso e veloce, capace di raccontare temi complessi a un pubblico largo.
 Cosa farai:
 • Scrivere articoli di approfondimento e breaking news
@@ -1610,7 +1610,7 @@ Cosa cerchiamo:
 • Fiuto per le notizie e capacità di verificare le fonti
 • Conoscenza dei principali CMS editoriali`,
 
-    `NGO Program Officer — Roma
+    `NGO Program Officer, Roma
 ONG internazionale cerca un profilo operativo per gestire programmi di cooperazione in Africa subsahariana.
 Cosa farai:
 • Gestire il ciclo di progetto dalla proposta al rendiconto
@@ -1623,7 +1623,7 @@ Cosa cerchiamo:
 • Inglese e francese fluenti
 • Disponibilità a missioni sul campo`,
 
-    `Compliance Specialist — Milano
+    `Compliance Specialist, Milano
 Banca digitale cerca un profilo che garantisca il rispetto delle normative in un contesto in rapida evoluzione.
 Cosa farai:
 • Monitorare l'evoluzione normativa e aggiornare le procedure
@@ -1636,7 +1636,7 @@ Cosa cerchiamo:
 • Rigore metodologico e attenzione ai dettagli
 • Laurea in giurisprudenza o economia`,
 
-    `Graphic Designer — Studio Creativo
+    `Graphic Designer, Studio Creativo
 Studio cerca un designer con una voce visiva riconoscibile, capace di lavorare su brand identity e comunicazione integrata.
 Cosa farai:
 • Progettare identità visive per brand in settori diversi
@@ -1649,7 +1649,7 @@ Cosa cerchiamo:
 • Capacità di rispettare i brief senza perdere la creatività
 • Attitudine alla collaborazione e alla contaminazione`,
 
-    `Psicologo Clinico — Studio Privato Roma
+    `Psicologo Clinico, Studio Privato Roma
 Studio di psicoterapia cerca uno psicologo per presa in carico di pazienti adulti con disturbi d'ansia e dell'umore.
 Cosa farai:
 • Condurre colloqui di valutazione e presa in carico
@@ -1849,7 +1849,7 @@ function showAspirationQuestion() {
 
 function renderAspirationInput() {
   const ctxEl = document.getElementById('question-context');
-  ctxEl.textContent = 'Scrivilo come lo diresti tu — anche solo il titolo del ruolo.';
+  ctxEl.textContent = 'Scrivilo come lo diresti tu, va bene anche solo il titolo del ruolo.';
 
   const inputEl = document.getElementById('question-input');
   inputEl.innerHTML = '';
@@ -2028,7 +2028,7 @@ async function resumeTest() {
   notice.id = 'restore-notice';
   notice.className = 'restore-notice';
   notice.style.cssText = 'font-size:0.82rem;color:var(--emerald-light);margin-bottom:16px;opacity:0.8;';
-  notice.textContent = '✓ Progressi ripristinati — sei al punto dove ti eri fermato.';
+  notice.textContent = '✓ Progressi ripristinati, riparti da dove avevi lasciato.';
   document.getElementById('question-area').prepend(notice);
 
   if (state._aspirationAsked) {
