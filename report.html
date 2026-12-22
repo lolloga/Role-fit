@@ -76,8 +76,9 @@
 
     <!-- Gate magic link: mostrato quando il report è pronto ma l'utente non è loggato -->
     <div id="auth-gate" class="hidden" style="min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;">
-      <div class="card" style="max-width:420px;width:100%;text-align:center;">
+      <div class="card auth-card" style="max-width:420px;width:100%;text-align:center;">
         <div id="auth-preview" class="auth-preview hidden"></div>
+        <div class="auth-colonna">
         <div class="label" style="margin-bottom:12px;">Il tuo report</div>
         <h2 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:10px;">Dove te lo mandiamo?</h2>
         <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:20px;">Scrivi la tua email: ti arriva un link per aprire il report e ritrovarlo quando vuoi. Niente password. Il test resta salvato: puoi aprire il link anche da un altro telefono o computer.</p>
@@ -98,6 +99,7 @@
 
         <div id="auth-sent" class="hidden">
           <p style="font-size:0.95rem;color:var(--emerald-light);line-height:1.6;">✓ Link inviato. Controlla la tua casella (anche lo spam) e clicca il link per vedere il tuo report.</p>
+        </div>
         </div>
       </div>
     </div>

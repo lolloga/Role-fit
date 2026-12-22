@@ -951,6 +951,8 @@ function screenSlider(step) {
   const stato = h('p', { class: 'v2-slider-stato', 'aria-live': 'polite', text: STATO_NEUTRO });
   let moved = false;
   const btn = mainButton('Metà e metà', () => {
+    if (btn.dataset.inviato) return;
+    btn.dataset.inviato = '1';
     const raw = Number(input.value);
     respond(step.key, { v: invertito ? 100 - raw : raw, mosso: moved });
   });
@@ -968,14 +970,23 @@ function screenSlider(step) {
     }
     input.setAttribute('aria-valuetext', stato.textContent);
   };
-  const vai = (v) => { input.value = String(v); moved = true; vibrate(); aggiorna(); };
+  // Un tocco su un estremo è una risposta: il cursore scatta da quel lato e la
+  // mossa avanza subito (dopo un attimo, per vedere dove è andato). Niente secondo tocco.
+  let inviata = false;
+  const vai = (v) => {
+    if (inviata) return;
+    inviata = true;
+    input.value = String(v); moved = true; vibrate(); aggiorna();
+    input.disabled = true;
+    setTimeout(() => btn.click(), 220);
+  };
   input.addEventListener('input', () => { moved = true; aggiorna(); });
   aggiorna();
   keyHandler = (e) => { if (e.key === 'Enter') btn.click(); };
   const estremo = (lato, k, valore) => h('button', {
     type: 'button',
     class: `v2-slider-estremo ${lato}`,
-    'aria-label': `Metti il cursore tutto verso: ${d[k].testo}`,
+    'aria-label': `Scegli: ${d[k].testo}`,
     onclick: () => vai(valore),
   }, h('span', { class: 'v2-slider-freccia', 'aria-hidden': 'true', text: lato === 'sx' ? '◀' : '▶' }), h('span', { text: d[k].testo }));
   return h('div', {},
@@ -1084,15 +1095,16 @@ function screenReveal() {
       `: ${AXIS_SHORT[top[0]]} e ${AXIS_SHORT[top[1]]}.`),
   );
   if (r.qualita?.nota) wrap.append(h('p', { class: 'v2-quality', text: r.qualita.nota }));
-  if (ruolo) {
-    wrap.append(h('div', { class: 'v2-role-card' },
-      h('p', { class: 'v2-role-label', text: 'Il ruolo più vicino a te' }),
-      h('div', { class: 'v2-role-top' }, h('span', { class: 'v2-role-name', text: ruolo.nome }), h('span', { class: 'v2-role-pct', text: `${ruolo.match}%` })),
-      h('p', { class: 'v2-role-desc', text: ruolo.desc })));
-  }
+  // I tre ruoli subito, come nel cancello prima dell'email: niente da "sbloccare".
+  r.ruoli.forEach((rl, i) => {
+    wrap.append(h('div', { class: i === 0 ? 'v2-role-card' : 'v2-role-card v2-role-minore' },
+      h('p', { class: 'v2-role-label', text: i === 0 ? 'Il ruolo più vicino a te' : `Anche vicino a te · ${i + 1}°` }),
+      h('div', { class: 'v2-role-top' }, h('span', { class: 'v2-role-name', text: rl.nome }), h('span', { class: 'v2-role-pct', text: `${rl.match}%` })),
+      h('p', { class: 'v2-role-desc', text: rl.desc })));
+  });
   wrap.append(
-    h('p', { class: 'v2-teaser', text: 'Nel report completo trovi gli altri due ruoli, quello che non ti aspetti, il perché di ogni scelta con le tue risposte come prova, e come arrivarci.' }),
-    ...(inAnteprima(location.origin) ? [h('p', { class: 'v2-note', id: 'v2-nota-anteprima', text: 'Stai usando una versione di prova del sito: per il report ti chiediamo l\'email e il link ti porta al sito vero, dove ritrovi questo test.' })] : []),
+    h('p', { class: 'v2-teaser', text: 'Questo è il risultato. Il report lo scriviamo per te e lo mandiamo a un indirizzo che ci dici: spiega il perché di ogni scelta con le tue risposte, il ruolo che non ti aspetti e come arrivarci.' }),
+    ...(inAnteprima(location.origin) ? [h('p', { class: 'v2-note', id: 'v2-nota-anteprima', text: 'Stai usando una versione di prova del sito: per ricevere il report ti chiediamo l\'email e il link ti porta al sito vero, dove ritrovi questo test.' })] : []),
     h('div', { class: 'v2-actions' },
       mainButton('Leggi il report completo →', () => {
         try { localStorage.removeItem(STORE); } catch { /* niente */ }

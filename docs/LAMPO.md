@@ -290,3 +290,8 @@ Il percorso fino al cancello email e il link verso il sito ufficiale con la bozz
 - Tutti i numeri sono simulati; i tempi sono stimati. Serve la prova con persone vere.
 - La preferenza per spiegare e scrivere pesa poco di proposito (da −3 a +4): è un indizio, non un verdetto.
 - Le 7 dimensioni restano le stesse: «spiegare e scrivere» non è una dimensione, è un segnale in più sui ruoli.
+
+### Seconda rifinitura (prova di Max sull'anteprima del commit 10882a1)
+1. **Cursore:** un tocco su un estremo ora è una risposta e avanza subito (il cursore scatta da quel lato per un attimo, poi passa alla mossa dopo). Un doppio tocco registra una sola risposta. «Metà e metà» avanzava già al primo tocco ed è coperto da un test.
+2. **Prima schermata del risultato:** mostra i tre ruoli con percentuale e riga descrittiva (il primo in evidenza), in ordine di compatibilità, coerenti con il cancello email. Tolta la frase sugli «altri due ruoli nel report»: il testo dice che questo è il risultato e che il report spiega il perché.
+3. **Cancello email su computer (da 1000 px):** due colonne, risultato a sinistra ed email a destra, carta larga 960 px. Sotto i 1000 px resta la colonna singola. **Non toccato di proposito:** il resto della pagina del report completo (testo lungo, già a larghezza di lettura): allargarlo senza una prova su report veri è rischioso, quindi resta com'è.

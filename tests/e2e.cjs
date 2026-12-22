@@ -616,7 +616,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
       await t('risultato: costellazione grande, primo ruolo con percentuale, passaggio al report pronto', async () => {
         assert(await vp.locator('#v2-stars-wrap.is-big').count() === 1, 'costellazione non ingrandita');
         assert((await vp.locator('.v2-title').textContent()).startsWith('Giulia, ecco'), 'manca il nome nel titolo');
-        assert(/^\d{2}%$/.test(await vp.locator('.v2-role-pct').textContent()), 'percentuale');
+        assert((await vp.locator('.v2-role-card').count()) === 3 && (await vp.locator('.v2-role-pct').allTextContents()).every((x) => /^\d{2}%$/.test(x)), 'tre ruoli con percentuale');
         const h = await vp.evaluate(() => ({
           act: JSON.parse(localStorage.getItem('rf_activities')),
           hist: JSON.parse(localStorage.getItem('rf_history')),
@@ -625,7 +625,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         }));
         const r = h.act._v2.risultato;
         assert(h.act._v2.versione === 2 && r.ruoli.length === 3 && typeof r.assi.Concretezza === 'number', 'payload incompleto');
-        assert((await vp.locator('.v2-role-name').textContent()) === r.ruoli[0].nome, 'ruolo diverso da quello del motore');
+        assert((await vp.locator('.v2-role-name').allTextContents()).join('|') === r.ruoli.map((x) => x.nome).join('|'), 'ruolo diverso da quello del motore');
         assert(h.hist.length === 2 && h.hist[0].role === 'user', 'storia sintetica');
         assert(h.ans.some(a => a.id === 'nome' && a.answer === 'Giulia'), 'nome mancante nelle risposte');
         assert(h.asp === 'Product Manager', 'aspirazione');
@@ -827,12 +827,6 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(/^Tutto verso: /.test(await lp.locator('.v2-slider-stato').textContent()), await lp.locator('.v2-slider-stato').textContent());
         assert((await lp.locator('#v2-stage .v2-main-btn').textContent()) === 'Conferma');
         assert(((await lp.locator('#v2-stage').textContent()).match(/Metà e metà/g) || []).length === 0, 'compare "Metà e metà" mentre il cursore è su un lato');
-        // toccare un estremo porta il cursore da quel lato
-        await lp.locator('.v2-slider-estremo.dx').click();
-        assert((await lp.locator('.v2-range').inputValue()) === '100', 'estremo destro: ' + await lp.locator('.v2-range').inputValue());
-        await lp.locator('.v2-slider-estremo.sx').click();
-        assert((await lp.locator('.v2-range').inputValue()) === '0');
-        await lp.locator('.v2-range').evaluate((el) => { el.value = '10'; el.dispatchEvent(new Event('input', { bubbles: true })); });
         await noOverflow(lp, 'cursore');
         await lp.screenshot({ path: SHOTS + '/lampo-03-cursore.png' });
         await lp.locator('#v2-stage .v2-main-btn').click(); await lp.waitForTimeout(350);
@@ -847,6 +841,27 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         const eco = await lp.locator('#v2-toast').textContent();
         assert(eco.length > 15 && !/%|ruolo|Analisi|Relazione|Metodo/.test(eco), 'riga di conseguenza: ' + eco);
       });
+      await t('cursore: UN tocco su un estremo risponde e avanza (niente secondo tocco); un doppio tocco non registra due volte', async () => {
+        for (const lato of ['dx', 'sx']) {
+          await runV2Until(lp, () => visible(lp, '.v2-range'), {}, 80);
+          const chiave = await lp.evaluate(() => { const s = JSON.parse(localStorage.getItem('rf_lampo_state')); return s.slider.length; });
+          const testoEstremo = await lp.locator(`.v2-slider-estremo.${lato}`).textContent();
+          await lp.locator(`.v2-slider-estremo.${lato}`).dblclick();
+          await lp.waitForTimeout(700);
+          const dopo = await lp.evaluate(() => { const s = JSON.parse(localStorage.getItem('rf_lampo_state')); return { n: s.slider.length, ultimo: s.answers['sld:' + s.slider[s.slider.length - 1]] }; });
+          assert(dopo.n === chiave + 1, `un tocco sull'estremo ${lato} deve registrare una risposta: ${chiave} → ${dopo.n}`);
+          assert(dopo.ultimo.mosso === true && (dopo.ultimo.v === 0 || dopo.ultimo.v === 100), 'valore: ' + JSON.stringify(dopo.ultimo));
+          const ancora = await lp.locator('.v2-slider-estremo').count();
+          const stessa = ancora ? (await lp.locator(`.v2-slider-estremo.${lato}`).textContent()) === testoEstremo : false;
+          assert(!stessa, 'la schermata è rimasta ferma dopo il tocco sull\'estremo');
+        }
+        // "Metà e metà" avanza al primo tocco
+        await runV2Until(lp, () => visible(lp, '.v2-range'), {}, 80);
+        const n0 = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).slider.length);
+        await lp.locator('#v2-stage .v2-main-btn', { hasText: 'Metà e metà' }).click();
+        await lp.waitForTimeout(500);
+        assert(await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).slider.length) === n0 + 1, '"Metà e metà" non avanza al primo tocco');
+      });
       await t('percorso completo: 18-22 mosse (più prologo e ultime), formati vari, risultato con ruolo e percentuale', async () => {
         await runV2Until(lp, () => visible(lp, '.v2-role-card'), {}, 120);
         await lp.waitForTimeout(1600);
@@ -859,7 +874,14 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(totale >= 18 && totale <= 22, 'mosse totali: ' + totale);
         assert(conta('card:') >= 2 && conta('dil:') >= 3 && conta('sld:') >= 2 && conta('scene:') >= 3, 'formati poco vari');
         assert(await visible(lp, '.v2-role-card'), 'risultato mancante');
-        assert(/^\d{2}%$/.test(await lp.locator('.v2-role-pct').textContent()), 'percentuale');
+        assert((await lp.locator('.v2-role-card').count()) === 3, 'la prima schermata del risultato deve mostrare i tre ruoli, ora: ' + await lp.locator('.v2-role-card').count());
+        const pct = await lp.locator('.v2-role-pct').allTextContents();
+        assert(pct.length === 3 && pct.every((x) => /^\d{2}%$/.test(x)), 'percentuali: ' + pct.join(','));
+        assert(pct.map((x) => parseInt(x)).every((v, i, a) => i === 0 || a[i - 1] >= v), 'ordine per compatibilità');
+        const testoRisultato = await lp.locator('#v2-stage').textContent();
+        assert(!/gli altri due ruoli|sblocc|solo nel report/i.test(testoRisultato), 'effetto paywall nella prima schermata');
+        const atteso3 = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_activities'))._v2.risultato.ruoli.map((r) => r.nome));
+        for (const n of atteso3) assert(testoRisultato.includes(n), 'manca il ruolo ' + n);
         assert(/versione di prova/.test(await lp.locator('#v2-nota-anteprima').textContent()), 'manca l\'avviso della versione di prova');
         assert(!(await lp.locator('#v2-stage').textContent()).includes('null'), 'testo "null" a schermo');
         const act = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_activities')));
@@ -1059,6 +1081,28 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         const avviso = await R.page.locator('#auth-anteprima').textContent();
         assert(/versione di prova/.test(avviso) && avviso.includes('role-fit-beta.vercel.app'), 'avviso: ' + avviso);
         await R.page.screenshot({ path: SHOTS + '/ritorno-01-cancello.png', fullPage: true });
+        await R.ctx.close();
+      });
+      await t('computer: il cancello usa due colonne (risultato a sinistra, email a destra), senza scroll orizzontale; su telefono resta una colonna', async () => {
+        const R = await paginaReale(browser, salva);
+        await R.page.setViewportSize({ width: 1440, height: 900 });
+        await R.page.goto(BASE + '/report.html');
+        await R.page.waitForSelector('#auth-gate:not(.hidden)');
+        await R.page.waitForTimeout(200);
+        const anteprima = await R.page.locator('#auth-preview').boundingBox();
+        const form = await R.page.locator('#auth-form').boundingBox();
+        const carta = await R.page.locator('.auth-card').boundingBox();
+        assert(carta.width > 850 && carta.width <= 970, 'carta larga: ' + carta.width);
+        assert(form.x >= anteprima.x + anteprima.width - 2, 'la mail non sta a destra del risultato');
+        assert(Math.abs((carta.x + carta.width / 2) - 720) < 8, 'carta non centrata');
+        assert(!(await R.page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), 'scroll orizzontale');
+        await R.page.screenshot({ path: SHOTS + '/ritorno-02-cancello-desktop.png' });
+        await R.page.setViewportSize({ width: 390, height: 844 });
+        await R.page.waitForTimeout(200);
+        const a2 = await R.page.locator('#auth-preview').boundingBox();
+        const f2 = await R.page.locator('#auth-form').boundingBox();
+        assert(f2.y > a2.y + a2.height - 2 && f2.x < 60, 'su telefono deve restare in colonna');
+        assert(R.errors.length === 0, R.errors.join(' | '));
         await R.ctx.close();
       });
       await t('il magic link chiesto da un\'anteprima torna al sito ufficiale con l\'id della bozza; la bozza ha tutto il test', async () => {

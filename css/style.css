@@ -1403,3 +1403,12 @@ select:focus-visible {
 .accesso-avviso p { margin: 0 0 10px; }
 .accesso-avviso-azioni { display: flex; flex-wrap: wrap; gap: 8px; }
 .accesso-avviso-azioni a, .accesso-avviso-azioni button { font: inherit; font-size: 0.84rem; padding: 8px 14px; border-radius: 999px; cursor: pointer; text-decoration: none; border: 1px solid var(--emerald-light, #5DCAA5); background: transparent; color: var(--emerald-light, #5DCAA5); }
+
+/* Cancello email su schermo largo: risultato a sinistra, email a destra.
+   Sotto i 1000 px resta la colonna singola di sempre. */
+@media (min-width: 1000px) {
+  .auth-card.card { max-width: none !important; width: min(960px, calc(100vw - 64px)) !important; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; text-align: left !important; padding: 40px; }
+  .auth-card .auth-preview { margin: 0; padding: 0 40px 0 0; border-bottom: 0; border-right: 1px solid var(--card-border); }
+  .auth-card .auth-preview.hidden { display: none; }
+  .auth-card:has(.auth-preview.hidden) { grid-template-columns: 1fr; width: min(520px, calc(100vw - 64px)) !important; }
+}
