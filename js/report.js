@@ -1,7 +1,7 @@
 import { inAnteprima, SITO_UFFICIALE } from './sito.js';
 import { getSession, signInWithMagicLink, getAccessToken, saveReport, updateReportEval, getReport, createDraft, claimDraft, deleteDraft, getProfile, uploadCv, saveCvPath, getHistoricalProfile, saveUserName } from './supabase.js';
 import './feedback.js'; // [feedback] carica la sezione feedback (si attiva via evento 'rf-report-shown')
-import { buildReportRequest, mergeReport } from './v2-engine.js';
+import { buildReportRequest, mergeReport, testoFascia, testoSpinte, notaRuoli } from './v2-engine.js';
 
 // id del report salvato su Supabase per la sessione corrente (null finché non salvato).
 // Serve per ri-persistere le valutazioni ruolo attuale/aspirato calcolate dopo.
@@ -903,20 +903,22 @@ function mostraAnteprimaRisultato() {
     riga.append(crea('span', k, 'auth-preview-nome'), barra, crea('span', String(v), 'auth-preview-valore'));
     dim.append(riga);
   });
-  // I tre ruoli, con la percentuale e una riga su cosa si fa.
+  // I tre ruoli alla pari: fascia, cosa si fa, le due dimensioni che spingono.
   const lista = document.createElement('ol');
   lista.className = 'auth-preview-ruoli';
   r.ruoli.forEach((ruolo) => {
     const li = document.createElement('li');
     const testa = document.createElement('div');
     testa.className = 'auth-preview-ruolo-testa';
-    testa.append(crea('span', ruolo.nome), crea('strong', `${ruolo.match}%`));
+    testa.append(crea('span', ruolo.nome), crea('strong', testoFascia(ruolo) || `circa ${ruolo.match}%`));
     li.append(testa);
     if (ruolo.desc) li.append(crea('p', ruolo.desc, 'auth-preview-desc'));
+    if (ruolo.fascia) li.append(crea('p', [testoSpinte(ruolo), `circa ${ruolo.match}%`].filter(Boolean).join(' · '), 'auth-preview-spinte'));
     lista.append(li);
   });
   box.append(
     dim,
+    crea('p', notaRuoli(payload.formato), 'auth-preview-testo'),
     lista,
     crea('p', 'Il risultato è questo, e resta tuo. Il report completo (come funzioni, cosa evitare, il ruolo che non ti aspetti, come arrivarci) lo scriviamo per te e lo mandiamo a un indirizzo che ci dici: serve anche a ritrovarlo da qualsiasi dispositivo.', 'auth-preview-nota'),
   );

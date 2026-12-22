@@ -72,7 +72,7 @@ const PRATICO = { Analisi: 50, Relazione: 35, Creatività: 30, Curiosità: 45, L
 const ANALITICO = { Analisi: 95, Relazione: 30, Creatività: 35, Curiosità: 60, Leadership: 30, Metodo: 75, Concretezza: 20 };
 
 console.log('\nContenuti');
-await t('64 carte (almeno 8 per dimensione, 4 per test), 7 scene della giornata + 2 solo Lampo, 21 dilemmi base (uno per coppia) + 9 extra, 95 ruoli validi', () => {
+await t('64 carte (almeno 8 per dimensione, 4 per test), 7 scene della giornata + 2 solo Lampo + 4 per le famiglie di ruoli, 21 dilemmi base (uno per coppia) + 9 extra, 95 ruoli validi', () => {
   assert.equal(CARDS.length, 64);
   assert.equal(new Set(CARDS.map((c) => c.id)).size, 64, 'id delle carte duplicati');
   AXES.forEach((k) => assert.ok(CARDS.filter((c) => c.asse === k).length >= 8, k));
@@ -80,7 +80,7 @@ await t('64 carte (almeno 8 per dimensione, 4 per test), 7 scene della giornata 
   assert.equal(CARTE_PER_ASSE, 4);
   CARDS.forEach((c) => { assert.ok(c.icona && c.testo.length <= 80, c.id); if (c.sec) assert.ok(AXES.includes(c.sec.asse) && c.sec.asse !== c.asse, c.id); });
   assert.equal(SCENES.filter((x) => !x.soloLampo).length, 7);
-  assert.deepEqual(SCENES.filter((x) => x.soloLampo).map((x) => x.id), ['stallo', 'spiegare']);
+  assert.deepEqual(SCENES.filter((x) => x.soloLampo).map((x) => x.id), ['stallo', 'spiegare', 'fam-tech-1', 'fam-tech-2', 'fam-comm-1', 'fam-comm-2']);
   const base = DILEMMAS.filter((d) => d.id.startsWith('d'));
   assert.equal(base.length, 21);
   assert.equal(DILEMMAS.length, 30);
@@ -415,7 +415,7 @@ await t('richiesta per l\'AI: contesto, profilo, prove, ruoli in ordine; il racc
   const payload = E.buildPayload(st);
   const req = E.buildReportRequest(payload, { storico: 'Test di luglio: ...', cvText: 'Esperienza in marketing' });
   ['PERSONA', 'PROFILO MISURATO', 'PROVE', 'RUOLI', 'STORICO', 'ESTRATTO DEL CV', 'Giulia'].forEach((x) => assert.ok(req.includes(x), x));
-  const pos = payload.risultato.ruoli.map((r) => req.indexOf(`${r.nome} —`));
+  const pos = payload.risultato.ruoli.map((r, i) => req.indexOf(`${i + 1}. ${r.nome}`));
   assert.ok(pos[0] < pos[1] && pos[1] < pos[2], 'ruoli non in ordine');
   assert.ok(req.includes('mai nel riepilogo per le aziende'));
 });

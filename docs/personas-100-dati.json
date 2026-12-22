@@ -10,7 +10,7 @@
    "lampoFinoEmail": 0.6887254901960784,
    "gateAbbandono": 0.1710914454277286,
    "precisioneUso": 0.3528023598820059,
-   "precisioneAbbandono": 0.03177257525083612,
+   "precisioneAbbandono": 0.033444816053511704,
    "capitoliCompleta": 0.6029411764705882,
    "capitoliCompletaSottoinsieme": 0.6296296296296297,
    "abLampo": [
@@ -69,7 +69,7 @@
    "mosseAff": 6,
    "mosseCap": 45,
    "minLampo": 2.1516117994100457,
-   "minAff": 2.770903048180929,
+   "minAff": 2.7869640117994163,
    "minCap": 4.267707317073171,
    "qualitaAttenzione": 0.010029498525073746,
    "stessaArea3": 0.03388525860980787,
@@ -112,11 +112,11 @@
     "corr": 0.8587876089914762
    },
    "aff": {
-    "top1": 0.46910112359550543,
-    "top3": 0.7353932584269665,
-    "top10": 0.955056179775281,
-    "area": 0.908426966292135,
-    "corr": 0.8919608878426581
+    "top1": 0.4668539325842696,
+    "top3": 0.7348314606741574,
+    "top10": 0.95561797752809,
+    "area": 0.9073033707865169,
+    "corr": 0.8896093698836746
    },
    "capitoli": {
     "top1": 0.6196629213483146,
@@ -128,7 +128,7 @@
    "nNormali": 89,
    "nBonus": 13,
    "bonusLampoVicini": 0.773076923076923,
-   "bonusAffVicini": 0.8269230769230769,
+   "bonusAffVicini": 0.7961538461538461,
    "bonusCapVicini": 0.9230769230769229,
    "bonusSlotOk": 0.8269230769230769
   },
@@ -290,16 +290,16 @@
     },
     "precisione": {
      "usa": 0.55,
-     "top1": 0.9,
-     "top3": 0.95,
+     "top1": 1,
+     "top3": 1,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Copywriter 91%",
-      "Social media manager 88%",
-      "UX Designer 87%"
+      "Copywriter 94%",
+      "Graphic e UI designer 88%",
+      "Social media manager 86%"
      ]
     },
     "capitoli": {
@@ -324,50 +324,50 @@
     "errori": {
      "Analisi": {
       "lampo": 11.75,
-      "aff": 12.75,
+      "aff": 14.25,
       "capitoli": 3,
       "segnoLampo": 11.35,
-      "segnoAff": 12.75,
+      "segnoAff": 14.25,
       "segnoCapitoli": 0.6
      },
      "Relazione": {
       "lampo": 8.75,
-      "aff": 10.5,
+      "aff": 8.45,
       "capitoli": 6.6,
       "segnoLampo": 7.05,
-      "segnoAff": 10.4,
+      "segnoAff": 7.35,
       "segnoCapitoli": 4.6
      },
      "Creatività": {
       "lampo": 3.1,
-      "aff": 1.95,
+      "aff": 1.75,
       "capitoli": 1,
       "segnoLampo": -3.1,
-      "segnoAff": -1.05,
+      "segnoAff": -1.25,
       "segnoCapitoli": 1
      },
      "Curiosità": {
       "lampo": 7.3,
-      "aff": 9.2,
+      "aff": 8.15,
       "capitoli": 8.6,
       "segnoLampo": 6.8,
-      "segnoAff": 8.3,
+      "segnoAff": 6.85,
       "segnoCapitoli": 8.6
      },
      "Leadership": {
       "lampo": 18.05,
-      "aff": 17.25,
+      "aff": 16.75,
       "capitoli": 7.6,
       "segnoLampo": 18.05,
-      "segnoAff": 17.25,
+      "segnoAff": 16.75,
       "segnoCapitoli": 7.6
      },
      "Metodo": {
       "lampo": 10.35,
-      "aff": 11.45,
+      "aff": 13.25,
       "capitoli": 5,
       "segnoLampo": 8.15,
-      "segnoAff": 9.55,
+      "segnoAff": 11.05,
       "segnoCapitoli": 0.6
      },
      "Concretezza": {
@@ -380,7 +380,7 @@
      }
     },
     "corrLampo": 0.9366215569135574,
-    "corrAff": 0.95690833150814,
+    "corrAff": 0.9517042470174019,
     "corrCapitoli": 0.9683508280516193,
     "varieta": 2.05,
     "stessaArea3": 0,
@@ -433,16 +433,16 @@
     },
     "precisione": {
      "usa": 0.3,
-     "top1": 0.1,
-     "top3": 0.4,
+     "top1": 0.05,
+     "top3": 0.2,
      "top10": 0.95,
      "areaTop3": 1,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Esperto di cybersecurity 92%",
-      "Data Scientist 90%",
-      "AI engineer 90%"
+      "Esperto di cybersecurity 93%",
+      "Data Scientist 89%",
+      "Ricercatore scientifico 87%"
      ]
     },
     "capitoli": {
@@ -467,63 +467,63 @@
     "errori": {
      "Analisi": {
       "lampo": 7.666666666666667,
-      "aff": 7.15,
+      "aff": 7.75,
       "capitoli": 10.166666666666666,
       "segnoLampo": 1.6666666666666667,
-      "segnoAff": 2.95,
+      "segnoAff": 1.65,
       "segnoCapitoli": 10.166666666666666
      },
      "Relazione": {
       "lampo": 6.166666666666667,
-      "aff": 5.6,
+      "aff": 4.6,
       "capitoli": 7.333333333333333,
       "segnoLampo": 3.7222222222222223,
-      "segnoAff": 2,
+      "segnoAff": 2.1,
       "segnoCapitoli": -5.666666666666667
      },
      "Creatività": {
       "lampo": 6.611111111111111,
-      "aff": 7.35,
+      "aff": 6.8,
       "capitoli": 6.333333333333333,
       "segnoLampo": -5.166666666666667,
-      "segnoAff": -6.65,
+      "segnoAff": -5.6,
       "segnoCapitoli": -1.3333333333333333
      },
      "Curiosità": {
       "lampo": 7.666666666666667,
-      "aff": 7.25,
+      "aff": 8.15,
       "capitoli": 9.666666666666666,
       "segnoLampo": 4.111111111111111,
-      "segnoAff": 4.55,
+      "segnoAff": 4.35,
       "segnoCapitoli": 8.666666666666666
      },
      "Leadership": {
       "lampo": 12.5,
-      "aff": 10.95,
+      "aff": 12,
       "capitoli": 5,
       "segnoLampo": 12.5,
-      "segnoAff": 10.95,
+      "segnoAff": 12,
       "segnoCapitoli": 2
      },
      "Metodo": {
       "lampo": 8.11111111111111,
-      "aff": 7.3,
+      "aff": 7.05,
       "capitoli": 10,
       "segnoLampo": -1.5555555555555556,
-      "segnoAff": -0.1,
+      "segnoAff": -0.85,
       "segnoCapitoli": 10
      },
      "Concretezza": {
       "lampo": 5.444444444444445,
-      "aff": 4.5,
+      "aff": 5.8,
       "capitoli": 5.666666666666667,
       "segnoLampo": 1.2222222222222223,
-      "segnoAff": 2.6,
+      "segnoAff": 1.8,
       "segnoCapitoli": -4.333333333333333
      }
     },
     "corrLampo": 0.9014868678768764,
-    "corrAff": 0.9164256420376005,
+    "corrAff": 0.9128974673166178,
     "corrCapitoli": 0.9574556106623845,
     "varieta": 2.2222222222222223,
     "stessaArea3": 0,
@@ -719,8 +719,8 @@
     },
     "precisione": {
      "usa": 0.5,
-     "top1": 0.3,
-     "top3": 0.5,
+     "top1": 0.15,
+     "top3": 0.45,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
@@ -753,63 +753,63 @@
     "errori": {
      "Analisi": {
       "lampo": 3.3333333333333335,
-      "aff": 4.2,
+      "aff": 4.35,
       "capitoli": 3,
       "segnoLampo": -0.8,
-      "segnoAff": -0.7,
+      "segnoAff": -1.35,
       "segnoCapitoli": 3
      },
      "Relazione": {
       "lampo": 7.466666666666667,
-      "aff": 8.15,
+      "aff": 8.3,
       "capitoli": 2.6666666666666665,
       "segnoLampo": -5.866666666666666,
-      "segnoAff": -4.55,
+      "segnoAff": -4.8,
       "segnoCapitoli": 2.6666666666666665
      },
      "Creatività": {
       "lampo": 9.733333333333333,
-      "aff": 9.75,
+      "aff": 10.5,
       "capitoli": 5.666666666666667,
       "segnoLampo": 8.266666666666667,
-      "segnoAff": 8.75,
+      "segnoAff": 9.8,
       "segnoCapitoli": -4.333333333333333
      },
      "Curiosità": {
       "lampo": 5.866666666666666,
-      "aff": 7.75,
+      "aff": 6.9,
       "capitoli": 5.333333333333333,
       "segnoLampo": 3.2,
-      "segnoAff": 2.35,
+      "segnoAff": 1.2,
       "segnoCapitoli": 5.333333333333333
      },
      "Leadership": {
       "lampo": 6.466666666666667,
-      "aff": 7.05,
+      "aff": 5.85,
       "capitoli": 5,
       "segnoLampo": 4.466666666666667,
-      "segnoAff": 4.95,
+      "segnoAff": 4.25,
       "segnoCapitoli": -4.333333333333333
      },
      "Metodo": {
       "lampo": 6.266666666666667,
-      "aff": 7.25,
+      "aff": 5.8,
       "capitoli": 9.333333333333334,
       "segnoLampo": 0.13333333333333333,
-      "segnoAff": 2.05,
+      "segnoAff": 2.3,
       "segnoCapitoli": 9.333333333333334
      },
      "Concretezza": {
       "lampo": 12.333333333333334,
-      "aff": 11.6,
+      "aff": 11.9,
       "capitoli": 3.6666666666666665,
       "segnoLampo": 12.333333333333334,
-      "segnoAff": 11.6,
+      "segnoAff": 11.9,
       "segnoCapitoli": 0.3333333333333333
      }
     },
     "corrLampo": 0.9214873487905665,
-    "corrAff": 0.9256875980716064,
+    "corrAff": 0.9229075608438458,
     "corrCapitoli": 0.986449018163493,
     "varieta": 2.066666666666667,
     "stessaArea3": 0.06666666666666667,
@@ -862,7 +862,7 @@
     },
     "precisione": {
      "usa": 0.25,
-     "top1": 0.65,
+     "top1": 0.6,
      "top3": 1,
      "top10": 1,
      "areaTop3": 1,
@@ -896,42 +896,42 @@
     "errori": {
      "Analisi": {
       "lampo": 7.764705882352941,
-      "aff": 7.7,
+      "aff": 7.3,
       "capitoli": 4.666666666666667,
       "segnoLampo": 6.705882352941177,
-      "segnoAff": 6.7,
+      "segnoAff": 6.3,
       "segnoCapitoli": -4.666666666666667
      },
      "Relazione": {
       "lampo": 8.411764705882353,
-      "aff": 6.85,
+      "aff": 7.45,
       "capitoli": 11,
       "segnoLampo": -1.4705882352941178,
-      "segnoAff": 1.95,
+      "segnoAff": 0.85,
       "segnoCapitoli": -3.6666666666666665
      },
      "Creatività": {
       "lampo": 6.705882352941177,
-      "aff": 5.75,
+      "aff": 5.45,
       "capitoli": 2.3333333333333335,
       "segnoLampo": -6.705882352941177,
-      "segnoAff": -5.75,
+      "segnoAff": -5.45,
       "segnoCapitoli": -2.3333333333333335
      },
      "Curiosità": {
       "lampo": 8,
-      "aff": 7.8,
+      "aff": 7,
       "capitoli": 4.333333333333333,
       "segnoLampo": 0,
-      "segnoAff": -0.4,
+      "segnoAff": 0.3,
       "segnoCapitoli": 0.3333333333333333
      },
      "Leadership": {
       "lampo": 5.705882352941177,
-      "aff": 5,
+      "aff": 5.1,
       "capitoli": 4.666666666666667,
       "segnoLampo": -1,
-      "segnoAff": -0.8,
+      "segnoAff": 0.4,
       "segnoCapitoli": -4.666666666666667
      },
      "Metodo": {
@@ -939,12 +939,12 @@
       "aff": 6.6,
       "capitoli": 2.3333333333333335,
       "segnoLampo": -3.5294117647058822,
-      "segnoAff": -0.8,
+      "segnoAff": -0.1,
       "segnoCapitoli": -2.3333333333333335
      },
      "Concretezza": {
       "lampo": 5.647058823529412,
-      "aff": 6.3,
+      "aff": 6.4,
       "capitoli": 10.333333333333334,
       "segnoLampo": 0.35294117647058826,
       "segnoAff": 2.5,
@@ -952,7 +952,7 @@
      }
     },
     "corrLampo": 0.9273889560292994,
-    "corrAff": 0.9207036038831458,
+    "corrAff": 0.9216187292439881,
     "corrCapitoli": 0.9570456559798366,
     "varieta": 2.764705882352941,
     "stessaArea3": 0,
@@ -1006,7 +1006,7 @@
     "precisione": {
      "usa": 0.2,
      "top1": 0.25,
-     "top3": 0.75,
+     "top3": 0.7,
      "top10": 0.95,
      "areaTop3": 0.8,
      "mosse": 6,
@@ -1039,63 +1039,63 @@
     "errori": {
      "Analisi": {
       "lampo": 10.071428571428571,
-      "aff": 9.5,
+      "aff": 9.35,
       "capitoli": 6,
       "segnoLampo": -1.0714285714285714,
-      "segnoAff": -2.1,
+      "segnoAff": -1.95,
       "segnoCapitoli": 6
      },
      "Relazione": {
       "lampo": 9.142857142857142,
-      "aff": 10.5,
+      "aff": 10.6,
       "capitoli": 8,
       "segnoLampo": 2,
-      "segnoAff": -2.5,
+      "segnoAff": -2.6,
       "segnoCapitoli": -8
      },
      "Creatività": {
       "lampo": 10.714285714285714,
-      "aff": 8.35,
+      "aff": 8.05,
       "capitoli": 3,
       "segnoLampo": 10.428571428571429,
-      "segnoAff": 8.25,
+      "segnoAff": 7.95,
       "segnoCapitoli": 0
      },
      "Curiosità": {
       "lampo": 7.428571428571429,
-      "aff": 7.05,
+      "aff": 7.45,
       "capitoli": 1,
       "segnoLampo": 1.4285714285714286,
-      "segnoAff": 1.95,
+      "segnoAff": 2.35,
       "segnoCapitoli": 1
      },
      "Leadership": {
       "lampo": 5.857142857142857,
-      "aff": 5.8,
+      "aff": 5.5,
       "capitoli": 0.5,
       "segnoLampo": 0.2857142857142857,
-      "segnoAff": -2.4,
+      "segnoAff": -2.1,
       "segnoCapitoli": -0.5
      },
      "Metodo": {
       "lampo": 10.285714285714286,
-      "aff": 8.15,
+      "aff": 8.3,
       "capitoli": 3.5,
       "segnoLampo": -6.857142857142857,
-      "segnoAff": -5.75,
+      "segnoAff": -5.6,
       "segnoCapitoli": 3.5
      },
      "Concretezza": {
       "lampo": 6.857142857142857,
-      "aff": 6.75,
+      "aff": 6.55,
       "capitoli": 7.5,
       "segnoLampo": 3,
-      "segnoAff": 3.65,
+      "segnoAff": 3.45,
       "segnoCapitoli": -2.5
      }
     },
     "corrLampo": 0.7971124995770518,
-    "corrAff": 0.8211967438076538,
+    "corrAff": 0.8224402839229186,
     "corrCapitoli": 0.964960020402738,
     "varieta": 2.7857142857142856,
     "stessaArea3": 0,
@@ -1149,9 +1149,9 @@
     "precisione": {
      "usa": 0.35,
      "top1": 0.8,
-     "top3": 0.95,
+     "top3": 1,
      "top10": 1,
-     "areaTop3": 0.95,
+     "areaTop3": 1,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
@@ -1182,18 +1182,18 @@
     "errori": {
      "Analisi": {
       "lampo": 7.625,
-      "aff": 6.5,
+      "aff": 6.7,
       "capitoli": 8.333333333333334,
       "segnoLampo": 2.875,
-      "segnoAff": 6.2,
+      "segnoAff": 6.4,
       "segnoCapitoli": 8.333333333333334
      },
      "Relazione": {
       "lampo": 7.9375,
-      "aff": 7,
+      "aff": 6.75,
       "capitoli": 7.666666666666667,
       "segnoLampo": -3.8125,
-      "segnoAff": -4.7,
+      "segnoAff": -4.25,
       "segnoCapitoli": -4.333333333333333
      },
      "Creatività": {
@@ -1206,26 +1206,26 @@
      },
      "Curiosità": {
       "lampo": 9.8125,
-      "aff": 8.9,
+      "aff": 8.95,
       "capitoli": 4,
       "segnoLampo": 4.0625,
-      "segnoAff": 5.6,
+      "segnoAff": 5.65,
       "segnoCapitoli": 0
      },
      "Leadership": {
       "lampo": 8.0625,
-      "aff": 7.9,
+      "aff": 8.35,
       "capitoli": 8.333333333333334,
       "segnoLampo": 5.9375,
-      "segnoAff": 1.5,
+      "segnoAff": 1.05,
       "segnoCapitoli": 5.666666666666667
      },
      "Metodo": {
       "lampo": 4.5,
-      "aff": 3.45,
+      "aff": 3.2,
       "capitoli": 1.6666666666666667,
       "segnoLampo": -4.5,
-      "segnoAff": -2.95,
+      "segnoAff": -2.7,
       "segnoCapitoli": 1.6666666666666667
      },
      "Concretezza": {
@@ -1238,7 +1238,7 @@
      }
     },
     "corrLampo": 0.9117810887542359,
-    "corrAff": 0.9133778832466375,
+    "corrAff": 0.9119527216137605,
     "corrCapitoli": 0.9692239997598802,
     "varieta": 2.875,
     "stessaArea3": 0,
@@ -1434,16 +1434,16 @@
     },
     "precisione": {
      "usa": 0.6,
-     "top1": 0.6,
-     "top3": 0.85,
+     "top1": 0.55,
+     "top3": 0.8,
      "top10": 0.95,
      "areaTop3": 0.95,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
       "Content strategist 91%",
-      "Copywriter 88%",
-      "Marketing specialist 88%"
+      "Marketing specialist 89%",
+      "Sviluppatore front-end 85%"
      ]
     },
     "capitoli": {
@@ -1468,63 +1468,63 @@
     "errori": {
      "Analisi": {
       "lampo": 10.3125,
-      "aff": 7.95,
+      "aff": 8.5,
       "capitoli": 12.25,
       "segnoLampo": 0.1875,
-      "segnoAff": 2.95,
+      "segnoAff": 3.1,
       "segnoCapitoli": 12.25
      },
      "Relazione": {
       "lampo": 5.125,
-      "aff": 5.75,
+      "aff": 7.25,
       "capitoli": 4.75,
       "segnoLampo": -2.75,
-      "segnoAff": -3.25,
+      "segnoAff": -4.05,
       "segnoCapitoli": -2.75
      },
      "Creatività": {
       "lampo": 9,
-      "aff": 7.15,
+      "aff": 8,
       "capitoli": 4.75,
       "segnoLampo": 4.875,
-      "segnoAff": 4.35,
+      "segnoAff": 5.4,
       "segnoCapitoli": 3.25
      },
      "Curiosità": {
       "lampo": 7.0625,
-      "aff": 6.3,
+      "aff": 7.7,
       "capitoli": 8.25,
       "segnoLampo": -1.0625,
-      "segnoAff": 0.8,
+      "segnoAff": -0.1,
       "segnoCapitoli": 0.25
      },
      "Leadership": {
       "lampo": 6.625,
-      "aff": 6.65,
+      "aff": 6.2,
       "capitoli": 8.5,
       "segnoLampo": -0.25,
-      "segnoAff": -2.75,
+      "segnoAff": -2.5,
       "segnoCapitoli": -6.5
      },
      "Metodo": {
       "lampo": 7.5625,
-      "aff": 4.65,
+      "aff": 6.95,
       "capitoli": 4.5,
       "segnoLampo": -1.8125,
-      "segnoAff": -1.85,
+      "segnoAff": -1.95,
       "segnoCapitoli": 4.5
      },
      "Concretezza": {
       "lampo": 2.625,
-      "aff": 3.4,
+      "aff": 3,
       "capitoli": 8,
       "segnoLampo": 1.875,
-      "segnoAff": 1.7,
+      "segnoAff": 1.9,
       "segnoCapitoli": -8
      }
     },
     "corrLampo": 0.8334707507987784,
-    "corrAff": 0.8868663216388736,
+    "corrAff": 0.8631157380853844,
     "corrCapitoli": 0.9481696654330692,
     "varieta": 2.75,
     "stessaArea3": 0,
@@ -1611,26 +1611,26 @@
     "errori": {
      "Analisi": {
       "lampo": 9.777777777777779,
-      "aff": 8.7,
+      "aff": 8.6,
       "capitoli": 4.5,
       "segnoLampo": -1.1111111111111112,
-      "segnoAff": -2.6,
+      "segnoAff": -2.7,
       "segnoCapitoli": 4.5
      },
      "Relazione": {
       "lampo": 9.38888888888889,
-      "aff": 9.15,
+      "aff": 9.4,
       "capitoli": 4,
       "segnoLampo": -7.166666666666667,
-      "segnoAff": -7.05,
+      "segnoAff": -7.3,
       "segnoCapitoli": -0.5
      },
      "Creatività": {
       "lampo": 12.444444444444445,
-      "aff": 9.1,
+      "aff": 9.3,
       "capitoli": 10.75,
       "segnoLampo": -10.222222222222221,
-      "segnoAff": -7.9,
+      "segnoAff": -8.1,
       "segnoCapitoli": -6.75
      },
      "Curiosità": {
@@ -1643,10 +1643,10 @@
      },
      "Leadership": {
       "lampo": 9.666666666666666,
-      "aff": 9.3,
+      "aff": 9.4,
       "capitoli": 4.5,
       "segnoLampo": 9.666666666666666,
-      "segnoAff": 9.3,
+      "segnoAff": 9.4,
       "segnoCapitoli": -0.5
      },
      "Metodo": {
@@ -1667,7 +1667,7 @@
      }
     },
     "corrLampo": 0.8270670662482429,
-    "corrAff": 0.8654303282606495,
+    "corrAff": 0.863196002076888,
     "corrCapitoli": 0.9526738207739792,
     "varieta": 2.7222222222222223,
     "stessaArea3": 0,
@@ -1722,15 +1722,15 @@
     "precisione": {
      "usa": 0.35,
      "top1": 0,
-     "top3": 0.65,
+     "top3": 0.4,
      "top10": 1,
-     "areaTop3": 0.8,
+     "areaTop3": 0.85,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
       "Esperto di cybersecurity 91%",
-      "Data Scientist 90%",
-      "Ricercatore scientifico 88%"
+      "Ricercatore scientifico 88%",
+      "Data Scientist 87%"
      ]
     },
     "capitoli": {
@@ -1755,63 +1755,63 @@
     "errori": {
      "Analisi": {
       "lampo": 6.888888888888889,
-      "aff": 6.35,
+      "aff": 7.3,
       "capitoli": 3.5,
       "segnoLampo": -3.3333333333333335,
-      "segnoAff": -1.35,
+      "segnoAff": -3,
       "segnoCapitoli": 1
      },
      "Relazione": {
       "lampo": 5,
-      "aff": 4.05,
+      "aff": 4.9,
       "capitoli": 9.25,
       "segnoLampo": 2.888888888888889,
-      "segnoAff": 1.75,
+      "segnoAff": 2.3,
       "segnoCapitoli": -9.25
      },
      "Creatività": {
       "lampo": 8.666666666666666,
-      "aff": 9.15,
+      "aff": 8.6,
       "capitoli": 14.5,
       "segnoLampo": -6.666666666666667,
-      "segnoAff": -7.35,
+      "segnoAff": -7.9,
       "segnoCapitoli": -14.5
      },
      "Curiosità": {
       "lampo": 10.777777777777779,
-      "aff": 8.2,
+      "aff": 9.45,
       "capitoli": 4.75,
       "segnoLampo": -8.88888888888889,
-      "segnoAff": -6.2,
+      "segnoAff": -7.05,
       "segnoCapitoli": -3.75
      },
      "Leadership": {
       "lampo": 7.666666666666667,
-      "aff": 8.05,
+      "aff": 7.75,
       "capitoli": 6,
       "segnoLampo": 3.888888888888889,
-      "segnoAff": 3.85,
+      "segnoAff": 4.45,
       "segnoCapitoli": -3
      },
      "Metodo": {
       "lampo": 7.944444444444445,
-      "aff": 5.35,
+      "aff": 6.95,
       "capitoli": 1.5,
       "segnoLampo": -5.277777777777778,
-      "segnoAff": -1.35,
+      "segnoAff": -2.85,
       "segnoCapitoli": 1
      },
      "Concretezza": {
       "lampo": 8.88888888888889,
-      "aff": 10.95,
+      "aff": 11.05,
       "capitoli": 10,
       "segnoLampo": -7.666666666666667,
-      "segnoAff": -10.05,
+      "segnoAff": -10.45,
       "segnoCapitoli": -8
      }
     },
     "corrLampo": 0.8832889297613308,
-    "corrAff": 0.8980956376582127,
+    "corrAff": 0.889298632786692,
     "corrCapitoli": 0.9553740920663922,
     "varieta": 2.5555555555555554,
     "stessaArea3": 0,
@@ -1898,26 +1898,26 @@
     "errori": {
      "Analisi": {
       "lampo": 12.588235294117647,
-      "aff": 15.1,
+      "aff": 14.5,
       "capitoli": 11.5,
       "segnoLampo": -12.588235294117647,
-      "segnoAff": -14.6,
+      "segnoAff": -14,
       "segnoCapitoli": -11.5
      },
      "Relazione": {
       "lampo": 8.882352941176471,
-      "aff": 7.85,
+      "aff": 7.75,
       "capitoli": 4,
       "segnoLampo": -8.647058823529411,
-      "segnoAff": -6.15,
+      "segnoAff": -6.05,
       "segnoCapitoli": -2
      },
      "Creatività": {
       "lampo": 10.352941176470589,
-      "aff": 9,
+      "aff": 8.95,
       "capitoli": 9.5,
       "segnoLampo": -6.705882352941177,
-      "segnoAff": -5.7,
+      "segnoAff": -5.65,
       "segnoCapitoli": -9.5
      },
      "Curiosità": {
@@ -1930,31 +1930,31 @@
      },
      "Leadership": {
       "lampo": 7.705882352941177,
-      "aff": 8.35,
+      "aff": 8.25,
       "capitoli": 11.5,
       "segnoLampo": -6.647058823529412,
-      "segnoAff": -7.75,
+      "segnoAff": -7.65,
       "segnoCapitoli": -11.5
      },
      "Metodo": {
       "lampo": 15.176470588235293,
-      "aff": 11.45,
+      "aff": 12.1,
       "capitoli": 6.5,
       "segnoLampo": -14.117647058823529,
-      "segnoAff": -10.15,
+      "segnoAff": -10.8,
       "segnoCapitoli": -2.5
      },
      "Concretezza": {
       "lampo": 8.470588235294118,
-      "aff": 6.25,
+      "aff": 6.15,
       "capitoli": 10,
       "segnoLampo": -6.470588235294118,
-      "segnoAff": -3.65,
+      "segnoAff": -3.55,
       "segnoCapitoli": -10
      }
     },
     "corrLampo": 0.8572106536246533,
-    "corrAff": 0.8843708274866634,
+    "corrAff": 0.8832342823199,
     "corrCapitoli": 0.9638771978078481,
     "varieta": 1.8235294117647058,
     "stessaArea3": 0.23529411764705882,
@@ -2151,9 +2151,9 @@
     "precisione": {
      "usa": 0.25,
      "top1": 0.25,
-     "top3": 0.4,
+     "top3": 0.45,
      "top10": 0.9,
-     "areaTop3": 0.9,
+     "areaTop3": 0.95,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
@@ -2184,42 +2184,42 @@
     "errori": {
      "Analisi": {
       "lampo": 8.75,
-      "aff": 10.75,
+      "aff": 10.4,
       "capitoli": 17.5,
       "segnoLampo": 6.125,
-      "segnoAff": 8.65,
+      "segnoAff": 8.3,
       "segnoCapitoli": 17.5
      },
      "Relazione": {
       "lampo": 19.5625,
-      "aff": 17,
+      "aff": 17.2,
       "capitoli": 5.5,
       "segnoLampo": 19.5625,
-      "segnoAff": 17,
+      "segnoAff": 17.2,
       "segnoCapitoli": 5.5
      },
      "Creatività": {
       "lampo": 19.875,
-      "aff": 18.95,
+      "aff": 19.1,
       "capitoli": 15,
       "segnoLampo": 19.875,
-      "segnoAff": 18.95,
+      "segnoAff": 19.1,
       "segnoCapitoli": 15
      },
      "Curiosità": {
       "lampo": 11.75,
-      "aff": 13.6,
+      "aff": 13.05,
       "capitoli": 6.5,
       "segnoLampo": 11.75,
-      "segnoAff": 13.6,
+      "segnoAff": 13.05,
       "segnoCapitoli": 6.5
      },
      "Leadership": {
       "lampo": 12.25,
-      "aff": 13,
+      "aff": 12.8,
       "capitoli": 8,
       "segnoLampo": 11.75,
-      "segnoAff": 12.6,
+      "segnoAff": 12.4,
       "segnoCapitoli": -4
      },
      "Metodo": {
@@ -2232,15 +2232,15 @@
      },
      "Concretezza": {
       "lampo": 12.875,
-      "aff": 11.85,
+      "aff": 12.6,
       "capitoli": 15,
       "segnoLampo": 11.875,
-      "segnoAff": 10.75,
+      "segnoAff": 11.5,
       "segnoCapitoli": 15
      }
     },
     "corrLampo": 0.9044646964682955,
-    "corrAff": 0.9171360434528119,
+    "corrAff": 0.9153985127036496,
     "corrCapitoli": 0.9467915577253141,
     "varieta": 2.75,
     "stessaArea3": 0,
@@ -2293,16 +2293,16 @@
     },
     "precisione": {
      "usa": 0.45,
-     "top1": 0.5,
+     "top1": 0.6,
      "top3": 0.75,
      "top10": 0.95,
      "areaTop3": 0.75,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Art director 89%",
-      "Brand manager 85%",
-      "Content strategist 83%"
+      "Brand manager 89%",
+      "Art director 88%",
+      "Content strategist 87%"
      ]
     },
     "capitoli": {
@@ -2327,63 +2327,63 @@
     "errori": {
      "Analisi": {
       "lampo": 13.625,
-      "aff": 12.6,
+      "aff": 14.3,
       "capitoli": 5.75,
       "segnoLampo": -12.25,
-      "segnoAff": -11.6,
+      "segnoAff": -13.3,
       "segnoCapitoli": -5.75
      },
      "Relazione": {
       "lampo": 9.6875,
-      "aff": 9.1,
+      "aff": 9.95,
       "capitoli": 9.25,
       "segnoLampo": -0.8125,
-      "segnoAff": -1.8,
+      "segnoAff": -1.65,
       "segnoCapitoli": 6.75
      },
      "Creatività": {
       "lampo": 8.25,
-      "aff": 7.3,
+      "aff": 7.4,
       "capitoli": 9,
       "segnoLampo": -5.25,
-      "segnoAff": -4.1,
+      "segnoAff": -3.9,
       "segnoCapitoli": -9
      },
      "Curiosità": {
       "lampo": 9.75,
-      "aff": 9.05,
+      "aff": 9.3,
       "capitoli": 4,
       "segnoLampo": -8.5,
-      "segnoAff": -8.05,
+      "segnoAff": -7.7,
       "segnoCapitoli": -4
      },
      "Leadership": {
       "lampo": 8.375,
-      "aff": 7.55,
+      "aff": 8.6,
       "capitoli": 7,
       "segnoLampo": -2.875,
-      "segnoAff": -3.55,
+      "segnoAff": -3.7,
       "segnoCapitoli": 2.5
      },
      "Metodo": {
       "lampo": 10.75,
-      "aff": 11.9,
+      "aff": 11.25,
       "capitoli": 6.5,
       "segnoLampo": -10.375,
-      "segnoAff": -11.6,
+      "segnoAff": -10.95,
       "segnoCapitoli": -1.5
      },
      "Concretezza": {
       "lampo": 3.625,
-      "aff": 4.8,
+      "aff": 4.4,
       "capitoli": 15.5,
       "segnoLampo": -1.5,
-      "segnoAff": -3.4,
+      "segnoAff": -2.8,
       "segnoCapitoli": -15.5
      }
     },
     "corrLampo": 0.7938238884187375,
-    "corrAff": 0.8304679437890655,
+    "corrAff": 0.8100230030528157,
     "corrCapitoli": 0.9061875471591323,
     "varieta": 3,
     "stessaArea3": 0,
@@ -2470,63 +2470,63 @@
     "errori": {
      "Analisi": {
       "lampo": 7.8125,
-      "aff": 8.5,
+      "aff": 8,
       "capitoli": 6.666666666666667,
       "segnoLampo": -2.0625,
-      "segnoAff": -2.3,
+      "segnoAff": -1.9,
       "segnoCapitoli": 2.6666666666666665
      },
      "Relazione": {
       "lampo": 7.875,
-      "aff": 8.05,
+      "aff": 8.35,
       "capitoli": 5.333333333333333,
       "segnoLampo": -2.5,
-      "segnoAff": -3.55,
+      "segnoAff": -3.85,
       "segnoCapitoli": -5.333333333333333
      },
      "Creatività": {
       "lampo": 5.625,
-      "aff": 4.05,
+      "aff": 4.35,
       "capitoli": 6,
       "segnoLampo": 4.625,
-      "segnoAff": 2.05,
+      "segnoAff": 2.35,
       "segnoCapitoli": -3.3333333333333335
      },
      "Curiosità": {
       "lampo": 6.375,
-      "aff": 4.6,
+      "aff": 4.05,
       "capitoli": 13.666666666666666,
       "segnoLampo": 4,
-      "segnoAff": 3.6,
+      "segnoAff": 3.05,
       "segnoCapitoli": -13.666666666666666
      },
      "Leadership": {
       "lampo": 8.6875,
-      "aff": 7.9,
+      "aff": 7.95,
       "capitoli": 3.6666666666666665,
       "segnoLampo": -2.1875,
-      "segnoAff": -0.7,
+      "segnoAff": -0.75,
       "segnoCapitoli": 3.6666666666666665
      },
      "Metodo": {
       "lampo": 7.625,
-      "aff": 7.75,
+      "aff": 7.65,
       "capitoli": 5,
       "segnoLampo": -2.25,
-      "segnoAff": 0.45,
+      "segnoAff": 0.35,
       "segnoCapitoli": 5
      },
      "Concretezza": {
       "lampo": 9.3125,
-      "aff": 11.25,
+      "aff": 10.8,
       "capitoli": 10.333333333333334,
       "segnoLampo": -7.6875,
-      "segnoAff": -7.25,
+      "segnoAff": -8.1,
       "segnoCapitoli": 3
      }
     },
     "corrLampo": 0.8400863427744947,
-    "corrAff": 0.8501257757751786,
+    "corrAff": 0.8539265074839409,
     "corrCapitoli": 0.9405521248442571,
     "varieta": 2.5,
     "stessaArea3": 0,
@@ -2581,15 +2581,15 @@
     "precisione": {
      "usa": 0.35,
      "top1": 0,
-     "top3": 0.8,
+     "top3": 0.75,
      "top10": 0.95,
      "areaTop3": 0,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
       "AI engineer 90%",
-      "Data Scientist 90%",
-      "Performance marketing specialist 86%"
+      "Data Scientist 89%",
+      "Performance marketing specialist 85%"
      ]
     },
     "capitoli": {
@@ -2614,63 +2614,63 @@
     "errori": {
      "Analisi": {
       "lampo": 11.55,
-      "aff": 9.7,
+      "aff": 8.5,
       "capitoli": 2.5,
       "segnoLampo": -8.45,
-      "segnoAff": -6.5,
+      "segnoAff": -5.1,
       "segnoCapitoli": -0.5
      },
      "Relazione": {
       "lampo": 9.75,
-      "aff": 10.55,
+      "aff": 10.6,
       "capitoli": 9.25,
       "segnoLampo": -8.35,
-      "segnoAff": -10.05,
+      "segnoAff": -10.3,
       "segnoCapitoli": -9.25
      },
      "Creatività": {
       "lampo": 12.8,
-      "aff": 10.45,
+      "aff": 11.5,
       "capitoli": 11,
       "segnoLampo": -12.4,
-      "segnoAff": -10.45,
+      "segnoAff": -10.9,
       "segnoCapitoli": -11
      },
      "Curiosità": {
       "lampo": 5.15,
-      "aff": 4.15,
+      "aff": 4.2,
       "capitoli": 5.75,
       "segnoLampo": -4.85,
-      "segnoAff": -2.95,
+      "segnoAff": -3.4,
       "segnoCapitoli": -5.75
      },
      "Leadership": {
       "lampo": 10.8,
-      "aff": 11.8,
+      "aff": 10.85,
       "capitoli": 6.75,
       "segnoLampo": -9.7,
-      "segnoAff": -11.8,
+      "segnoAff": -10.65,
       "segnoCapitoli": -5.25
      },
      "Metodo": {
       "lampo": 16.95,
-      "aff": 11.35,
+      "aff": 12.6,
       "capitoli": 7,
       "segnoLampo": -16.45,
-      "segnoAff": -10.55,
+      "segnoAff": -11.8,
       "segnoCapitoli": -5.5
      },
      "Concretezza": {
       "lampo": 7.1,
-      "aff": 7.15,
+      "aff": 7.3,
       "capitoli": 13.25,
       "segnoLampo": -5.8,
-      "segnoAff": -6.65,
+      "segnoAff": -7.3,
       "segnoCapitoli": -13.25
      }
     },
     "corrLampo": 0.880309108920514,
-    "corrAff": 0.9320868847658985,
+    "corrAff": 0.9269777743132425,
     "corrCapitoli": 0.9541489220744438,
     "varieta": 2.85,
     "stessaArea3": 0,
@@ -2727,8 +2727,8 @@
     },
     "precisione": {
      "usa": 0.6,
-     "top1": 0.25,
-     "top3": 0.55,
+     "top1": 0.35,
+     "top3": 0.6,
      "top10": 0.85,
      "areaTop3": 1,
      "mosse": 6,
@@ -2761,63 +2761,63 @@
     "errori": {
      "Analisi": {
       "lampo": 14.3125,
-      "aff": 10.95,
+      "aff": 11.6,
       "capitoli": 11,
       "segnoLampo": -11.8125,
-      "segnoAff": -10.35,
+      "segnoAff": -10.8,
       "segnoCapitoli": -10
      },
      "Relazione": {
       "lampo": 8.8125,
-      "aff": 9.75,
+      "aff": 9.15,
       "capitoli": 12.5,
       "segnoLampo": -6.9375,
-      "segnoAff": -9.05,
+      "segnoAff": -8.45,
       "segnoCapitoli": -12.5
      },
      "Creatività": {
       "lampo": 10.1875,
-      "aff": 8.75,
+      "aff": 8.6,
       "capitoli": 7.5,
       "segnoLampo": -8.4375,
-      "segnoAff": -7.35,
+      "segnoAff": -6.7,
       "segnoCapitoli": -7.5
      },
      "Curiosità": {
       "lampo": 15.125,
-      "aff": 13.75,
+      "aff": 13,
       "capitoli": 9.25,
       "segnoLampo": -12.875,
-      "segnoAff": -12.75,
+      "segnoAff": -12,
       "segnoCapitoli": -9.25
      },
      "Leadership": {
       "lampo": 9.75,
-      "aff": 10.1,
+      "aff": 9.35,
       "capitoli": 5.75,
       "segnoLampo": -5.75,
-      "segnoAff": -7.7,
+      "segnoAff": -7.25,
       "segnoCapitoli": -3.25
      },
      "Metodo": {
       "lampo": 9.5625,
-      "aff": 8.2,
+      "aff": 9.25,
       "capitoli": 5.75,
       "segnoLampo": -5.1875,
-      "segnoAff": -6.2,
+      "segnoAff": -7.35,
       "segnoCapitoli": -0.75
      },
      "Concretezza": {
       "lampo": 16.5,
-      "aff": 11.5,
+      "aff": 12.55,
       "capitoli": 5.5,
       "segnoLampo": -14.375,
-      "segnoAff": -10.2,
+      "segnoAff": -11.25,
       "segnoCapitoli": 3
      }
     },
     "corrLampo": 0.6861263306999652,
-    "corrAff": 0.8021393690075811,
+    "corrAff": 0.7883564727665041,
     "corrCapitoli": 0.8638216321650763,
     "varieta": 2.6875,
     "stessaArea3": 0,
@@ -2870,16 +2870,16 @@
     },
     "precisione": {
      "usa": 0.5,
-     "top1": 0.3,
+     "top1": 0.25,
      "top3": 0.45,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Copywriter 91%",
-      "Social media manager 89%",
-      "UX Designer 87%"
+      "Copywriter 90%",
+      "Art director 88%",
+      "Service designer 84%"
      ]
     },
     "capitoli": {
@@ -2904,63 +2904,63 @@
     "errori": {
      "Analisi": {
       "lampo": 6.421052631578948,
-      "aff": 6.7,
+      "aff": 5.65,
       "capitoli": 6.333333333333333,
       "segnoLampo": -1.6842105263157894,
-      "segnoAff": 0.5,
+      "segnoAff": -2.05,
       "segnoCapitoli": -6.333333333333333
      },
      "Relazione": {
       "lampo": 7.894736842105263,
-      "aff": 8,
+      "aff": 7.95,
       "capitoli": 7.666666666666667,
       "segnoLampo": 0.42105263157894735,
-      "segnoAff": 2.4,
+      "segnoAff": 2.55,
       "segnoCapitoli": 4.333333333333333
      },
      "Creatività": {
       "lampo": 5.842105263157895,
-      "aff": 6.25,
+      "aff": 6.35,
       "capitoli": 10.333333333333334,
       "segnoLampo": 4.684210526315789,
-      "segnoAff": 5.45,
+      "segnoAff": 6.15,
       "segnoCapitoli": 10.333333333333334
      },
      "Curiosità": {
       "lampo": 7.368421052631579,
-      "aff": 5.35,
+      "aff": 4.65,
       "capitoli": 10,
       "segnoLampo": -1.368421052631579,
-      "segnoAff": -2.25,
+      "segnoAff": 0.15,
       "segnoCapitoli": 5.333333333333333
      },
      "Leadership": {
       "lampo": 7.2631578947368425,
-      "aff": 6.1,
+      "aff": 6.2,
       "capitoli": 9.666666666666666,
       "segnoLampo": 2.4210526315789473,
-      "segnoAff": 0.7,
+      "segnoAff": 2.5,
       "segnoCapitoli": -9.666666666666666
      },
      "Metodo": {
       "lampo": 11.68421052631579,
-      "aff": 11.1,
+      "aff": 11.3,
       "capitoli": 9.333333333333334,
       "segnoLampo": -1.0526315789473684,
-      "segnoAff": 1.2,
+      "segnoAff": 1.6,
       "segnoCapitoli": 6
      },
      "Concretezza": {
       "lampo": 4.421052631578948,
-      "aff": 2.65,
+      "aff": 3.35,
       "capitoli": 16.333333333333332,
       "segnoLampo": 3.473684210526316,
-      "segnoAff": 0.85,
+      "segnoAff": 1.95,
       "segnoCapitoli": -16.333333333333332
      }
     },
     "corrLampo": 0.8856299806518168,
-    "corrAff": 0.9116055322383338,
+    "corrAff": 0.9141539897805082,
     "corrCapitoli": 0.9630561003691783,
     "varieta": 2.4210526315789473,
     "stessaArea3": 0,
@@ -3013,9 +3013,9 @@
     },
     "precisione": {
      "usa": 0.25,
-     "top1": 0.4,
+     "top1": 0.35,
      "top3": 0.7,
-     "top10": 0.85,
+     "top10": 0.8,
      "areaTop3": 0.7,
      "mosse": 6,
      "abbandono": 0,
@@ -3047,63 +3047,63 @@
     "errori": {
      "Analisi": {
       "lampo": 9.35,
-      "aff": 7.5,
+      "aff": 7.95,
       "capitoli": 4.2,
       "segnoLampo": -5.05,
-      "segnoAff": -5.1,
+      "segnoAff": -5.25,
       "segnoCapitoli": -2.6
      },
      "Relazione": {
       "lampo": 10.2,
-      "aff": 8.6,
+      "aff": 9.8,
       "capitoli": 8.6,
       "segnoLampo": -3.5,
-      "segnoAff": -3.4,
+      "segnoAff": -3.9,
       "segnoCapitoli": 0.6
      },
      "Creatività": {
       "lampo": 6.5,
-      "aff": 5.25,
+      "aff": 6.5,
       "capitoli": 8.2,
       "segnoLampo": -4.6,
-      "segnoAff": -2.55,
+      "segnoAff": -4.2,
       "segnoCapitoli": -8.2
      },
      "Curiosità": {
       "lampo": 9.6,
-      "aff": 8.65,
+      "aff": 8.9,
       "capitoli": 5.6,
       "segnoLampo": -8.7,
-      "segnoAff": -7.85,
+      "segnoAff": -7.7,
       "segnoCapitoli": -3.6
      },
      "Leadership": {
       "lampo": 9.8,
-      "aff": 9,
+      "aff": 11.05,
       "capitoli": 9,
       "segnoLampo": -6.8,
-      "segnoAff": -6.4,
+      "segnoAff": -7.25,
       "segnoCapitoli": 0.6
      },
      "Metodo": {
       "lampo": 8.2,
-      "aff": 8.75,
+      "aff": 9.05,
       "capitoli": 12.4,
       "segnoLampo": -3.6,
-      "segnoAff": -5.95,
+      "segnoAff": -4.75,
       "segnoCapitoli": -12.4
      },
      "Concretezza": {
       "lampo": 12.5,
-      "aff": 11.05,
+      "aff": 11.55,
       "capitoli": 4.8,
       "segnoLampo": 12.5,
-      "segnoAff": 11.05,
+      "segnoAff": 11.55,
       "segnoCapitoli": 2.4
      }
     },
     "corrLampo": 0.8257954582387036,
-    "corrAff": 0.8536739487394668,
+    "corrAff": 0.8245068679443118,
     "corrCapitoli": 0.9067096211966537,
     "varieta": 2.8,
     "stessaArea3": 0,
@@ -3158,7 +3158,7 @@
      "usa": 0.15,
      "top1": 0.5,
      "top3": 0.85,
-     "top10": 0.95,
+     "top10": 0.9,
      "areaTop3": 0.9,
      "mosse": 6,
      "abbandono": 0,
@@ -3190,10 +3190,10 @@
     "errori": {
      "Analisi": {
       "lampo": 7.176470588235294,
-      "aff": 5.45,
+      "aff": 5.5,
       "capitoli": 5,
       "segnoLampo": -0.8235294117647058,
-      "segnoAff": -1.25,
+      "segnoAff": -1.2,
       "segnoCapitoli": -1.3333333333333333
      },
      "Relazione": {
@@ -3206,18 +3206,18 @@
      },
      "Creatività": {
       "lampo": 12.176470588235293,
-      "aff": 8.6,
+      "aff": 8.4,
       "capitoli": 5.333333333333333,
       "segnoLampo": -11.705882352941176,
-      "segnoAff": -7.5,
+      "segnoAff": -7.3,
       "segnoCapitoli": -1
      },
      "Curiosità": {
       "lampo": 11.705882352941176,
-      "aff": 12.25,
+      "aff": 12,
       "capitoli": 6.666666666666667,
       "segnoLampo": -9.823529411764707,
-      "segnoAff": -9.85,
+      "segnoAff": -10.1,
       "segnoCapitoli": -6.666666666666667
      },
      "Leadership": {
@@ -3246,7 +3246,7 @@
      }
     },
     "corrLampo": 0.8284715179961148,
-    "corrAff": 0.8832729718338242,
+    "corrAff": 0.8845401708068635,
     "corrCapitoli": 0.9423106545411195,
     "varieta": 2.9411764705882355,
     "stessaArea3": 0,
@@ -3301,8 +3301,8 @@
      "usa": 0.35,
      "top1": 0.05,
      "top3": 0.4,
-     "top10": 0.9,
-     "areaTop3": 0.9,
+     "top10": 1,
+     "areaTop3": 0.95,
      "mosse": 6,
      "abbandono": 0.2857142857142857,
      "replica0": [
@@ -3333,63 +3333,63 @@
     "errori": {
      "Analisi": {
       "lampo": 4.333333333333333,
-      "aff": 3.95,
+      "aff": 3.9,
       "capitoli": 3.2,
       "segnoLampo": -2.2222222222222223,
-      "segnoAff": -0.05,
+      "segnoAff": -0.8,
       "segnoCapitoli": 1.6
      },
      "Relazione": {
       "lampo": 8.61111111111111,
-      "aff": 8.6,
+      "aff": 8.85,
       "capitoli": 10.6,
       "segnoLampo": -5.944444444444445,
-      "segnoAff": -6.3,
+      "segnoAff": -6.55,
       "segnoCapitoli": -10.6
      },
      "Creatività": {
       "lampo": 12.11111111111111,
-      "aff": 11.95,
+      "aff": 9.15,
       "capitoli": 6.2,
       "segnoLampo": -10.88888888888889,
-      "segnoAff": -10.75,
+      "segnoAff": -8.05,
       "segnoCapitoli": -6.2
      },
      "Curiosità": {
       "lampo": 9.055555555555555,
-      "aff": 9.05,
+      "aff": 8.35,
       "capitoli": 4.2,
       "segnoLampo": -2.1666666666666665,
-      "segnoAff": -0.75,
+      "segnoAff": -0.45,
       "segnoCapitoli": 1.8
      },
      "Leadership": {
       "lampo": 8.61111111111111,
-      "aff": 8.55,
+      "aff": 8.85,
       "capitoli": 6.6,
       "segnoLampo": -3.9444444444444446,
-      "segnoAff": -6.45,
+      "segnoAff": -6.95,
       "segnoCapitoli": -6.6
      },
      "Metodo": {
       "lampo": 8.166666666666666,
-      "aff": 8.45,
+      "aff": 6.7,
       "capitoli": 7.4,
       "segnoLampo": -6.166666666666667,
-      "segnoAff": -4.25,
+      "segnoAff": -4.5,
       "segnoCapitoli": 3.8
      },
      "Concretezza": {
       "lampo": 6.5,
-      "aff": 8,
+      "aff": 6.7,
       "capitoli": 22.6,
       "segnoLampo": -5.277777777777778,
-      "segnoAff": -6.7,
+      "segnoAff": -5.7,
       "segnoCapitoli": -22.6
      }
     },
     "corrLampo": 0.8811916805918377,
-    "corrAff": 0.9016363995812811,
+    "corrAff": 0.9081891330862538,
     "corrCapitoli": 0.9615512851368322,
     "varieta": 2.388888888888889,
     "stessaArea3": 0,
@@ -4162,16 +4162,16 @@
     },
     "precisione": {
      "usa": 0.35,
-     "top1": 0.05,
-     "top3": 0.85,
+     "top1": 0.65,
+     "top3": 0.95,
      "top10": 1,
-     "areaTop3": 0.9,
+     "areaTop3": 0.95,
      "mosse": 6,
      "abbandono": 0.14285714285714285,
      "replica0": [
-      "Esperto di cybersecurity 89%",
-      "Ricercatore scientifico 89%",
-      "Data Scientist 88%"
+      "Data Scientist 91%",
+      "AI engineer 91%",
+      "Ricercatore scientifico 88%"
      ]
     },
     "capitoli": {
@@ -4196,63 +4196,63 @@
     "errori": {
      "Analisi": {
       "lampo": 7.166666666666667,
-      "aff": 4.9,
+      "aff": 5.1,
       "capitoli": 1.6666666666666667,
       "segnoLampo": -6.5,
-      "segnoAff": -3.6,
+      "segnoAff": -4.8,
       "segnoCapitoli": 0.3333333333333333
      },
      "Relazione": {
       "lampo": 6.888888888888889,
-      "aff": 4.9,
+      "aff": 4.95,
       "capitoli": 3.3333333333333335,
       "segnoLampo": 6.222222222222222,
-      "segnoAff": 4.1,
+      "segnoAff": 4.35,
       "segnoCapitoli": -2.6666666666666665
      },
      "Creatività": {
       "lampo": 7.444444444444445,
-      "aff": 6.35,
+      "aff": 7.2,
       "capitoli": 7.333333333333333,
       "segnoLampo": 0.7777777777777778,
-      "segnoAff": 0.05,
+      "segnoAff": 0.8,
       "segnoCapitoli": -7.333333333333333
      },
      "Curiosità": {
       "lampo": 5.055555555555555,
-      "aff": 4.25,
+      "aff": 3.3,
       "capitoli": 3,
       "segnoLampo": -4.277777777777778,
-      "segnoAff": -2.25,
+      "segnoAff": -0.9,
       "segnoCapitoli": 3
      },
      "Leadership": {
       "lampo": 8.5,
-      "aff": 7.95,
+      "aff": 7.3,
       "capitoli": 6.666666666666667,
       "segnoLampo": -0.3888888888888889,
-      "segnoAff": -1.05,
+      "segnoAff": -3,
       "segnoCapitoli": -5.333333333333333
      },
      "Metodo": {
       "lampo": 6.166666666666667,
-      "aff": 5.7,
+      "aff": 6.2,
       "capitoli": 6.333333333333333,
       "segnoLampo": 3.9444444444444446,
-      "segnoAff": 1,
+      "segnoAff": 1.3,
       "segnoCapitoli": 6.333333333333333
      },
      "Concretezza": {
       "lampo": 5.666666666666667,
-      "aff": 5.7,
+      "aff": 6.25,
       "capitoli": 17.333333333333332,
       "segnoLampo": -1,
-      "segnoAff": 0.7,
+      "segnoAff": -0.05,
       "segnoCapitoli": -17.333333333333332
      }
     },
     "corrLampo": 0.9289016225176271,
-    "corrAff": 0.9506815877012403,
+    "corrAff": 0.9513710633445971,
     "corrCapitoli": 0.9666396851055586,
     "varieta": 2.2777777777777777,
     "stessaArea3": 0,
@@ -4305,16 +4305,16 @@
     },
     "precisione": {
      "usa": 0.4,
-     "top1": 0.45,
-     "top3": 0.55,
+     "top1": 0.4,
+     "top3": 0.6,
      "top10": 0.85,
      "areaTop3": 0.95,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Giornalista 89%",
-      "Content strategist 89%",
-      "Travel designer 88%"
+      "Social media manager 88%",
+      "Consulente di innovazione 86%",
+      "Travel designer 86%"
      ]
     },
     "capitoli": {
@@ -4339,47 +4339,47 @@
     "errori": {
      "Analisi": {
       "lampo": 8.631578947368421,
-      "aff": 8.85,
+      "aff": 8.35,
       "capitoli": 7.5,
       "segnoLampo": -5.368421052631579,
-      "segnoAff": -6.35,
+      "segnoAff": -6.25,
       "segnoCapitoli": -6.5
      },
      "Relazione": {
       "lampo": 9.68421052631579,
-      "aff": 8.9,
+      "aff": 7.1,
       "capitoli": 2.75,
       "segnoLampo": -9.68421052631579,
-      "segnoAff": -7.3,
+      "segnoAff": -5.7,
       "segnoCapitoli": -2.25
      },
      "Creatività": {
       "lampo": 10.421052631578947,
-      "aff": 9,
+      "aff": 9.8,
       "capitoli": 5.75,
       "segnoLampo": -7.684210526315789,
-      "segnoAff": -5.3,
+      "segnoAff": -6.5,
       "segnoCapitoli": -1.75
      },
      "Curiosità": {
       "lampo": 10.894736842105264,
-      "aff": 8.65,
+      "aff": 9.6,
       "capitoli": 6.5,
       "segnoLampo": -5.421052631578948,
-      "segnoAff": -4.65,
+      "segnoAff": -4,
       "segnoCapitoli": 6
      },
      "Leadership": {
       "lampo": 10.368421052631579,
-      "aff": 8.65,
+      "aff": 10.15,
       "capitoli": 12,
       "segnoLampo": -5.421052631578948,
-      "segnoAff": -7.45,
+      "segnoAff": -7.05,
       "segnoCapitoli": -12
      },
      "Metodo": {
       "lampo": 8.842105263157896,
-      "aff": 8.95,
+      "aff": 9.15,
       "capitoli": 8.75,
       "segnoLampo": -6.947368421052632,
       "segnoAff": -8.05,
@@ -4387,15 +4387,15 @@
      },
      "Concretezza": {
       "lampo": 11.578947368421053,
-      "aff": 12.1,
+      "aff": 11.45,
       "capitoli": 12.25,
       "segnoLampo": -10.526315789473685,
-      "segnoAff": -10.4,
+      "segnoAff": -9.75,
       "segnoCapitoli": -9.75
      }
     },
     "corrLampo": 0.8225721538022347,
-    "corrAff": 0.8711942595477616,
+    "corrAff": 0.8590948556662786,
     "corrCapitoli": 0.9415343622995069,
     "varieta": 2.736842105263158,
     "stessaArea3": 0,
@@ -4448,7 +4448,7 @@
     },
     "precisione": {
      "usa": 0.25,
-     "top1": 0.35,
+     "top1": 0.4,
      "top3": 0.5,
      "top10": 1,
      "areaTop3": 0.95,
@@ -4482,63 +4482,63 @@
     "errori": {
      "Analisi": {
       "lampo": 13.8125,
-      "aff": 12.2,
+      "aff": 11.95,
       "capitoli": 9.5,
       "segnoLampo": -11.3125,
-      "segnoAff": -12,
+      "segnoAff": -11.45,
       "segnoCapitoli": -9
      },
      "Relazione": {
       "lampo": 6.8125,
-      "aff": 6.05,
+      "aff": 6.55,
       "capitoli": 8.5,
       "segnoLampo": -4.3125,
-      "segnoAff": -3.95,
+      "segnoAff": -3.25,
       "segnoCapitoli": -8.5
      },
      "Creatività": {
       "lampo": 15.3125,
-      "aff": 15.05,
+      "aff": 14.4,
       "capitoli": 7,
       "segnoLampo": -15.3125,
-      "segnoAff": -15.05,
+      "segnoAff": -14.4,
       "segnoCapitoli": -3.5
      },
      "Curiosità": {
       "lampo": 15.75,
-      "aff": 16.1,
+      "aff": 17.05,
       "capitoli": 9.25,
       "segnoLampo": -15.75,
-      "segnoAff": -15.7,
+      "segnoAff": -16.95,
       "segnoCapitoli": -9.25
      },
      "Leadership": {
       "lampo": 7.5,
-      "aff": 6.05,
+      "aff": 5.95,
       "capitoli": 8.25,
       "segnoLampo": -0.375,
-      "segnoAff": -0.85,
+      "segnoAff": -0.95,
       "segnoCapitoli": -8.25
      },
      "Metodo": {
       "lampo": 15.375,
-      "aff": 14.75,
+      "aff": 15.35,
       "capitoli": 6.5,
       "segnoLampo": -15,
-      "segnoAff": -14.35,
+      "segnoAff": -14.95,
       "segnoCapitoli": -4
      },
      "Concretezza": {
       "lampo": 16.125,
-      "aff": 12,
+      "aff": 11.75,
       "capitoli": 12,
       "segnoLampo": -14.875,
-      "segnoAff": -10.8,
+      "segnoAff": -10.55,
       "segnoCapitoli": -12
      }
     },
     "corrLampo": 0.856686389131931,
-    "corrAff": 0.8929273068369573,
+    "corrAff": 0.8887249354978831,
     "corrCapitoli": 0.9586630699437508,
     "varieta": 1.875,
     "stessaArea3": 0.3125,
@@ -4598,9 +4598,9 @@
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Chef 89%",
-      "Videomaker e fotografo 81%",
-      "Art director 77%"
+      "Chef 88%",
+      "Videomaker e fotografo 77%",
+      "Art director 73%"
      ]
     },
     "capitoli": {
@@ -4625,63 +4625,63 @@
     "errori": {
      "Analisi": {
       "lampo": 4.9375,
-      "aff": 5,
+      "aff": 4.95,
       "capitoli": 10.5,
       "segnoLampo": 3.8125,
-      "segnoAff": 3.1,
+      "segnoAff": 3.15,
       "segnoCapitoli": 7.5
      },
      "Relazione": {
       "lampo": 5.8125,
-      "aff": 7.6,
+      "aff": 7.8,
       "capitoli": 11,
       "segnoLampo": -4.8125,
-      "segnoAff": -5.9,
+      "segnoAff": -6.1,
       "segnoCapitoli": -6
      },
      "Creatività": {
       "lampo": 22.625,
-      "aff": 21.3,
+      "aff": 21.5,
       "capitoli": 27.5,
       "segnoLampo": -22.625,
-      "segnoAff": -21.3,
+      "segnoAff": -21.5,
       "segnoCapitoli": -27.5
      },
      "Curiosità": {
       "lampo": 20.875,
-      "aff": 21.7,
+      "aff": 22,
       "capitoli": 6,
       "segnoLampo": -20.875,
-      "segnoAff": -21.7,
+      "segnoAff": -22,
       "segnoCapitoli": -4
      },
      "Leadership": {
       "lampo": 21.8125,
-      "aff": 19.6,
+      "aff": 19.5,
       "capitoli": 21.5,
       "segnoLampo": -21.8125,
-      "segnoAff": -19.6,
+      "segnoAff": -19.5,
       "segnoCapitoli": -21.5
      },
      "Metodo": {
       "lampo": 17.5,
-      "aff": 19.75,
+      "aff": 19.65,
       "capitoli": 18,
       "segnoLampo": -17.5,
-      "segnoAff": -19.75,
+      "segnoAff": -19.65,
       "segnoCapitoli": -18
      },
      "Concretezza": {
       "lampo": 24.3125,
-      "aff": 20.1,
+      "aff": 19.9,
       "capitoli": 23,
       "segnoLampo": -24.3125,
-      "segnoAff": -20.1,
+      "segnoAff": -19.9,
       "segnoCapitoli": -23
      }
     },
     "corrLampo": 0.8556672555277882,
-    "corrAff": 0.8760398672721195,
+    "corrAff": 0.8745201650103708,
     "corrCapitoli": 0.8367071547029361,
     "varieta": 2.9375,
     "stessaArea3": 0,
@@ -4737,7 +4737,7 @@
      "usa": 0.45,
      "top1": 0,
      "top3": 0.5,
-     "top10": 0.85,
+     "top10": 0.9,
      "areaTop3": 0.1,
      "mosse": 6,
      "abbandono": 0,
@@ -4769,63 +4769,63 @@
     "errori": {
      "Analisi": {
       "lampo": 15.5,
-      "aff": 13.1,
+      "aff": 12.55,
       "capitoli": 11,
       "segnoLampo": -14,
-      "segnoAff": -11.7,
+      "segnoAff": -11.05,
       "segnoCapitoli": -7.5
      },
      "Relazione": {
       "lampo": 12.8125,
-      "aff": 13.1,
+      "aff": 15,
       "capitoli": 13,
       "segnoLampo": -11.8125,
-      "segnoAff": -13,
+      "segnoAff": -14.9,
       "segnoCapitoli": -13
      },
      "Creatività": {
       "lampo": 4.6875,
-      "aff": 4.6,
+      "aff": 4.35,
       "capitoli": 4,
       "segnoLampo": 1.9375,
-      "segnoAff": 1.1,
+      "segnoAff": 0.95,
       "segnoCapitoli": -2.5
      },
      "Curiosità": {
       "lampo": 12.6875,
-      "aff": 11.9,
+      "aff": 12.35,
       "capitoli": 9.5,
       "segnoLampo": -12.6875,
-      "segnoAff": -11,
+      "segnoAff": -11.75,
       "segnoCapitoli": -8.5
      },
      "Leadership": {
       "lampo": 7.875,
-      "aff": 6.1,
+      "aff": 6,
       "capitoli": 9,
       "segnoLampo": -0.875,
-      "segnoAff": -1.4,
+      "segnoAff": -1.3,
       "segnoCapitoli": -5
      },
      "Metodo": {
       "lampo": 13.625,
-      "aff": 14.3,
+      "aff": 14.25,
       "capitoli": 6.5,
       "segnoLampo": -12.875,
-      "segnoAff": -14.3,
+      "segnoAff": -14.25,
       "segnoCapitoli": -6.5
      },
      "Concretezza": {
       "lampo": 15.1875,
-      "aff": 10.25,
+      "aff": 9.6,
       "capitoli": 5.75,
       "segnoLampo": -14.0625,
-      "segnoAff": -9.65,
+      "segnoAff": -9,
       "segnoCapitoli": -5.75
      }
     },
     "corrLampo": 0.8788591198770682,
-    "corrAff": 0.9015524980463739,
+    "corrAff": 0.9041364733212756,
     "corrCapitoli": 0.9321152482720595,
     "varieta": 2.375,
     "stessaArea3": 0.0625,
@@ -4879,9 +4879,9 @@
     "precisione": {
      "usa": 0.35,
      "top1": 0.4,
-     "top3": 0.55,
+     "top3": 0.5,
      "top10": 0.65,
-     "areaTop3": 0.55,
+     "areaTop3": 0.5,
      "mosse": 6,
      "abbandono": 0.2,
      "replica0": [
@@ -4912,63 +4912,63 @@
     "errori": {
      "Analisi": {
       "lampo": 5.944444444444445,
-      "aff": 5.15,
+      "aff": 4.3,
       "capitoli": 2.3333333333333335,
       "segnoLampo": -1.2777777777777777,
-      "segnoAff": -2.25,
+      "segnoAff": -1.9,
       "segnoCapitoli": 1.6666666666666667
      },
      "Relazione": {
       "lampo": 7.388888888888889,
-      "aff": 7.45,
+      "aff": 9.2,
       "capitoli": 4.666666666666667,
       "segnoLampo": -6.611111111111111,
-      "segnoAff": -5.65,
+      "segnoAff": -7.1,
       "segnoCapitoli": -2
      },
      "Creatività": {
       "lampo": 11.277777777777779,
-      "aff": 8.2,
+      "aff": 8.95,
       "capitoli": 3.3333333333333335,
       "segnoLampo": -4.277777777777778,
-      "segnoAff": -4.3,
+      "segnoAff": -3.85,
       "segnoCapitoli": -3.3333333333333335
      },
      "Curiosità": {
       "lampo": 8.166666666666666,
-      "aff": 7.35,
+      "aff": 8.05,
       "capitoli": 5,
       "segnoLampo": -7.055555555555555,
-      "segnoAff": -4.35,
+      "segnoAff": -4.75,
       "segnoCapitoli": 3
      },
      "Leadership": {
       "lampo": 10.444444444444445,
-      "aff": 10.4,
+      "aff": 10.35,
       "capitoli": 10.666666666666666,
       "segnoLampo": -10.444444444444445,
-      "segnoAff": -9.2,
+      "segnoAff": -9.15,
       "segnoCapitoli": -10
      },
      "Metodo": {
       "lampo": 6.666666666666667,
-      "aff": 6.7,
+      "aff": 7.35,
       "capitoli": 5,
       "segnoLampo": -3.7777777777777777,
-      "segnoAff": -5.1,
+      "segnoAff": -5.85,
       "segnoCapitoli": -3.6666666666666665
      },
      "Concretezza": {
       "lampo": 8.277777777777779,
-      "aff": 7.25,
+      "aff": 6.95,
       "capitoli": 7,
       "segnoLampo": 8.277777777777779,
-      "segnoAff": 7.25,
+      "segnoAff": 6.95,
       "segnoCapitoli": -7
      }
     },
     "corrLampo": 0.8504318103646743,
-    "corrAff": 0.8873381308980715,
+    "corrAff": 0.8721317104014584,
     "corrCapitoli": 0.9451621335074547,
     "varieta": 2.888888888888889,
     "stessaArea3": 0,
@@ -5021,16 +5021,16 @@
     },
     "precisione": {
      "usa": 0.55,
-     "top1": 0.55,
-     "top3": 0.9,
+     "top1": 0.15,
+     "top3": 0.75,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
      "abbandono": 0.09090909090909091,
      "replica0": [
-      "Attuario 89%",
-      "Cloud e DevOps engineer 89%",
-      "Software tester (QA) 89%"
+      "Data Analyst 89%",
+      "Software tester (QA) 89%",
+      "Cloud e DevOps engineer 88%"
      ]
     },
     "capitoli": {
@@ -5055,63 +5055,63 @@
     "errori": {
      "Analisi": {
       "lampo": 6.2631578947368425,
-      "aff": 6.9,
+      "aff": 5.1,
       "capitoli": 6.75,
       "segnoLampo": -1.105263157894737,
-      "segnoAff": 0.6,
+      "segnoAff": 1.4,
       "segnoCapitoli": 5.25
      },
      "Relazione": {
       "lampo": 7.052631578947368,
-      "aff": 4.55,
+      "aff": 5.55,
       "capitoli": 3,
       "segnoLampo": -1.368421052631579,
-      "segnoAff": -1.45,
+      "segnoAff": -0.85,
       "segnoCapitoli": -0.5
      },
      "Creatività": {
       "lampo": 5.157894736842105,
-      "aff": 4.3,
+      "aff": 4.1,
       "capitoli": 9.25,
       "segnoLampo": 3.3684210526315788,
-      "segnoAff": 2.4,
+      "segnoAff": 2.2,
       "segnoCapitoli": -9.25
      },
      "Curiosità": {
       "lampo": 8.210526315789474,
-      "aff": 6.75,
+      "aff": 6.45,
       "capitoli": 4,
       "segnoLampo": -7.2631578947368425,
-      "segnoAff": -5.45,
+      "segnoAff": -5.15,
       "segnoCapitoli": 2
      },
      "Leadership": {
       "lampo": 6.7894736842105265,
-      "aff": 8.05,
+      "aff": 7.05,
       "capitoli": 7.5,
       "segnoLampo": 6.052631578947368,
-      "segnoAff": 7.45,
+      "segnoAff": 6.45,
       "segnoCapitoli": -7.5
      },
      "Metodo": {
       "lampo": 7.473684210526316,
-      "aff": 6.55,
+      "aff": 6.25,
       "capitoli": 9.5,
       "segnoLampo": 0.10526315789473684,
-      "segnoAff": 0.65,
+      "segnoAff": 2.95,
       "segnoCapitoli": 9.5
      },
      "Concretezza": {
       "lampo": 8.526315789473685,
-      "aff": 6.55,
+      "aff": 8.9,
       "capitoli": 11.25,
       "segnoLampo": -7.2631578947368425,
-      "segnoAff": -3.75,
+      "segnoAff": -7.8,
       "segnoCapitoli": -6.25
      }
     },
     "corrLampo": 0.9175354051364192,
-    "corrAff": 0.9402078008255856,
+    "corrAff": 0.9417637441904121,
     "corrCapitoli": 0.9728379295638112,
     "varieta": 2.1578947368421053,
     "stessaArea3": 0,
@@ -5888,7 +5888,7 @@
     "precisione": {
      "usa": 0.35,
      "top1": 0.2,
-     "top3": 0.5,
+     "top3": 0.55,
      "top10": 0.9,
      "areaTop3": 0.65,
      "mosse": 6,
@@ -5921,63 +5921,63 @@
     "errori": {
      "Analisi": {
       "lampo": 9.058823529411764,
-      "aff": 9.5,
+      "aff": 9.35,
       "capitoli": 2.75,
       "segnoLampo": -3.8823529411764706,
-      "segnoAff": -5.2,
+      "segnoAff": -5.05,
       "segnoCapitoli": 0.75
      },
      "Relazione": {
       "lampo": 12.352941176470589,
-      "aff": 9,
+      "aff": 8.8,
       "capitoli": 7.5,
       "segnoLampo": -9.411764705882353,
-      "segnoAff": -7.5,
+      "segnoAff": -7.3,
       "segnoCapitoli": 1.5
      },
      "Creatività": {
       "lampo": 8.529411764705882,
-      "aff": 8.7,
+      "aff": 8.45,
       "capitoli": 12.5,
       "segnoLampo": -5,
-      "segnoAff": -6.6,
+      "segnoAff": -6.85,
       "segnoCapitoli": -12.5
      },
      "Curiosità": {
       "lampo": 10.529411764705882,
-      "aff": 8.8,
+      "aff": 8.75,
       "capitoli": 2.5,
       "segnoLampo": -9.117647058823529,
-      "segnoAff": -7.8,
+      "segnoAff": -7.65,
       "segnoCapitoli": -2.5
      },
      "Leadership": {
       "lampo": 10.352941176470589,
-      "aff": 10.75,
+      "aff": 10.85,
       "capitoli": 2.75,
       "segnoLampo": -7.764705882352941,
-      "segnoAff": -7.85,
+      "segnoAff": -7.95,
       "segnoCapitoli": -1.75
      },
      "Metodo": {
       "lampo": 10.588235294117647,
-      "aff": 8.6,
+      "aff": 8.75,
       "capitoli": 6,
       "segnoLampo": -8.823529411764707,
-      "segnoAff": -6.6,
+      "segnoAff": -6.75,
       "segnoCapitoli": -4.5
      },
      "Concretezza": {
       "lampo": 17.529411764705884,
-      "aff": 16.55,
+      "aff": 16.6,
       "capitoli": 1.75,
       "segnoLampo": 17.529411764705884,
-      "segnoAff": 16.55,
+      "segnoAff": 16.6,
       "segnoCapitoli": 1.75
      }
     },
     "corrLampo": 0.7880015271022808,
-    "corrAff": 0.8309656024294199,
+    "corrAff": 0.8312670162658529,
     "corrCapitoli": 0.9595672318976505,
     "varieta": 2.9411764705882355,
     "stessaArea3": 0,
@@ -6325,9 +6325,9 @@
     "precisione": {
      "usa": 0.35,
      "top1": 0.6,
-     "top3": 0.75,
-     "top10": 1,
-     "areaTop3": 0.95,
+     "top3": 0.7,
+     "top10": 0.95,
+     "areaTop3": 0.9,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
@@ -6358,63 +6358,63 @@
     "errori": {
      "Analisi": {
       "lampo": 10.777777777777779,
-      "aff": 10.35,
+      "aff": 10.2,
       "capitoli": 7,
       "segnoLampo": -8,
-      "segnoAff": -9.45,
+      "segnoAff": -9.7,
       "segnoCapitoli": -7
      },
      "Relazione": {
       "lampo": 12.777777777777779,
-      "aff": 9.85,
+      "aff": 10.25,
       "capitoli": 5,
       "segnoLampo": -12.777777777777779,
-      "segnoAff": -9.85,
+      "segnoAff": -10.25,
       "segnoCapitoli": -5
      },
      "Creatività": {
       "lampo": 12.166666666666666,
-      "aff": 9.35,
+      "aff": 9.1,
       "capitoli": 9,
       "segnoLampo": -8.055555555555555,
-      "segnoAff": -7.45,
+      "segnoAff": -6.9,
       "segnoCapitoli": -1.6666666666666667
      },
      "Curiosità": {
       "lampo": 9.833333333333334,
-      "aff": 9.8,
+      "aff": 9.9,
       "capitoli": 9,
       "segnoLampo": -6.5,
-      "segnoAff": -6.6,
+      "segnoAff": -6.7,
       "segnoCapitoli": -9
      },
      "Leadership": {
       "lampo": 10.61111111111111,
-      "aff": 11,
+      "aff": 11.25,
       "capitoli": 7.666666666666667,
       "segnoLampo": -9.055555555555555,
-      "segnoAff": -9.9,
+      "segnoAff": -10.15,
       "segnoCapitoli": 0.3333333333333333
      },
      "Metodo": {
       "lampo": 10.777777777777779,
-      "aff": 11.75,
+      "aff": 11.65,
       "capitoli": 8.666666666666666,
       "segnoLampo": -8.555555555555555,
-      "segnoAff": -9.85,
+      "segnoAff": -9.45,
       "segnoCapitoli": -8.666666666666666
      },
      "Concretezza": {
       "lampo": 8.38888888888889,
-      "aff": 8.75,
+      "aff": 8.85,
       "capitoli": 18.333333333333332,
       "segnoLampo": -5.611111111111111,
-      "segnoAff": -6.15,
+      "segnoAff": -5.65,
       "segnoCapitoli": -18.333333333333332
      }
     },
     "corrLampo": 0.8185561197707707,
-    "corrAff": 0.8755002033245765,
+    "corrAff": 0.8655667871241951,
     "corrCapitoli": 0.9231180433805813,
     "varieta": 2.8333333333333335,
     "stessaArea3": 0,
@@ -6610,16 +6610,16 @@
     },
     "precisione": {
      "usa": 0.25,
-     "top1": 0.65,
-     "top3": 1,
+     "top1": 0.45,
+     "top3": 0.95,
      "top10": 1,
-     "areaTop3": 1,
+     "areaTop3": 0.95,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
       "Ricercatore scientifico 88%",
-      "Sviluppatore software 85%",
-      "Ingegnere progettista 81%"
+      "Sviluppatore software 87%",
+      "Sviluppatore front-end 83%"
      ]
     },
     "capitoli": {
@@ -6644,63 +6644,63 @@
     "errori": {
      "Analisi": {
       "lampo": 13.25,
-      "aff": 11.95,
+      "aff": 11.05,
       "capitoli": 5.666666666666667,
       "segnoLampo": -10.125,
-      "segnoAff": -11.05,
+      "segnoAff": -9.55,
       "segnoCapitoli": -5.666666666666667
      },
      "Relazione": {
       "lampo": 7.75,
-      "aff": 6.9,
+      "aff": 6.05,
       "capitoli": 13.833333333333334,
       "segnoLampo": -5,
-      "segnoAff": -4.1,
+      "segnoAff": -5.95,
       "segnoCapitoli": -13.833333333333334
      },
      "Creatività": {
       "lampo": 14.125,
-      "aff": 14.85,
+      "aff": 15.1,
       "capitoli": 7.166666666666667,
       "segnoLampo": -12.25,
-      "segnoAff": -14.35,
+      "segnoAff": -14.6,
       "segnoCapitoli": -7.166666666666667
      },
      "Curiosità": {
       "lampo": 9.9375,
-      "aff": 8.4,
+      "aff": 7.75,
       "capitoli": 4.833333333333333,
       "segnoLampo": -9.4375,
-      "segnoAff": -6.9,
+      "segnoAff": -6.65,
       "segnoCapitoli": -4.833333333333333
      },
      "Leadership": {
       "lampo": 5.0625,
-      "aff": 4.3,
+      "aff": 5.05,
       "capitoli": 8.833333333333334,
       "segnoLampo": -0.1875,
-      "segnoAff": -0.4,
+      "segnoAff": 0.75,
       "segnoCapitoli": -8.5
      },
      "Metodo": {
       "lampo": 13.875,
-      "aff": 11.9,
+      "aff": 13.2,
       "capitoli": 4.333333333333333,
       "segnoLampo": -13.875,
-      "segnoAff": -11.9,
+      "segnoAff": -13.1,
       "segnoCapitoli": -1.6666666666666667
      },
      "Concretezza": {
       "lampo": 11.375,
-      "aff": 10.85,
+      "aff": 10.55,
       "capitoli": 5.5,
       "segnoLampo": -10.5,
-      "segnoAff": -9.85,
+      "segnoAff": -10.45,
       "segnoCapitoli": -3.8333333333333335
      }
     },
     "corrLampo": 0.907611755220993,
-    "corrAff": 0.9193930881826049,
+    "corrAff": 0.9192613614716902,
     "corrCapitoli": 0.9755116163523373,
     "varieta": 2.5625,
     "stessaArea3": 0,
@@ -6900,7 +6900,7 @@
     },
     "precisione": {
      "usa": 0.35,
-     "top1": 0.7,
+     "top1": 0.65,
      "top3": 1,
      "top10": 1,
      "areaTop3": 1,
@@ -6934,42 +6934,42 @@
     "errori": {
      "Analisi": {
       "lampo": 18.352941176470587,
-      "aff": 15.4,
+      "aff": 16,
       "capitoli": 10.666666666666666,
       "segnoLampo": -17.647058823529413,
-      "segnoAff": -15.4,
+      "segnoAff": -16,
       "segnoCapitoli": -10.666666666666666
      },
      "Relazione": {
       "lampo": 15,
-      "aff": 15.65,
+      "aff": 14.85,
       "capitoli": 7.833333333333333,
       "segnoLampo": -13.470588235294118,
-      "segnoAff": -14.55,
+      "segnoAff": -13.75,
       "segnoCapitoli": -7.833333333333333
      },
      "Creatività": {
       "lampo": 12.235294117647058,
-      "aff": 14.05,
+      "aff": 13.95,
       "capitoli": 12.5,
       "segnoLampo": -10.823529411764707,
-      "segnoAff": -13.55,
+      "segnoAff": -13.65,
       "segnoCapitoli": -12.5
      },
      "Curiosità": {
       "lampo": 16.058823529411764,
-      "aff": 14.9,
+      "aff": 15,
       "capitoli": 12.166666666666666,
       "segnoLampo": -15.941176470588236,
-      "segnoAff": -14.9,
+      "segnoAff": -15,
       "segnoCapitoli": -12.166666666666666
      },
      "Leadership": {
       "lampo": 11.882352941176471,
-      "aff": 9.25,
+      "aff": 9.4,
       "capitoli": 8.166666666666666,
       "segnoLampo": -11.882352941176471,
-      "segnoAff": -9.25,
+      "segnoAff": -9.4,
       "segnoCapitoli": -8.166666666666666
      },
      "Metodo": {
@@ -6982,15 +6982,15 @@
      },
      "Concretezza": {
       "lampo": 10.529411764705882,
-      "aff": 12.85,
+      "aff": 12.75,
       "capitoli": 16.833333333333332,
       "segnoLampo": -10.058823529411764,
-      "segnoAff": -12.55,
+      "segnoAff": -12.45,
       "segnoCapitoli": -16.5
      }
     },
     "corrLampo": 0.8479089293456203,
-    "corrAff": 0.8940683466792475,
+    "corrAff": 0.8949636011002301,
     "corrCapitoli": 0.9551170372510239,
     "varieta": 3,
     "stessaArea3": 0,
@@ -7082,10 +7082,10 @@
     "errori": {
      "Analisi": {
       "lampo": 7.166666666666667,
-      "aff": 6.4,
+      "aff": 6.3,
       "capitoli": 4,
       "segnoLampo": -2.3333333333333335,
-      "segnoAff": -2.9,
+      "segnoAff": -3,
       "segnoCapitoli": -4
      },
      "Relazione": {
@@ -7098,47 +7098,47 @@
      },
      "Creatività": {
       "lampo": 15.416666666666666,
-      "aff": 12.7,
+      "aff": 12.4,
       "capitoli": 7,
       "segnoLampo": -15.416666666666666,
-      "segnoAff": -12.2,
+      "segnoAff": -11.9,
       "segnoCapitoli": -7
      },
      "Curiosità": {
       "lampo": 12.333333333333334,
-      "aff": 12.95,
+      "aff": 13,
       "capitoli": 22,
       "segnoLampo": -8.833333333333334,
-      "segnoAff": -12.45,
+      "segnoAff": -12.4,
       "segnoCapitoli": -22
      },
      "Leadership": {
       "lampo": 8.916666666666666,
-      "aff": 9.5,
+      "aff": 9.4,
       "capitoli": 10,
       "segnoLampo": 6.916666666666667,
-      "segnoAff": 8.2,
+      "segnoAff": 8.1,
       "segnoCapitoli": 10
      },
      "Metodo": {
       "lampo": 30.75,
-      "aff": 26.35,
+      "aff": 26,
       "capitoli": 6,
       "segnoLampo": -30.75,
-      "segnoAff": -26.35,
+      "segnoAff": -26,
       "segnoCapitoli": -6
      },
      "Concretezza": {
       "lampo": 16.916666666666668,
-      "aff": 16.4,
+      "aff": 16.5,
       "capitoli": 22,
       "segnoLampo": -16.916666666666668,
-      "segnoAff": -16.2,
+      "segnoAff": -16.3,
       "segnoCapitoli": -22
      }
     },
     "corrLampo": 0.8041437115911266,
-    "corrAff": 0.838602316420971,
+    "corrAff": 0.8417118145827891,
     "corrCapitoli": 0.9044256947565953,
     "varieta": 2.0833333333333335,
     "stessaArea3": 0.25,
@@ -7192,7 +7192,7 @@
     "precisione": {
      "usa": 0.3,
      "top1": 0,
-     "top3": 0.35,
+     "top3": 0.3,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
@@ -7225,63 +7225,63 @@
     "errori": {
      "Analisi": {
       "lampo": 6.625,
-      "aff": 8.15,
+      "aff": 8.35,
       "capitoli": 14,
       "segnoLampo": 4.25,
-      "segnoAff": 7.65,
+      "segnoAff": 7.55,
       "segnoCapitoli": 14
      },
      "Relazione": {
       "lampo": 12.6875,
-      "aff": 8.45,
+      "aff": 8.35,
       "capitoli": 7,
       "segnoLampo": 12.1875,
-      "segnoAff": 7.95,
+      "segnoAff": 7.85,
       "segnoCapitoli": 2
      },
      "Creatività": {
       "lampo": 18.3125,
-      "aff": 16.35,
+      "aff": 16.6,
       "capitoli": 11.25,
       "segnoLampo": 18.3125,
-      "segnoAff": 16.35,
+      "segnoAff": 16.6,
       "segnoCapitoli": 11.25
      },
      "Curiosità": {
       "lampo": 11.1875,
-      "aff": 10.35,
+      "aff": 9.9,
       "capitoli": 4.25,
       "segnoLampo": 10.9375,
-      "segnoAff": 10.35,
+      "segnoAff": 9.9,
       "segnoCapitoli": 4.25
      },
      "Leadership": {
       "lampo": 9.75,
-      "aff": 10.85,
+      "aff": 10.5,
       "capitoli": 4,
       "segnoLampo": 9.375,
-      "segnoAff": 10.35,
+      "segnoAff": 9.9,
       "segnoCapitoli": 4
      },
      "Metodo": {
       "lampo": 6.1875,
-      "aff": 4.95,
+      "aff": 4.55,
       "capitoli": 3.25,
       "segnoLampo": -5.0625,
-      "segnoAff": -2.85,
+      "segnoAff": -2.45,
       "segnoCapitoli": 2.25
      },
      "Concretezza": {
       "lampo": 17.875,
-      "aff": 20.35,
+      "aff": 20.25,
       "capitoli": 3.75,
       "segnoLampo": 17.875,
-      "segnoAff": 20.35,
+      "segnoAff": 20.25,
       "segnoCapitoli": 3.75
      }
     },
     "corrLampo": 0.9175599884884612,
-    "corrAff": 0.9410298208352085,
+    "corrAff": 0.9414679643299362,
     "corrCapitoli": 0.9761700589070863,
     "varieta": 2.5625,
     "stessaArea3": 0,
@@ -7372,50 +7372,50 @@
     "errori": {
      "Analisi": {
       "lampo": 7.2,
-      "aff": 6,
+      "aff": 6.1,
       "capitoli": 7.75,
       "segnoLampo": -1.8666666666666667,
-      "segnoAff": -2.5,
+      "segnoAff": -2.6,
       "segnoCapitoli": 1.75
      },
      "Relazione": {
       "lampo": 9.866666666666667,
-      "aff": 5.65,
+      "aff": 6.25,
       "capitoli": 5,
       "segnoLampo": -7.6,
-      "segnoAff": -4.25,
+      "segnoAff": -4.85,
       "segnoCapitoli": 0
      },
      "Creatività": {
       "lampo": 8.533333333333333,
-      "aff": 8.25,
+      "aff": 8.55,
       "capitoli": 7.25,
       "segnoLampo": -2.533333333333333,
-      "segnoAff": -5.95,
+      "segnoAff": -5.65,
       "segnoCapitoli": -3.75
      },
      "Curiosità": {
       "lampo": 10.8,
-      "aff": 9.6,
+      "aff": 9.3,
       "capitoli": 8.25,
       "segnoLampo": -10.4,
-      "segnoAff": -8.8,
+      "segnoAff": -8.5,
       "segnoCapitoli": -2.25
      },
      "Leadership": {
       "lampo": 9.866666666666667,
-      "aff": 10.1,
+      "aff": 10.25,
       "capitoli": 12,
       "segnoLampo": -9.2,
-      "segnoAff": -10,
+      "segnoAff": -10.15,
       "segnoCapitoli": -7.5
      },
      "Metodo": {
       "lampo": 6.4,
-      "aff": 5.85,
+      "aff": 5.6,
       "capitoli": 5.75,
       "segnoLampo": 0.5333333333333333,
-      "segnoAff": 1.35,
+      "segnoAff": 1.6,
       "segnoCapitoli": 2.25
      },
      "Concretezza": {
@@ -7428,7 +7428,7 @@
      }
     },
     "corrLampo": 0.8573984268968486,
-    "corrAff": 0.9094948537585598,
+    "corrAff": 0.9065749233994914,
     "corrCapitoli": 0.9230648080516035,
     "varieta": 2.466666666666667,
     "stessaArea3": 0,
@@ -7485,16 +7485,16 @@
     },
     "precisione": {
      "usa": 0.35,
-     "top1": 0.7,
+     "top1": 0.45,
      "top3": 0.95,
      "top10": 1,
      "areaTop3": 0.95,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Performance marketing specialist 88%",
-      "Attuario 87%",
-      "Cloud e DevOps engineer 87%"
+      "Software tester (QA) 88%",
+      "Performance marketing specialist 87%",
+      "Attuario 85%"
      ]
     },
     "capitoli": {
@@ -7519,63 +7519,63 @@
     "errori": {
      "Analisi": {
       "lampo": 7.571428571428571,
-      "aff": 5.55,
+      "aff": 5.8,
       "capitoli": 8.25,
       "segnoLampo": 1,
-      "segnoAff": 2.15,
+      "segnoAff": 2.7,
       "segnoCapitoli": 8.25
      },
      "Relazione": {
       "lampo": 7.142857142857143,
-      "aff": 5,
+      "aff": 4.95,
       "capitoli": 6,
       "segnoLampo": 6.714285714285714,
-      "segnoAff": 2.8,
+      "segnoAff": 3.05,
       "segnoCapitoli": -6
      },
      "Creatività": {
       "lampo": 8,
-      "aff": 6.1,
+      "aff": 7,
       "capitoli": 8.5,
       "segnoLampo": -2.857142857142857,
-      "segnoAff": -0.3,
+      "segnoAff": -0.7,
       "segnoCapitoli": 0.5
      },
      "Curiosità": {
       "lampo": 4.857142857142857,
-      "aff": 6.55,
+      "aff": 5.45,
       "capitoli": 9.75,
       "segnoLampo": 0.14285714285714285,
-      "segnoAff": -2.15,
+      "segnoAff": -2.35,
       "segnoCapitoli": 8.25
      },
      "Leadership": {
       "lampo": 6.642857142857143,
-      "aff": 6.15,
+      "aff": 7.5,
       "capitoli": 10.75,
       "segnoLampo": -2.357142857142857,
-      "segnoAff": -1.75,
+      "segnoAff": -2.8,
       "segnoCapitoli": -7.75
      },
      "Metodo": {
       "lampo": 7.714285714285714,
-      "aff": 6.75,
+      "aff": 7.1,
       "capitoli": 2.5,
       "segnoLampo": 0.7142857142857143,
-      "segnoAff": 2.95,
+      "segnoAff": 3.3,
       "segnoCapitoli": 1
      },
      "Concretezza": {
       "lampo": 13,
-      "aff": 11.05,
+      "aff": 11.65,
       "capitoli": 5.5,
       "segnoLampo": 13,
-      "segnoAff": 11.05,
+      "segnoAff": 11.65,
       "segnoCapitoli": 1
      }
     },
     "corrLampo": 0.8917984422525985,
-    "corrAff": 0.9241196640271262,
+    "corrAff": 0.915834802689423,
     "corrCapitoli": 0.9436655184457158,
     "varieta": 2.7857142857142856,
     "stessaArea3": 0,
@@ -7771,8 +7771,8 @@
     },
     "precisione": {
      "usa": 0.45,
-     "top1": 0.7,
-     "top3": 0.9,
+     "top1": 0.75,
+     "top3": 1,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
@@ -7805,63 +7805,63 @@
     "errori": {
      "Analisi": {
       "lampo": 7.947368421052632,
-      "aff": 6.95,
+      "aff": 7.05,
       "capitoli": 8.5,
       "segnoLampo": 7.631578947368421,
-      "segnoAff": 6.45,
+      "segnoAff": 6.65,
       "segnoCapitoli": -8.5
      },
      "Relazione": {
       "lampo": 7.052631578947368,
-      "aff": 6.05,
+      "aff": 4.75,
       "capitoli": 7,
       "segnoLampo": -1.6842105263157894,
-      "segnoAff": -1.15,
+      "segnoAff": -0.15,
       "segnoCapitoli": 7
      },
      "Creatività": {
       "lampo": 6.473684210526316,
-      "aff": 6.85,
+      "aff": 6.75,
       "capitoli": 1.75,
       "segnoLampo": 0.2631578947368421,
-      "segnoAff": 0.25,
+      "segnoAff": 0.15,
       "segnoCapitoli": -1.75
      },
      "Curiosità": {
       "lampo": 11.368421052631579,
-      "aff": 8.45,
+      "aff": 8.55,
       "capitoli": 11.25,
       "segnoLampo": -9.368421052631579,
-      "segnoAff": -7.25,
+      "segnoAff": -7.35,
       "segnoCapitoli": 2.75
      },
      "Leadership": {
       "lampo": 7.7894736842105265,
-      "aff": 7.2,
+      "aff": 7,
       "capitoli": 9.5,
       "segnoLampo": -2.8421052631578947,
-      "segnoAff": -1.9,
+      "segnoAff": -1.8,
       "segnoCapitoli": 9
      },
      "Metodo": {
       "lampo": 9.473684210526315,
-      "aff": 9.55,
+      "aff": 9.6,
       "capitoli": 1.5,
       "segnoLampo": -5.052631578947368,
-      "segnoAff": -2.85,
+      "segnoAff": -2.6,
       "segnoCapitoli": 0.5
      },
      "Concretezza": {
       "lampo": 9.210526315789474,
-      "aff": 8.6,
+      "aff": 8,
       "capitoli": 7.5,
       "segnoLampo": 9.210526315789474,
-      "segnoAff": 8.3,
+      "segnoAff": 7.7,
       "segnoCapitoli": -4.5
      }
     },
     "corrLampo": 0.8140667148861168,
-    "corrAff": 0.8584259405484532,
+    "corrAff": 0.8682479279603388,
     "corrCapitoli": 0.9634043502503925,
     "varieta": 2.8421052631578947,
     "stessaArea3": 0,
@@ -8065,9 +8065,9 @@
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Social media manager 91%",
-      "Service designer 90%",
-      "UX Designer 89%"
+      "Copywriter 89%",
+      "Social media manager 89%",
+      "UX Designer 87%"
      ]
     },
     "capitoli": {
@@ -8092,63 +8092,63 @@
     "errori": {
      "Analisi": {
       "lampo": 10.235294117647058,
-      "aff": 6.95,
+      "aff": 9.4,
       "capitoli": 11.75,
       "segnoLampo": 3.8823529411764706,
-      "segnoAff": 3.25,
+      "segnoAff": 3.9,
       "segnoCapitoli": 1.25
      },
      "Relazione": {
       "lampo": 9.294117647058824,
-      "aff": 9.6,
+      "aff": 7.35,
       "capitoli": 2,
       "segnoLampo": -0.47058823529411764,
-      "segnoAff": 0.9,
+      "segnoAff": 0.35,
       "segnoCapitoli": 1
      },
      "Creatività": {
       "lampo": 12.705882352941176,
-      "aff": 10.4,
+      "aff": 10.45,
       "capitoli": 6.75,
       "segnoLampo": -0.9411764705882353,
-      "segnoAff": -1.1,
+      "segnoAff": -0.15,
       "segnoCapitoli": -0.25
      },
      "Curiosità": {
       "lampo": 12.235294117647058,
-      "aff": 8.7,
+      "aff": 10.4,
       "capitoli": 6.5,
       "segnoLampo": 2.588235294117647,
-      "segnoAff": 3,
+      "segnoAff": 2.5,
       "segnoCapitoli": -1
      },
      "Leadership": {
       "lampo": 8.470588235294118,
-      "aff": 6.4,
+      "aff": 6.5,
       "capitoli": 5,
       "segnoLampo": 0.47058823529411764,
-      "segnoAff": -0.9,
+      "segnoAff": -1.3,
       "segnoCapitoli": 2
      },
      "Metodo": {
       "lampo": 11.058823529411764,
-      "aff": 7.7,
+      "aff": 7.95,
       "capitoli": 7.5,
       "segnoLampo": -2.823529411764706,
-      "segnoAff": -3.8,
+      "segnoAff": -4.95,
       "segnoCapitoli": 4
      },
      "Concretezza": {
       "lampo": 8.058823529411764,
-      "aff": 8.35,
+      "aff": 7.7,
       "capitoli": 3.75,
       "segnoLampo": 7.823529411764706,
-      "segnoAff": 7.85,
+      "segnoAff": 6.7,
       "segnoCapitoli": -3.25
      }
     },
     "corrLampo": 0.6542474562186347,
-    "corrAff": 0.7271508910711685,
+    "corrAff": 0.7384234220614531,
     "corrCapitoli": 0.8530074574704918,
     "varieta": 2.6470588235294117,
     "stessaArea3": 0,
@@ -8386,26 +8386,26 @@
      },
      "Relazione": {
       "lampo": 7.4,
-      "aff": 7.9,
+      "aff": 8,
       "capitoli": 3.5,
       "segnoLampo": -6.2,
-      "segnoAff": -5.7,
+      "segnoAff": -5.8,
       "segnoCapitoli": 3.5
      },
      "Creatività": {
       "lampo": 10.733333333333333,
-      "aff": 8.35,
+      "aff": 8.4,
       "capitoli": 4,
       "segnoLampo": -6.2,
-      "segnoAff": -2.75,
+      "segnoAff": -2.7,
       "segnoCapitoli": -3
      },
      "Curiosità": {
       "lampo": 11.333333333333334,
-      "aff": 10.05,
+      "aff": 10.1,
       "capitoli": 18.5,
       "segnoLampo": -5.466666666666667,
-      "segnoAff": -7.35,
+      "segnoAff": -7.4,
       "segnoCapitoli": -18.5
      },
      "Leadership": {
@@ -8418,23 +8418,23 @@
      },
      "Metodo": {
       "lampo": 6.266666666666667,
-      "aff": 5.9,
+      "aff": 5.85,
       "capitoli": 8,
       "segnoLampo": -3.6,
-      "segnoAff": -2.2,
+      "segnoAff": -2.15,
       "segnoCapitoli": -8
      },
      "Concretezza": {
       "lampo": 12.133333333333333,
-      "aff": 10.35,
+      "aff": 10.2,
       "capitoli": 9.5,
       "segnoLampo": -10.933333333333334,
-      "segnoAff": -8.75,
+      "segnoAff": -8.9,
       "segnoCapitoli": 9.5
      }
     },
     "corrLampo": 0.8089808769849047,
-    "corrAff": 0.8606379753306463,
+    "corrAff": 0.8602093351408449,
     "corrCapitoli": 0.9226804740172482,
     "varieta": 3,
     "stessaArea3": 0,
@@ -8667,60 +8667,60 @@
       "aff": 9.75,
       "capitoli": 3.5,
       "segnoLampo": -8.88888888888889,
-      "segnoAff": -8.45,
+      "segnoAff": -7.75,
       "segnoCapitoli": -3.5
      },
      "Relazione": {
       "lampo": 14.333333333333334,
-      "aff": 13.55,
+      "aff": 13.85,
       "capitoli": 11,
       "segnoLampo": -12,
-      "segnoAff": -10.65,
+      "segnoAff": -10.95,
       "segnoCapitoli": -11
      },
      "Creatività": {
       "lampo": 9.833333333333334,
-      "aff": 9.45,
+      "aff": 9.85,
       "capitoli": 15,
       "segnoLampo": 9.833333333333334,
-      "segnoAff": 9.45,
+      "segnoAff": 9.85,
       "segnoCapitoli": 15
      },
      "Curiosità": {
       "lampo": 11.222222222222221,
-      "aff": 9.85,
+      "aff": 10.6,
       "capitoli": 13.5,
       "segnoLampo": -10.777777777777779,
-      "segnoAff": -9.75,
+      "segnoAff": -10.4,
       "segnoCapitoli": -13.5
      },
      "Leadership": {
       "lampo": 9.555555555555555,
-      "aff": 11,
+      "aff": 10.7,
       "capitoli": 11.5,
       "segnoLampo": -6.666666666666667,
-      "segnoAff": -9.1,
+      "segnoAff": -8.8,
       "segnoCapitoli": -11.5
      },
      "Metodo": {
       "lampo": 15.055555555555555,
-      "aff": 13.1,
+      "aff": 13.35,
       "capitoli": 2,
       "segnoLampo": -13.38888888888889,
-      "segnoAff": -12.1,
+      "segnoAff": -12.35,
       "segnoCapitoli": 1
      },
      "Concretezza": {
       "lampo": 15.5,
-      "aff": 12.05,
+      "aff": 11.6,
       "capitoli": 8.5,
       "segnoLampo": -10.944444444444445,
-      "segnoAff": -8.25,
+      "segnoAff": -7.8,
       "segnoCapitoli": -8.5
      }
     },
     "corrLampo": 0.738912602698235,
-    "corrAff": 0.7845265037848073,
+    "corrAff": 0.7796253586831075,
     "corrCapitoli": 0.8467140300217346,
     "varieta": 2.7777777777777777,
     "stessaArea3": 0,
@@ -8918,14 +8918,14 @@
      "usa": 0.5,
      "top1": 0.1,
      "top3": 0.5,
-     "top10": 0.8,
+     "top10": 0.9,
      "areaTop3": 0.5,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
       "Art director 87%",
-      "Architetto 84%",
-      "Graphic e UI designer 84%"
+      "Copywriter 85%",
+      "Architetto 84%"
      ]
     },
     "capitoli": {
@@ -8950,63 +8950,63 @@
     "errori": {
      "Analisi": {
       "lampo": 7.666666666666667,
-      "aff": 7.9,
+      "aff": 6.3,
       "capitoli": 10,
       "segnoLampo": -5.333333333333333,
-      "segnoAff": -5.5,
+      "segnoAff": -5.6,
       "segnoCapitoli": -10
      },
      "Relazione": {
       "lampo": 11.11111111111111,
-      "aff": 10.5,
+      "aff": 9.35,
       "capitoli": 6.666666666666667,
       "segnoLampo": -9.444444444444445,
-      "segnoAff": -8.9,
+      "segnoAff": -7.55,
       "segnoCapitoli": -4
      },
      "Creatività": {
       "lampo": 9.055555555555555,
-      "aff": 9.3,
+      "aff": 8.55,
       "capitoli": 5.333333333333333,
       "segnoLampo": -9.055555555555555,
-      "segnoAff": -9.3,
+      "segnoAff": -8.55,
       "segnoCapitoli": -5.333333333333333
      },
      "Curiosità": {
       "lampo": 14.166666666666666,
-      "aff": 11.95,
+      "aff": 11.85,
       "capitoli": 3.3333333333333335,
       "segnoLampo": -14.166666666666666,
-      "segnoAff": -11.95,
+      "segnoAff": -11.85,
       "segnoCapitoli": -2
      },
      "Leadership": {
       "lampo": 9,
-      "aff": 8.05,
+      "aff": 8.6,
       "capitoli": 11.333333333333334,
       "segnoLampo": -4.777777777777778,
-      "segnoAff": -4.85,
+      "segnoAff": -4.3,
       "segnoCapitoli": -7.333333333333333
      },
      "Metodo": {
       "lampo": 8.944444444444445,
-      "aff": 8.75,
+      "aff": 9,
       "capitoli": 10.333333333333334,
       "segnoLampo": -6.277777777777778,
-      "segnoAff": -5.45,
+      "segnoAff": -5.7,
       "segnoCapitoli": -10.333333333333334
      },
      "Concretezza": {
       "lampo": 9.61111111111111,
-      "aff": 6.95,
+      "aff": 6.45,
       "capitoli": 7.666666666666667,
       "segnoLampo": -4.611111111111111,
-      "segnoAff": -6.05,
+      "segnoAff": -5.55,
       "segnoCapitoli": -7.666666666666667
      }
     },
     "corrLampo": 0.8909090304093955,
-    "corrAff": 0.914548398833855,
+    "corrAff": 0.9163099904370403,
     "corrCapitoli": 0.9514645472115456,
     "varieta": 2.5555555555555554,
     "stessaArea3": 0,
@@ -9059,10 +9059,10 @@
     },
     "precisione": {
      "usa": 0.5,
-     "top1": 0.5,
+     "top1": 0.45,
      "top3": 0.7,
      "top10": 0.95,
-     "areaTop3": 0.9,
+     "areaTop3": 0.85,
      "mosse": 6,
      "abbandono": 0.25,
      "replica0": [
@@ -9093,63 +9093,63 @@
     "errori": {
      "Analisi": {
       "lampo": 10.055555555555555,
-      "aff": 8.25,
+      "aff": 9.05,
       "capitoli": 5.25,
       "segnoLampo": -8.833333333333334,
-      "segnoAff": -6.45,
+      "segnoAff": -6.95,
       "segnoCapitoli": -4.75
      },
      "Relazione": {
       "lampo": 6.222222222222222,
-      "aff": 4.4,
+      "aff": 4.7,
       "capitoli": 7.5,
       "segnoLampo": 4.222222222222222,
-      "segnoAff": 1.9,
+      "segnoAff": 2.4,
       "segnoCapitoli": -7.5
      },
      "Creatività": {
       "lampo": 15.222222222222221,
-      "aff": 13.5,
+      "aff": 12.9,
       "capitoli": 6,
       "segnoLampo": -13.555555555555555,
-      "segnoAff": -12.4,
+      "segnoAff": -12,
       "segnoCapitoli": -2.5
      },
      "Curiosità": {
       "lampo": 8.277777777777779,
-      "aff": 9.85,
+      "aff": 8.85,
       "capitoli": 9.5,
       "segnoLampo": -7.388888888888889,
-      "segnoAff": -8.75,
+      "segnoAff": -7.55,
       "segnoCapitoli": -7.5
      },
      "Leadership": {
       "lampo": 5.722222222222222,
-      "aff": 6.15,
+      "aff": 5.9,
       "capitoli": 6.25,
       "segnoLampo": -1.7222222222222223,
-      "segnoAff": -2.55,
+      "segnoAff": -1.8,
       "segnoCapitoli": -6.25
      },
      "Metodo": {
       "lampo": 11.777777777777779,
-      "aff": 9.7,
+      "aff": 10.85,
       "capitoli": 3,
       "segnoLampo": -8.333333333333334,
-      "segnoAff": -7.5,
+      "segnoAff": -9.75,
       "segnoCapitoli": 0.5
      },
      "Concretezza": {
       "lampo": 11.333333333333334,
-      "aff": 10.3,
+      "aff": 9.95,
       "capitoli": 6,
       "segnoLampo": -8.777777777777779,
-      "segnoAff": -7.3,
+      "segnoAff": -7.75,
       "segnoCapitoli": -4
      }
     },
     "corrLampo": 0.846719412793714,
-    "corrAff": 0.8777327372888724,
+    "corrAff": 0.869278864230354,
     "corrCapitoli": 0.9661720270819635,
     "varieta": 2.2777777777777777,
     "stessaArea3": 0,
@@ -9345,8 +9345,8 @@
     },
     "precisione": {
      "usa": 0.55,
-     "top1": 0.55,
-     "top3": 0.7,
+     "top1": 0.6,
+     "top3": 0.75,
      "top10": 0.95,
      "areaTop3": 0.9,
      "mosse": 6,
@@ -9379,26 +9379,26 @@
     "errori": {
      "Analisi": {
       "lampo": 6.944444444444445,
-      "aff": 5.25,
+      "aff": 5.3,
       "capitoli": 9.25,
       "segnoLampo": -2.5,
-      "segnoAff": -1.15,
+      "segnoAff": -0.5,
       "segnoCapitoli": 4.75
      },
      "Relazione": {
       "lampo": 8.88888888888889,
-      "aff": 8.7,
+      "aff": 8.6,
       "capitoli": 7.5,
       "segnoLampo": -5.888888888888889,
-      "segnoAff": -2.8,
+      "segnoAff": -2.7,
       "segnoCapitoli": -5
      },
      "Creatività": {
       "lampo": 17.72222222222222,
-      "aff": 15.4,
+      "aff": 15.5,
       "capitoli": 4,
       "segnoLampo": 17.72222222222222,
-      "segnoAff": 15.4,
+      "segnoAff": 15.5,
       "segnoCapitoli": 2.5
      },
      "Curiosità": {
@@ -9406,36 +9406,36 @@
       "aff": 8.95,
       "capitoli": 10.75,
       "segnoLampo": -6.722222222222222,
-      "segnoAff": -4.85,
+      "segnoAff": -5.55,
       "segnoCapitoli": -10.75
      },
      "Leadership": {
       "lampo": 7.944444444444445,
-      "aff": 7.95,
+      "aff": 7.9,
       "capitoli": 7.25,
       "segnoLampo": -0.7222222222222222,
-      "segnoAff": -0.15,
+      "segnoAff": 0.1,
       "segnoCapitoli": -3.25
      },
      "Metodo": {
       "lampo": 10.88888888888889,
-      "aff": 10.2,
+      "aff": 9.65,
       "capitoli": 13,
       "segnoLampo": -0.6666666666666666,
-      "segnoAff": 1.4,
+      "segnoAff": 0.75,
       "segnoCapitoli": 13
      },
      "Concretezza": {
       "lampo": 7.5,
-      "aff": 6.3,
+      "aff": 6.6,
       "capitoli": 10.5,
       "segnoLampo": 0.05555555555555555,
-      "segnoAff": 2.2,
+      "segnoAff": 2.3,
       "segnoCapitoli": 8.5
      }
     },
     "corrLampo": 0.750754017668272,
-    "corrAff": 0.8191132408544075,
+    "corrAff": 0.8153711594024708,
     "corrCapitoli": 0.8958569261429621,
     "varieta": 2.4444444444444446,
     "stessaArea3": 0.1111111111111111,
@@ -9492,16 +9492,16 @@
     },
     "precisione": {
      "usa": 0.45,
-     "top1": 0.95,
-     "top3": 1,
+     "top1": 0.85,
+     "top3": 0.9,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
       "Art director 90%",
-      "Copywriter 86%",
-      "Graphic e UI designer 83%"
+      "Copywriter 87%",
+      "Imprenditore 82%"
      ]
     },
     "capitoli": {
@@ -9526,18 +9526,18 @@
     "errori": {
      "Analisi": {
       "lampo": 5.153846153846154,
-      "aff": 5,
+      "aff": 5.6,
       "capitoli": 4.333333333333333,
       "segnoLampo": 2.230769230769231,
-      "segnoAff": 3.5,
+      "segnoAff": 4.5,
       "segnoCapitoli": 1.6666666666666667
      },
      "Relazione": {
       "lampo": 10.384615384615385,
-      "aff": 8.05,
+      "aff": 8.75,
       "capitoli": 5,
       "segnoLampo": 2.8461538461538463,
-      "segnoAff": 1.15,
+      "segnoAff": 2.75,
       "segnoCapitoli": 0.3333333333333333
      },
      "Creatività": {
@@ -9545,44 +9545,44 @@
       "aff": 5.7,
       "capitoli": 5.666666666666667,
       "segnoLampo": 3.4615384615384617,
-      "segnoAff": 3.7,
+      "segnoAff": 3.9,
       "segnoCapitoli": 5
      },
      "Curiosità": {
       "lampo": 9.307692307692308,
-      "aff": 8.35,
+      "aff": 8.55,
       "capitoli": 9,
       "segnoLampo": 2.8461538461538463,
-      "segnoAff": 4.15,
+      "segnoAff": 4.35,
       "segnoCapitoli": -9
      },
      "Leadership": {
       "lampo": 7.153846153846154,
-      "aff": 7.05,
+      "aff": 6.95,
       "capitoli": 15.333333333333334,
       "segnoLampo": 1.7692307692307692,
-      "segnoAff": 2.45,
+      "segnoAff": 5.55,
       "segnoCapitoli": 15.333333333333334
      },
      "Metodo": {
       "lampo": 8.846153846153847,
-      "aff": 7.75,
+      "aff": 10.25,
       "capitoli": 5.666666666666667,
       "segnoLampo": 4.076923076923077,
-      "segnoAff": 2.75,
+      "segnoAff": 2.25,
       "segnoCapitoli": -5.666666666666667
      },
      "Concretezza": {
       "lampo": 9,
-      "aff": 8.55,
+      "aff": 7.15,
       "capitoli": 5.666666666666667,
       "segnoLampo": -3.3076923076923075,
-      "segnoAff": 0.15,
+      "segnoAff": -2.15,
       "segnoCapitoli": 1
      }
     },
     "corrLampo": 0.9010029634473906,
-    "corrAff": 0.9075353272739521,
+    "corrAff": 0.899171923826018,
     "corrCapitoli": 0.9153040238454125,
     "varieta": 2.1538461538461537,
     "stessaArea3": 0,
@@ -9637,8 +9637,8 @@
      "usa": 0.5,
      "top1": 0.05,
      "top3": 0.5,
-     "top10": 0.75,
-     "areaTop3": 0.5,
+     "top10": 0.8,
+     "areaTop3": 0.55,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
@@ -9669,50 +9669,50 @@
     "errori": {
      "Analisi": {
       "lampo": 10.941176470588236,
-      "aff": 9.3,
+      "aff": 9.75,
       "capitoli": 6,
       "segnoLampo": -8.117647058823529,
-      "segnoAff": -7.3,
+      "segnoAff": -7.75,
       "segnoCapitoli": -1.3333333333333333
      },
      "Relazione": {
       "lampo": 15.352941176470589,
-      "aff": 13.8,
+      "aff": 13.75,
       "capitoli": 7.666666666666667,
       "segnoLampo": -13.588235294117647,
-      "segnoAff": -12,
+      "segnoAff": -11.95,
       "segnoCapitoli": -7.666666666666667
      },
      "Creatività": {
       "lampo": 9.411764705882353,
-      "aff": 9.45,
+      "aff": 8.95,
       "capitoli": 3.3333333333333335,
       "segnoLampo": -8.470588235294118,
-      "segnoAff": -7.65,
+      "segnoAff": -8.25,
       "segnoCapitoli": -3.3333333333333335
      },
      "Curiosità": {
       "lampo": 16.823529411764707,
-      "aff": 16.85,
+      "aff": 16.5,
       "capitoli": 3.6666666666666665,
       "segnoLampo": -15.058823529411764,
-      "segnoAff": -15.05,
+      "segnoAff": -14.5,
       "segnoCapitoli": -3.6666666666666665
      },
      "Leadership": {
       "lampo": 10.411764705882353,
-      "aff": 10.45,
+      "aff": 10.25,
       "capitoli": 15,
       "segnoLampo": -5.117647058823529,
-      "segnoAff": -5.95,
+      "segnoAff": -5.75,
       "segnoCapitoli": -15
      },
      "Metodo": {
       "lampo": 8.705882352941176,
-      "aff": 10.1,
+      "aff": 10,
       "capitoli": 2.3333333333333335,
       "segnoLampo": -7.294117647058823,
-      "segnoAff": -8.8,
+      "segnoAff": -8.7,
       "segnoCapitoli": -1
      },
      "Concretezza": {
@@ -9720,12 +9720,12 @@
       "aff": 5.25,
       "capitoli": 13.333333333333334,
       "segnoLampo": 0.7058823529411765,
-      "segnoAff": -0.25,
+      "segnoAff": -0.05,
       "segnoCapitoli": -13.333333333333334
      }
     },
     "corrLampo": 0.7163763026339548,
-    "corrAff": 0.7698770392884724,
+    "corrAff": 0.7779249162080706,
     "corrCapitoli": 0.9420146298115034,
     "varieta": 2.8823529411764706,
     "stessaArea3": 0,
@@ -10068,7 +10068,7 @@
      "top1": 0,
      "top3": 0.95,
      "top10": 1,
-     "areaTop3": 0.45,
+     "areaTop3": 0.4,
      "mosse": 6,
      "abbandono": 0.1111111111111111,
      "replica0": [
@@ -10099,18 +10099,18 @@
     "errori": {
      "Analisi": {
       "lampo": 6.352941176470588,
-      "aff": 6.35,
+      "aff": 6.4,
       "capitoli": 12,
       "segnoLampo": 0.35294117647058826,
-      "segnoAff": -0.15,
+      "segnoAff": -0.2,
       "segnoCapitoli": -12
      },
      "Relazione": {
       "lampo": 8.764705882352942,
-      "aff": 8.2,
+      "aff": 7.9,
       "capitoli": 5,
       "segnoLampo": -5.9411764705882355,
-      "segnoAff": -5.7,
+      "segnoAff": -5.4,
       "segnoCapitoli": -1.5
      },
      "Creatività": {
@@ -10118,7 +10118,7 @@
       "aff": 7.6,
       "capitoli": 6.25,
       "segnoLampo": -8.176470588235293,
-      "segnoAff": -5.5,
+      "segnoAff": -5.6,
       "segnoCapitoli": -6.25
      },
      "Curiosità": {
@@ -10131,10 +10131,10 @@
      },
      "Leadership": {
       "lampo": 7.9411764705882355,
-      "aff": 6.7,
+      "aff": 7.1,
       "capitoli": 5.5,
       "segnoLampo": -3.7058823529411766,
-      "segnoAff": -5.5,
+      "segnoAff": -5.9,
       "segnoCapitoli": 4.5
      },
      "Metodo": {
@@ -10147,15 +10147,15 @@
      },
      "Concretezza": {
       "lampo": 10.882352941176471,
-      "aff": 9,
+      "aff": 8.95,
       "capitoli": 6.75,
       "segnoLampo": -10.411764705882353,
-      "segnoAff": -8.5,
+      "segnoAff": -8.45,
       "segnoCapitoli": -4.75
      }
     },
     "corrLampo": 0.8743951394982311,
-    "corrAff": 0.9206766334711253,
+    "corrAff": 0.9200254795801414,
     "corrCapitoli": 0.9578778873781075,
     "varieta": 2.8823529411764706,
     "stessaArea3": 0,
@@ -10212,8 +10212,8 @@
     },
     "precisione": {
      "usa": 0.4,
-     "top1": 0.45,
-     "top3": 0.75,
+     "top1": 0.25,
+     "top3": 0.7,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
@@ -10221,7 +10221,7 @@
      "replica0": [
       "AI engineer 93%",
       "Data Scientist 92%",
-      "Ricercatore scientifico 89%"
+      "Ricercatore scientifico 88%"
      ]
     },
     "capitoli": {
@@ -10246,63 +10246,63 @@
     "errori": {
      "Analisi": {
       "lampo": 7.5,
-      "aff": 7.4,
+      "aff": 6.05,
       "capitoli": 4.333333333333333,
       "segnoLampo": -6.375,
-      "segnoAff": -6.2,
+      "segnoAff": -4.85,
       "segnoCapitoli": -4.333333333333333
      },
      "Relazione": {
       "lampo": 5.75,
-      "aff": 4.45,
+      "aff": 4.75,
       "capitoli": 10.666666666666666,
       "segnoLampo": 0.625,
-      "segnoAff": -2.05,
+      "segnoAff": -1.55,
       "segnoCapitoli": -7.333333333333333
      },
      "Creatività": {
       "lampo": 9.5,
-      "aff": 7.25,
+      "aff": 8.5,
       "capitoli": 8.333333333333334,
       "segnoLampo": -5.5,
-      "segnoAff": -3.65,
+      "segnoAff": -4.8,
       "segnoCapitoli": -8.333333333333334
      },
      "Curiosità": {
       "lampo": 11.3125,
-      "aff": 7.85,
+      "aff": 7.8,
       "capitoli": 6.666666666666667,
       "segnoLampo": -10.4375,
-      "segnoAff": -6.05,
+      "segnoAff": -7,
       "segnoCapitoli": -3.3333333333333335
      },
      "Leadership": {
       "lampo": 6.5625,
-      "aff": 6.05,
+      "aff": 5.6,
       "capitoli": 8.333333333333334,
       "segnoLampo": -0.6875,
-      "segnoAff": -0.65,
+      "segnoAff": -1.4,
       "segnoCapitoli": -1
      },
      "Metodo": {
       "lampo": 8.5625,
-      "aff": 9,
+      "aff": 9.45,
       "capitoli": 4.666666666666667,
       "segnoLampo": -5.6875,
-      "segnoAff": -6.2,
+      "segnoAff": -7.35,
       "segnoCapitoli": -1.3333333333333333
      },
      "Concretezza": {
       "lampo": 5.0625,
-      "aff": 6.85,
+      "aff": 4.8,
       "capitoli": 8,
       "segnoLampo": -0.5625,
-      "segnoAff": -1.65,
+      "segnoAff": -0.7,
       "segnoCapitoli": -7.333333333333333
      }
     },
     "corrLampo": 0.9174041439102449,
-    "corrAff": 0.9384111699613815,
+    "corrAff": 0.9375840297492557,
     "corrCapitoli": 0.9487102591718438,
     "varieta": 2.1875,
     "stessaArea3": 0,
@@ -10502,7 +10502,7 @@
     },
     "precisione": {
      "usa": 0.25,
-     "top1": 0.7,
+     "top1": 0.75,
      "top3": 0.9,
      "top10": 1,
      "areaTop3": 0.95,
@@ -10536,42 +10536,42 @@
     "errori": {
      "Analisi": {
       "lampo": 6.894736842105263,
-      "aff": 6.95,
+      "aff": 6.75,
       "capitoli": 13.4,
       "segnoLampo": 3.3157894736842106,
-      "segnoAff": 6.55,
+      "segnoAff": 6.45,
       "segnoCapitoli": 13.4
      },
      "Relazione": {
       "lampo": 7.157894736842105,
-      "aff": 5.6,
+      "aff": 5.85,
       "capitoli": 6.6,
       "segnoLampo": -0.9473684210526315,
-      "segnoAff": -1.6,
+      "segnoAff": -2.05,
       "segnoCapitoli": -5
      },
      "Creatività": {
       "lampo": 5.2105263157894735,
-      "aff": 5.2,
+      "aff": 4.85,
       "capitoli": 9,
       "segnoLampo": 3.526315789473684,
-      "segnoAff": 3.7,
+      "segnoAff": 3.35,
       "segnoCapitoli": -9
      },
      "Curiosità": {
       "lampo": 9,
-      "aff": 7,
+      "aff": 6.75,
       "capitoli": 3.8,
       "segnoLampo": -3.1052631578947367,
-      "segnoAff": -1.7,
+      "segnoAff": -2.05,
       "segnoCapitoli": 0.6
      },
      "Leadership": {
       "lampo": 5.368421052631579,
-      "aff": 5.6,
+      "aff": 6.25,
       "capitoli": 11,
       "segnoLampo": 0.10526315789473684,
-      "segnoAff": 0,
+      "segnoAff": 0.95,
       "segnoCapitoli": -11
      },
      "Metodo": {
@@ -10579,20 +10579,20 @@
       "aff": 7.15,
       "capitoli": 6.6,
       "segnoLampo": 3.4210526315789473,
-      "segnoAff": 5.25,
+      "segnoAff": 5.15,
       "segnoCapitoli": 6.6
      },
      "Concretezza": {
       "lampo": 7.526315789473684,
-      "aff": 5.25,
+      "aff": 4.8,
       "capitoli": 10.8,
       "segnoLampo": 2.1578947368421053,
-      "segnoAff": -0.25,
+      "segnoAff": -0.8,
       "segnoCapitoli": -4.4
      }
     },
     "corrLampo": 0.93544629175817,
-    "corrAff": 0.9498376749429058,
+    "corrAff": 0.9519893645214959,
     "corrCapitoli": 0.9696882231141309,
     "varieta": 2.736842105263158,
     "stessaArea3": 0,
@@ -10680,63 +10680,63 @@
     "errori": {
      "Analisi": {
       "lampo": 11.75,
-      "aff": 11.45,
+      "aff": 11.95,
       "capitoli": 7,
       "segnoLampo": -11.25,
-      "segnoAff": -11.05,
+      "segnoAff": -11.95,
       "segnoCapitoli": -7
      },
      "Relazione": {
       "lampo": 8.5,
-      "aff": 8.6,
+      "aff": 7.8,
       "capitoli": 6.666666666666667,
       "segnoLampo": -4,
-      "segnoAff": -5.1,
+      "segnoAff": -4,
       "segnoCapitoli": -4
      },
      "Creatività": {
       "lampo": 14.0625,
-      "aff": 7.3,
+      "aff": 7.25,
       "capitoli": 12,
       "segnoLampo": -12.6875,
-      "segnoAff": -6.8,
+      "segnoAff": -6.85,
       "segnoCapitoli": -12
      },
      "Curiosità": {
       "lampo": 8.75,
-      "aff": 8.5,
+      "aff": 8.4,
       "capitoli": 3.3333333333333335,
       "segnoLampo": -3.5,
-      "segnoAff": -4.3,
+      "segnoAff": -5.1,
       "segnoCapitoli": 0
      },
      "Leadership": {
       "lampo": 10.875,
-      "aff": 11.7,
+      "aff": 11.3,
       "capitoli": 15.666666666666666,
       "segnoLampo": -8,
-      "segnoAff": -11.3,
+      "segnoAff": -9.7,
       "segnoCapitoli": -14.333333333333334
      },
      "Metodo": {
       "lampo": 11.3125,
-      "aff": 11.9,
+      "aff": 12.6,
       "capitoli": 2.6666666666666665,
       "segnoLampo": -6.5625,
-      "segnoAff": -7.9,
+      "segnoAff": -8.7,
       "segnoCapitoli": -2
      },
      "Concretezza": {
       "lampo": 8.9375,
-      "aff": 9.2,
+      "aff": 9.15,
       "capitoli": 10.333333333333334,
       "segnoLampo": -8.4375,
-      "segnoAff": -8.8,
+      "segnoAff": -8.05,
       "segnoCapitoli": -8.333333333333334
      }
     },
     "corrLampo": 0.8196741044887315,
-    "corrAff": 0.8719077013285584,
+    "corrAff": 0.8575458659452524,
     "corrCapitoli": 0.9036066927069956,
     "varieta": 3,
     "stessaArea3": 0,
@@ -11079,8 +11079,8 @@
     },
     "precisione": {
      "usa": 0.45,
-     "top1": 0.4,
-     "top3": 0.65,
+     "top1": 0.35,
+     "top3": 0.6,
      "top10": 1,
      "areaTop3": 0.9,
      "mosse": 6,
@@ -11113,26 +11113,26 @@
     "errori": {
      "Analisi": {
       "lampo": 6.5625,
-      "aff": 6.3,
+      "aff": 6.35,
       "capitoli": 1,
       "segnoLampo": -6.5625,
-      "segnoAff": -6.2,
+      "segnoAff": -6.25,
       "segnoCapitoli": -1
      },
      "Relazione": {
       "lampo": 8.5,
-      "aff": 5.25,
+      "aff": 5.1,
       "capitoli": 4.5,
       "segnoLampo": 2.125,
-      "segnoAff": 0.35,
+      "segnoAff": 0,
       "segnoCapitoli": -4.5
      },
      "Creatività": {
       "lampo": 7.625,
-      "aff": 7.15,
+      "aff": 7.05,
       "capitoli": 9,
       "segnoLampo": 7.5,
-      "segnoAff": 6.45,
+      "segnoAff": 6.35,
       "segnoCapitoli": -9
      },
      "Curiosità": {
@@ -11145,31 +11145,31 @@
      },
      "Leadership": {
       "lampo": 11.25,
-      "aff": 8.65,
+      "aff": 8.95,
       "capitoli": 16,
       "segnoLampo": 1.125,
-      "segnoAff": 2.85,
+      "segnoAff": 2.55,
       "segnoCapitoli": 6
      },
      "Metodo": {
       "lampo": 5.3125,
-      "aff": 5.1,
+      "aff": 5.35,
       "capitoli": 8,
       "segnoLampo": 0.0625,
-      "segnoAff": 2.7,
+      "segnoAff": 2.35,
       "segnoCapitoli": 8
      },
      "Concretezza": {
       "lampo": 12.9375,
-      "aff": 11.8,
+      "aff": 12.65,
       "capitoli": 8,
       "segnoLampo": 10.9375,
-      "segnoAff": 11.5,
+      "segnoAff": 12.35,
       "segnoCapitoli": 8
      }
     },
     "corrLampo": 0.9153710333453238,
-    "corrAff": 0.9225541377463878,
+    "corrAff": 0.9181488255554957,
     "corrCapitoli": 0.9557215271299977,
     "varieta": 2.6875,
     "stessaArea3": 0,
@@ -11510,7 +11510,7 @@
     "precisione": {
      "usa": 0.5,
      "top1": 0,
-     "top3": 1,
+     "top3": 0.95,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
@@ -11543,63 +11543,63 @@
     "errori": {
      "Analisi": {
       "lampo": 9.058823529411764,
-      "aff": 8.55,
+      "aff": 9.3,
       "capitoli": 4,
       "segnoLampo": -8.352941176470589,
-      "segnoAff": -7.35,
+      "segnoAff": -8.8,
       "segnoCapitoli": -0.8
      },
      "Relazione": {
       "lampo": 9.588235294117647,
-      "aff": 5.15,
+      "aff": 5.65,
       "capitoli": 2,
       "segnoLampo": -6.647058823529412,
-      "segnoAff": -0.75,
+      "segnoAff": -1.35,
       "segnoCapitoli": 0.4
      },
      "Creatività": {
       "lampo": 7.9411764705882355,
-      "aff": 7.45,
+      "aff": 6.3,
       "capitoli": 3.4,
       "segnoLampo": -5.352941176470588,
-      "segnoAff": -3.55,
+      "segnoAff": -3.3,
       "segnoCapitoli": 3.4
      },
      "Curiosità": {
       "lampo": 5.411764705882353,
-      "aff": 5.4,
+      "aff": 5.25,
       "capitoli": 7.2,
       "segnoLampo": -1.0588235294117647,
-      "segnoAff": 0.9,
+      "segnoAff": 0.65,
       "segnoCapitoli": 7.2
      },
      "Leadership": {
       "lampo": 6.235294117647059,
-      "aff": 4.85,
+      "aff": 5.25,
       "capitoli": 11,
       "segnoLampo": -0.11764705882352941,
-      "segnoAff": -2.65,
+      "segnoAff": -1.35,
       "segnoCapitoli": -9
      },
      "Metodo": {
       "lampo": 7.117647058823529,
-      "aff": 6.5,
+      "aff": 6.45,
       "capitoli": 7.2,
       "segnoLampo": -3.823529411764706,
-      "segnoAff": -3.7,
+      "segnoAff": -4.35,
       "segnoCapitoli": -6
      },
      "Concretezza": {
       "lampo": 12.823529411764707,
-      "aff": 10.15,
+      "aff": 11.05,
       "capitoli": 3.2,
       "segnoLampo": 12.823529411764707,
-      "segnoAff": 10.15,
+      "segnoAff": 11.05,
       "segnoCapitoli": -3.2
      }
     },
     "corrLampo": 0.8975235371368866,
-    "corrAff": 0.9254293566133516,
+    "corrAff": 0.9228664582828788,
     "corrCapitoli": 0.9806821859644577,
     "varieta": 2.7058823529411766,
     "stessaArea3": 0,
@@ -11652,16 +11652,16 @@
     },
     "precisione": {
      "usa": 0.35,
-     "top1": 0.15,
-     "top3": 0.5,
+     "top1": 0.3,
+     "top3": 0.7,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
-     "abbandono": 0,
+     "abbandono": 0.2,
      "replica0": [
-      "Data Analyst 92%",
-      "Attuario 91%",
-      "Cloud e DevOps engineer 90%"
+      "Data Analyst 93%",
+      "Esperto di cybersecurity 92%",
+      "Performance marketing specialist 89%"
      ]
     },
     "capitoli": {
@@ -11686,63 +11686,63 @@
     "errori": {
      "Analisi": {
       "lampo": 3.8823529411764706,
-      "aff": 5.1,
+      "aff": 4.35,
       "capitoli": 6.75,
       "segnoLampo": 1.8823529411764706,
-      "segnoAff": 2.2,
+      "segnoAff": 1.05,
       "segnoCapitoli": 6.75
      },
      "Relazione": {
       "lampo": 9.647058823529411,
-      "aff": 6.5,
+      "aff": 6.05,
       "capitoli": 16.5,
       "segnoLampo": 4.705882352941177,
-      "segnoAff": 0.4,
+      "segnoAff": 0.65,
       "segnoCapitoli": -16.5
      },
      "Creatività": {
       "lampo": 6.235294117647059,
-      "aff": 6,
+      "aff": 5.8,
       "capitoli": 11,
       "segnoLampo": -3.6470588235294117,
-      "segnoAff": -3.7,
+      "segnoAff": -3,
       "segnoCapitoli": -10
      },
      "Curiosità": {
       "lampo": 5.117647058823529,
-      "aff": 5.1,
+      "aff": 5.8,
       "capitoli": 8.25,
       "segnoLampo": -3.9411764705882355,
-      "segnoAff": -3.3,
+      "segnoAff": -4.4,
       "segnoCapitoli": 8.25
      },
      "Leadership": {
       "lampo": 6.117647058823529,
-      "aff": 5.15,
+      "aff": 5,
       "capitoli": 10.5,
       "segnoLampo": 0.8235294117647058,
-      "segnoAff": 0.95,
+      "segnoAff": -0.1,
       "segnoCapitoli": -10.5
      },
      "Metodo": {
       "lampo": 5.9411764705882355,
-      "aff": 3.9,
+      "aff": 4.75,
       "capitoli": 5.5,
       "segnoLampo": -3.588235294117647,
-      "segnoAff": 0.5,
+      "segnoAff": 0.45,
       "segnoCapitoli": 4
      },
      "Concretezza": {
       "lampo": 6.823529411764706,
-      "aff": 6.7,
+      "aff": 5.2,
       "capitoli": 7,
       "segnoLampo": 6.588235294117647,
-      "segnoAff": 6.3,
+      "segnoAff": 4.8,
       "segnoCapitoli": -7
      }
     },
     "corrLampo": 0.9476429341163124,
-    "corrAff": 0.9600049286278814,
+    "corrAff": 0.962625807827111,
     "corrCapitoli": 0.97665197162734,
     "varieta": 2.235294117647059,
     "stessaArea3": 0,
@@ -11940,7 +11940,7 @@
     "precisione": {
      "usa": 0.55,
      "top1": 0,
-     "top3": 0.9,
+     "top3": 0.85,
      "top10": 1,
      "areaTop3": 0,
      "mosse": 6,
@@ -11973,63 +11973,63 @@
     "errori": {
      "Analisi": {
       "lampo": 12.6,
-      "aff": 13.95,
+      "aff": 13.85,
       "capitoli": 13.75,
       "segnoLampo": -12.6,
-      "segnoAff": -13.95,
+      "segnoAff": -13.85,
       "segnoCapitoli": -13.75
      },
      "Relazione": {
       "lampo": 11,
-      "aff": 9.4,
+      "aff": 9.85,
       "capitoli": 14.25,
       "segnoLampo": -10.333333333333334,
-      "segnoAff": -7.9,
+      "segnoAff": -8.35,
       "segnoCapitoli": -14.25
      },
      "Creatività": {
       "lampo": 12.933333333333334,
-      "aff": 14.95,
+      "aff": 15.05,
       "capitoli": 8,
       "segnoLampo": -12.666666666666666,
-      "segnoAff": -14.95,
+      "segnoAff": -15.05,
       "segnoCapitoli": -5.5
      },
      "Curiosità": {
       "lampo": 16.266666666666666,
-      "aff": 15.6,
+      "aff": 15.7,
       "capitoli": 8.5,
       "segnoLampo": -16.266666666666666,
-      "segnoAff": -15.6,
+      "segnoAff": -15.7,
       "segnoCapitoli": -8.5
      },
      "Leadership": {
       "lampo": 15.133333333333333,
-      "aff": 15.7,
+      "aff": 16.65,
       "capitoli": 7,
       "segnoLampo": -14.2,
-      "segnoAff": -14.7,
+      "segnoAff": -15.65,
       "segnoCapitoli": -2.5
      },
      "Metodo": {
       "lampo": 23.266666666666666,
-      "aff": 20.3,
+      "aff": 20.1,
       "capitoli": 11.25,
       "segnoLampo": -23.266666666666666,
-      "segnoAff": -19.6,
+      "segnoAff": -19.4,
       "segnoCapitoli": -11.25
      },
      "Concretezza": {
       "lampo": 18.133333333333333,
-      "aff": 17.55,
+      "aff": 16.95,
       "capitoli": 23.5,
       "segnoLampo": -18.133333333333333,
-      "segnoAff": -17.55,
+      "segnoAff": -16.75,
       "segnoCapitoli": -23.5
      }
     },
     "corrLampo": 0.8289592466753039,
-    "corrAff": 0.8568076267748179,
+    "corrAff": 0.8347128392665562,
     "corrCapitoli": 0.8624209238734855,
     "varieta": 2.933333333333333,
     "stessaArea3": 0,
@@ -12512,16 +12512,16 @@
     },
     "precisione": {
      "usa": 0.55,
-     "top1": 0.3,
-     "top3": 0.45,
+     "top1": 0.25,
+     "top3": 0.6,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Risk analyst 92%",
-      "Analista finanziario 91%",
-      "Revisore contabile (auditor) 89%"
+      "Attuario 91%",
+      "Data Analyst 91%",
+      "Revisore contabile (auditor) 90%"
      ]
     },
     "capitoli": {
@@ -12546,63 +12546,63 @@
     "errori": {
      "Analisi": {
       "lampo": 4.5,
-      "aff": 3.45,
+      "aff": 4.15,
       "capitoli": 1.8,
       "segnoLampo": -4.5,
-      "segnoAff": -3.45,
+      "segnoAff": -4.15,
       "segnoCapitoli": -1.8
      },
      "Relazione": {
       "lampo": 10.11111111111111,
-      "aff": 8.25,
+      "aff": 7.15,
       "capitoli": 4.2,
       "segnoLampo": 10.11111111111111,
-      "segnoAff": 8.25,
+      "segnoAff": 7.15,
       "segnoCapitoli": -4.2
      },
      "Creatività": {
       "lampo": 20.444444444444443,
-      "aff": 19.25,
+      "aff": 19.35,
       "capitoli": 11.8,
       "segnoLampo": 20.444444444444443,
-      "segnoAff": 19.25,
+      "segnoAff": 19.35,
       "segnoCapitoli": 11.8
      },
      "Curiosità": {
       "lampo": 8.666666666666666,
-      "aff": 8.75,
+      "aff": 7.85,
       "capitoli": 6,
       "segnoLampo": 7.333333333333333,
-      "segnoAff": 7.15,
+      "segnoAff": 6.15,
       "segnoCapitoli": 2
      },
      "Leadership": {
       "lampo": 10.666666666666666,
-      "aff": 10.65,
+      "aff": 10.75,
       "capitoli": 4,
       "segnoLampo": 10,
-      "segnoAff": 10.65,
+      "segnoAff": 10.55,
       "segnoCapitoli": 0.4
      },
      "Metodo": {
       "lampo": 3.5555555555555554,
-      "aff": 5.35,
+      "aff": 5.95,
       "capitoli": 10.2,
       "segnoLampo": -0.5555555555555556,
-      "segnoAff": 5.05,
+      "segnoAff": 5.25,
       "segnoCapitoli": 10.2
      },
      "Concretezza": {
       "lampo": 28.444444444444443,
-      "aff": 27.65,
+      "aff": 26.9,
       "capitoli": 15.2,
       "segnoLampo": 28.444444444444443,
-      "segnoAff": 27.65,
+      "segnoAff": 26.9,
       "segnoCapitoli": 15.2
      }
     },
     "corrLampo": 0.9516348850003786,
-    "corrAff": 0.9599706349362291,
+    "corrAff": 0.9597393495167941,
     "corrCapitoli": 0.9634557924326004,
     "varieta": 2.0555555555555554,
     "stessaArea3": 0,
@@ -12655,16 +12655,16 @@
     },
     "precisione": {
      "usa": 0.6,
-     "top1": 0.35,
-     "top3": 0.85,
+     "top1": 0.15,
+     "top3": 0.65,
      "top10": 1,
-     "areaTop3": 1,
+     "areaTop3": 0.95,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Graphic e UI designer 88%",
+      "Copywriter 90%",
       "UX Designer 88%",
-      "Architetto 86%"
+      "Architetto 85%"
      ]
     },
     "capitoli": {
@@ -12689,23 +12689,23 @@
     "errori": {
      "Analisi": {
       "lampo": 11.941176470588236,
-      "aff": 9.85,
+      "aff": 9.9,
       "capitoli": 7,
       "segnoLampo": -9.470588235294118,
-      "segnoAff": -8.55,
+      "segnoAff": -8.6,
       "segnoCapitoli": -0.3333333333333333
      },
      "Relazione": {
       "lampo": 7.235294117647059,
-      "aff": 7.45,
+      "aff": 9.75,
       "capitoli": 6.666666666666667,
       "segnoLampo": -6.176470588235294,
-      "segnoAff": -6.25,
+      "segnoAff": -7.35,
       "segnoCapitoli": 1.3333333333333333
      },
      "Creatività": {
       "lampo": 5.0588235294117645,
-      "aff": 5.2,
+      "aff": 5.3,
       "capitoli": 5.666666666666667,
       "segnoLampo": -0.23529411764705882,
       "segnoAff": 0.1,
@@ -12713,39 +12713,39 @@
      },
      "Curiosità": {
       "lampo": 9.823529411764707,
-      "aff": 11.5,
+      "aff": 10.55,
       "capitoli": 4.666666666666667,
       "segnoLampo": -7.352941176470588,
-      "segnoAff": -6.1,
+      "segnoAff": -6.35,
       "segnoCapitoli": -4.666666666666667
      },
      "Leadership": {
       "lampo": 5.117647058823529,
-      "aff": 5.65,
+      "aff": 6.2,
       "capitoli": 7.333333333333333,
       "segnoLampo": 1.9411764705882353,
-      "segnoAff": 1.45,
+      "segnoAff": 2.3,
       "segnoCapitoli": -6
      },
      "Metodo": {
       "lampo": 10.647058823529411,
-      "aff": 7.6,
+      "aff": 9.1,
       "capitoli": 8,
       "segnoLampo": -7.352941176470588,
-      "segnoAff": -5.9,
+      "segnoAff": -5.4,
       "segnoCapitoli": -6.666666666666667
      },
      "Concretezza": {
       "lampo": 6.529411764705882,
-      "aff": 5.8,
+      "aff": 5.25,
       "capitoli": 5.333333333333333,
       "segnoLampo": -2.2941176470588234,
-      "segnoAff": -3.4,
+      "segnoAff": -2.15,
       "segnoCapitoli": -4
      }
     },
     "corrLampo": 0.8760676660410048,
-    "corrAff": 0.8936802422179891,
+    "corrAff": 0.8716157009582938,
     "corrCapitoli": 0.9560785234652939,
     "varieta": 2.588235294117647,
     "stessaArea3": 0,
@@ -12798,16 +12798,16 @@
     },
     "precisione": {
      "usa": 0.25,
-     "top1": 0.45,
-     "top3": 0.85,
+     "top1": 0.5,
+     "top3": 0.8,
      "top10": 0.95,
-     "areaTop3": 0.9,
+     "areaTop3": 0.85,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Brand manager 87%",
-      "Imprenditore 85%",
-      "Art director 83%"
+      "Art director 85%",
+      "Brand manager 85%",
+      "Service designer 83%"
      ]
     },
     "capitoli": {
@@ -12832,63 +12832,63 @@
     "errori": {
      "Analisi": {
       "lampo": 8.4375,
-      "aff": 10.2,
+      "aff": 10.25,
       "capitoli": 12,
       "segnoLampo": -6.4375,
-      "segnoAff": -9.3,
+      "segnoAff": -9.65,
       "segnoCapitoli": -12
      },
      "Relazione": {
       "lampo": 17.0625,
-      "aff": 14.2,
+      "aff": 13.85,
       "capitoli": 9,
       "segnoLampo": -17.0625,
-      "segnoAff": -14,
+      "segnoAff": -13.65,
       "segnoCapitoli": -9
      },
      "Creatività": {
       "lampo": 19.625,
-      "aff": 20.95,
+      "aff": 21,
       "capitoli": 11,
       "segnoLampo": -19.375,
-      "segnoAff": -20.95,
+      "segnoAff": -21,
       "segnoCapitoli": -11
      },
      "Curiosità": {
       "lampo": 20,
-      "aff": 19.6,
+      "aff": 20,
       "capitoli": 16,
       "segnoLampo": -20,
-      "segnoAff": -19.6,
+      "segnoAff": -20,
       "segnoCapitoli": -16
      },
      "Leadership": {
       "lampo": 23.0625,
-      "aff": 21.3,
+      "aff": 21.1,
       "capitoli": 10,
       "segnoLampo": -23.0625,
-      "segnoAff": -21.3,
+      "segnoAff": -21.1,
       "segnoCapitoli": -10
      },
      "Metodo": {
       "lampo": 6.5,
-      "aff": 6,
+      "aff": 5.6,
       "capitoli": 14,
       "segnoLampo": -2.75,
-      "segnoAff": -2.8,
+      "segnoAff": -2.3,
       "segnoCapitoli": -14
      },
      "Concretezza": {
       "lampo": 8.25,
-      "aff": 6.85,
+      "aff": 7.05,
       "capitoli": 9,
       "segnoLampo": 3.375,
-      "segnoAff": 1.95,
+      "segnoAff": 1.55,
       "segnoCapitoli": -9
      }
     },
     "corrLampo": 0.8388486446673018,
-    "corrAff": 0.8726748499390033,
+    "corrAff": 0.8714623563890193,
     "corrCapitoli": 0.9943202172440593,
     "varieta": 2.75,
     "stessaArea3": 0,
@@ -13084,16 +13084,16 @@
     },
     "precisione": {
      "usa": 0.3,
-     "top1": 0.65,
-     "top3": 0.85,
+     "top1": 0.85,
+     "top3": 0.95,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Data Analyst 91%",
-      "Esperto di cybersecurity 91%",
-      "Performance marketing specialist 88%"
+      "Data Analyst 93%",
+      "Data Scientist 92%",
+      "Esperto di cybersecurity 91%"
      ]
     },
     "capitoli": {
@@ -13118,63 +13118,63 @@
     "errori": {
      "Analisi": {
       "lampo": 5.2631578947368425,
-      "aff": 3.25,
+      "aff": 3.35,
       "capitoli": 2,
       "segnoLampo": -5.2631578947368425,
-      "segnoAff": -3.25,
+      "segnoAff": -3.35,
       "segnoCapitoli": -2
      },
      "Relazione": {
       "lampo": 5.631578947368421,
-      "aff": 4.2,
+      "aff": 4.25,
       "capitoli": 10.666666666666666,
       "segnoLampo": 4.052631578947368,
-      "segnoAff": 2.2,
+      "segnoAff": 1.85,
       "segnoCapitoli": -10.666666666666666
      },
      "Creatività": {
       "lampo": 7.157894736842105,
-      "aff": 6.9,
+      "aff": 5.85,
       "capitoli": 10,
       "segnoLampo": 0.9473684210526315,
-      "segnoAff": 1.3,
+      "segnoAff": 1.25,
       "segnoCapitoli": -6.666666666666667
      },
      "Curiosità": {
       "lampo": 5.157894736842105,
-      "aff": 6.85,
+      "aff": 6.05,
       "capitoli": 6.333333333333333,
       "segnoLampo": 3.3684210526315788,
-      "segnoAff": 5.55,
+      "segnoAff": 4.55,
       "segnoCapitoli": 6.333333333333333
      },
      "Leadership": {
       "lampo": 6.2631578947368425,
-      "aff": 4.25,
+      "aff": 3.7,
       "capitoli": 6,
       "segnoLampo": 1.3157894736842106,
-      "segnoAff": 1.55,
+      "segnoAff": 1.9,
       "segnoCapitoli": -6
      },
      "Metodo": {
       "lampo": 5.157894736842105,
-      "aff": 5.5,
+      "aff": 6.5,
       "capitoli": 12,
       "segnoLampo": 2.736842105263158,
-      "segnoAff": 3.9,
+      "segnoAff": 4.6,
       "segnoCapitoli": 12
      },
      "Concretezza": {
       "lampo": 7.894736842105263,
-      "aff": 5.45,
+      "aff": 5.25,
       "capitoli": 7.333333333333333,
       "segnoLampo": 6.2105263157894735,
-      "segnoAff": 3.35,
+      "segnoAff": 3.45,
       "segnoCapitoli": -0.6666666666666666
      }
     },
     "corrLampo": 0.9529403759746631,
-    "corrAff": 0.9684149069558696,
+    "corrAff": 0.9724409504350454,
     "corrCapitoli": 0.9609669114388892,
     "varieta": 2.3684210526315788,
     "stessaArea3": 0,
@@ -13227,16 +13227,16 @@
     },
     "precisione": {
      "usa": 0.75,
-     "top1": 0.3,
-     "top3": 0.85,
+     "top1": 0.6,
+     "top3": 1,
      "top10": 1,
      "areaTop3": 1,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Data Scientist 92%",
-      "AI engineer 91%",
-      "Sviluppatore software 90%"
+      "Data Scientist 94%",
+      "Data Analyst 93%",
+      "AI engineer 90%"
      ]
     },
     "capitoli": {
@@ -13261,63 +13261,63 @@
     "errori": {
      "Analisi": {
       "lampo": 4.777777777777778,
-      "aff": 4.75,
+      "aff": 5.15,
       "capitoli": 3.3333333333333335,
       "segnoLampo": 0.6666666666666666,
-      "segnoAff": 0.75,
+      "segnoAff": 1.65,
       "segnoCapitoli": 3.3333333333333335
      },
      "Relazione": {
       "lampo": 6.666666666666667,
-      "aff": 5.7,
+      "aff": 4.65,
       "capitoli": 7.666666666666667,
       "segnoLampo": -2.2222222222222223,
-      "segnoAff": -2,
+      "segnoAff": -1.25,
       "segnoCapitoli": -7.666666666666667
      },
      "Creatività": {
       "lampo": 12.722222222222221,
-      "aff": 9.4,
+      "aff": 10.95,
       "capitoli": 6.666666666666667,
       "segnoLampo": -9.833333333333334,
-      "segnoAff": -7.1,
+      "segnoAff": -8.85,
       "segnoCapitoli": -3.3333333333333335
      },
      "Curiosità": {
       "lampo": 7.166666666666667,
-      "aff": 3.9,
+      "aff": 4.95,
       "capitoli": 3.3333333333333335,
       "segnoLampo": -5.5,
-      "segnoAff": -1.5,
+      "segnoAff": -4.05,
       "segnoCapitoli": 3.3333333333333335
      },
      "Leadership": {
       "lampo": 11.833333333333334,
-      "aff": 10.1,
+      "aff": 11.7,
       "capitoli": 3.3333333333333335,
       "segnoLampo": 11.833333333333334,
-      "segnoAff": 10.1,
+      "segnoAff": 11.7,
       "segnoCapitoli": -2.6666666666666665
      },
      "Metodo": {
       "lampo": 6.833333333333333,
-      "aff": 5.45,
+      "aff": 6.75,
       "capitoli": 3.6666666666666665,
       "segnoLampo": -2.611111111111111,
-      "segnoAff": -1.95,
+      "segnoAff": -2.75,
       "segnoCapitoli": 0.3333333333333333
      },
      "Concretezza": {
       "lampo": 11.38888888888889,
-      "aff": 8.1,
+      "aff": 9,
       "capitoli": 1.6666666666666667,
       "segnoLampo": 11.38888888888889,
-      "segnoAff": 8.1,
+      "segnoAff": 9,
       "segnoCapitoli": -1.6666666666666667
      }
     },
     "corrLampo": 0.9055985782580913,
-    "corrAff": 0.9474085668230563,
+    "corrAff": 0.9300014907312277,
     "corrCapitoli": 0.9873500254614904,
     "varieta": 2.1666666666666665,
     "stessaArea3": 0,
@@ -13948,7 +13948,7 @@
      "usa": 0.05,
      "top1": 0.55,
      "top3": 0.65,
-     "top10": 0.85,
+     "top10": 0.8,
      "areaTop3": 0.8,
      "mosse": 6,
      "abbandono": 0,
@@ -13988,55 +13988,55 @@
      },
      "Relazione": {
       "lampo": 10.6875,
-      "aff": 10.05,
+      "aff": 10.4,
       "capitoli": 7.4,
       "segnoLampo": -4.8125,
-      "segnoAff": -6.35,
+      "segnoAff": -6.7,
       "segnoCapitoli": -4.2
      },
      "Creatività": {
       "lampo": 7.5,
-      "aff": 7.55,
+      "aff": 7.85,
       "capitoli": 8,
       "segnoLampo": -4.875,
-      "segnoAff": -3.55,
+      "segnoAff": -3.25,
       "segnoCapitoli": -5.6
      },
      "Curiosità": {
       "lampo": 7.8125,
-      "aff": 8.6,
+      "aff": 8.95,
       "capitoli": 5.8,
       "segnoLampo": -5.3125,
-      "segnoAff": -5.7,
+      "segnoAff": -5.25,
       "segnoCapitoli": -5.4
      },
      "Leadership": {
       "lampo": 6.5,
-      "aff": 6.7,
+      "aff": 6.9,
       "capitoli": 7.4,
       "segnoLampo": -1.875,
-      "segnoAff": -2.9,
+      "segnoAff": -3.1,
       "segnoCapitoli": -6.2
      },
      "Metodo": {
       "lampo": 9.1875,
-      "aff": 11.05,
+      "aff": 10.95,
       "capitoli": 6,
       "segnoLampo": -5.1875,
-      "segnoAff": -7.65,
+      "segnoAff": -7.55,
       "segnoCapitoli": -2
      },
      "Concretezza": {
       "lampo": 5.375,
-      "aff": 5.55,
+      "aff": 5.6,
       "capitoli": 6,
       "segnoLampo": 4.375,
-      "segnoAff": 3.55,
+      "segnoAff": 3.6,
       "segnoCapitoli": -5.6
      }
     },
     "corrLampo": 0.8555469416829055,
-    "corrAff": 0.8617922637219493,
+    "corrAff": 0.854892599442936,
     "corrCapitoli": 0.9515601861923166,
     "varieta": 2.875,
     "stessaArea3": 0,
@@ -14240,13 +14240,13 @@
      "top1": 0,
      "top3": 1,
      "top10": 1,
-     "areaTop3": 0.25,
+     "areaTop3": 0.15,
      "mosse": 6,
      "abbandono": 0,
      "replica0": [
-      "Art director 86%",
-      "Content strategist 85%",
-      "Brand manager 83%"
+      "Copywriter 87%",
+      "Content strategist 86%",
+      "Consulente di innovazione 81%"
      ]
     },
     "capitoli": {
@@ -14271,63 +14271,63 @@
     "errori": {
      "Analisi": {
       "lampo": 4.466666666666667,
-      "aff": 5,
+      "aff": 7.2,
       "capitoli": 7.4,
       "segnoLampo": -1.2666666666666666,
-      "segnoAff": -0.5,
+      "segnoAff": 0.4,
       "segnoCapitoli": -0.2
      },
      "Relazione": {
       "lampo": 4.066666666666666,
-      "aff": 5.05,
+      "aff": 5,
       "capitoli": 9.4,
       "segnoLampo": 0.8666666666666667,
-      "segnoAff": 1.25,
+      "segnoAff": 0.9,
       "segnoCapitoli": -7
      },
      "Creatività": {
       "lampo": 5.2,
-      "aff": 4.15,
+      "aff": 3.45,
       "capitoli": 6.8,
       "segnoLampo": -3.2,
-      "segnoAff": -0.65,
+      "segnoAff": -1.45,
       "segnoCapitoli": -3.6
      },
      "Curiosità": {
       "lampo": 6.6,
-      "aff": 6.7,
+      "aff": 6,
       "capitoli": 3.4,
       "segnoLampo": -3.8,
-      "segnoAff": -3.9,
+      "segnoAff": -3.6,
       "segnoCapitoli": 0.6
      },
      "Leadership": {
       "lampo": 4.866666666666666,
-      "aff": 6.85,
+      "aff": 8.55,
       "capitoli": 9.4,
       "segnoLampo": 0.06666666666666667,
-      "segnoAff": -0.75,
+      "segnoAff": -0.95,
       "segnoCapitoli": -9.4
      },
      "Metodo": {
       "lampo": 8.2,
-      "aff": 6.95,
+      "aff": 7.95,
       "capitoli": 3.8,
       "segnoLampo": -5.933333333333334,
-      "segnoAff": -4.85,
+      "segnoAff": -5.25,
       "segnoCapitoli": 1.8
      },
      "Concretezza": {
       "lampo": 5.333333333333333,
-      "aff": 4.45,
+      "aff": 3.9,
       "capitoli": 8.4,
       "segnoLampo": 4.8,
-      "segnoAff": 2.35,
+      "segnoAff": 2.3,
       "segnoCapitoli": -8.4
      }
     },
     "corrLampo": 0.944111517924352,
-    "corrAff": 0.9537248974280204,
+    "corrAff": 0.9393728915316416,
     "corrCapitoli": 0.9632288490265971,
     "varieta": 2.2,
     "stessaArea3": 0,
@@ -14381,9 +14381,9 @@
     "precisione": {
      "usa": 0.5,
      "top1": 0.5,
-     "top3": 0.75,
+     "top3": 0.7,
      "top10": 0.95,
-     "areaTop3": 0.95,
+     "areaTop3": 0.9,
      "mosse": 6,
      "abbandono": 0.16666666666666666,
      "replica0": [
@@ -14414,63 +14414,63 @@
     "errori": {
      "Analisi": {
       "lampo": 8.714285714285714,
-      "aff": 8.8,
+      "aff": 9.5,
       "capitoli": 2.75,
       "segnoLampo": -5,
-      "segnoAff": -6.7,
+      "segnoAff": -6.5,
       "segnoCapitoli": 1.25
      },
      "Relazione": {
       "lampo": 8.928571428571429,
-      "aff": 7.8,
+      "aff": 7.7,
       "capitoli": 3.25,
       "segnoLampo": 8.071428571428571,
-      "segnoAff": 7.3,
+      "segnoAff": 6.8,
       "segnoCapitoli": 1.75
      },
      "Creatività": {
       "lampo": 6.428571428571429,
-      "aff": 7.35,
+      "aff": 6.9,
       "capitoli": 7,
       "segnoLampo": 4.571428571428571,
-      "segnoAff": 4.85,
+      "segnoAff": 4.4,
       "segnoCapitoli": -0.5
      },
      "Curiosità": {
       "lampo": 10.5,
-      "aff": 7.95,
+      "aff": 6.55,
       "capitoli": 3.5,
       "segnoLampo": -9.357142857142858,
-      "segnoAff": -5.25,
+      "segnoAff": -3.95,
       "segnoCapitoli": -3
      },
      "Leadership": {
       "lampo": 18.5,
-      "aff": 17.7,
+      "aff": 17.75,
       "capitoli": 10.75,
       "segnoLampo": 18.5,
-      "segnoAff": 17.7,
+      "segnoAff": 17.75,
       "segnoCapitoli": 10.75
      },
      "Metodo": {
       "lampo": 7.642857142857143,
-      "aff": 7.4,
+      "aff": 7.2,
       "capitoli": 7.75,
       "segnoLampo": -7.357142857142857,
-      "segnoAff": -4.7,
+      "segnoAff": -5.2,
       "segnoCapitoli": 7.75
      },
      "Concretezza": {
       "lampo": 8.357142857142858,
-      "aff": 8.9,
+      "aff": 8.1,
       "capitoli": 1.25,
       "segnoLampo": -2.7857142857142856,
-      "segnoAff": -5.2,
+      "segnoAff": -4.4,
       "segnoCapitoli": 1.25
      }
     },
     "corrLampo": 0.8910922028474403,
-    "corrAff": 0.8965013539525767,
+    "corrAff": 0.8973970782236769,
     "corrCapitoli": 0.9698654001025633,
     "varieta": 1.8571428571428572,
     "stessaArea3": 0.2857142857142857,

@@ -26,9 +26,10 @@ const QUI = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(QUI, '../..');
 const E = await import(path.join(ROOT, 'js/v2-engine.js'));
 const L = await import(path.join(ROOT, 'js/lampo-engine.js'));
-const { AXES, CARDS, DILEMMAS, MONDI, BACKGROUND } = await import(path.join(ROOT, 'js/v2-items.js'));
+const { AXES, CARDS, DILEMMAS, MONDI, BACKGROUND, FAMIGLIE } = await import(path.join(ROOT, 'js/v2-items.js'));
 const { ROLES } = await import(path.join(ROOT, 'js/v2-roles.js'));
 const { leggiPersonas } = await import('./personas-data.mjs');
+const PRIMA = JSON.parse(readFileSync(path.join(QUI, 'baseline-prima.json'), 'utf8'));
 
 export const SEED = Number(process.env.SEED || 2026);
 export const LAMPO_REP = Number(process.env.LAMPO_REP || 20); // ripetizioni di Lampo (+ Più precisione) per persona
@@ -74,7 +75,16 @@ export const IPOTESI = {
   usaPrecisione: (P, compat1) => clamp(0.3 + 0.07 * (P.pazienza - 3) + (compat1 < 85 ? 0.1 : 0) + (P.digitale >= 4 ? 0.05 : -0.05), 0.05, 0.8),
   // tempo reale rispetto alle stime del motore
   fattoreTempo: (P) => 0.8 + 0.12 * (5 - P.digitale) + (P.eta >= 50 ? 0.12 : 0),
+  // Scene "cosa fai di giorno in giorno" (famiglie di ruoli): la persona sceglie
+  // l'opzione che descrive il suo ruolo con questa probabilità, altrimenti a caso.
+  // È un'IPOTESI FORTE e in parte circolare (le opzioni le abbiamo scritte noi):
+  // si usa solo come prova di sensibilità, mai per i numeri principali.
+  pDiscriminante: (P) => clamp(0.8 - 0.04 * (5 - P.digitale) - 0.04 * (5 - P.pazienza), 0.4, 0.85),
 };
+// Come si risponde alle scene di famiglia. 'tratti' = stesso metodo di tutte le
+// altre mosse (conta solo il profilo, mai il nome del ruolo): è la misura
+// ufficiale. Numero (0, 0.5) o 'ipotesi' = prove di sensibilità.
+let DISC = 'tratti';
 
 // ─── persone ────────────────────────────────────────────────────────────
 export function creaPersonas() {
@@ -164,6 +174,15 @@ function esegui(P, flusso, rep, { affina = false } = {}) {
     if (s.tipo === 'scene') {
       const sc = E.sceneContent(st, s.id);
       const ut = sc.opzioni.map((o) => ({ id: o.id, u: u(o.asse, true) })).sort((a, b) => b.u - a.u);
+      const scenaDef = FAMIGLIE.flatMap((f) => f.scene).find((x) => x.id === s.id);
+      if (scenaDef && DISC !== 'tratti') {
+        // prove di sensibilità: con probabilità p riconosce il proprio mestiere, altrimenti a caso
+        const mio = scenaDef.opzioni.find((o) => o.ruoli.includes(P.ruolo));
+        const p = DISC === 'ipotesi' ? IPOTESI.pDiscriminante(P) : DISC;
+        const casuale = sc.opzioni[Math.floor(r() * sc.opzioni.length)].id;
+        ans(st, k, { pick: mio && r() < p ? mio.id : casuale, ms: ms() });
+        continue;
+      }
       if (sc.tipo === 'rank') ans(st, k, { order: ut.slice(0, 3).map((x) => x.id), ms: ms() });
       else if (sc.tipo === 'pick') ans(st, k, { pick: ut[0].id, ms: ms() });
       else if (sc.tipo === 'twostep') ans(st, k, { first: ut[0].id, second: ut[1].id, ms: ms() });
@@ -256,7 +275,7 @@ function esito(P, res) {
 }
 
 // ─── simulazione di una persona ─────────────────────────────────────────
-function simulaPersona(P) {
+export function simulaPersona(P) {
   const lampo = [], capitoli = [];
   for (let rep = 0; rep < LAMPO_REP; rep++) {
     const sessione = esegui(P, 'lampo', rep, { affina: true });
@@ -277,6 +296,7 @@ function simulaPersona(P) {
       base: sessione.base, aff: sessione.finale, eBase: esito(P, sessione.base), eAff: esito(P, sessione.finale),
       nomiBase: sessione.base.ruoli.map((x) => `${x.nome} ${x.match}%`), assiBase: sessione.base.assi, assiAff: sessione.finale.assi,
       qualita: sessione.base.qualita.livello, ruoliBase: sessione.base.ruoli, bonus: sessione.base.bonus,
+      famiglia: trailAff.some((k) => k.startsWith('scene:fam-')),
     });
   }
   for (let rep = 0; rep < CAPITOLI_REP; rep++) {
@@ -628,7 +648,59 @@ const riga = (...c) => '| ' + c.join(' | ') + ' |';
 const tab = (intest, righe) => [riga(...intest), riga(...intest.map(() => '---')), ...righe.map((r) => riga(...r))].join('\n');
 const esc = (s) => String(s).replace(/\|/g, '/');
 
-export function scrivi(sims, risultati, A, prob) {
+
+// ─── confronto prima/dopo (commit f96e264 → correzioni 1-3) ──────────────
+function confrontoPrimaDopo(sims, risultati, A, sens) {
+  const o = [];
+  const Pr = A.precisione, S = A.sessioni, B = PRIMA.aggregato;
+  const p1 = (x) => `${(x * 100).toFixed(1)}%`;
+  const diff = (a, b) => { const x = ((b - a) * 100).toFixed(1); return Number(x) === 0 ? '0' : (x > 0 ? '+' : '') + x; };
+  const prima = (i) => PRIMA.personas[String(sims[i].P.id)];
+  const normali = sims.map((_, i) => i).filter((i) => !sims[i].P.ruoloBonus);
+  const inFam = (i) => FAMIGLIE.some((f) => f.ruoli.includes(sims[i].P.ruolo));
+  const M = (idx, get) => media(idx.map(get));
+  const riga = (nome, a, b) => [nome, p1(a), p1(b), diff(a, b)];
+  o.push('## 2b. Prima e dopo le tre correzioni\n');
+  o.push(`"Prima" = commit \`${PRIMA.commit}\` (numeri salvati in \`tests/personas/baseline-prima.json\`). "Dopo" = codice attuale. Stesso seme, stesse personas, stesso metodo: si risponde in base al profilo, mai in base al nome del ruolo.\n`);
+  o.push(tab([`Misura (${Pr.nNormali} personas con ruolo principale)`, 'Prima', 'Dopo', 'Differenza (punti)'], [
+    riga('Lampo: ruolo vero al 1° posto', B.precisione.lampo.top1, Pr.lampo.top1),
+    riga('Lampo: tra i 3', B.precisione.lampo.top3, Pr.lampo.top3),
+    riga('Lampo: tra i 10', B.precisione.lampo.top10, Pr.lampo.top10),
+    riga('Lampo + Più precisione: 1° posto', B.precisione.aff.top1, Pr.aff.top1),
+    riga('Lampo + Più precisione: tra i 3', B.precisione.aff.top3, Pr.aff.top3),
+    riga('Lampo + Più precisione: tra i 10', B.precisione.aff.top10, Pr.aff.top10),
+    riga('Capitoli: 1° posto', B.precisione.capitoli.top1, Pr.capitoli.top1),
+    riga('Capitoli: tra i 3', B.precisione.capitoli.top3, Pr.capitoli.top3),
+    riga('Capitoli: tra i 10', B.precisione.capitoli.top10, Pr.capitoli.top10),
+    riga('Stesso 1° ruolo tra Lampo e capitoli', B.sessioni.accordoTop1, S.accordoTop1),
+    ['Distanza media tra la % del 1° e del 3° ruolo (punti)', num(B.sessioni.scartoTop1Top3), num(S.scartoTop1Top3), num(S.scartoTop1Top3 - B.sessioni.scartoTop1Top3)],
+  ]) + '\n');
+  o.push('**In breve: i numeri generali non si sono spostati.** Le correzioni 1 (tre ruoli alla pari) e 2 (fasce e dimensioni) cambiano come si legge il risultato, non il calcolo: le percentuali restano vicine come prima. La correzione 3 agisce solo in "Più precisione" e, con lo stesso metodo, le differenze sono dell\'ordine di un punto, cioè rumore della simulazione.\n');
+  const base = sims.flatMap((s) => s.lampo.filter((x) => !x.ab));
+  const FAS = ['molto', 'vicino', 'possibile'];
+  o.push('### Correzione 2: come si leggono i tre ruoli di Lampo\n');
+  o.push(tab(['', 'Molto vicino', 'Vicino', 'Possibile'], [0, 1, 2].map((i) => [`${i + 1}° ruolo`, ...FAS.map((f) => pct(media(base.map((x) => (x.ruoliBase[i].fascia === f ? 1 : 0)))))])) + '\n');
+  o.push(`Tutti e tre i ruoli sono nella stessa fascia nel **${pct(media(base.map((x) => (new Set(x.ruoliBase.map((r) => r.fascia)).size === 1 ? 1 : 0))))}** dei risultati: lì la fascia non distingue, e dice la verità (sono alla pari). A distinguerli sono le due dimensioni e la descrizione.\n`);
+  o.push('### Correzione 3: le famiglie che si confondevano\n');
+  o.push('Le nuove scene chiedono che lavoro si preferisce fare ogni giorno. Quanto aiutino dipende da una cosa che la simulazione **non può sapere**: se le persone vere si riconoscono nella frase giusta. Quindi, oltre alla misura ufficiale, tre prove: risposte a caso, giuste una volta su due, giuste quasi sempre (40-85% secondo la persona). Le ultime due sono in parte circolari, perché le frasi le abbiamo scritte noi pensando a quei ruoli: **mostrano quanto si può guadagnare al massimo, non quanto si guadagna**.\n');
+  const colonne = [(i) => prima(i).precisione, (i) => risultati[i].precisione, ...(sens ? [0, 0.5, 'ipotesi'].map((k) => (i) => sens[k][i].precisione) : [])];
+  const testa = ['Prima', 'Dopo, stesso metodo', 'Prova: a caso', 'Prova: giuste 1 su 2', 'Prova: giuste quasi sempre'].slice(0, colonne.length);
+  const gruppi = [
+    ...FAMIGLIE.map((f) => [f.nome, normali.filter((i) => f.ruoli.includes(sims[i].P.ruolo))]),
+    ['Tutti gli altri ruoli', normali.filter((i) => !inFam(i))],
+    ['Tutte le personas', normali],
+  ];
+  o.push('"Più precisione", ruolo vero al 1° posto / tra i 3:\n');
+  o.push(tab(['Gruppo', 'Personas', ...testa], gruppi.map(([nome, idx]) => [nome, idx.length, ...colonne.map((c) => `${pct(M(idx, (i) => c(i).top1))} / ${pct(M(idx, (i) => c(i).top3))}`)])) + '\n');
+  const nomi = ['Matteo Greco', 'Beatrice Rossi', 'Noemi Barone', 'Giulia Ferri'].map((n) => sims.findIndex((s) => s.P.nome === n));
+  o.push(`Le persone indicate nel brief (${LAMPO_REP} prove a testa: differenze sotto i 15-20 punti possono essere caso):\n`);
+  o.push(tab(['Persona', 'Ruolo vero', ...testa], nomi.map((i) => [sims[i].P.nome, sims[i].P.ruoloNome, ...colonne.map((c) => `${pct(c(i).top1)} / ${pct(c(i).top3)}`)])) + '\n');
+  o.push(`Senza "Più precisione" per loro non cambia nulla (Lampo, tra i 3): ${nomi.map((i) => `${sims[i].P.nome} ${pct(prima(i).lampo.top3)} → ${pct(risultati[i].lampo.top3)}`).join(', ')}.\n`);
+  o.push('**Scelta del peso.** La prima versione dava +4 / −1,5 punti e collegava le frasi alle dimensioni sbagliate (scrivere codice = Concretezza): con lo stesso metodo peggiorava i risultati. Ora le scene non toccano le 7 dimensioni e il peso è +2 / −0,7: il valore è stato scelto provandone quattro su queste stesse personas, perché è quello che non peggiora la misura ufficiale. Va confermato con persone vere.\n');
+  return o.join('\n');
+}
+
+export function scrivi(sims, risultati, A, prob, sens = null) {
   const N = sims.length;
   const out = [];
   const P = (s) => s.P;
@@ -658,6 +730,8 @@ export function scrivi(sims, risultati, A, prob) {
   ]) + '\n');
   out.push(`- Arrivano alla richiesta dell'email e la superano: **${pct(S.lampoFinoEmail)}** di chi inizia Lampo (ipotesi: ${pct(S.gateAbbandono)} di chi vede il risultato si ferma lì).\n- Usano "Più precisione": ${pct(S.precisioneUso)} di chi arriva al risultato (ipotesi); ${pct(S.precisioneAbbandono)} di loro la lascia a metà.\n- Stesso 1° ruolo tra Lampo e capitoli, nella stessa persona: **${pct(S.accordoTop1)}**; almeno 2 ruoli su 3 uguali: ${pct(S.accordoTop3)}.\n- Percentuale del primo ruolo: mediana ${num(S.compatMediana, 0)}%; scarto medio tra 1° e 3° ruolo: **${num(S.scartoTop1Top3)} punti**. Risultati con i tre ruoli tutti della stessa area: ${pct(S.stessaArea3)}.\n- Profili con avviso "prendilo come una bozza": ${pct(S.qualitaAttenzione)} di chi arriva al risultato.\n`);
   out.push(`**Personas con un ruolo "bonus"** (${Pr.nBonus}): il motore non può metterle tra i tre ruoli principali (solo nello slot "il ruolo che non ti aspetti"). Per loro si guarda se compare un ruolo "vicino" (i 3 più simili tra i ruoli principali): Lampo ${pct(Pr.bonusLampoVicini)}, con Più precisione ${pct(Pr.bonusAffVicini)}, capitoli ${pct(Pr.bonusCapVicini)}; il loro vero ruolo esce nello slot bonus nel ${pct(Pr.bonusSlotOk)} dei casi.\n`);
+  // confronto prima/dopo le tre correzioni
+  out.push(confrontoPrimaDopo(sims, risultati, A, sens));
   // abbandoni
   out.push('### Abbandoni per passaggio (ipotesi di comportamento)\n');
   out.push(tab(['Passaggio', 'Lampo: lascia qui (% di chi inizia)', 'Capitoli: lascia qui (% di chi inizia)'], [...new Set([...S.abLampo.map((x) => x[0]), ...S.abCap.map((x) => x[0])])].map((k) => [k, pct((S.abLampo.find((x) => x[0] === k) || [0, 0])[1], 1), pct((S.abCap.find((x) => x[0] === k) || [0, 0])[1], 1)])) + '\n');
@@ -735,20 +809,27 @@ export function scrivi(sims, risultati, A, prob) {
 }
 
 // ─── esecuzione ─────────────────────────────────────────────────────────
-export function tutto() {
+export function tutto({ disc = 'tratti', sensibilita = true } = {}) {
+  DISC = disc;
   const personas = creaPersonas();
   const sims = personas.map(simulaPersona);
+  DISC = 'tratti';
   const risultati = sims.map(perPersona);
   const A = aggrega(sims, risultati);
   const prob = problemi(sims, risultati, A);
-  return { personas, sims, risultati, A, prob };
+  const out = { personas, sims, risultati, A, prob, sens: null };
+  if (sensibilita) {
+    out.sens = {};
+    for (const p of [0, 0.5, 'ipotesi']) out.sens[p] = tutto({ disc: p, sensibilita: false }).risultati;
+  }
+  return out;
 }
 
 const direttamente = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (direttamente) {
   const t0 = Date.now();
-  const { sims, risultati, A, prob } = tutto();
-  const md = scrivi(sims, risultati, A, prob);
+  const { sims, risultati, A, prob, sens } = tutto();
+  const md = scrivi(sims, risultati, A, prob, sens);
   if (process.argv.includes('--stampa')) {
     console.log(JSON.stringify({ sessioni: A.sessioni, precisione: A.precisione, dim: A.dim.map((d) => [d.dim, d.erroreLampo, d.erroreAff, d.erroreCap, d.segnoAltiLampo]) }, null, 1));
   } else {

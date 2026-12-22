@@ -1395,7 +1395,8 @@ select:focus-visible {
 .auth-preview-ruoli li { padding: 10px 12px; border-radius: var(--radius-md, 12px); background: var(--deep); border: 1px solid var(--card-border); font-size: 0.92rem; }
 .auth-preview-ruolo-testa { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .auth-preview-desc { margin: 4px 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--text-muted); }
-.auth-preview-ruoli strong { font-family: var(--font-display); color: var(--emerald-light); }
+.auth-preview-spinte { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--text-secondary); }
+.auth-preview-ruoli strong { white-space: nowrap; font-weight: 500; font-family: var(--font-display); color: var(--emerald-light); }
 .auth-preview-nota { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
 
 /* Avviso dopo l'accesso su una pagina che non è il report (es. home) */

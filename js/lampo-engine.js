@@ -17,7 +17,7 @@
 //
 // Funzioni pure (niente DOM, niente rete): girano nel browser e in Node.
 
-import { AXES, CARDS, SCENES, DILEMMAS } from './v2-items.js';
+import { AXES, CARDS, SCENES, DILEMMAS, FAMIGLIE } from './v2-items.js';
 import * as E from './v2-engine.js';
 
 export const LAMPO_MOTORE = 'lampo-1.0';
@@ -38,8 +38,11 @@ export const SLOTS = [
 ];
 export const ESTENSIONI_MAX = 3;
 
-// "Più precisione": 6 mosse scelte per distinguere i ruoli ancora in lizza
-// sulle dimensioni più incerte (vedi pesiAssi), non altre mosse a caso.
+// "Più precisione": 6 mosse scelte per distinguere i tre ruoli ancora in
+// lizza. Se due o più sono della stessa famiglia (es. sviluppatore,
+// cybersecurity, data scientist), le mosse 1 e 3 sono scene su cosa si fa di
+// giorno in giorno (vedi FAMIGLIE e famigliaInLizza); le altre lavorano sulle
+// dimensioni più incerte (vedi pesiAssi).
 export const SLOTS_AFFINA = ['duello', 'scena', 'slider', 'duello', 'swipe', 'slider'];
 // Con meno segnali per dimensione si fida un po' di più di ogni risposta
 // (nel test a capitoli la costante è 1,5): vedi tests/lampo.test.mjs.
@@ -64,7 +67,8 @@ export function createLampoState(opts = {}) {
   return st;
 }
 
-function sceneFatte(st) { return SCENE_LAMPO.filter((id) => st.answers['scene:' + id]).length; }
+const SCENE_FAMIGLIE = FAMIGLIE.flatMap((f) => f.scene.map((sc) => sc.id));
+function sceneFatte(st) { return [...SCENE_LAMPO, ...SCENE_FAMIGLIE].filter((id) => st.answers['scene:' + id]).length; }
 export function nucleoFatti(st) {
   return st.ordineCarte.length + st.dilemmi.length + st.slider.length + sceneFatte(st);
 }
@@ -95,6 +99,27 @@ function pesiAssi(st, p, { perRuoli = st.affinaDa != null } = {}) {
     peso[k] *= 0.4 + sd / 25;
   });
   return peso;
+}
+
+// I tre ruoli in lizza adesso (quelli che il risultato mostrerebbe).
+export function ruoliInLizza(st) {
+  const p = E.computeProfile(st);
+  const ranked = E.rankRoles(p.assi, p.confidenza, E.contextOf(st), { attenzione: p.qualita.livello === 'attenzione' });
+  return E.pickRoles(ranked).top.map((x) => ({ id: x.role.id, nome: x.role.nome }));
+}
+
+// Se due o più dei tre ruoli in lizza sono della stessa famiglia e c'è ancora
+// una scena su cosa fa ogni giorno, la restituisce: serve a separarli.
+export function famigliaInLizza(st) {
+  const ids = ruoliInLizza(st).map((r) => r.id);
+  let best = null;
+  for (const f of FAMIGLIE) {
+    const n = ids.filter((id) => f.ruoli.includes(id)).length;
+    if (n < 2) continue;
+    const scena = f.scene.find((sc) => !st.answers['scene:' + sc.id]);
+    if (scena && (!best || n > best.n)) best = { n, famiglia: f, scena: scena.id };
+  }
+  return best;
 }
 
 // Le due dimensioni su cui "più precisione" lavorerebbe adesso.
@@ -183,6 +208,11 @@ function scegli(st, slot) {
     if (id) return passo('card', id, 'istinto');
     slot = 'duello';
   }
+  if (slot === 'famiglia') {
+    const f = famigliaInLizza(st);
+    if (f) return passo('scene', f.scena, 'scene');
+    slot = 'scena';
+  }
   if (slot === 'scena') {
     const id = pickScene(st, peso);
     if (id) return passo('scene', id, 'scene');
@@ -220,7 +250,12 @@ export function nextLampoStep(st) {
   const fatti = nucleoFatti(st);
   let slot = null;
   if (fatti < SLOTS.length) slot = SLOTS[fatti];
-  else if (st.affinaDa != null) slot = SLOTS_AFFINA[fatti - st.affinaDa] || null; // "più precisione": mosse mirate
+  else if (st.affinaDa != null) {
+    // "più precisione": mosse mirate. Le mosse 1 e 3 separano i ruoli della stessa famiglia, se ce n'è una in lizza.
+    const i = fatti - st.affinaDa;
+    slot = SLOTS_AFFINA[i] || null;
+    if (slot && (i === 0 || i === 2) && famigliaInLizza(st)) slot = 'famiglia';
+  }
   else if (serveAncora(st)) slot = (fatti - SLOTS.length) % 2 === 0 ? 'duello' : 'slider';
   if (slot) {
     const step = scegli(st, slot);

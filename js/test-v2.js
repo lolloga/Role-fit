@@ -11,6 +11,7 @@ import {
   cardContent, sceneContent, sceneOpening, dilemmaContent, lockCard, lockScene, lockDilemma,
   richiestaCarte, accettaCarte, richiestaGiornata, accettaGiornata, richiestaDilemmi, accettaDilemmi,
   orderFor, computeProfile, buildPayload, buildAnswers, syntheticHistory,
+  testoFascia, testoSpinte, notaRuoli,
 } from './v2-engine.js';
 import {
   AXIS_COLORS, CARD_QUESTION, MOMENTI, MONDI, MONDO_NON_SO, BACKGROUND, SCENES,
@@ -18,7 +19,7 @@ import {
 import { inAnteprima } from './sito.js';
 import {
   LAMPO_MOTORE, createLampoState, nextLampoStep, answerLampo, undoLampo, progressLampo,
-  affina, puoAffinare, ecoUltimaScena, AFFINA_MOSSE, assiDaAffinare, MOSSE_CIRCA,
+  affina, puoAffinare, ecoUltimaScena, AFFINA_MOSSE, assiDaAffinare, famigliaInLizza, MOSSE_CIRCA,
 } from './lampo-engine.js';
 
 // Questo controller disegna due test con la stessa grafica: quello a capitoli
@@ -1069,7 +1070,7 @@ function screenRacconto(step) {
 }
 
 // ─── RISULTATO ─────────────────────────────────────────────────
-// Il profilo e il primo ruolo si vedono subito: sono calcolati qui, senza
+// Il profilo e i tre ruoli si vedono subito: sono calcolati qui, senza
 // chiamare nessuno. L'email serve dopo, per salvare il report completo.
 function handoff(payload) {
   localStorage.setItem('rf_history', JSON.stringify(syntheticHistory(payload)));
@@ -1086,8 +1087,7 @@ function screenReveal() {
   try { handoff(payload); } catch (e) { console.error('Passaggio al report non riuscito:', e); }
 
   const top = [...AXES].sort((a, b) => r.assi[b] - r.assi[a]).slice(0, 2);
-  const ruolo = r.ruoli[0];
-  const wrap = h('div', {},
+    const wrap = h('div', {},
     h('p', { class: 'v2-eyebrow', text: 'Il tuo risultato' }),
     h('h2', { class: 'v2-title' }, ctx.nome ? `${ctx.nome}, ecco la tua ` : 'Ecco la tua ', h('em', { text: 'costellazione.' })),
     h('p', { class: 'v2-reveal-text' },
@@ -1095,12 +1095,16 @@ function screenReveal() {
       `: ${AXIS_SHORT[top[0]]} e ${AXIS_SHORT[top[1]]}.`),
   );
   if (r.qualita?.nota) wrap.append(h('p', { class: 'v2-quality', text: r.qualita.nota }));
-  // I tre ruoli subito, come nel cancello prima dell'email: niente da "sbloccare".
-  r.ruoli.forEach((rl, i) => {
-    wrap.append(h('div', { class: i === 0 ? 'v2-role-card' : 'v2-role-card v2-role-minore' },
-      h('p', { class: 'v2-role-label', text: i === 0 ? 'Il ruolo più vicino a te' : `Anche vicino a te · ${i + 1}°` }),
-      h('div', { class: 'v2-role-top' }, h('span', { class: 'v2-role-name', text: rl.nome }), h('span', { class: 'v2-role-pct', text: `${rl.match}%` })),
-      h('p', { class: 'v2-role-desc', text: rl.desc })));
+  // Tre ruoli con lo stesso peso: il primo della lista non è "quello giusto".
+  wrap.append(
+    h('h3', { class: 'v2-ruoli-titolo', text: 'Tre ruoli vicini a te' }),
+    h('p', { class: 'v2-ruoli-nota', text: notaRuoli(LAMPO ? 'lampo' : 'capitoli') }),
+  );
+  r.ruoli.forEach((rl) => {
+    wrap.append(h('div', { class: 'v2-role-card' },
+      h('div', { class: 'v2-role-top' }, h('span', { class: 'v2-role-name', text: rl.nome }), h('span', { class: 'v2-role-fascia', 'data-fascia': rl.fascia, text: testoFascia(rl) })),
+      h('p', { class: 'v2-role-desc', text: rl.desc }),
+      h('p', { class: 'v2-role-spinte' }, testoSpinte(rl), h('span', { class: 'v2-role-pct', text: `circa ${rl.match}%` }))));
   });
   wrap.append(
     h('p', { class: 'v2-teaser', text: 'Questo è il risultato. Il report lo scriviamo per te e lo mandiamo a un indirizzo che ci dici: spiega il perché di ogni scelta con le tue risposte, il ruolo che non ti aspetti e come arrivarci.' }),
@@ -1114,7 +1118,7 @@ function screenReveal() {
         type: 'button',
         class: 'v2-link',
         onclick: () => { affina(state); save(); render(); },
-      }, `Più precisione su ${assiDaAffinare(state).join(' e ')}: altre ${AFFINA_MOSSE} mosse mirate (circa 1 minuto)`) : null,
+      }, `Più precisione ${famigliaInLizza(state) ? 'tra ruoli simili' : `su ${assiDaAffinare(state).join(' e ')}`}: altre ${AFFINA_MOSSE} mosse mirate (circa 1 minuto)`) : null,
       h('button', {
         type: 'button',
         class: 'v2-link',

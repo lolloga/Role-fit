@@ -19,6 +19,23 @@ const want = (section) => !ONLY || ONLY.split(',').includes(section);
 
 let pass = 0, fail = 0;
 const failures = [];
+// Schermata del risultato: tre ruoli alla pari, con fascia e due dimensioni, senza "il più vicino".
+async function controllaTreRuoli(page) {
+  const testo = await page.locator('#v2-stage').textContent();
+  if (/più vicino a te|anche vicino/i.test(testo)) throw new Error('il risultato non deve indicare un ruolo "più vicino"');
+  if (!/alla pari/.test(testo)) throw new Error('manca la nota "alla pari"');
+  const attesi = await page.evaluate(() => JSON.parse(localStorage.getItem('rf_activities'))._v2.risultato.ruoli);
+  const fasce = await page.locator('.v2-role-fascia').allTextContents();
+  const spinte = await page.locator('.v2-role-spinte').allTextContents();
+  const nomi = { molto: 'molto vicino', vicino: 'vicino', possibile: 'possibile' };
+  attesi.forEach((r, i) => {
+    if (fasce[i] !== nomi[r.fascia]) throw new Error('fascia ' + i + ': ' + fasce[i]);
+    if (r.spinte.length !== 2 || !r.spinte.every((k) => spinte[i].includes(k))) throw new Error('dimensioni ' + i + ': ' + spinte[i]);
+  });
+  const altezze = await page.locator('.v2-role-name').evaluateAll((els) => els.map((e) => getComputedStyle(e).fontSize));
+  if (new Set(altezze).size !== 1) throw new Error('i tre ruoli devono avere lo stesso peso: ' + altezze);
+}
+
 async function t(name, fn) {
   try { await fn(); pass++; console.log('  ✓', name); }
   catch (e) { fail++; failures.push(name); console.log('  ✗', name, '\n    ', (e.message || String(e)).split('\n')[0]); }
@@ -616,7 +633,8 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
       await t('risultato: costellazione grande, primo ruolo con percentuale, passaggio al report pronto', async () => {
         assert(await vp.locator('#v2-stars-wrap.is-big').count() === 1, 'costellazione non ingrandita');
         assert((await vp.locator('.v2-title').textContent()).startsWith('Giulia, ecco'), 'manca il nome nel titolo');
-        assert((await vp.locator('.v2-role-card').count()) === 3 && (await vp.locator('.v2-role-pct').allTextContents()).every((x) => /^\d{2}%$/.test(x)), 'tre ruoli con percentuale');
+        assert((await vp.locator('.v2-role-card').count()) === 3 && (await vp.locator('.v2-role-pct').allTextContents()).every((x) => /^circa \d{2}%$/.test(x)), 'tre ruoli con percentuale');
+        await controllaTreRuoli(vp);
         const h = await vp.evaluate(() => ({
           act: JSON.parse(localStorage.getItem('rf_activities')),
           hist: JSON.parse(localStorage.getItem('rf_history')),
@@ -876,8 +894,9 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(await visible(lp, '.v2-role-card'), 'risultato mancante');
         assert((await lp.locator('.v2-role-card').count()) === 3, 'la prima schermata del risultato deve mostrare i tre ruoli, ora: ' + await lp.locator('.v2-role-card').count());
         const pct = await lp.locator('.v2-role-pct').allTextContents();
-        assert(pct.length === 3 && pct.every((x) => /^\d{2}%$/.test(x)), 'percentuali: ' + pct.join(','));
-        assert(pct.map((x) => parseInt(x)).every((v, i, a) => i === 0 || a[i - 1] >= v), 'ordine per compatibilità');
+        assert(pct.length === 3 && pct.every((x) => /^circa \d{2}%$/.test(x)), 'percentuali: ' + pct.join(','));
+        assert(pct.map((x) => parseInt(x.replace('circa ', ''))).every((v, i, a) => i === 0 || a[i - 1] >= v), 'ordine per compatibilità');
+        await controllaTreRuoli(lp);
         const testoRisultato = await lp.locator('#v2-stage').textContent();
         assert(!/gli altri due ruoli|sblocc|solo nel report/i.test(testoRisultato), 'effetto paywall nella prima schermata');
         const atteso3 = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_activities'))._v2.risultato.ruoli.map((r) => r.nome));
@@ -892,9 +911,9 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
       });
       await t('"Più precisione": altre 6 mosse, poi di nuovo il risultato', async () => {
         const prima = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).trail.length);
-        const etichetta = await lp.locator('#v2-stage .v2-link', { hasText: 'Più precisione su' }).textContent();
-        assert(/^Più precisione su \S+ e \S+: altre 6 mosse mirate/.test(etichetta), 'etichetta: ' + etichetta);
-        await lp.click('text=Più precisione su');
+        const etichetta = await lp.locator('#v2-stage .v2-link', { hasText: 'Più precisione' }).textContent();
+        assert(/^Più precisione (su \S+ e \S+|tra ruoli simili): altre 6 mosse mirate/.test(etichetta), 'etichetta: ' + etichetta);
+        await lp.locator('#v2-stage .v2-link', { hasText: 'Più precisione' }).click();
         await lp.waitForTimeout(300);
         assert((await lp.locator('#v2-ora').textContent()) === 'Più precisione', 'intestazione: ' + await lp.locator('#v2-ora').textContent());
         assert(/^Mossa 1 di 6$/.test(await lp.locator('#v2-cap').textContent()), await lp.locator('#v2-cap').textContent());
@@ -902,7 +921,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         await runV2Until(lp, () => visible(lp, '.v2-role-card'), {}, 60);
         const dopo = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).trail.length);
         assert(dopo === prima + 6, `mosse ${prima} → ${dopo}`);
-        assert(!(await lp.getByText('Più precisione su').count()), 'si può affinare una sola volta');
+        assert(!(await lp.locator('#v2-stage .v2-link', { hasText: 'Più precisione' }).count()), 'si può affinare una sola volta');
       });
       await t('report: passa dal motore con il formato lampo, ruoli del motore, salvato come versione 2', async () => {
         await lp.waitForTimeout(1500);
@@ -1070,6 +1089,8 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         const ruoli = await R.page.locator('#auth-preview li').allTextContents();
         assert(ruoli.length === 3, 'ruoli in anteprima: ' + ruoli.length);
         PL.risultato.ruoli.forEach((x, i) => assert(ruoli[i].includes(x.nome) && ruoli[i].includes(x.match + '%'), 'ruolo ' + i + ': ' + ruoli[i]));
+        PL.risultato.ruoli.forEach((x, i) => assert(ruoli[i].includes(Em.testoFascia(x)) && x.spinte.length === 2 && x.spinte.every((k) => ruoli[i].includes(k)), 'fascia e dimensioni ' + i + ': ' + ruoli[i]));
+        assert(/alla pari/.test(await R.page.locator('#auth-preview').textContent()), 'il cancello deve presentare i tre ruoli alla pari');
         assert((await R.page.locator('#auth-preview').textContent()).includes('Giulia'), 'manca il nome');
         assert(await R.page.locator('.auth-preview-riga').count() === 7, 'le sette dimensioni devono esserci tutte');
         const desc = await R.page.locator('.auth-preview-desc').allTextContents();

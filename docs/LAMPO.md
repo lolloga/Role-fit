@@ -298,3 +298,21 @@ Il percorso fino al cancello email e il link verso il sito ufficiale con la bozz
 
 ## 11. Prova con 102 personas sintetiche
 Vedi `docs/PERSONAS-100.md` (sintesi per Lorenzo in testa, poi numeri, bias, problemi, tabella delle 102 personas e schede) e `docs/personas-100-dati.json`. Si rigenera con `node tests/personas/personas-100.mjs` (deterministico, seme 2026). Le personas e i loro comportamenti sono simulati: i numeri di precisione vengono dal motore, quelli di abbandono e i voti sono ipotesi.
+
+## 12. Tre ruoli alla pari, fasce e famiglie di ruoli simili
+Le prime tre correzioni nate dalle 102 personas.
+
+1. **Tre ruoli alla pari.** Niente più "il ruolo più vicino a te": titolo "Tre ruoli vicini a te", tre schede uguali e una nota che dice di non leggerli come una classifica. Vale anche per i capitoli e per il cancello prima dell'email. Anche il testo del report riceve l'istruzione di non indicarne uno come "il migliore".
+2. **Fasce e dimensioni.** Molto vicino (da 87%), vicino (da 83%), possibile (sotto). La fascia si legge sulla percentuale mostrata, quindi non si contraddicono. Sotto, le due dimensioni che avvicinano la persona a quel ruolo e "circa N%". Funzioni: `fasciaDi`, `spinteDi`, `notaRuoli` in `js/v2-engine.js`.
+3. **Famiglie di ruoli simili.** Se almeno due dei tre ruoli sono della stessa famiglia (tecnologia e dati; comunicazione e contenuti), le mosse 1 e 3 di "Più precisione" sono scene su cosa si fa ogni giorno (`FAMIGLIE` in `js/v2-items.js`). La risposta vale +2 punti ai ruoli scelti e −0,7 agli altri della famiglia; non tocca le 7 dimensioni. Le scene non compaiono nelle prime 20 mosse né nei capitoli.
+
+**Misura.** Con le 102 personas (`docs/PERSONAS-100.md`, sezione 2b) i numeri generali non cambiano. La simulazione della sezione 10 (600 persone virtuali, seme 11) dà lo stesso verdetto:
+
+| | Prima | Dopo |
+|---|---|---|
+| Lampo e capitoli | | identici |
+| Più precisione, ruolo vero tra i 3 | 66% | 64% |
+| Più precisione, ruolo vero tra i 10 | 94% | 91% |
+| Più precisione, correlazione col profilo vero | 0,922 | 0,919 |
+
+Le differenze sono piccole (il margine è di circa 3-4 punti), ma non c'è un miglioramento. In queste simulazioni si risponde in base al profilo, e ruoli con profili quasi uguali restano difficili da separare. Le scene nuove servono solo se una persona vera riconosce il proprio mestiere nella frase: va verificato con persone vere. Se non succede, conviene toglierle.

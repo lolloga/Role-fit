@@ -50,9 +50,9 @@ await t('i tratti veri sono tra 5 e 95 e seguono il ruolo (scarto medio dal prof
 let run1;
 await t('la simulazione completa gira, è deterministica e il documento committato è aggiornato', () => {
   run1 = tutto();
-  const md1 = scrivi(run1.sims, run1.risultati, run1.A, run1.prob);
-  const run2 = tutto();
-  const md2 = scrivi(run2.sims, run2.risultati, run2.A, run2.prob);
+  const md1 = scrivi(run1.sims, run1.risultati, run1.A, run1.prob, run1.sens);
+  const run2 = tutto({ sensibilita: false });
+  const md2 = scrivi(run2.sims, run2.risultati, run2.A, run2.prob, run1.sens);
   assert.equal(md1, md2, 'due esecuzioni con lo stesso seme devono dare lo stesso documento');
   const committato = readFileSync(path.join(ROOT, 'docs/PERSONAS-100.md'), 'utf8');
   assert.equal(committato.trim(), md1.trim(), 'docs/PERSONAS-100.md non è aggiornato: esegui node tests/personas/personas-100.mjs');

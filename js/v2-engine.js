@@ -14,7 +14,7 @@
 import {
   AXES, AXIS_INFO, CARDS, SCENES, DILEMMAS, DILEMMI_MIN, DILEMMI_MAX,
   MOMENTI, MOMENTI_LAVORO, CARD_QUESTION, CARTE_PER_ASSE, GIORNATA,
-  NOMI_CAST, RUOLI_CAST, SPUNTI, MONDO_NON_SO,
+  NOMI_CAST, RUOLI_CAST, SPUNTI, MONDO_NON_SO, FAMIGLIE,
 } from './v2-items.js';
 import { ROLES, RUOLI_SPIEGARE } from './v2-roles.js';
 
@@ -193,6 +193,7 @@ export function contextOf(state) {
     aspirazione: (a.aspirazione?.v || '').trim() || null,
     racconto: (a.racconto?.v || '').trim() || null,
     spiegare: segnaleSpiegare(state),
+    famiglie: sceltaFamiglie(state),
   };
 }
 
@@ -580,7 +581,7 @@ export function collectEvidence(state) {
 
   for (const s of SCENES) {
     const ans = a['scene:' + s.id];
-    if (!ans) continue;
+    if (!ans || s.soloAffina) continue; // le scene di famiglia dicono quale mestiere, non misurano dimensioni
     const sc = sceneContent(state, s.id);
     const opt = (id) => sc.opzioni.find((o) => o.id === id);
     const f = sc.fonte === 'ai' ? AI_FACTOR : 1;
@@ -872,6 +873,7 @@ export function contextBonus(role, contesto) {
   const bg = AREE_PER_BACKGROUND[contesto.background] || [];
   if (contesto.momento !== 'cambio' && bg.includes(role.area)) b += 1;
   b += bonusSpiegare(role, contesto.spiegare);
+  b += bonusFamiglia(role, contesto.famiglie);
   return b;
 }
 
@@ -899,6 +901,39 @@ export function segnaleSpiegare(state) {
   if (valori.length < 2) return { m: 0, n: valori.length };
   return { m: Math.round((sum(valori) / valori.length) * 100) / 100, n: valori.length };
 }
+// ─── FAMIGLIE DI RUOLI ─────────────────────────────────────────
+// Scelte fatte nelle scene "cosa fai di giorno in giorno" di "più precisione"
+// (FAMIGLIE in v2-items.js): { idScena: idOpzione }.
+export function sceltaFamiglie(state) {
+  const out = {};
+  for (const f of FAMIGLIE) {
+    for (const sc of f.scene) {
+      const pick = state.answers?.['scene:' + sc.id]?.pick;
+      if (pick) out[sc.id] = pick;
+    }
+  }
+  return out;
+}
+// Un piccolo vantaggio ai ruoli dell'opzione scelta, un piccolo sconto agli
+// altri della famiglia. Volutamente basso: con valori più alti (+4 / −1,5) la
+// simulazione peggiorava se la risposta era incerta (docs/PERSONAS-100.md, 2b).
+export const BONUS_FAMIGLIA = { scelto: 2, scartato: -0.7 };
+export function bonusFamiglia(role, famiglie) {
+  if (!famiglie) return 0;
+  let b = 0;
+  for (const f of FAMIGLIE) {
+    if (!f.ruoli.includes(role.id)) continue;
+    for (const sc of f.scene) {
+      const pick = famiglie[sc.id];
+      if (!pick) continue;
+      const o = sc.opzioni.find((x) => x.id === pick);
+      if (!o) continue;
+      b += o.ruoli.includes(role.id) ? BONUS_FAMIGLIA.scelto : BONUS_FAMIGLIA.scartato;
+    }
+  }
+  return b;
+}
+
 // Da -3 a +4 punti grezzi (come un mondo scelto, +2, o poco più).
 export function bonusSpiegare(role, sig) {
   if (!sig || sig.n < 2 || !RUOLI_SPIEGARE.has(role.id)) return 0;
@@ -924,8 +959,48 @@ export function rankRoles(assi, confidenza, contesto = null, { attenzione = fals
     .sort((x, y) => y.raw - x.raw || x.role.nome.localeCompare(y.role.nome));
 }
 
-function roleOut(x) {
-  return { id: x.role.id, nome: x.role.nome, match: x.match, area: x.role.area, desc: x.role.desc };
+// Fasce di vicinanza: si leggono sulla percentuale mostrata, così fascia e
+// numero non si contraddicono mai (nemmeno con risposte frettolose, dove la
+// percentuale è più prudente). 3-4 punti non sono una differenza vera: per
+// questo i tre ruoli si presentano alla pari.
+export const FASCE = [
+  { id: 'molto', testo: 'molto vicino', da: 87 },
+  { id: 'vicino', testo: 'vicino', da: 83 },
+  { id: 'possibile', testo: 'possibile', da: 0 },
+];
+export function fasciaDi(match) { return FASCE.find((f) => match >= f.da); }
+
+// Testi condivisi tra la schermata del risultato e il cancello prima
+// dell'email. I report salvati prima delle fasce non le hanno: testo vuoto.
+export function testoFascia(r) { return FASCE.find((f) => f.id === r.fascia)?.testo || ''; }
+export function testoSpinte(r) {
+  return r.spinte?.length ? `Ti ${r.spinte.length > 1 ? 'avvicinano' : 'avvicina'}: ${r.spinte.join(' e ')}` : '';
+}
+export function notaRuoli(formato) {
+  const inizio = 'Prendili come tre piste alla pari, non come una classifica: pochi punti di differenza non contano.';
+  return formato === 'lampo'
+    ? `${inizio} Questo è un test rapido: il ruolo giusto per te può essere uno qualsiasi dei tre, o uno simile.`
+    : `${inizio} Il ruolo giusto per te può essere uno qualsiasi dei tre, o uno simile.`;
+}
+
+// Le due dimensioni che avvicinano di più la persona a un ruolo: quelle che il
+// ruolo chiede con forza (60 o più) e dove la persona è vicina a quel livello.
+export function spinteDi(assi, role) {
+  const punti = AXES.map((k, i) => {
+    const richiesta = role.assi[i];
+    const vicino = Math.max(0, 1 - Math.abs((assi[k] ?? 50) - richiesta) / 40);
+    return { k, p: richiesta >= 60 ? richiesta * vicino : 0, richiesta, vicino };
+  });
+  const forti = punti.filter((x) => x.p > 0).sort((a, b) => b.p - a.p).slice(0, 2);
+  if (forti.length >= 2) return forti.map((x) => x.k);
+  const resto = punti.filter((x) => x.p === 0 && x.vicino > 0.5).sort((a, b) => b.richiesta - a.richiesta);
+  return [...forti, ...resto].slice(0, 2).map((x) => x.k);
+}
+
+function roleOut(x, assi = null) {
+  const out = { id: x.role.id, nome: x.role.nome, match: x.match, area: x.role.area, desc: x.role.desc, fascia: fasciaDi(x.match).id };
+  if (assi) out.spinte = spinteDi(assi, x.role);
+  return out;
 }
 
 // I 3 ruoli principali: i più compatibili, ma con un piccolo sconto per chi
@@ -1095,10 +1170,10 @@ export function computeResult(state) {
     assi: profile.assi,
     assi_confidenza: profile.confidenza,
     qualita: profile.qualita,
-    ruoli: top.map(roleOut),
-    bonus: bonus ? roleOut(bonus) : null,
-    mismatch: mismatch.map(roleOut),
-    candidati: ranked.filter((x) => !x.role.bonus).slice(0, 10).map(roleOut),
+    ruoli: top.map((x) => roleOut(x, profile.assi)),
+    bonus: bonus ? roleOut(bonus, profile.assi) : null,
+    mismatch: mismatch.map((x) => roleOut(x)),
+    candidati: ranked.filter((x) => !x.role.bonus).slice(0, 10).map((x) => roleOut(x)),
     prove: buildProve(state, profile, ev),
     tensioni: buildTensioni(ev),
     // Quanto del test è stato scritto dall'AI per questa persona.
@@ -1252,7 +1327,7 @@ export function buildReportRequest(payload, { storico = null, cvText = null } = 
   }
   if (r.qualita?.nota) blocchi.push(`QUALITÀ DELLE RISPOSTE\n${r.qualita.nota} Scrivi con più prudenza del solito.`);
 
-  blocchi.push(`RUOLI (già scelti dal motore: usa ESATTAMENTE questi nomi, in quest'ordine)\n${r.ruoli.map((x, i) => `${i + 1}. ${x.nome} — ${x.desc}`).join('\n')}\nBonus: ${r.bonus ? `${r.bonus.nome} — ${r.bonus.desc}` : 'nessuno'}\nNon fanno per lei/lui:\n${r.mismatch.map((x) => `- ${x.nome} — ${x.desc}`).join('\n')}`);
+  blocchi.push(`RUOLI (già scelti dal motore: usa ESATTAMENTE questi nomi, in quest'ordine; sono tre ruoli vicini presentati alla pari: non dire che uno è "il migliore" e non trattare le percentuali come misure precise)\n${r.ruoli.map((x, i) => `${i + 1}. ${x.nome}${x.fascia ? ` (${(FASCE.find((f) => f.id === x.fascia) || {}).testo || ''}${x.spinte?.length ? `; ti avvicinano: ${x.spinte.join(' e ')}` : ''})` : ''} — ${x.desc}`).join('\n')}\nBonus: ${r.bonus ? `${r.bonus.nome} — ${r.bonus.desc}` : 'nessuno'}\nNon fanno per lei/lui:\n${r.mismatch.map((x) => `- ${x.nome} — ${x.desc}`).join('\n')}`);
 
   if (c.aspirazione) blocchi.push(`RUOLO A CUI ASPIRA (valutato a parte: qui serve solo come contesto)\n${c.aspirazione}`);
   if (c.racconto) blocchi.push(`UN MOMENTO IN CUI IL TEMPO È VOLATO (scritto dalla persona, privato: usalo con delicatezza, mai nel riepilogo per le aziende)\n"""\n${c.racconto.slice(0, 1200)}\n"""`);

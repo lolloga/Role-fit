@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import * as E from '../js/v2-engine.js';
 import * as L from '../js/lampo-engine.js';
-import { AXES, CARDS, SCENES, DILEMMAS, BACKGROUND } from '../js/v2-items.js';
+import { AXES, CARDS, SCENES, DILEMMAS, BACKGROUND, FAMIGLIE } from '../js/v2-items.js';
 import { ROLES } from '../js/v2-roles.js';
 
 let pass = 0;
@@ -312,6 +312,7 @@ await t('progresso senza totale che cresce: "circa 20", mai oltre il 96% prima d
   assert.ok(a0.affinando && a0.frazione === 0 && a0.mossaAffina === 1 && a0.totaleAffina === 6, JSON.stringify(a0));
 });
 await t('"Più precisione": 6 mosse nel formato previsto, le prime due sulle dimensioni indicate sul pulsante, e quelle dimensioni diventano molto più chiare delle altre', () => {
+  let senzaFamiglia = 0;
   let primeDue = 0;
   let primeDueTot = 0;
   let riduzioneIndicate = 0;
@@ -326,7 +327,11 @@ await t('"Più precisione": 6 mosse nel formato previsto, le prime due sulle dim
     const nuove = aff.trail.slice(base.trail.length);
     assert.equal(nuove.length, 6);
     const formati = nuove.map((k) => ({ dil: 'duello', scene: 'scena', sld: 'cursore', card: 'carta' }[k.split(':')[0]]));
-    assert.deepEqual(formati, ['duello', 'scena', 'cursore', 'duello', 'carta', 'cursore'], formati.join(','));
+    // le mosse 1 e 3 diventano scene "cosa fai di giorno in giorno" se due dei tre ruoli sono della stessa famiglia
+    const atteso = ['duello', 'scena', 'cursore', 'duello', 'carta', 'cursore'].map((f, i) => ((i === 0 || i === 2) && nuove[i].startsWith('scene:fam-') ? 'scena' : f));
+    assert.deepEqual(formati, atteso, formati.join(','));
+    if (nuove.some((k) => k.startsWith('scene:fam-'))) continue; // lì le mosse mirano a separare i ruoli, non a chiarire le dimensioni
+    senzaFamiglia++;
     nuove.slice(0, 2).forEach((k) => {
       const [t, id] = k.split(':');
       const assi = t === 'card' ? [CARDS.find((c) => c.id === id).asse] : t === 'scene' ? SCENES.find((x) => x.id === id).opzioni.map((o) => o.asse) : (() => { const d = DILEMMAS.find((x) => x.id === id); return [d.a.asse, d.b.asse]; })();
@@ -340,8 +345,35 @@ await t('"Più precisione": 6 mosse nel formato previsto, le prime due sulle dim
       if (mirate.includes(k)) riduzioneIndicate += d / (2 * N); else riduzioneAltre += d / (5 * N);
     });
   }
+  assert.ok(senzaFamiglia >= 8, 'servono almeno 8 prove senza famiglia: ' + senzaFamiglia);
   assert.ok(primeDue / primeDueTot >= 0.75, `prime due mosse sulle dimensioni indicate: ${primeDue}/${primeDueTot}`);
   assert.ok(riduzioneIndicate >= 1.5 * riduzioneAltre, `incertezza ridotta: indicate ${riduzioneIndicate.toFixed(3)} contro altre ${riduzioneAltre.toFixed(3)}`);
+});
+await t('ogni ruolo del risultato ha una fascia e le due dimensioni che lo spingono (tra quelle che il ruolo chiede davvero)', () => {
+  assert.deepEqual([95, 87, 86, 83, 82, 40].map((x) => E.fasciaDi(x).id), ['molto', 'molto', 'vicino', 'vicino', 'possibile', 'possibile']);
+  for (let seed = 1; seed <= 10; seed++) {
+    const r = E.computeResult(gioca(RELAZIONALE, { seed, sigma: 14 }).st);
+    r.ruoli.forEach((x) => {
+      assert.ok(E.testoFascia(x), x.nome);
+      assert.equal(new Set(x.spinte).size, 2, x.nome + ': ' + x.spinte);
+      const medi = [...ROLES.find((q) => q.id === x.id).assi].sort((a, b) => b - a)[4];
+      x.spinte.forEach((k) => assert.ok(ROLES.find((q) => q.id === x.id).assi[AXES.indexOf(k)] >= medi, `${x.nome}: ${k} non è tra le dimensioni forti`));
+    });
+  }
+  assert.equal(E.testoFascia({}), '', 'i report salvati prima delle fasce non si rompono');
+});
+await t('famiglie di ruoli simili: opzioni valide; la risposta avvicina il mestiere scelto, non cambia le 7 dimensioni e non tocca gli altri ruoli', () => {
+  FAMIGLIE.forEach((f) => {
+    f.ruoli.forEach((id) => assert.ok(ROLES.some((r) => r.id === id && !r.bonus), id));
+    f.scene.forEach((sc) => assert.deepEqual(sc.opzioni.flatMap((o) => o.ruoli).sort(), [...f.ruoli].sort(), sc.id + ': ogni ruolo in una sola opzione'));
+  });
+  const st = gioca(RELAZIONALE, { seed: 3, sigma: 14 }).st;
+  const prima = E.computeProfile(st).assi;
+  st.answers['scene:fam-tech-1'] = { pick: 'b', ms: 2000 };
+  assert.deepEqual(E.computeProfile(st).assi, prima);
+  const fam = E.contextOf(st).famiglie;
+  const b = (id) => E.bonusFamiglia(ROLES.find((r) => r.id === id), fam);
+  assert.ok(b('cybersecurity') > 0 && b('sviluppatore-software') < 0 && b('medico') === 0);
 });
 await t('spiegare e scrivere: serve almeno un doppio segnale; vale da -3 a +4 punti solo sui ruoli in cui è il lavoro di ogni giorno', () => {
   const copy = ROLES.find((x) => x.id === 'copywriter');
