@@ -18,6 +18,15 @@ function r(id, nome, area, desc, assi, bonus = false) {
   return { id, nome, area, desc, assi, bonus };
 }
 
+// Ruoli in cui spiegare e scrivere è il lavoro di ogni giorno. Le 7 dimensioni
+// non hanno una voce "spiegare e scrivere" (sta tra Creatività, Relazione e
+// Curiosità): chi lo dice chiaramente nelle carte e nei duelli dedicati (vedi
+// segnaleSpiegare in v2-engine.js) dà un piccolo vantaggio a questi ruoli.
+export const RUOLI_SPIEGARE = new Set([
+  'copywriter', 'content-strategist', 'social-media-manager', 'giornalista',
+  'ufficio-stampa', 'divulgatore', 'formatore', 'career-coach', 'insegnante',
+]);
+
 export const ROLES = [
   // ─── Dati e analisi ───────────────────────────────────────────
   r('data-analyst', 'Data Analyst', 'dati', 'Trasforma dati grezzi in risposte chiare per chi deve decidere.', [90, 35, 35, 60, 30, 70, 25]),

@@ -18,7 +18,7 @@ import {
 import { inAnteprima } from './sito.js';
 import {
   LAMPO_MOTORE, createLampoState, nextLampoStep, answerLampo, undoLampo, progressLampo,
-  affina, puoAffinare, ecoUltimaScena, AFFINA_MOSSE,
+  affina, puoAffinare, ecoUltimaScena, AFFINA_MOSSE, assiDaAffinare, MOSSE_CIRCA,
 } from './lampo-engine.js';
 
 // Questo controller disegna due test con la stessa grafica: quello a capitoli
@@ -396,8 +396,14 @@ function updateChrome(step) {
   if (LAMPO) {
     const pr = progressLampo(state);
     const inCorso = step.tipo !== 'intro' && step.tipo !== 'reveal';
-    document.getElementById('v2-ora').textContent = inCorso ? `${pr.fatte + 1} / ${pr.totale}` : (step.tipo === 'reveal' ? 'Fatto' : 'Lampo');
-    document.getElementById('v2-cap').textContent = CAP_LAMPO[step.capitolo] || '';
+    // Nessun totale che cresce: "circa 20 mosse" e una barra. Con "più precisione" la barra riparte.
+    if (pr.affinando && inCorso) {
+      document.getElementById('v2-ora').textContent = 'Più precisione';
+      document.getElementById('v2-cap').textContent = `Mossa ${pr.mossaAffina} di ${pr.totaleAffina}`;
+    } else {
+      document.getElementById('v2-ora').textContent = inCorso ? `Mossa ${pr.fatte + 1}` : (step.tipo === 'reveal' ? 'Fatto' : 'Lampo');
+      document.getElementById('v2-cap').textContent = inCorso ? `${CAP_LAMPO[step.capitolo] || ''} · circa ${MOSSE_CIRCA}` : (CAP_LAMPO[step.capitolo] || '');
+    }
     fase = faseDaFrazione(step.tipo === 'reveal' ? 1 : pr.frazione);
     pct = step.tipo === 'reveal' ? 100 : Math.round(pr.frazione * 100);
   } else {
@@ -492,7 +498,7 @@ function screenIntro() {
       h('p', { class: 'v2-text', text: 'Una ventina di mosse veloci: carte da scorrere, scelte tra due scenari, cursori e qualche scena di lavoro. Niente domande lunghe, niente risposte giuste.' }),
       h('ul', { class: 'v2-meta-list' },
         h('li', {}, h('span', { text: '◈' }), 'Una mossa per volta, in pochi secondi'),
-        h('li', {}, h('span', { text: '◷' }), 'Circa 4 minuti, senza fretta'),
+        h('li', {}, h('span', { text: '◷' }), 'Circa 20 mosse, 3-4 minuti, senza fretta'),
         h('li', {}, h('span', { text: '↺' }), 'Puoi tornare indietro o uscire: salviamo da soli')),
     );
     let partito = false;
@@ -570,33 +576,44 @@ function screenMomento(step) {
 }
 
 function screenMondi(step) {
+  const MAX = LAMPO ? 3 : 2;
   const scelti = [];
   const btn = mainButton('Continua', () => respond(step.key, { v: [...scelti] }), { disabled: true });
   const chips = h('div', { class: 'v2-chips' });
+  const conta = h('p', { class: 'v2-conta', 'aria-live': 'polite' });
   const all = [...MONDI, MONDO_NON_SO];
   const refresh = () => {
     chips.querySelectorAll('.v2-chip').forEach((c) => {
       const v = c.dataset.v;
       const on = scelti.includes(v);
       c.classList.toggle('is-on', on);
-      c.disabled = !on && (scelti.length >= 2 || scelti.includes(MONDO_NON_SO) || (v === MONDO_NON_SO && scelti.length > 0));
+      c.setAttribute('aria-pressed', String(on));
+      c.disabled = !on && (scelti.length >= MAX || scelti.includes(MONDO_NON_SO) || (v === MONDO_NON_SO && scelti.length > 0));
     });
     btn.disabled = scelti.length === 0;
+    conta.replaceChildren(
+      scelti.length ? h('strong', { text: `${scelti.length} di ${MAX}` }) : document.createTextNode(`Fino a ${MAX}`),
+      document.createTextNode(scelti.length ? (scelti.length >= MAX ? ' scelti: per cambiare, tocca un settore scelto' : ' scelti') : ''),
+    );
+    conta.classList.toggle('is-pieno', scelti.length >= MAX);
   };
   all.forEach((m) => {
-    const c = h('button', { type: 'button', class: 'v2-chip', 'data-v': m, text: m });
+    const c = h('button', { type: 'button', class: 'v2-chip', 'data-v': m, 'aria-pressed': 'false', text: m });
     c.addEventListener('click', () => {
       const i = scelti.indexOf(m);
       if (i >= 0) scelti.splice(i, 1); else scelti.push(m);
+      vibrate();
       refresh();
     });
     chips.append(c);
   });
+  refresh();
   return h('div', {},
     h('p', { class: 'v2-eyebrow', text: 'Prologo' }),
     h('h2', { class: 'v2-title', text: 'Quali mondi ti incuriosiscono?' }),
-    h('p', { class: 'v2-text', text: LAMPO ? 'Scegline uno o due: ci servono per consigliarti ruoli di quei settori. Non serve esserci già dentro.' : 'Scegline uno o due: la tua giornata la scriviamo lì, ogni volta in modo diverso. Non serve esserci già dentro.' }),
+    h('p', { class: 'v2-text', text: LAMPO ? 'Scegline fino a 3: ci servono per consigliarti ruoli di quei settori. Non serve esserci già dentro.' : 'Scegline uno o due: la tua giornata la scriviamo lì, ogni volta in modo diverso. Non serve esserci già dentro.' }),
     chips,
+    conta,
     h('div', { class: 'v2-actions' }, btn),
   );
 }
@@ -754,16 +771,23 @@ function screenScene(step) {
     const order = [];
     const list = h('div', { class: 'v2-options' });
     const btn = mainButton('Avanti', () => respond(step.key, { order: [...order] }), { disabled: true });
+    const conta = h('p', { class: 'v2-conta', 'aria-live': 'polite' });
     const refresh = () => {
       list.querySelectorAll('.v2-opt').forEach((b) => {
         const pos = order.indexOf(b.dataset.id);
         b.classList.toggle('is-on', pos >= 0);
+        b.setAttribute('aria-pressed', String(pos >= 0));
         b.querySelector('.v2-opt-badge').textContent = pos >= 0 ? String(pos + 1) : '';
       });
       btn.disabled = order.length < sc.scegli;
+      conta.replaceChildren(
+        h('strong', { text: `${order.length} di ${sc.scegli}` }),
+        document.createTextNode(order.length >= sc.scegli ? ' scelti, in ordine: per cambiare tocca un messaggio scelto' : ' scelti, nell\'ordine in cui li apri'),
+      );
+      conta.classList.toggle('is-pieno', order.length >= sc.scegli);
     };
     sc.opzioni.forEach((o) => {
-      const b = h('button', { type: 'button', class: 'v2-opt', 'data-id': o.id },
+      const b = h('button', { type: 'button', class: 'v2-opt', 'data-id': o.id, 'aria-pressed': 'false' },
         h('span', { class: 'v2-opt-badge' }),
         h('span', { class: 'v2-opt-body' }, h('span', { class: 'v2-opt-from', text: o.mittente }), h('span', { text: o.testo })));
       b.addEventListener('click', () => {
@@ -774,7 +798,8 @@ function screenScene(step) {
       });
       list.append(b);
     });
-    wrap.append(h('p', { class: 'v2-question', text: sc.domanda }), list, h('div', { class: 'v2-actions' }, btn));
+    refresh();
+    wrap.append(h('p', { class: 'v2-question', text: sc.domanda }), list, conta, h('div', { class: 'v2-actions' }, btn));
     return wrap;
   }
 
@@ -912,41 +937,54 @@ function screenDilemma(step) {
 }
 
 // ─── CURSORE (test rapido) ─────────────────────────────────────
-// Due preferenze agli estremi e un cursore in mezzo: dove ti metti? Il centro
-// è una risposta valida ("dipende"). Le due estremità cambiano lato da un
-// test all'altro, così la posizione non influenza la scelta.
+// Due preferenze agli estremi e un cursore in mezzo: dove ti metti? Le due
+// estremità sono anche pulsanti (toccandole il cursore va tutto da quel lato) e
+// la barra si colora dal centro verso il lato scelto: la direzione si legge a
+// colpo d'occhio. Metà e metà è una risposta valida. I lati cambiano a ogni
+// test, così la posizione non influenza la scelta.
 function screenSlider(step) {
   const d = dilemmaContent(state, step.id);
   const [sx, dx] = orderFor(state, 'sld:' + step.id, ['a', 'b']);
   const invertito = sx === 'b'; // a destra c'è "a": il valore salvato va rovesciato
   const input = h('input', { type: 'range', class: 'v2-range', min: '0', max: '100', step: '5', value: '50', 'aria-label': `Tra «${d[sx].testo}» e «${d[dx].testo}»` });
-  const stato = h('p', { class: 'v2-slider-stato', 'aria-live': 'polite', text: 'Metà e metà' });
+  const STATO_NEUTRO = 'Muovi il cursore verso quello che preferisci';
+  const stato = h('p', { class: 'v2-slider-stato', 'aria-live': 'polite', text: STATO_NEUTRO });
+  let moved = false;
   const btn = mainButton('Metà e metà', () => {
     const raw = Number(input.value);
     respond(step.key, { v: invertito ? 100 - raw : raw, mosso: moved });
   });
-  let moved = false;
   const aggiorna = () => {
     const v = Number(input.value);
-    input.style.setProperty('--pos', v + '%');
+    input.style.setProperty('--da', Math.min(v, 50) + '%');
+    input.style.setProperty('--db', Math.max(v, 50) + '%');
     const forza = Math.abs(v - 50);
-    const lato = v < 50 ? sx : dx;
-    stato.textContent = forza < 8 ? 'Metà e metà' : `${forza >= 35 ? 'Tutto' : 'Più'} verso: ${d[lato].testo}`;
-    btn.textContent = forza < 8 ? 'Metà e metà' : 'Conferma';
+    if (forza < 8) {
+      stato.textContent = STATO_NEUTRO;
+      btn.textContent = 'Metà e metà';
+    } else {
+      stato.textContent = `${forza >= 35 ? 'Tutto' : 'Più'} verso: ${d[v < 50 ? sx : dx].testo}`;
+      btn.textContent = 'Conferma';
+    }
     input.setAttribute('aria-valuetext', stato.textContent);
   };
+  const vai = (v) => { input.value = String(v); moved = true; vibrate(); aggiorna(); };
   input.addEventListener('input', () => { moved = true; aggiorna(); });
   aggiorna();
   keyHandler = (e) => { if (e.key === 'Enter') btn.click(); };
+  const estremo = (lato, k, valore) => h('button', {
+    type: 'button',
+    class: `v2-slider-estremo ${lato}`,
+    'aria-label': `Metti il cursore tutto verso: ${d[k].testo}`,
+    onclick: () => vai(valore),
+  }, h('span', { class: 'v2-slider-freccia', 'aria-hidden': 'true', text: lato === 'sx' ? '◀' : '▶' }), h('span', { text: d[k].testo }));
   return h('div', {},
     h('p', { class: 'v2-eyebrow', text: 'Un cursore' }),
     d.intro ? h('p', { class: 'v2-dil-intro', text: d.intro }) : null,
     h('p', { class: 'v2-question', text: 'Dove ti metti?' }),
     h('div', { class: 'v2-slider' },
-      h('div', { class: 'v2-slider-estremi' },
-        h('p', { class: 'v2-slider-estremo sx' }, h('span', { class: 'v2-slider-freccia', text: '◀' }), d[sx].testo),
-        h('p', { class: 'v2-slider-estremo dx' }, h('span', { class: 'v2-slider-freccia', text: '▶' }), d[dx].testo)),
-      input,
+      h('div', { class: 'v2-slider-estremi' }, estremo('sx', sx, 0), estremo('dx', dx, 100)),
+      h('div', { class: 'v2-range-wrap' }, input, h('span', { class: 'v2-range-centro', 'aria-hidden': 'true' })),
       stato),
     h('div', { class: 'v2-actions' }, btn),
   );
@@ -1064,7 +1102,7 @@ function screenReveal() {
         type: 'button',
         class: 'v2-link',
         onclick: () => { affina(state); save(); render(); },
-      }, `Vuoi più precisione? Altre ${AFFINA_MOSSE} mosse (circa 1 minuto)`) : null,
+      }, `Più precisione su ${assiDaAffinare(state).join(' e ')}: altre ${AFFINA_MOSSE} mosse mirate (circa 1 minuto)`) : null,
       h('button', {
         type: 'button',
         class: 'v2-link',

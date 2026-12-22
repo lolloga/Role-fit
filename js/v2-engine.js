@@ -16,7 +16,7 @@ import {
   MOMENTI, MOMENTI_LAVORO, CARD_QUESTION, CARTE_PER_ASSE, GIORNATA,
   NOMI_CAST, RUOLI_CAST, SPUNTI, MONDO_NON_SO,
 } from './v2-items.js';
-import { ROLES } from './v2-roles.js';
+import { ROLES, RUOLI_SPIEGARE } from './v2-roles.js';
 
 export { AXES };
 export const ENGINE_VERSION = '2.1';
@@ -122,9 +122,10 @@ export function nextStep(state) {
   }
 
   if (!a.cap2) return { key: 'cap2', capitolo: 'giornata', tipo: 'capitolo', numero: 2 };
-  for (let i = 0; i < SCENES.length; i++) {
-    const s = SCENES[i];
-    if (!a['scene:' + s.id]) return { key: 'scene:' + s.id, capitolo: 'giornata', tipo: 'scene', id: s.id, indice: i, totale: SCENES.length };
+  const scenePerGiornata = SCENES.filter((x) => !x.soloLampo);
+  for (let i = 0; i < scenePerGiornata.length; i++) {
+    const s = scenePerGiornata[i];
+    if (!a['scene:' + s.id]) return { key: 'scene:' + s.id, capitolo: 'giornata', tipo: 'scene', id: s.id, indice: i, totale: scenePerGiornata.length };
   }
 
   if (!a.cap3) return { key: 'cap3', capitolo: 'dilemmi', tipo: 'capitolo', numero: 3 };
@@ -168,7 +169,7 @@ export function undo(state) {
 
 // Stima di avanzamento 0-1 (i dilemmi sono 4-6: contiamo 5).
 export function progress(state) {
-  const totale = 3 + state.ordineCarte.length + SCENES.length + 5 + 3;
+  const totale = 3 + state.ordineCarte.length + SCENES.filter((x) => !x.soloLampo).length + 5 + 3;
   const fatti = state.trail.length;
   return clamp(fatti / totale, 0, 1);
 }
@@ -191,6 +192,7 @@ export function contextOf(state) {
     background: a.background?.v || null,
     aspirazione: (a.aspirazione?.v || '').trim() || null,
     racconto: (a.racconto?.v || '').trim() || null,
+    spiegare: segnaleSpiegare(state),
   };
 }
 
@@ -765,11 +767,14 @@ export function pickDilemma(state) {
   const gia = [...state.dilemmi, ...(state.slider || [])];
   const usati = new Set(gia);
   const uso = {};
+  const coppie = {};
+  const chiaveCoppia = (d) => [d.a.asse, d.b.asse].sort().join('|');
   gia.forEach((id) => {
     const d = DIL_BY_ID[id];
     if (!d) return;
     uso[d.a.asse] = (uso[d.a.asse] || 0) + 1;
     uso[d.b.asse] = (uso[d.b.asse] || 0) + 1;
+    coppie[chiaveCoppia(d)] = (coppie[chiaveCoppia(d)] || 0) + 1;
   });
   const incertezza = (k) => Math.min(1, p.stats[k].se / 0.3) + (p.stats[k].W < 5 ? 0.3 : 0);
   const top = [...AXES].sort((x, y) => p.assi[y] - p.assi[x]).slice(0, 4);
@@ -783,6 +788,7 @@ export function pickDilemma(state) {
     let s = incertezza(x) + incertezza(y);
     if (top.includes(x) && top.includes(y) && Math.abs(p.assi[x] - p.assi[y]) <= 10) s += 0.6;
     s -= 0.45 * ((uso[x] || 0) + (uso[y] || 0));
+    s -= 0.6 * (coppie[chiaveCoppia(d)] || 0); // le coppie extra non ripetono una coppia di dimensioni già giocata
     if (s > bestScore) { bestScore = s; best = d.id; }
   }
   return best;
@@ -865,7 +871,38 @@ export function contextBonus(role, contesto) {
   let b = mondi.includes(role.area) ? 2 : 0;
   const bg = AREE_PER_BACKGROUND[contesto.background] || [];
   if (contesto.momento !== 'cambio' && bg.includes(role.area)) b += 1;
+  b += bonusSpiegare(role, contesto.spiegare);
   return b;
+}
+
+// ─── SPIEGARE E SCRIVERE ───────────────────────────────────────
+// Segnale dalle carte (c61-c64), dai duelli e dai cursori su "spiegarlo agli
+// altri" e "trovare le parole" (e02, e03), e dalla scelta di cosa fare davanti
+// a chi non è del mestiere. Serve almeno 2 segnali: da un solo "sì" non si
+// conclude niente. m va da -1 (non fa per te) a +1 (è proprio quello che ti piace).
+const CARTE_SPIEGARE = new Set(['c61', 'c62', 'c63', 'c64']);
+const DUELLI_SPIEGARE = { e02: 'b', e03: 'b' }; // lato che dice "spiegare/scrivere"
+export function segnaleSpiegare(state) {
+  const a = state.answers || {};
+  const valori = [];
+  for (const id of CARTE_SPIEGARE) {
+    const r = a['card:' + id];
+    if (r) valori.push(r.v === 'si' ? 1 : r.v === 'forse' ? 0.2 : -1);
+  }
+  for (const [id, lato] of Object.entries(DUELLI_SPIEGARE)) {
+    const d = a['dil:' + id];
+    if (d && (d.pick === 'a' || d.pick === 'b')) valori.push(d.pick === lato ? 0.8 : -0.5);
+    const sl = a['sld:' + id];
+    const v = Number(sl?.v);
+    if (sl && Number.isFinite(v)) valori.push(clamp(((lato === 'b' ? v - 50 : 50 - v) / 50) * 0.9, -0.9, 0.9));
+  }
+  if (valori.length < 2) return { m: 0, n: valori.length };
+  return { m: Math.round((sum(valori) / valori.length) * 100) / 100, n: valori.length };
+}
+// Da -3 a +4 punti grezzi (come un mondo scelto, +2, o poco più).
+export function bonusSpiegare(role, sig) {
+  if (!sig || sig.n < 2 || !RUOLI_SPIEGARE.has(role.id)) return 0;
+  return clamp(sig.m * 4, -3, 4);
 }
 
 // La percentuale mostrata: nessun ruolo è "perfetto", quindi la parte alta
@@ -907,6 +944,9 @@ export function pickRoles(ranked) {
     }
     top.push(best);
   }
+  // La scelta tiene conto della varietà di aree, ma l'ordine mostrato è per
+  // compatibilità: un 88% non deve stare sopra un 89%.
+  top.sort((x, y) => (y.raw ?? y.match) - (x.raw ?? x.match));
   const bonus = ranked.find((x) => x.role.bonus) || null;
   const mismatch = [];
   const aree = new Set(top.map((t) => t.role.area));
@@ -1193,6 +1233,9 @@ export function buildReportRequest(payload, { storico = null, cvText = null } = 
     c.momentoTesto ? `Momento professionale: ${c.momentoTesto}` : null,
     c.background ? `Formazione: ${c.background}` : null,
     c.mondi.length ? `Mondi che la incuriosiscono: ${c.mondi.join(', ')}` : 'Mondi: non ancora chiari',
+    c.spiegare?.n >= 2 && Math.abs(c.spiegare.m) >= 0.4
+      ? `Spiegare e scrivere: ${c.spiegare.m > 0 ? 'le piace molto (carte e scelte dedicate)' : 'non le piace (carte e scelte dedicate)'}`
+      : null,
   ].filter(Boolean).join('\n')}`);
 
   if (payload.formato === 'lampo') {

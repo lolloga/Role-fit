@@ -782,7 +782,9 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
       });
       await t('prologo: nome, momento, mondi; nessuna richiesta all\'AI per i testi', async () => {
         passiFatti = await runV2Until(lp, async () => /^Carta$/.test(await stepTitle(lp)));
-        assert(/^\d+ \/ \d+$/.test(await lp.locator('#v2-ora').textContent()), 'contatore: ' + await lp.locator('#v2-ora').textContent());
+        assert(/^Mossa \d+$/.test(await lp.locator('#v2-ora').textContent()), 'contatore: ' + await lp.locator('#v2-ora').textContent());
+        assert(/circa 20/.test(await lp.locator('#v2-cap').textContent()), 'manca "circa 20 mosse": ' + await lp.locator('#v2-cap').textContent());
+        assert(!/\d+ ?\/ ?\d+/.test(await lp.locator('.v2-top').textContent()), 'denominatore nell\'intestazione');
         assert(!Lp.apiLog.some(a => ['carte', 'giornata', 'dilemmi'].includes(a.body.fase)), 'il test rapido non deve chiamare l\'AI per i testi');
         await lp.screenshot({ path: SHOTS + '/lampo-02-carta.png' });
       });
@@ -810,14 +812,27 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert((await p2.getAttribute('#hero-test-cta', 'href')) === 'test-lampo.html');
         await p2.close();
       });
-      await t('cursore: due estremi leggibili, valore descritto a parole, centro = "metà e metà", niente scroll orizzontale', async () => {
+      await t('cursore: estremi leggibili e toccabili, direzione chiara, "Metà e metà" una volta sola, niente scroll orizzontale', async () => {
         await runV2Until(lp, () => visible(lp, '.v2-range'));
-        assert(await lp.locator('.v2-slider-estremo').count() === 2);
-        assert((await lp.locator('.v2-slider-stato').textContent()) === 'Metà e metà');
+        assert(await lp.locator('button.v2-slider-estremo').count() === 2, 'estremi non toccabili');
+        const frecce = await lp.locator('.v2-slider-freccia').allTextContents();
+        assert(frecce.join('') === '◀▶', 'frecce: ' + frecce.join(''));
+        const sx = await lp.locator('.v2-slider-estremo.sx').boundingBox();
+        const dx = await lp.locator('.v2-slider-estremo.dx').boundingBox();
+        assert(sx.x < dx.x && sx.height >= 44 && dx.height >= 44, 'estremi troppo piccoli o nell\'ordine sbagliato');
+        assert(/^Muovi il cursore/.test(await lp.locator('.v2-slider-stato').textContent()), await lp.locator('.v2-slider-stato').textContent());
         assert((await lp.locator('#v2-stage .v2-main-btn').textContent()) === 'Metà e metà');
+        assert(((await lp.locator('#v2-stage').textContent()).match(/Metà e metà/g) || []).length === 1, '"Metà e metà" ripetuto');
         await lp.locator('.v2-range').evaluate((el) => { el.value = '10'; el.dispatchEvent(new Event('input', { bubbles: true })); });
         assert(/^Tutto verso: /.test(await lp.locator('.v2-slider-stato').textContent()), await lp.locator('.v2-slider-stato').textContent());
         assert((await lp.locator('#v2-stage .v2-main-btn').textContent()) === 'Conferma');
+        assert(((await lp.locator('#v2-stage').textContent()).match(/Metà e metà/g) || []).length === 0, 'compare "Metà e metà" mentre il cursore è su un lato');
+        // toccare un estremo porta il cursore da quel lato
+        await lp.locator('.v2-slider-estremo.dx').click();
+        assert((await lp.locator('.v2-range').inputValue()) === '100', 'estremo destro: ' + await lp.locator('.v2-range').inputValue());
+        await lp.locator('.v2-slider-estremo.sx').click();
+        assert((await lp.locator('.v2-range').inputValue()) === '0');
+        await lp.locator('.v2-range').evaluate((el) => { el.value = '10'; el.dispatchEvent(new Event('input', { bubbles: true })); });
         await noOverflow(lp, 'cursore');
         await lp.screenshot({ path: SHOTS + '/lampo-03-cursore.png' });
         await lp.locator('#v2-stage .v2-main-btn').click(); await lp.waitForTimeout(350);
@@ -855,11 +870,17 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
       });
       await t('"Più precisione": altre 6 mosse, poi di nuovo il risultato', async () => {
         const prima = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).trail.length);
-        await lp.click('text=Vuoi più precisione');
+        const etichetta = await lp.locator('#v2-stage .v2-link', { hasText: 'Più precisione su' }).textContent();
+        assert(/^Più precisione su \S+ e \S+: altre 6 mosse mirate/.test(etichetta), 'etichetta: ' + etichetta);
+        await lp.click('text=Più precisione su');
+        await lp.waitForTimeout(300);
+        assert((await lp.locator('#v2-ora').textContent()) === 'Più precisione', 'intestazione: ' + await lp.locator('#v2-ora').textContent());
+        assert(/^Mossa 1 di 6$/.test(await lp.locator('#v2-cap').textContent()), await lp.locator('#v2-cap').textContent());
+        assert(await lp.locator('#v2-progress-fill').evaluate((el) => parseFloat(el.style.width)) < 20, 'la barra non riparte');
         await runV2Until(lp, () => visible(lp, '.v2-role-card'), {}, 60);
         const dopo = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).trail.length);
         assert(dopo === prima + 6, `mosse ${prima} → ${dopo}`);
-        assert(!(await lp.getByText('Vuoi più precisione').count()), 'si può affinare una sola volta');
+        assert(!(await lp.getByText('Più precisione su').count()), 'si può affinare una sola volta');
       });
       await t('report: passa dal motore con il formato lampo, ruoli del motore, salvato come versione 2', async () => {
         await lp.waitForTimeout(1500);
@@ -879,6 +900,72 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(Lp.errors.length === 0, Lp.errors.join(' | '));
       });
       await Lp.ctx.close();
+      await t('selezioni multiple: conteggio "x di 3", stato scelto ben visibile, limite rispettato (settori e posta)', async () => {
+        cardTurn = 0;
+        const S = await newPage(browser);
+        await S.page.goto(BASE + '/test-lampo.html');
+        await runV2Until(S.page, () => visible(S.page, '.v2-chip'), {}, 30);
+        const conta = () => S.page.locator('.v2-conta').textContent();
+        assert((await conta()).includes('Fino a 3'), await conta());
+        const chip = (n) => S.page.locator('.v2-chip').nth(n);
+        const sfondo = (n) => chip(n).evaluate((el) => getComputedStyle(el).backgroundColor);
+        const prima = await sfondo(0);
+        await chip(0).click(); await chip(1).click();
+        await S.page.waitForTimeout(400); // le transizioni dei colori finiscono
+        assert((await conta()).trim() === '2 di 3 scelti', await conta());
+        const scelto = await sfondo(0);
+        assert(scelto !== prima && scelto !== (await sfondo(5)), 'lo stato scelto non si distingue: ' + scelto);
+        assert((await chip(0).getAttribute('aria-pressed')) === 'true' && (await chip(5).getAttribute('aria-pressed')) === 'false');
+        const peso = await chip(0).evaluate((el) => getComputedStyle(el).fontWeight);
+        assert(Number(peso) >= 600, 'testo non in evidenza: ' + peso);
+        await chip(2).click();
+        assert((await conta()).includes('3 di 3'), await conta());
+        assert(await chip(3).isDisabled(), 'il quarto settore non dovrebbe essere selezionabile');
+        await chip(1).click();
+        assert((await conta()).includes('2 di 3') && !(await chip(3).isDisabled()), 'togliendone uno si può sceglierne un altro');
+        await S.page.waitForTimeout(300);
+        await S.page.screenshot({ path: SHOTS + '/lampo-08-settori.png' });
+        await S.page.locator('#v2-stage .v2-main-btn').click();
+        // la posta: tre messaggi in ordine
+        await runV2Until(S.page, async () => (await visible(S.page, '.v2-scene-head')) && /Toccane tre/.test(await S.page.locator('.v2-question').textContent()), {}, 60);
+        const opt = (n) => S.page.locator('.v2-opt').nth(n);
+        assert((await S.page.locator('.v2-conta').textContent()).includes('0 di 3'), await S.page.locator('.v2-conta').textContent());
+        await opt(2).click(); await opt(0).click();
+        await S.page.waitForTimeout(400);
+        assert((await S.page.locator('.v2-conta').textContent()).includes('2 di 3'), await S.page.locator('.v2-conta').textContent());
+        assert((await opt(2).locator('.v2-opt-badge').textContent()) === '1' && (await opt(0).locator('.v2-opt-badge').textContent()) === '2', 'numeri d\'ordine');
+        const bordo = (n) => opt(n).evaluate((el) => getComputedStyle(el).boxShadow);
+        assert((await bordo(2)) !== 'none' && (await bordo(2)) !== (await bordo(4)), 'messaggio scelto poco evidente');
+        assert(await S.page.locator('#v2-stage .v2-main-btn').isDisabled(), 'Avanti attivo con due messaggi su tre');
+        await opt(4).click();
+        assert((await S.page.locator('.v2-conta').textContent()).includes('3 di 3'));
+        assert(await S.page.locator('#v2-stage .v2-main-btn').isEnabled());
+        await S.page.screenshot({ path: SHOTS + '/lampo-09-posta.png' });
+        assert(S.errors.length === 0, S.errors.join(' | '));
+        await S.ctx.close();
+      });
+      await t('computer: costellazione a sinistra e mossa a destra, schermata piena (non una colonna stretta con due fasce vuote)', async () => {
+        cardTurn = 0;
+        const D = await newPage(browser, { mobile: false });
+        await D.page.setViewportSize({ width: 1440, height: 900 });
+        await D.page.goto(BASE + '/test-lampo.html');
+        await runV2Until(D.page, () => visible(D.page, '.v2-card'), {}, 40);
+        const stelle = await D.page.locator('#v2-stars-wrap').boundingBox();
+        const mossa = await D.page.locator('#v2-stage .v2-screen').boundingBox();
+        assert(stelle.x === 0 && stelle.width > 1440 * 0.38 && stelle.width < 1440 * 0.46, 'colonna stelle: ' + JSON.stringify(stelle));
+        assert(mossa.x >= stelle.x + stelle.width - 2, 'la mossa non sta a destra delle stelle');
+        assert(mossa.x + mossa.width < 1440 && mossa.width > 400, 'larghezza mossa: ' + mossa.width);
+        assert(stelle.height > 500, 'costellazione piccola: ' + stelle.height);
+        await noOverflow(D.page, 'desktop');
+        await D.page.screenshot({ path: SHOTS + '/lampo-07-desktop.png' });
+        // anche il test a capitoli prende lo stesso layout senza rompersi
+        await D.page.goto(BASE + '/test-v2.html');
+        await D.page.waitForSelector('text=Iniziamo');
+        const intro = await D.page.locator('#v2-stage .v2-screen').boundingBox();
+        assert(intro.x > 1440 * 0.38, 'capitoli: contenuto non a destra');
+        assert(D.errors.length === 0, D.errors.join(' | '));
+        await D.ctx.close();
+      });
       await t('home: ?test=lampo manda al prototipo anche con un test classico a metà', async () => {
         const H = await newPage(browser);
         await H.page.goto(BASE + '/index.html');
@@ -962,6 +1049,13 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(ruoli.length === 3, 'ruoli in anteprima: ' + ruoli.length);
         PL.risultato.ruoli.forEach((x, i) => assert(ruoli[i].includes(x.nome) && ruoli[i].includes(x.match + '%'), 'ruolo ' + i + ': ' + ruoli[i]));
         assert((await R.page.locator('#auth-preview').textContent()).includes('Giulia'), 'manca il nome');
+        assert(await R.page.locator('.auth-preview-riga').count() === 7, 'le sette dimensioni devono esserci tutte');
+        const desc = await R.page.locator('.auth-preview-desc').allTextContents();
+        assert(desc.length === 3 && desc.every((d) => d.length > 15), 'una riga su cosa fa ogni ruolo');
+        const gate = await R.page.locator('#auth-gate').textContent();
+        assert(!/sblocc|premium|a pagamento|solo con l.email/i.test(gate), 'linguaggio da paywall');
+        assert(/Il risultato è questo, e resta tuo/.test(gate), 'manca la frase che dice che il risultato è già suo');
+        assert(!(await R.page.locator('#auth-gate [style*="blur"]').count()), 'contenuto sfocato');
         const avviso = await R.page.locator('#auth-anteprima').textContent();
         assert(/versione di prova/.test(avviso) && avviso.includes('role-fit-beta.vercel.app'), 'avviso: ' + avviso);
         await R.page.screenshot({ path: SHOTS + '/ritorno-01-cancello.png', fullPage: true });

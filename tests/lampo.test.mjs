@@ -229,7 +229,7 @@ console.log('\nCopertura e passaggio al report');
 await t('ogni dimensione è toccata da carte, coppie di duelli/cursori e scene (mappa mosse → dimensioni)', () => {
   AXES.forEach((k) => {
     assert.ok(CARDS.filter((c) => c.asse === k).length >= 8, `carte ${k}`);
-    assert.equal(DILEMMAS.filter((d) => d.a.asse === k || d.b.asse === k).length, 6, `coppie ${k}`);
+    assert.ok(DILEMMAS.filter((d) => d.a.asse === k || d.b.asse === k).length >= 6, `coppie ${k}`);
     assert.ok(L.SCENE_LAMPO.some((id) => SCENES.find((s) => s.id === id).opzioni.some((o) => o.asse === k)), `scene ${k}`);
   });
   assert.ok(L.SCENE_LAMPO.every((id) => SCENES.some((s) => s.id === id && ['rank', 'pick', 'twostep'].includes(s.tipo))), 'scene lunghe nel test rapido');
@@ -254,6 +254,155 @@ await t('risultato e richiesta per l\'AI: formato lampo dichiarato, ruoli del mo
   const rep = E.mergeReport({ report: { chi_sei: { come_funzioni: 'A', cosa_ti_alimenta: 'B', di_cosa_hai_bisogno: 'C' }, riepilogo_aziende: 'R', ruoli: [] } }, payload);
   assert.deepEqual(rep.ruoli.map((x) => x.nome), payload.risultato.ruoli.map((x) => x.nome));
   assert.equal(rep.versione_test, 2);
+});
+
+console.log('\nLeadership, spiegare e scrivere, più precisione');
+await t('Leadership rinforzata: 12 carte, 12 coppie di duelli/cursori, 4 scene che la toccano; spiegare/scrivere ha carte, coppie e una scena sue', () => {
+  assert.equal(CARDS.filter((c) => c.asse === 'Leadership').length, 12);
+  assert.equal(DILEMMAS.filter((d) => d.a.asse === 'Leadership' || d.b.asse === 'Leadership').length, 12);
+  const conLeadership = L.SCENE_LAMPO.filter((id) => SCENES.find((s) => s.id === id).opzioni.some((o) => o.asse === 'Leadership'));
+  assert.ok(conLeadership.length >= 4, conLeadership.join(','));
+  ['c61', 'c62', 'c63', 'c64'].forEach((id) => assert.ok(CARDS.some((c) => c.id === id && ['Relazione', 'Creatività'].includes(c.asse)), id));
+  ['e01', 'e02', 'e03'].forEach((id) => assert.ok(DILEMMAS.some((d) => d.id === id), id));
+  const spiegare = SCENES.find((s) => s.id === 'spiegare');
+  assert.ok(spiegare && spiegare.soloLampo && spiegare.opzioni.some((o) => o.asse === 'Creatività') && spiegare.opzioni.some((o) => o.asse === 'Relazione'));
+  assert.ok(L.SCENE_LAMPO.includes('stallo') && L.SCENE_LAMPO.includes('spiegare'));
+});
+await t('le scene solo per Lampo non compaiono nel test a capitoli', () => {
+  const st = E.createState({ rand: rng(3) });
+  const viste = [];
+  for (let g = 0; g < 200; g++) {
+    const s = E.nextStep(st);
+    if (s.tipo === 'reveal') break;
+    viste.push(s.key);
+    if (s.tipo === 'scene') { const sc = E.sceneContent(st, s.id); E.answer(st, s.key, sc.tipo === 'rank' ? { order: sc.opzioni.slice(0, 3).map((o) => o.id) } : sc.tipo === 'pick' ? { pick: sc.opzioni[0].id } : sc.tipo === 'twostep' ? { first: sc.opzioni[0].id, second: sc.opzioni[1].id } : sc.tipo === 'budget' ? { tokens: Object.fromEntries(sc.opzioni.map((o, i) => [o.id, i < 2 ? 5 : 0])) } : { energia: [sc.opzioni[0].id], drain: sc.opzioni2[0].id }); }
+    else if (s.tipo === 'card') E.answer(st, s.key, { v: 'si', ms: 2000 });
+    else if (s.tipo === 'dilemma') { st.dilCorrente = s.id; E.answer(st, s.key, { pick: 'a', ms: 2000 }); }
+    else if (s.tipo === 'mondi') E.answer(st, s.key, { v: ['Difesa'] });
+    else if (s.tipo === 'momento') E.answer(st, s.key, { v: 'studio' });
+    else if (s.tipo === 'nome') E.answer(st, s.key, { v: 'Anna' });
+    else if (s.tipo === 'background') E.answer(st, s.key, { v: BACKGROUND[0] });
+    else E.answer(st, s.key, s.tipo === 'racconto' || s.tipo === 'aspirazione' ? { v: '' } : { seen: true });
+  }
+  assert.ok(!viste.includes('scene:stallo') && !viste.includes('scene:spiegare'), 'scene di Lampo nel test a capitoli');
+  assert.equal(viste.filter((k) => k.startsWith('scene:')).length, 7);
+});
+await t('progresso senza totale che cresce: "circa 20", mai oltre il 96% prima del risultato, sempre in avanti', () => {
+  const r = rng(21);
+  const st = L.createLampoState({ rand: rng(21) });
+  let prima = -1;
+  for (let g = 0; g < 200; g++) {
+    const s = L.nextLampoStep(st);
+    if (s.tipo === 'reveal') break;
+    const p = L.progressLampo(st);
+    assert.equal(p.circa, 20);
+    assert.equal(p.affinando, false);
+    assert.ok(p.frazione >= prima - 1e-9 && p.frazione <= 0.96 + 1e-9, `frazione ${p.frazione} dopo ${prima}`);
+    prima = p.frazione;
+    const k = s.key;
+    const v = (x) => L.answerLampo(st, k, { ...x, ms: 2000 });
+    if (s.tipo === 'intro') v({ seen: true }); else if (s.tipo === 'nome') v({ v: 'A' }); else if (s.tipo === 'momento') v({ v: 'studio' });
+    else if (s.tipo === 'mondi') v({ v: ['Difesa'] }); else if (s.tipo === 'background') v({ v: BACKGROUND[0] }); else if (s.tipo === 'aspirazione') v({ v: '' });
+    else if (s.tipo === 'card') v({ v: r() > 0.5 ? 'si' : 'no' }); else if (s.tipo === 'dilemma') v({ pick: r() > 0.5 ? 'a' : 'b' }); else if (s.tipo === 'slider') v({ v: Math.round(r() * 100) });
+    else { const sc = E.sceneContent(st, s.id); v(sc.tipo === 'rank' ? { order: sc.opzioni.slice(0, 3).map((o) => o.id) } : sc.tipo === 'pick' ? { pick: sc.opzioni[0].id } : { first: sc.opzioni[0].id, second: sc.opzioni[1].id }); }
+  }
+  assert.ok(prima > 0.8, 'la barra deve arrivare quasi in fondo: ' + prima);
+  L.affina(st);
+  const a0 = L.progressLampo(st);
+  assert.ok(a0.affinando && a0.frazione === 0 && a0.mossaAffina === 1 && a0.totaleAffina === 6, JSON.stringify(a0));
+});
+await t('"Più precisione": 6 mosse nel formato previsto, le prime due sulle dimensioni indicate sul pulsante, e quelle dimensioni diventano molto più chiare delle altre', () => {
+  let primeDue = 0;
+  let primeDueTot = 0;
+  let riduzioneIndicate = 0;
+  let riduzioneAltre = 0;
+  const N = 24;
+  for (let seed = 1; seed <= N; seed++) {
+    const base = gioca(RELAZIONALE, { seed, sigma: 14 }).st;
+    const mirate = L.assiDaAffinare(base);
+    assert.equal(new Set(mirate).size, 2, 'due dimensioni diverse');
+    mirate.forEach((k) => assert.ok(AXES.includes(k)));
+    const aff = gioca(RELAZIONALE, { seed, sigma: 14, affinare: true }).st;
+    const nuove = aff.trail.slice(base.trail.length);
+    assert.equal(nuove.length, 6);
+    const formati = nuove.map((k) => ({ dil: 'duello', scene: 'scena', sld: 'cursore', card: 'carta' }[k.split(':')[0]]));
+    assert.deepEqual(formati, ['duello', 'scena', 'cursore', 'duello', 'carta', 'cursore'], formati.join(','));
+    nuove.slice(0, 2).forEach((k) => {
+      const [t, id] = k.split(':');
+      const assi = t === 'card' ? [CARDS.find((c) => c.id === id).asse] : t === 'scene' ? SCENES.find((x) => x.id === id).opzioni.map((o) => o.asse) : (() => { const d = DILEMMAS.find((x) => x.id === id); return [d.a.asse, d.b.asse]; })();
+      primeDueTot++;
+      if (assi.some((a) => mirate.includes(a))) primeDue++;
+    });
+    const prima = E.computeProfile(base).stats;
+    const dopo = E.computeProfile(aff).stats;
+    AXES.forEach((k) => {
+      const d = prima[k].se - dopo[k].se;
+      if (mirate.includes(k)) riduzioneIndicate += d / (2 * N); else riduzioneAltre += d / (5 * N);
+    });
+  }
+  assert.ok(primeDue / primeDueTot >= 0.75, `prime due mosse sulle dimensioni indicate: ${primeDue}/${primeDueTot}`);
+  assert.ok(riduzioneIndicate >= 1.5 * riduzioneAltre, `incertezza ridotta: indicate ${riduzioneIndicate.toFixed(3)} contro altre ${riduzioneAltre.toFixed(3)}`);
+});
+await t('spiegare e scrivere: serve almeno un doppio segnale; vale da -3 a +4 punti solo sui ruoli in cui è il lavoro di ogni giorno', () => {
+  const copy = ROLES.find((x) => x.id === 'copywriter');
+  const medico = ROLES.find((x) => x.id === 'medico');
+  const stato = (risposte) => { const st = L.createLampoState({ rand: rng(1) }); st.answers = risposte; return st; };
+  assert.equal(E.segnaleSpiegare(stato({})).n, 0);
+  assert.equal(E.bonusSpiegare(copy, E.segnaleSpiegare(stato({ 'card:c61': { v: 'si' } }))), 0, 'un solo segnale non basta');
+  const si = E.segnaleSpiegare(stato({ 'card:c61': { v: 'si' }, 'card:c62': { v: 'si' }, 'card:c64': { v: 'si' }, 'dil:e02': { pick: 'b' } }));
+  const no = E.segnaleSpiegare(stato({ 'card:c61': { v: 'no' }, 'card:c62': { v: 'no' }, 'card:c63': { v: 'no' }, 'dil:e03': { pick: 'a' } }));
+  assert.ok(si.n === 4 && si.m > 0.8 && no.m < -0.7, JSON.stringify([si, no]));
+  assert.ok(E.bonusSpiegare(copy, si) >= 3.5 && E.bonusSpiegare(copy, si) <= 4, 'bonus: ' + E.bonusSpiegare(copy, si));
+  assert.equal(E.bonusSpiegare(copy, { m: 1, n: 6 }), 4, 'tetto a +4');
+  assert.equal(E.bonusSpiegare(copy, { m: -1, n: 6 }), -3, 'minimo a -3');
+  assert.ok(E.bonusSpiegare(copy, no) <= -2.5 && E.bonusSpiegare(copy, no) >= -3);
+  assert.equal(E.bonusSpiegare(medico, si), 0, 'i ruoli senza spiegare/scrivere non cambiano');
+  const cursore = E.segnaleSpiegare(stato({ 'card:c61': { v: 'forse' } , ...{} }));
+  assert.ok(cursore.n < 2);
+  const conCursori = (() => { const st = L.createLampoState({ rand: rng(1) }); st.answers = { 'sld:e02': { v: 90 }, 'sld:e03': { v: 80 } }; st.slider = ['e02', 'e03']; return E.segnaleSpiegare(st); })();
+  assert.ok(conCursori.n === 2 && conCursori.m > 0.6, JSON.stringify(conCursori));
+});
+await t('chi dice di amare spiegare e scrivere vede quei ruoli salire; chi dice di no li vede scendere; gli altri ruoli non si muovono', () => {
+  const costruisci = (parere) => {
+    const st = L.createLampoState({ rand: rng(4) });
+    ['intro', 'nome', 'momento', 'mondi'].forEach((k) => L.answerLampo(st, k, { v: k === 'mondi' ? ['Tecnologia e digitale'] : 'x', seen: true }));
+    st.answers.momento = { v: 'conferma' };
+    CARDS.filter((c) => ['c61', 'c62', 'c63', 'c64'].includes(c.id)).forEach((c) => L.answerLampo(st, 'card:' + c.id, { v: parere, ms: 2000 }));
+    return st;
+  };
+  const punteggio = (st, id) => E.rankRoles(E.computeProfile(st).assi, E.computeProfile(st).confidenza, E.contextOf(st)).find((x) => x.role.id === id).raw;
+  const alto = costruisci('si');
+  const basso = costruisci('no');
+  assert.ok(E.contextOf(alto).spiegare.m > 0.8 && E.contextOf(basso).spiegare.m < -0.8);
+  // le carte pesano anche sulle dimensioni: si confronta quindi a parità di profilo togliendo il bonus
+  const senza = (st, id) => { const p = E.computeProfile(st); const c = { ...E.contextOf(st), spiegare: { m: 0, n: 0 } }; return E.rankRoles(p.assi, p.confidenza, c).find((x) => x.role.id === id).raw; };
+  assert.equal(Math.round((punteggio(alto, 'copywriter') - senza(alto, 'copywriter')) * 10) / 10, 4);
+  assert.ok(punteggio(basso, 'copywriter') - senza(basso, 'copywriter') <= -2.5);
+  assert.equal(punteggio(alto, 'medico'), senza(alto, 'medico'), 'un ruolo senza spiegare/scrivere resta uguale');
+  const req = E.buildReportRequest(E.buildPayload(alto));
+  assert.ok(req.includes('Spiegare e scrivere: le piace molto'), 'il report lo sa');
+});
+await t('i tre ruoli sono mostrati in ordine di compatibilità (mai un 88% sopra un 89%)', () => {
+  for (let seed = 1; seed <= 25; seed++) {
+    const pesi = Object.fromEntries(AXES.map((k) => [k, 15 + ((seed * (AXES.indexOf(k) + 5)) % 75)]));
+    const { ruoli } = E.computeResult(gioca(pesi, { seed, sigma: 10 }).st);
+    for (let i = 1; i < ruoli.length; i++) assert.ok(ruoli[i - 1].match >= ruoli[i].match, `seed ${seed}: ${ruoli.map((x) => x.match).join(' ')}`);
+  }
+});
+await t('Leadership non è più la dimensione più imprecisa (80 persone virtuali: errore medio in punti rispetto alle altre)', () => {
+  const r = rng(404);
+  const principali = ROLES.filter((x) => !x.bonus);
+  const errori = Object.fromEntries(AXES.map((k) => [k, 0]));
+  const N = 80;
+  for (let i = 0; i < N; i++) {
+    const ruolo = principali[Math.floor(r() * principali.length)];
+    const vero = Object.fromEntries(AXES.map((k, j) => [k, clamp(ruolo.assi[j] + gauss(r) * 10, 0, 100)]));
+    const res = E.computeResult(gioca(vero, { seed: 500 + i, sigma: 12 }).st);
+    AXES.forEach((k) => { errori[k] += Math.abs(vero[k] - res.assi[k]) / N; });
+  }
+  const altri = AXES.filter((k) => k !== 'Leadership').map((k) => errori[k]);
+  const mediaAltri = altri.reduce((a, b) => a + b) / altri.length;
+  assert.ok(errori.Leadership <= mediaAltri * 1.12, `Leadership ${errori.Leadership.toFixed(1)} punti contro ${mediaAltri.toFixed(1)} delle altre`);
 });
 
 console.log(`\n${pass} superati, ${fail} falliti`);

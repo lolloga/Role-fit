@@ -348,26 +348,47 @@ body.v2::before { z-index: 1; }
   .v2-layer, .v2-card, .v2-stars-wrap, .v2-progress-fill { transition: none; }
 }
 
+/* ─── SCELTE MULTIPLE: stato "scelto" evidente e conteggio ─── */
+.v2-chip.is-on {
+  background: var(--emerald); border-color: var(--emerald-light); color: var(--night); font-weight: 600;
+  box-shadow: 0 0 0 3px rgba(93,202,165,0.3);
+}
+.v2-chip.is-on::before { content: '✓ '; }
+.v2-opt.is-on {
+  border-color: var(--emerald-light); background: rgba(29,158,117,0.3);
+  box-shadow: 0 0 0 3px rgba(93,202,165,0.32);
+}
+.v2-opt.is-on .v2-opt-body > span:last-child { font-weight: 600; }
+.v2-opt-badge { font-size: 0.85rem; }
+.v2-opt.is-on .v2-opt-badge { width: 28px; height: 28px; font-size: 0.95rem; }
+.v2-conta { margin: 12px 0 0; font-size: 0.86rem; color: var(--text-muted); }
+.v2-conta strong { color: var(--emerald-light); font-family: var(--font-mono); font-size: 0.95rem; }
+.v2-conta.is-pieno { color: var(--text-secondary); }
+
 /* ─── CURSORE (test rapido Lampo) ───────────────────────── */
 .v2-slider { margin: 6px 0 4px; }
 .v2-slider-estremi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
 .v2-slider-estremo {
-  margin: 0; padding: 12px 12px 12px; border-radius: var(--radius-lg, 16px);
-  font-size: 0.92rem; line-height: 1.45; color: var(--text-primary);
-  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+  display: block; width: 100%; margin: 0; padding: 12px 12px 12px; border-radius: var(--radius-lg, 16px);
+  font: inherit; font-size: 0.95rem; line-height: 1.45; color: var(--text-primary); text-align: left; cursor: pointer;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
+  transition: border-color 0.18s ease, background 0.18s ease;
 }
+.v2-slider-estremo:hover, .v2-slider-estremo:focus-visible { border-color: var(--emerald-light); background: rgba(29,158,117,0.14); outline: none; }
 .v2-slider-estremo.dx { text-align: right; }
+.v2-range-wrap { position: relative; }
+.v2-range-centro { position: absolute; left: 50%; top: 50%; width: 2px; height: 22px; margin: -11px 0 0 -1px; background: rgba(255,255,255,0.35); border-radius: 1px; pointer-events: none; }
 .v2-slider-freccia { display: block; font-size: 0.7rem; color: var(--emerald-light); margin-bottom: 6px; }
 .v2-range {
-  --pos: 50%;
+  --da: 50%; --db: 50%;
   -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y;
 }
 .v2-range::-webkit-slider-runnable-track {
   height: 10px; border-radius: 999px;
-  background: linear-gradient(90deg, rgba(29,158,117,0.55) 0, rgba(29,158,117,0.55) var(--pos), rgba(255,255,255,0.12) var(--pos), rgba(255,255,255,0.12) 100%);
+  background: linear-gradient(90deg, rgba(255,255,255,0.12) 0, rgba(255,255,255,0.12) var(--da), var(--emerald) var(--da), var(--emerald) var(--db), rgba(255,255,255,0.12) var(--db), rgba(255,255,255,0.12) 100%);
 }
-.v2-range::-moz-range-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.12); }
-.v2-range::-moz-range-progress { height: 10px; border-radius: 999px; background: rgba(29,158,117,0.55); }
+.v2-range::-moz-range-track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.18); }
+/* Firefox non colora dal centro: la barra resta neutra e il pollice indica la direzione. */
 .v2-range::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none; width: 34px; height: 34px; margin-top: -12px; border-radius: 50%;
   background: var(--emerald-light, #5DCAA5); border: 3px solid #04130d; box-shadow: 0 0 0 2px rgba(93,202,165,0.5), 0 6px 16px rgba(0,0,0,0.4);
@@ -385,4 +406,19 @@ body.v2::before { z-index: 1; }
 /* Telefoni bassi (es. 360×640): la costellazione si rimpicciolisce perché il pulsante resti a portata di pollice. */
 @media (max-height: 700px) {
   .v2-stars-wrap:not(.is-big) { height: 92px; }
+}
+
+/* ─── COMPUTER: la costellazione a sinistra, la mossa a destra ───
+   Su uno schermo largo la colonna centrale stretta lasciava due fasce vuote. */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .v2-stars-wrap, .v2-stars-wrap.is-big {
+    position: fixed; left: 0; top: calc(64px + env(safe-area-inset-top)); bottom: 0; width: 42vw;
+    height: auto; min-height: 0; margin: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .v2-stars-wrap canvas { width: 100%; height: min(100%, 620px); }
+  .v2-stage { max-width: none; margin: 0 0 0 42vw; padding: calc(64px + 40px + env(safe-area-inset-top)) 6vw 80px 3vw; }
+  .v2-stage > .v2-screen { max-width: 580px; }
+  .v2-title { font-size: clamp(2rem, 2.6vw, 2.6rem); }
+  .v2-text, .v2-opt, .v2-chip { font-size: 1.04rem; }
+  .v2-question { font-size: 1.4rem; }
 }

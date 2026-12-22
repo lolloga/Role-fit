@@ -172,6 +172,18 @@ export const CARDS = [
   { id: 'c54', icona: '🍳', testo: 'Preparare qualcosa con le mani, dall\'inizio alla fine', asse: 'Concretezza' },
   { id: 'c55', icona: '🧰', testo: 'Risolvere sul posto un problema pratico, tra persone e attrezzi', asse: 'Concretezza' },
   { id: 'c56', icona: '🌿', testo: 'Passare la giornata all\'aperto e in movimento', asse: 'Concretezza' },
+
+  // Aggiunte per il test rapido (Lampo): la Leadership era la dimensione meno
+  // stabile, e "spiegare e scrivere" non aveva carte sue. Ognuna pesa su una
+  // dimensione sola (più, in piccola parte, una seconda).
+  { id: 'c57', icona: '📌', testo: 'Assegnare i compiti e controllare che ognuno sappia cosa fare', asse: 'Leadership', sec: { asse: 'Metodo', peso: 0.3 } },
+  { id: 'c58', icona: '🪧', testo: 'Prendere una decisione difficile e spiegarla al gruppo', asse: 'Leadership', sec: { asse: 'Relazione', peso: 0.3 } },
+  { id: 'c59', icona: '🤵', testo: 'Rappresentare il gruppo davanti a un cliente importante', asse: 'Leadership', sec: { asse: 'Relazione', peso: 0.3 } },
+  { id: 'c60', icona: '🛑', testo: 'Dire di no a una richiesta per proteggere le priorità del gruppo', asse: 'Leadership' },
+  { id: 'c61', icona: '🗣️', testo: 'Spiegare un tema difficile in modo che lo capisca chiunque', asse: 'Relazione', sec: { asse: 'Creatività', peso: 0.4 } },
+  { id: 'c62', icona: '📝', testo: 'Scrivere una guida chiara che qualcuno userà davvero', asse: 'Creatività', sec: { asse: 'Metodo', peso: 0.3 } },
+  { id: 'c63', icona: '🎤', testo: 'Raccontare un risultato complesso a persone che non sono del mestiere', asse: 'Creatività', sec: { asse: 'Relazione', peso: 0.4 } },
+  { id: 'c64', icona: '✒️', testo: 'Trovare le parole giuste per un messaggio importante', asse: 'Creatività' },
 ];
 
 // ─── CAPITOLO 2 · LA TUA GIORNATA ───────────────────────────────
@@ -296,6 +308,35 @@ export const SCENES = [
   },
 ];
 
+// Scene in più, solo per il test rapido (soloLampo: il test a capitoli non le
+// mostra): una sulla Leadership e una sul "spiegare e scrivere".
+SCENES.push(
+  {
+    id: 'stallo', ora: '14:30', tipo: 'pick', soloLampo: true,
+    titolo: 'Il gruppo è fermo',
+    testo: '{collega}, {capo} e altre due persone discutono da due ore su quale strada scegliere: nessuno cede.',
+    domanda: 'Cosa fai?',
+    opzioni: [
+      { id: 'a', testo: 'Propongo una direzione e chiedo chi ci sta', asse: 'Leadership', eco: 'Il gruppo ha una direzione: qualcuno la contesta, ma si riparte.' },
+      { id: 'b', testo: 'Chiedo a ciascuno cosa lo preoccupa davvero', asse: 'Relazione', eco: 'Ognuno ha detto la sua paura: il clima è già più leggero.' },
+      { id: 'c', testo: 'Metto sul tavolo i dati per confrontare le due strade', asse: 'Analisi', eco: 'Con i numeri davanti, le due strade sembrano meno lontane.' },
+      { id: 'd', testo: 'Propongo una terza strada a cui nessuno aveva pensato', asse: 'Creatività', eco: 'La terza strada ha fatto cadere la tensione: ora se ne parla.' },
+    ],
+  },
+  {
+    id: 'spiegare', ora: '16:00', tipo: 'pick', soloLampo: true,
+    titolo: 'Spiegarlo a chi non è del mestiere',
+    testo: 'Devi presentare un risultato complesso a persone che non conoscono l\'argomento.',
+    domanda: 'Da dove cominci?',
+    opzioni: [
+      { id: 'a', testo: 'Scrivo una storia che parte da un esempio concreto', asse: 'Creatività', eco: 'L\'esempio concreto ha fatto sorridere la sala: adesso ascoltano.' },
+      { id: 'b', testo: 'Chiedo a loro cosa vogliono sapere e parto da lì', asse: 'Relazione', eco: 'Le loro domande hanno guidato tutto: nessuno si è perso.' },
+      { id: 'c', testo: 'Preparo uno schema di tre punti chiari', asse: 'Metodo', eco: 'Tre punti, in ordine: tutti sanno dove siete arrivati.' },
+      { id: 'd', testo: 'Scelgo i pochi dati che contano e li rendo semplici', asse: 'Analisi', eco: 'Pochi numeri, ben scelti: il messaggio è chiaro.' },
+    ],
+  },
+);
+
 // La giornata viene scritta dall'AI in due metà, in parallelo: la mattina
 // serve per prima, il pomeriggio ha più tempo per arrivare.
 export const GIORNATA = {
@@ -330,6 +371,22 @@ export const DILEMMAS = [
   { id: 'd20', a: { testo: 'Coordinare il lavoro degli altri', asse: 'Leadership' }, b: { testo: 'Fare tu il lavoro, con le tue mani', asse: 'Concretezza' } },
   { id: 'd21', a: { testo: 'Un piano perfetto sulla carta', asse: 'Metodo' }, b: { testo: 'Un risultato concreto, anche se imperfetto', asse: 'Concretezza' } },
 ];
+
+// Coppie in più per il test rapido: un secondo duello per le dimensioni con
+// meno segnale (Leadership) e tre sul "spiegare e scrivere", che nelle prime
+// coppie non c'era. Ogni test pesca al massimo una volta da ciascuna coppia di
+// dimensioni quando può (vedi la penalità in pickDilemma).
+DILEMMAS.push(
+  { id: 'e01', a: { testo: 'Spiegare a voce un tema difficile a un gruppo', asse: 'Relazione' }, b: { testo: 'Scrivere con calma un testo che lo spieghi bene', asse: 'Creatività' } },
+  { id: 'e02', a: { testo: 'Scoprire cosa dicono davvero i numeri', asse: 'Analisi' }, b: { testo: 'Trovare le parole per farlo capire a tutti', asse: 'Creatività' } },
+  { id: 'e03', a: { testo: 'Approfondire un tema da solo, fino in fondo', asse: 'Curiosità' }, b: { testo: 'Spiegarlo agli altri in modo che lo capiscano', asse: 'Relazione' } },
+  { id: 'e04', a: { testo: 'Prendermi la responsabilità di decidere', asse: 'Leadership' }, b: { testo: 'Preparare i dati perché decida chi ha l\'ultima parola', asse: 'Analisi' } },
+  { id: 'e05', a: { testo: 'Convincere il gruppo a seguire la mia proposta', asse: 'Leadership' }, b: { testo: 'Ascoltare ognuno finché emerge una soluzione condivisa', asse: 'Relazione' } },
+  { id: 'e06', a: { testo: 'Decidere la linea e guidare il gruppo', asse: 'Leadership' }, b: { testo: 'Dare forma alle idee che il gruppo sceglie', asse: 'Creatività' } },
+  { id: 'e07', a: { testo: 'Guidare un progetto nuovo, anche senza tutte le risposte', asse: 'Leadership' }, b: { testo: 'Studiare il tema da esperto, senza guidare nessuno', asse: 'Curiosità' } },
+  { id: 'e08', a: { testo: 'Muovermi per primo e correggere strada facendo', asse: 'Leadership' }, b: { testo: 'Preparare ogni passaggio prima di partire', asse: 'Metodo' } },
+  { id: 'e09', a: { testo: 'Rappresentare il gruppo con il cliente', asse: 'Leadership' }, b: { testo: 'Seguire io i lavori in prima persona', asse: 'Concretezza' } },
+);
 
 export const DILEMMI_MIN = 4;
 export const DILEMMI_MAX = 6;

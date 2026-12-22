@@ -883,20 +883,43 @@ function mostraAnteprimaRisultato() {
   const r = payload?.risultato;
   if (!box || !r?.ruoli?.length) return;
   const crea = (tag, testo, classe) => { const el = document.createElement(tag); if (classe) el.className = classe; el.textContent = testo; return el; };
-  const ordinate = Object.entries(r.assi || {}).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([k]) => k);
+  const ordinate = Object.entries(r.assi || {}).sort((a, b) => b[1] - a[1]);
   const nome = payload.contesto?.nome;
   box.replaceChildren(
     crea('div', nome ? `${nome}, il tuo risultato` : 'Il tuo risultato', 'label'),
-    ordinate.length === 2 ? crea('p', `Brilli soprattutto in ${ordinate[0]} e ${ordinate[1]}.`, 'auth-preview-testo') : document.createTextNode(''),
+    ordinate.length >= 2 ? crea('p', `Brilli soprattutto in ${ordinate[0][0]} e ${ordinate[1][0]}.`, 'auth-preview-testo') : document.createTextNode(''),
   );
+  // Le sette dimensioni, tutte: una barra per ognuna.
+  const dim = document.createElement('div');
+  dim.className = 'auth-preview-dim';
+  ordinate.forEach(([k, v]) => {
+    const riga = document.createElement('div');
+    riga.className = 'auth-preview-riga';
+    const barra = document.createElement('span');
+    barra.className = 'auth-preview-barra';
+    const riempi = document.createElement('i');
+    riempi.style.width = `${Math.max(4, Math.min(100, v))}%`;
+    barra.append(riempi);
+    riga.append(crea('span', k, 'auth-preview-nome'), barra, crea('span', String(v), 'auth-preview-valore'));
+    dim.append(riga);
+  });
+  // I tre ruoli, con la percentuale e una riga su cosa si fa.
   const lista = document.createElement('ol');
   lista.className = 'auth-preview-ruoli';
   r.ruoli.forEach((ruolo) => {
     const li = document.createElement('li');
-    li.append(crea('span', ruolo.nome), crea('strong', `${ruolo.match}%`));
+    const testa = document.createElement('div');
+    testa.className = 'auth-preview-ruolo-testa';
+    testa.append(crea('span', ruolo.nome), crea('strong', `${ruolo.match}%`));
+    li.append(testa);
+    if (ruolo.desc) li.append(crea('p', ruolo.desc, 'auth-preview-desc'));
     lista.append(li);
   });
-  box.append(lista, crea('p', 'Con l\'email sblocchi il report completo: come funzioni, cosa evitare, il ruolo che non ti aspetti e come arrivarci.', 'auth-preview-nota'));
+  box.append(
+    dim,
+    lista,
+    crea('p', 'Il risultato è questo, e resta tuo. Il report completo (come funzioni, cosa evitare, il ruolo che non ti aspetti, come arrivarci) lo scriviamo per te e lo mandiamo a un indirizzo che ci dici: serve anche a ritrovarlo da qualsiasi dispositivo.', 'auth-preview-nota'),
+  );
   box.classList.remove('hidden');
 }
 

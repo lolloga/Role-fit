@@ -24,7 +24,7 @@ export const LAMPO_MOTORE = 'lampo-1.0';
 
 // Scene usate dal test rapido: quelle che si giocano con un tocco (o tre per
 // la posta). Il budget a gettoni e la fine giornata restano al test a capitoli.
-export const SCENE_LAMPO = ['posta', 'riunione', 'avvio', 'imprevisto', 'libere'];
+export const SCENE_LAMPO = ['posta', 'riunione', 'avvio', 'imprevisto', 'libere', 'stallo', 'spiegare'];
 
 // Il nucleo: 14 mosse con formati alternati. Si parte con due carte facili
 // per scaldarsi, poi si mescola. Duelli e cursori pesano di più nella misura
@@ -37,13 +37,18 @@ export const SLOTS = [
   'scena', 'duello', 'slider',
 ];
 export const ESTENSIONI_MAX = 3;
+
+// "Più precisione": 6 mosse scelte per distinguere i ruoli ancora in lizza
+// sulle dimensioni più incerte (vedi pesiAssi), non altre mosse a caso.
+export const SLOTS_AFFINA = ['duello', 'scena', 'slider', 'duello', 'swipe', 'slider'];
 // Con meno segnali per dimensione si fida un po' di più di ogni risposta
 // (nel test a capitoli la costante è 1,5): vedi tests/lampo.test.mjs.
 export const CFG = { shrink: 0.8, sempre: false, seSoglia: 0.45, assiIncerti: 1, ambiguo: 14 };
 // Chi vuole un risultato più preciso può chiedere altre mosse alla fine.
-export const AFFINA_MOSSE = 6;
+export const AFFINA_MOSSE = 6; // = SLOTS_AFFINA.length
 
 const CARD_BY_ID = Object.fromEntries(CARDS.map((c) => [c.id, c]));
+const DIL_BY_ID = Object.fromEntries(DILEMMAS.map((d) => [d.id, d]));
 const SCENE_BY_ID = Object.fromEntries(SCENES.map((s) => [s.id, s]));
 
 // ─── STATO ─────────────────────────────────────────────────────
@@ -72,6 +77,33 @@ function incertezza(p, k) {
   return Math.min(1, s.se / 0.3) + (s.W < 3 ? 0.4 : 0);
 }
 
+const media = (v) => v.reduce((x, y) => x + y, 0) / v.length;
+
+// Quanto conta chiarire ogni dimensione. Di base è l'incertezza. Chiedendo
+// "più precisione" conta di più dove i ruoli ancora in lizza (i primi 8) si
+// distinguono tra loro: chiarire una dimensione su cui tutti i candidati
+// sono uguali non cambierebbe il risultato.
+function pesiAssi(st, p, { perRuoli = st.affinaDa != null } = {}) {
+  const peso = Object.fromEntries(AXES.map((k) => [k, incertezza(p, k)]));
+  if (!perRuoli) return peso;
+  const lizza = E.rankRoles(p.assi, p.confidenza, E.contextOf(st), { attenzione: p.qualita.livello === 'attenzione' })
+    .filter((x) => !x.role.bonus).slice(0, 8);
+  AXES.forEach((k, i) => {
+    const v = lizza.map((x) => x.role.assi[i]);
+    const m = media(v);
+    const sd = Math.sqrt(media(v.map((x) => (x - m) ** 2)));
+    peso[k] *= 0.4 + sd / 25;
+  });
+  return peso;
+}
+
+// Le due dimensioni su cui "più precisione" lavorerebbe adesso.
+export function assiDaAffinare(st) {
+  const p = E.computeProfile(st);
+  const peso = pesiAssi(st, p, { perRuoli: true });
+  return [...AXES].sort((x, y) => peso[y] - peso[x]).slice(0, 2);
+}
+
 // A parità di punteggio vince l'ordine "mescolato" di questo test (stabile
 // ricaricando la pagina, diverso da un test all'altro).
 function sceglieMigliore(st, chiave, lista, punteggio) {
@@ -84,29 +116,58 @@ function sceglieMigliore(st, chiave, lista, punteggio) {
   return best;
 }
 
-function pickCard(st, p) {
+function pickCard(st, peso) {
   const risposte = st.ordineCarte.map((id) => CARD_BY_ID[id]);
   const perAsse = {};
   risposte.forEach((c) => { perAsse[c.asse] = (perAsse[c.asse] || 0) + 1; });
   const ultima = risposte[risposte.length - 1]?.asse;
   const libere = CARDS.filter((c) => !st.answers['card:' + c.id]);
   const best = sceglieMigliore(st, 'pc' + st.ordineCarte.length, libere, (c) => {
-    let s = incertezza(p, c.asse) - 0.6 * (perAsse[c.asse] || 0);
-    if (c.sec) s += 0.3 * incertezza(p, c.sec.asse);
+    let s = peso[c.asse] - 0.6 * (perAsse[c.asse] || 0);
+    if (c.sec) s += 0.3 * peso[c.sec.asse];
     if (c.asse === ultima) s -= 0.8; // mai due carte di fila sulla stessa dimensione
     return s;
   });
   return best?.id || null;
 }
 
-function pickScene(st, p) {
+function pickScene(st, peso) {
   const libere = SCENE_LAMPO.filter((id) => !st.answers['scene:' + id]);
   return sceglieMigliore(st, 'ps' + sceneFatte(st), libere, (id) => {
     const assi = new Set(SCENE_BY_ID[id].opzioni.map((o) => o.asse));
     let s = 0;
-    assi.forEach((k) => { s += incertezza(p, k); });
+    assi.forEach((k) => { s += peso[k]; });
+    return s / Math.sqrt(assi.size); // le scene su 7 dimensioni non vincono sempre solo perché ne toccano di più
+  });
+}
+
+// Duelli e cursori: la coppia che chiarisce di più le dimensioni che contano,
+// evitando di tornare sulle stesse dimensioni e sulla stessa coppia.
+function pickDuello(st, p, peso) {
+  const gia = [...st.dilemmi, ...st.slider];
+  const usati = new Set(gia);
+  const uso = {};
+  const coppie = {};
+  const chiave = (d) => [d.a.asse, d.b.asse].sort().join('|');
+  gia.forEach((id) => {
+    const d = DIL_BY_ID[id];
+    if (!d) return;
+    uso[d.a.asse] = (uso[d.a.asse] || 0) + 1;
+    uso[d.b.asse] = (uso[d.b.asse] || 0) + 1;
+    coppie[chiave(d)] = (coppie[chiave(d)] || 0) + 1;
+  });
+  const top = [...AXES].sort((x, y) => p.assi[y] - p.assi[x]).slice(0, 4);
+  const libere = DILEMMAS.filter((d) => !usati.has(d.id));
+  const best = sceglieMigliore(st, 'pd' + gia.length, libere, (d) => {
+    const x = d.a.asse;
+    const y = d.b.asse;
+    let s = peso[x] + peso[y];
+    if (top.includes(x) && top.includes(y) && Math.abs(p.assi[x] - p.assi[y]) <= 10) s += 0.6;
+    s -= 0.45 * ((uso[x] || 0) + (uso[y] || 0));
+    s -= 0.6 * (coppie[chiave(d)] || 0);
     return s;
   });
+  return best?.id || null;
 }
 
 function passo(tipo, id, capitolo) {
@@ -116,17 +177,18 @@ function passo(tipo, id, capitolo) {
 
 function scegli(st, slot) {
   const p = E.computeProfile(st);
+  const peso = pesiAssi(st, p);
   if (slot === 'swipe') {
-    const id = pickCard(st, p);
+    const id = pickCard(st, peso);
     if (id) return passo('card', id, 'istinto');
     slot = 'duello';
   }
   if (slot === 'scena') {
-    const id = pickScene(st, p);
+    const id = pickScene(st, peso);
     if (id) return passo('scene', id, 'scene');
     slot = 'duello';
   }
-  const id = E.pickDilemma(st);
+  const id = pickDuello(st, p, peso);
   if (!id) return null;
   return slot === 'slider' ? passo('slider', id, 'scelte') : passo('dilemma', id, 'scelte');
 }
@@ -134,7 +196,7 @@ function scegli(st, slot) {
 // Dopo il nucleo si continua solo se una dimensione è ancora troppo incerta.
 export function serveAncora(st) {
   // Affinamento chiesto dalla persona: altre AFFINA_MOSSE mosse, sempre.
-  if (st.affinaDa != null) return nucleoFatti(st) < st.affinaDa + AFFINA_MOSSE;
+  if (st.affinaDa != null) return nucleoFatti(st) < st.affinaDa + SLOTS_AFFINA.length;
   if (nucleoFatti(st) - SLOTS.length >= ESTENSIONI_MAX) return false;
   if (CFG.sempre) return true;
   const p = E.computeProfile(st);
@@ -158,6 +220,7 @@ export function nextLampoStep(st) {
   const fatti = nucleoFatti(st);
   let slot = null;
   if (fatti < SLOTS.length) slot = SLOTS[fatti];
+  else if (st.affinaDa != null) slot = SLOTS_AFFINA[fatti - st.affinaDa] || null; // "più precisione": mosse mirate
   else if (serveAncora(st)) slot = (fatti - SLOTS.length) % 2 === 0 ? 'duello' : 'slider';
   if (slot) {
     const step = scegli(st, slot);
@@ -204,14 +267,20 @@ export function undoLampo(st) {
   return key;
 }
 
-// Quante mosse sono state fatte e quante se ne prevedono (la stima sale
-// solo se servono mosse in più, e non scende mai sotto quelle già fatte).
+// Avanzamento per la barra e per l'etichetta. Non c'è un totale che cresce:
+// il test dura "circa 20 mosse" (19-22), la barra si riempie in rapporto a 21
+// e non supera il 96% finché non arriva il risultato. Con "più precisione" la
+// barra riparte e conta le 6 mosse in più.
+export const MOSSE_CIRCA = 20;
+const MOSSE_RIFERIMENTO = 21;
 export function progressLampo(st) {
-  const prologo = st.nomeNoto ? 2 : 3;
-  const extra = st.affinaDa != null ? st.affinaDa - SLOTS.length + AFFINA_MOSSE : Math.max(0, nucleoFatti(st) - SLOTS.length);
   const fatte = st.trail.length;
-  const totale = Math.max(prologo + SLOTS.length + extra + 2, fatte + 1);
-  return { fatte, totale, frazione: Math.min(0.97, fatte / totale) };
+  if (st.affinaDa != null) {
+    const fatteAffina = Math.max(0, nucleoFatti(st) - st.affinaDa);
+    const inCorso = fatteAffina < AFFINA_MOSSE;
+    return { fatte, circa: MOSSE_CIRCA, affinando: inCorso, mossaAffina: Math.min(fatteAffina + 1, AFFINA_MOSSE), totaleAffina: AFFINA_MOSSE, frazione: fatteAffina / AFFINA_MOSSE };
+  }
+  return { fatte, circa: MOSSE_CIRCA, affinando: false, frazione: Math.min(0.96, fatte / MOSSE_RIFERIMENTO) };
 }
 
 // ─── CONTENUTO DELLE MOSSE ─────────────────────────────────────

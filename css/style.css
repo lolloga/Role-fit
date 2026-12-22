@@ -1385,8 +1385,16 @@ select:focus-visible {
 /* ─── Anteprima del risultato prima dell'email (report.html) ─── */
 .auth-preview { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--card-border); text-align: left; }
 .auth-preview-testo { font-size: 0.95rem; color: var(--text-secondary); margin: 6px 0 12px; }
+.auth-preview-dim { display: grid; gap: 6px; margin: 0 0 16px; }
+.auth-preview-riga { display: grid; grid-template-columns: 92px 1fr 26px; gap: 8px; align-items: center; font-size: 0.8rem; }
+.auth-preview-nome { color: var(--text-secondary); }
+.auth-preview-barra { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.auth-preview-barra i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), var(--emerald-light)); }
+.auth-preview-valore { color: var(--text-muted); font-family: var(--font-mono); text-align: right; }
 .auth-preview-ruoli { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
-.auth-preview-ruoli li { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: var(--radius-md, 12px); background: var(--deep); border: 1px solid var(--card-border); font-size: 0.92rem; }
+.auth-preview-ruoli li { padding: 10px 12px; border-radius: var(--radius-md, 12px); background: var(--deep); border: 1px solid var(--card-border); font-size: 0.92rem; }
+.auth-preview-ruolo-testa { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.auth-preview-desc { margin: 4px 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--text-muted); }
 .auth-preview-ruoli strong { font-family: var(--font-display); color: var(--emerald-light); }
 .auth-preview-nota { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
 

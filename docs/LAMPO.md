@@ -63,7 +63,7 @@ Ogni risposta ha un punteggio fisso su una o due dimensioni (`js/v2-items.js`); 
 | Scena «una su quattro» | la scelta +1, le altre −0,33 su 4 dimensioni |
 | Scena «prima e seconda mossa» | prima +1, seconda +0,5, le altre −0,4 |
 
-### Le coppie dei duelli e dei cursori (una per ogni coppia di dimensioni)
+### Le coppie dei duelli e dei cursori (una per ogni coppia di dimensioni, più 9 extra)
 
 | Coppia (duello o cursore) | Esempio | Spinge verso questi ruoli se vince la prima | …se vince la seconda |
 |---|---|---|---|
@@ -88,6 +88,15 @@ Ogni risposta ha un punteggio fisso su una o due dimensioni (`js/v2-items.js`); 
 | Leadership ↔ Metodo | «Decidere in fretta con poche informazioni» ↔ «Prendersi il tempo per fare tutto per bene» | Imprenditore, Business developer | Impiegato amministrativo e contabile, Tecnico di laboratorio |
 | Leadership ↔ Concretezza | «Coordinare il lavoro degli altri» ↔ «Fare tu il lavoro, con le tue mani» | Avvocato, Product Manager | Tecnico di laboratorio, Tecnico manutentore |
 | Metodo ↔ Concretezza | «Un piano perfetto sulla carta» ↔ «Un risultato concreto, anche se imperfetto» | Compliance officer, Attuario | Videomaker e fotografo, Fisioterapista |
+| Relazione ↔ Creatività (extra) | «Spiegare a voce un tema difficile a un gruppo» ↔ «Scrivere con calma un testo che lo spieghi bene» | Infermiere, Consulente finanziario | Graphic e UI designer, Copywriter |
+| Analisi ↔ Creatività (extra) | «Scoprire cosa dicono davvero i numeri» ↔ «Trovare le parole per farlo capire a tutti» | Attuario, Revisore contabile (auditor) | Graphic e UI designer, Videomaker e fotografo |
+| Curiosità ↔ Relazione (extra) | «Approfondire un tema da solo, fino in fondo» ↔ «Spiegarlo agli altri in modo che lo capiscano» | Ricercatore scientifico, AI engineer | HR generalist, Infermiere |
+| Leadership ↔ Analisi (extra) | «Prendermi la responsabilità di decidere» ↔ «Preparare i dati perché decida chi ha l'ultima parola» | Chef, Imprenditore | Attuario, Data Scientist |
+| Leadership ↔ Relazione (extra) | «Convincere il gruppo a seguire la mia proposta» ↔ «Ascoltare ognuno finché emerge una soluzione condivisa» | Imprenditore, Chef | Psicologo, Orientatore e career coach |
+| Leadership ↔ Creatività (extra) | «Decidere la linea e guidare il gruppo» ↔ «Dare forma alle idee che il gruppo sceglie» | Store manager, Project manager | Graphic e UI designer, Copywriter |
+| Leadership ↔ Curiosità (extra) | «Guidare un progetto nuovo, anche senza tutte le risposte» ↔ «Studiare il tema da esperto, senza guidare nessuno» | Store manager, Project manager | Ricercatore scientifico, UX Researcher |
+| Leadership ↔ Metodo (extra) | «Muovermi per primo e correggere strada facendo» ↔ «Preparare ogni passaggio prima di partire» | Imprenditore, Business developer | Impiegato amministrativo e contabile, Tecnico di laboratorio |
+| Leadership ↔ Concretezza (extra) | «Rappresentare il gruppo con il cliente» ↔ «Seguire io i lavori in prima persona» | Avvocato, Product Manager | Tecnico di laboratorio, Tecnico manutentore |
 
 ### Le scene del test rapido
 
@@ -98,18 +107,20 @@ Ogni risposta ha un punteggio fisso su una o due dimensioni (`js/v2-items.js`); 
 | Il progetto mai fatto | una scelta su 4 | Relazione, Metodo, Curiosità, Concretezza |
 | L'imprevisto | prima e seconda mossa | Analisi, Relazione, Leadership, Metodo |
 | Due ore libere | una scelta su 4 | Creatività, Leadership, Curiosità, Metodo |
+| Il gruppo è fermo (nuova) | una scelta su 4 | Leadership, Relazione, Analisi, Creatività |
+| Spiegarlo a chi non è del mestiere (nuova) | una scelta su 4 | Creatività, Relazione, Metodo, Analisi |
 
 ### Copertura di ogni dimensione
 
-| Dimensione | Carte (di 56) | Coppie nei duelli/cursori | Ruoli della libreria che la chiedono di più |
-|---|---|---|---|
-| Analisi | 8 | 6 | Data Scientist, Attuario, Data Analyst |
-| Relazione | 8 | 6 | Orientatore e career coach, Educatore, Psicologo |
-| Creatività | 8 | 6 | Graphic e UI designer, Copywriter, Art director |
-| Curiosità | 8 | 6 | Ricercatore scientifico, Giornalista, AI engineer |
-| Leadership | 8 | 6 | Imprenditore, Project manager, Store manager |
-| Metodo | 8 | 6 | Impiegato amministrativo e contabile, Compliance officer, Responsabile qualità |
-| Concretezza | 8 | 6 | Tecnico manutentore, Elettricista e impiantista, Chef |
+| Dimensione | Carte (di 64) | Coppie nei duelli/cursori (di 30) | Scene del test rapido | Ruoli della libreria che la chiedono di più |
+|---|---|---|---|---|
+| Analisi | 8 | 8 | 5 | Data Scientist, Attuario, Data Analyst |
+| Relazione | 9 | 9 | 5 | Orientatore e career coach, Educatore, Psicologo |
+| Creatività | 11 | 9 | 5 | Graphic e UI designer, Copywriter, Art director |
+| Curiosità | 8 | 8 | 4 | Ricercatore scientifico, Giornalista, AI engineer |
+| Leadership | 12 | 12 | 4 | Imprenditore, Project manager, Store manager |
+| Metodo | 8 | 7 | 5 | Impiegato amministrativo e contabile, Compliance officer, Responsabile qualità |
+| Concretezza | 8 | 7 | 3 | Tecnico manutentore, Elettricista e impiantista, Chef |
 
 ## 4. Perché è migliore (e cosa si perde)
 
@@ -121,7 +132,7 @@ Ogni risposta ha un punteggio fisso su una o due dimensioni (`js/v2-items.js`); 
 - **Scelta di quanto approfondire:** chi vuole più precisione la ottiene con 6 mosse in più, senza dark pattern.
 
 **Peggio (da dire chiaro)**
-- Con meno segnali la misura è meno precisa. Nella simulazione (persone virtuali con un ruolo "vero"):
+- Con meno segnali la misura è meno precisa. Nella simulazione (persone virtuali con un ruolo "vero"), **stato del 16 dicembre, prima della rifinitura** (i numeri aggiornati sono nella sezione 10):
 
 | | Test a capitoli | Lampo | Lampo + «più precisione» |
 |---|---|---|---|
@@ -150,8 +161,9 @@ Ogni risposta ha un punteggio fisso su una o due dimensioni (`js/v2-items.js`); 
 | `js/test-v2.js`, `css/test-v2.css` | stesso controller e stessa grafica del test a capitoli, con la modalità `lampo`; nuovo schermo del cursore; avviso (toast) spostato in alto e centrato |
 | `test-lampo.html` | la pagina del prototipo (non indicizzata) |
 | `index.html` | `?test=lampo` apre il prototipo e riprende un Lampo a metà; senza il flag non cambia niente |
-| `tests/lampo.test.mjs` | 15 test del motore |
-| `tests/e2e.cjs` | 11 test nel browser del flusso completo |
+| `tests/lampo.test.mjs` | 23 test del motore |
+| `tests/sito.test.mjs` | 6 test sull'origine del magic link |
+| `tests/e2e.cjs` | test nel browser del flusso completo (54 in tutto nella suite) |
 
 Compatibilità: il risultato e la bozza usano lo stesso formato del test a capitoli (`versione 2`, con `formato: "lampo"`). Magic link, bozza, salvataggio, profilo, report con il CV, pagine delle aziende funzionano senza modifiche. Non serve nessuna migrazione.
 
@@ -208,3 +220,73 @@ Segnalato da Max nella prova sull'anteprima Netlify: dopo il test, il link della
 **Da fare su Supabase (una volta, facoltativo):** se si vuole che anche le anteprime funzionino per intero, aggiungere il loro indirizzo ai Redirect URLs. Non serve: il link porta comunque al sito ufficiale.
 
 **Provato.** 6 test sulle regole dell'origine (nessun indirizzo fuori lista, pagina e id controllati) e 5 test nel browser con il vero `supabase.js`: da un'origine non consentita il link punta a `https://role-fit-beta.vercel.app/report.html?draft=<id>`, la bozza contiene tutto il test, il cancello mostra il risultato, nessuna schermata senza spiegazione.
+
+## 10. Rifinitura del 22 dicembre: Lampo come ingresso, «Più precisione» come approfondimento
+
+Scelta di Lorenzo: **Lampo è il test d'ingresso, «Più precisione» l'approfondimento, il test a capitoli resta il livello più affidabile** e non viene sostituito. Questa sezione descrive la rifinitura della PR #57 e dice, numeri alla mano, cosa è migliorato e cosa no.
+
+### Attriti della prova di Max, corretti
+| Attrito | Correzione |
+|---|---|
+| Nelle scelte multiple (settori, posta) non si capiva quante ne avevi scelte né quali | Conteggio «2 di 3 scelti» sotto la lista (settori: ora fino a 3 in Lampo), stato scelto forte: sfondo pieno, spunta ✓, testo in grassetto, bordo luminoso; i messaggi della posta mostrano 1-2-3 in grande. Accessibile: `aria-pressed` e annuncio vocale del conteggio |
+| Cursore con etichette poco leggibili e direzione poco chiara; «Metà e metà» compariva due volte | Le due estremità sono pulsanti grandi (almeno 44 px) con freccia ◀ ▶: toccandole il cursore va tutto da quel lato. La barra si colora dal centro verso il lato scelto, con un segno al centro. La scritta sotto è neutra («Muovi il cursore verso quello che preferisci») e «Metà e metà» resta solo sul pulsante; spostato il cursore il pulsante diventa «Conferma» |
+| Il progresso passava da 19 a 22 | Niente più denominatore: «Mossa 7 · circa 20» e una barra che arriva al massimo al 96% prima del risultato e non torna indietro. Con «Più precisione» la barra riparte e conta «Mossa k di 6» |
+| Desktop vuoto | Su schermo largo (da 1000 px): costellazione grande a sinistra e mossa a destra, invece di una colonna stretta con due fasce vuote. Vale anche per il test a capitoli |
+| Anteprima prima dell'email | Il cancello mostra le sette dimensioni con le barre, i tre ruoli con percentuale e una riga su cosa fa ognuno, in ordine di compatibilità. Titolo «Dove te lo mandiamo?»: il testo dice che **il risultato è già tuo** e che l'email serve a ricevere e ritrovare il report. Nessun contenuto sfocato o «sbloccabile» (c'è un test che cerca parole da paywall) |
+
+### Precisione
+1. **Leadership.** Era la dimensione meno stabile. Ora ha 12 carte (erano 8), 12 coppie di duelli/cursori (erano 6) e 4 scene su 7 che la toccano (la nuova «Il gruppo è fermo»). Le coppie non ripetono più la stessa coppia di dimensioni.
+2. **Spiegare e scrivere.** Prima nessun item lo misurava: nelle 7 dimensioni sta tra Creatività, Relazione e Curiosità. Aggiunte 4 carte (spiegare un tema, scrivere una guida, raccontare a chi non è del mestiere, trovare le parole), 3 coppie (voce o testo, numeri o parole, approfondire o spiegare) e una scena («Spiegarlo a chi non è del mestiere»). Con almeno due segnali, i ruoli in cui spiegare e scrivere è il lavoro (Copywriter, Content strategist, Social media manager, Giornalista, Addetto stampa, Divulgatore, Formatore, Orientatore, Insegnante) ricevono da −3 a +4 punti: poco più di un mondo scelto. Nessun segnale = nessun effetto. Il report lo sa («Spiegare e scrivere: le piace molto»).
+3. **«Più precisione» mirata.** Prima aggiungeva 6 mosse sulle dimensioni incerte, ora sceglie 6 mosse in formati precisi (duello, scena, cursore, duello, carta, cursore) e dà più peso alle dimensioni dove i ruoli ancora in lizza (i primi 8) si distinguono tra loro. Il pulsante dice su cosa lavora: «Più precisione su Leadership e Metodo: altre 6 mosse mirate». Misurato su 40 simulazioni: la prima mossa tocca le dimensioni indicate nell'80% dei casi e la seconda nel 100%; le successive meno (45-60%) perché nel frattempo quelle dimensioni si sono chiarite e il peso passa ad altre. L'incertezza sulle dimensioni indicate scende 2,2 volte più di quella delle altre (0,043 contro 0,020).
+4. **Ordine dei ruoli.** I tre ruoli sono mostrati per compatibilità (prima un 88% poteva stare sopra un 89%).
+
+### Simulazione prima → dopo (600 persone virtuali, stessi semi, stessa simulazione)
+| | Test a capitoli | Lampo | Lampo + più precisione |
+|---|---|---|---|
+| Interazioni (media) | 45 → 45 | 20.3 → 20.4 | 26.3 → 26.3 |
+| Tempo stimato (min) | 4.5 → 4.5 | 2.3 → 2.3 | 2.9 → 2.9 |
+| Profilo ricostruito (correlazione) | 0.956 → 0.954 | 0.891 → 0.9 | 0.922 → 0.922 |
+| Ruolo "vero" tra i primi 3 (%) | 71 → 72 | 57 → 61 | 64 → 66 |
+| Ruolo "vero" tra i primi 10 (%) | 94 → 95 | 89 → 91 | 93 → 94 |
+| Stessa area di lavoro tra i primi 3 (%) | 89 → 90 | 83 → 84 | 85 → 87 |
+| Stesso 1° ruolo rifacendo il test (%) | 47 → 47 | 28 → 29 | 33 → 34 |
+| Segnalati per errore (%) | 0 → 0 | 1 → 1 | 0 → 1 |
+| Risposte a caso segnalate (%) | 100 → 100 | 100 → 100 | 100 → 100 |
+
+Persone virtuali, non persone vere: risposte generate da un profilo «vero» con un po' di rumore. Il margine di errore sulle percentuali è circa ±2 punti, quindi **differenze di 1-2 punti non sono differenze**.
+
+| Dimensione | Stabilità tra due prove (Lampo) | Errore medio in punti (Lampo) | Stabilità (Lampo + precisione) | Errore medio in punti (Lampo + precisione) |
+|---|---|---|---|---|
+| Analisi | 0.79 → 0.81 | 8.1 → 8.5 | 0.86 → 0.85 | 7.5 → 8.2 |
+| Relazione | 0.83 → 0.84 | 8.5 → 8.7 | 0.86 → 0.88 | 8.3 → 7.7 |
+| Creatività | 0.81 → 0.84 | 9.8 → 9.4 | 0.85 → 0.88 | 8.3 → 8.3 |
+| Curiosità | 0.73 → 0.76 | 9 → 8.3 | 0.77 → 0.8 | 8.2 → 8.1 |
+| Leadership | 0.68 → 0.73 | 8.9 → 9.2 | 0.79 → 0.76 | 7.8 → 8.4 |
+| Metodo | 0.76 → 0.74 | 8.8 → 9.3 | 0.81 → 0.79 | 7.8 → 8.4 |
+| Concretezza | 0.82 → 0.84 | 10.4 → 10.4 | 0.89 → 0.9 | 9.2 → 9.5 |
+
+Come leggerli:
+- **Lampo migliora un po':** correlazione 0,89 → 0,90, ruolo «vero» nei primi 3 dal 57% al 61%, nei primi 10 dall'89% al 91%. Il guadagno più netto è sulla stabilità di Leadership (0,68 → 0,73).
+- **Leadership non è risolta.** Resta tra le dimensioni più deboli (stabilità 0,73, come Metodo 0,74), e il suo errore medio non è sceso (8,9 → 9,2 punti: dentro il rumore). In parte è strutturale: tra i ruoli della libreria la Leadership varia poco (deviazione standard 19 punti contro i 25 di Concretezza), e una dimensione che varia poco si ricostruisce peggio con lo stesso rumore.
+- **«Più precisione» migliora pochissimo rispetto a prima:** ruolo «vero» nei primi 3 dal 64% al 66%, **dentro il margine di errore**. Il suo vantaggio resta il confronto con Lampo senza (61% → 66%), non il confronto con la versione precedente.
+- **Il test a capitoli resta il più affidabile** (correlazione 0,95, primi 3 al 72%): la rifinitura non lo peggiora (era 0,96 e 71%: differenze nel rumore).
+- **Nessun aumento di falsi allarmi** e chi risponde a caso viene segnalato come prima.
+
+### Persone che amano (o no) spiegare e scrivere
+Simulazione con una persona dal profilo analitico-creativo, con una preferenza esplicita per spiegare e scrivere (300 test per caso, ipotesi: risponde «sì» alle carte e sceglie «spiegarlo» nei duelli dedicati):
+
+| Preferenza dichiarata | Almeno un ruolo di scrittura o spiegazione tra i primi 3, prima → dopo |
+|---|---|
+| Molto | 81% → 91% |
+| Per niente | 81% → 60% |
+
+Il caso di Max (test lungo: Data Analyst 91%, Content Strategist 85%; Lampo: Performance marketing specialist 90%, Buyer e category manager 87%) **non si riproduce in simulazione**: non conosciamo le risposte di Max e la simulazione parte da un profilo, non da un testo. Quello che si può dire è che ora Lampo ha segnali per quella preferenza e che, se la dichiara, i ruoli di scrittura e spiegazione salgono. Verificarlo richiede persone vere: Max rifà Lampo e il test lungo e confronta.
+
+### Verifica dell'anteprima Netlify (PR #57)
+Il percorso fino al cancello email e il link verso il sito ufficiale con la bozza sono coperti da test automatici che usano il vero `supabase.js` da un'origine non consentita (5 test, sezione 9). Non è stato possibile aprire da qui l'anteprima Netlify, perché la rete della sessione blocca quell'indirizzo; la verifica sull'anteprima vera la fa chi la apre dal link di prova.
+**Non provabile in anteprima:** il report completo. L'anteprima Netlify non ha le funzioni `/api`: la generazione del report (`report_v2`), il salvataggio e il controllo giornaliero funzionano solo sul sito ufficiale, dove porta il link della mail.
+
+### Limiti
+- Tutti i numeri sono simulati; i tempi sono stimati. Serve la prova con persone vere.
+- La preferenza per spiegare e scrivere pesa poco di proposito (da −3 a +4): è un indizio, non un verdetto.
+- Le 7 dimensioni restano le stesse: «spiegare e scrivere» non è una dimensione, è un segnale in più sui ruoli.
