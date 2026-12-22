@@ -1,0 +1,114 @@
+<body>
+
+<nav class="site-nav">
+  <div class="container--wide">
+    <a href="index.html" class="site-nav-logo">Role<span class="logo-fit">Fit</span></a>
+    <div class="site-nav-links">
+      <a href="come-funziona.html"><span class="nav-txt-full">Come funziona</span><span class="nav-txt-short">Come funziona</span></a>
+      <a href="dizionario.html"><span class="nav-txt-full">Dizionario dei ruoli</span><span class="nav-txt-short">Dizionario</span></a>
+      <a href="chi-siamo.html">Chi siamo</a>
+    </div>
+    <a href="account.html" class="site-nav-cta" id="site-nav-cta"><span class="nav-txt-full">Il tuo profilo</span><span class="nav-txt-short">Profilo</span></a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="hero">
+    <canvas id="hero-signal"></canvas>
+    <div class="container">
+      <div class="hero__eyebrow">Orientamento professionale e matching</div>
+
+      <h1 class="hero__title">
+        <span class="line"><span>Il tuo lavoro,</span></span>
+        <span class="line"><span><em>il mio obiettivo.</em></span></span>
+      </h1>
+
+      <p class="hero__subtitle">
+        Tu, fammi capire chi sei. Voi, fatemi capire chi cercate. Al&nbsp;resto ci pensa RoleFit. È tutta questione di match!
+      </p>
+
+      <div class="hero__actions">
+        <a href="test-lampo.html" class="btn btn--primary" id="hero-test-cta">
+          <span id="hero-test-cta-label">Scopri il tuo profilo</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="azienda.html" class="btn btn--rose">
+          Sei un'azienda?
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+      <div class="hero__altri" id="hero-altri-test">
+        <p>Il test per te: circa 20 mosse, 4 minuti. Vuoi approfondire? C'è anche il <a href="test-v2.html" id="hero-capitoli">test a capitoli, circa 7 minuti</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container--wide">
+    <div class="foot-logo">Role<span class="logo-fit">Fit</span></div>
+  </div>
+</footer>
+
+<script>
+  // Il magic link torna alla home (e non al report) quando l'indirizzo da cui
+  // è stato chiesto non è tra quelli consentiti da Supabase. Segniamo che si
+  // arriva da un link di accesso prima che il client ripulisca l'indirizzo:
+  // js/site-nav.js lo usa per spiegare cosa è successo.
+  window.__rfDaLink = /(^|[#&])access_token=/.test(location.hash);
+</script>
+<script>
+  // Il pulsante principale apre sempre Lampo, il test d'ingresso (l'indirizzo è
+  // già nel link: vale anche senza JavaScript). Qui si aggiunge solo:
+  // - Lampo lasciato a metà: il pulsante lo riprende;
+  // - test a capitoli o classico lasciati a metà: una riga a parte, che dice
+  //   quale test è. Non prendono mai il posto del pulsante principale;
+  // - ?test=2 (link esplicito): il pulsante apre il test a capitoli e lo dice.
+  // ?test=lampo resta valido: porta dove porta già la home.
+  (function () {
+    var cta = document.getElementById('hero-test-cta');
+    var label = document.getElementById('hero-test-cta-label');
+    var altri = document.getElementById('hero-altri-test');
+    function leggi(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+    function iniziato(s) { return !!(s && s.trail && s.trail.length > 0); }
+    function riga(testo, link, href) {
+      var p = document.createElement('p');
+      var a = document.createElement('a');
+      a.href = href;
+      a.textContent = link;
+      p.append(testo, a);
+      altri.append(p);
+      return a;
+    }
+    var lampo = iniziato(leggi('rf_lampo_state'));
+    var capitoli = iniziato(leggi('rf_v2_state'));
+    var classico = leggi('rf_state');
+
+    if (/[?&]test=2(\b|$)/.test(location.search)) {
+      cta.href = 'test-v2.html';
+      label.textContent = capitoli ? 'Riprendi il test a capitoli' : 'Inizia il test a capitoli';
+      altri.replaceChildren();
+      riga('Circa 7 minuti. Hai meno tempo? ', 'Lampo, circa 4 minuti', 'test-lampo.html');
+      return;
+    }
+    if (lampo) {
+      // Un test lasciato a metà non si cancella aprendo la home: si offre di
+      // riprenderlo (su telefono capita spesso di uscire e rientrare).
+      label.textContent = 'Riprendi il tuo test';
+      riga('', 'Oppure ricomincia da capo', 'test-lampo.html')
+        .addEventListener('click', function () { localStorage.removeItem('rf_lampo_state'); });
+    }
+    if (capitoli) riga('Hai un test a capitoli lasciato a metà: ', 'riprendilo', 'test-v2.html');
+    if (classico && classico.questionCount > 0) riga('Hai un test classico (la versione precedente) lasciato a metà: ', 'riprendilo', 'test.html?classico=1');
+  })();
+</script>
+<script src="js/hero-signal.js"></script>
+<script type="module" src="js/site-nav.js"></script>
+</body>
+</html>

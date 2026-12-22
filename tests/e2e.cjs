@@ -931,12 +931,6 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(pct.length === 3 && pct.every((x) => /^circa \d{2}%$/.test(x)), 'percentuali: ' + pct.join(','));
         assert(pct.map((x) => parseInt(x.replace('circa ', ''))).every((v, i, a) => i === 0 || a[i - 1] >= v), 'ordine per compatibilità');
         await controllaTreRuoli(lp);
-        const [spiega] = await Promise.all([lp.context().waitForEvent('page'), lp.click('#v2-come-leggere')]);
-        await spiega.waitForLoadState('domcontentloaded');
-        assert(/come-funziona\.html#leggere-il-risultato$/.test(spiega.url()), 'link dal risultato: ' + spiega.url());
-        assert(await spiega.locator('#leggere-il-risultato h2').isVisible(), 'sezione non visibile');
-        await spiega.close();
-        assert(await visible(lp, '.v2-role-card'), 'il risultato deve restare aperto');
         const testoRisultato = await lp.locator('#v2-stage').textContent();
         assert(!/gli altri due ruoli|sblocc|solo nel report/i.test(testoRisultato), 'effetto paywall nella prima schermata');
         const atteso3 = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_activities'))._v2.risultato.ruoli.map((r) => r.nome));
@@ -1185,18 +1179,19 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
 
     if (want('comefunziona')) {
       console.log('\nCome funziona: percorsi, tastiera, contrasto');
-      await t('dalla home si arriva alla pagina dal menu e dal link sotto i pulsanti (telefono e computer)', async () => {
+      await t('dalla home si arriva alla pagina dal menu, e la home non ha altre spiegazioni (telefono e computer)', async () => {
         for (const mobile of [true, false]) {
           const A = await newPage(browser, { mobile });
-          for (const sel of ['.site-nav-links a[href="come-funziona.html"]', '.hero__come a']) {
-            await A.page.goto(BASE + '/index.html');
-            await A.page.click(sel);
-            await A.page.waitForURL('**/come-funziona.html');
-            assert(/I ruoli vicini/.test(await A.page.locator('h1').textContent()), 'titolo');
-          }
+          await A.page.goto(BASE + '/index.html');
+          assert(await A.page.locator('main p:visible').count() === 2, 'paragrafi in home: ' + await A.page.locator('main p:visible').count());
+          await A.page.waitForTimeout(900);
+          await A.page.screenshot({ path: `${SHOTS}/home-${mobile ? 'telefono' : 'computer'}.png`, fullPage: true });
+          await A.page.click('.site-nav-links a[href="come-funziona.html"]');
+          await A.page.waitForURL('**/come-funziona.html');
+          assert(/I ruoli vicini/.test(await A.page.locator('h1').textContent()), 'titolo');
           assert(await A.page.locator('.site-nav-links [aria-current="page"]').count() === 1, 'pagina attuale non segnalata');
           await noOverflow(A.page, 'come funziona');
-          const x = await A.page.evaluate(() => ['h1', '#t-passi', '#t-aziende'].map((q) => Math.round(document.querySelector(q).getBoundingClientRect().left)));
+          const x = await A.page.evaluate(() => ['h1', '#t-passi', '#per-le-aziende h2'].map((q) => Math.round(document.querySelector(q).getBoundingClientRect().left)));
           assert(new Set(x).size === 1, 'titoli non allineati: ' + x);
           await A.page.screenshot({ path: `${SHOTS}/come-funziona-${mobile ? 'telefono' : 'computer'}.png`, fullPage: true });
           assert(A.errors.length === 0, A.errors.join(' | '));
@@ -1214,9 +1209,9 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         }
         await A.ctx.close();
       });
-      await t('contrasto: ogni testo della pagina e dei nuovi link è almeno 4,5 a 1', async () => {
+      await t('contrasto: ogni testo della pagina è almeno 4,5 a 1', async () => {
         const A = await newPage(browser, { session: true, reports: true });
-        for (const [url, zona] of [['come-funziona.html', 'main'], ['index.html', '.hero__come'], ['report.html?id=r-1', '#nota-ruoli']]) {
+        for (const [url, zona] of [['come-funziona.html', 'main']]) {
           await A.page.goto(`${BASE}/${url}`);
           await A.page.locator(zona).waitFor();
           const bassi = await A.page.evaluate((q) => {
@@ -1261,23 +1256,27 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
       });
       await t('i pulsanti della pagina portano al test rapido, al test a capitoli e alla pagina delle aziende', async () => {
         const A = await newPage(browser);
-        for (const [sel, url] of [['.cf-hero .btn--primary', 'test-lampo.html'], ['#approfondire a', 'test-v2.html'], ['#per-le-aziende .btn', 'azienda.html']]) {
+        for (const [sel, url] of [['#per-te .btn', 'test-lampo.html'], ['#approfondire a', 'test-v2.html'], ['#per-le-aziende .btn', 'azienda.html']]) {
           await A.page.goto(BASE + '/come-funziona.html');
           await A.page.click(sel); await A.page.waitForURL('**/' + url);
         }
         await A.page.goto(BASE + '/come-funziona.html');
-        await A.page.click('.cf-hero .btn--rose'); await A.page.waitForTimeout(900);
-        const y = await A.page.evaluate(() => document.querySelector('#t-aziende').getBoundingClientRect().top);
-        assert(y > 60 && y < 400, 'titolo coperto o fuori schermo: ' + y);
+        for (const [sel, zona] of [['.cf-hero .btn--rose', '#per-le-aziende h2'], ['.cf-hero .btn--primary', '#per-te h2']]) {
+          await A.page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+          await A.page.click(sel); await A.page.waitForTimeout(400);
+          const y = await A.page.evaluate((q) => document.querySelector(q).getBoundingClientRect().top, zona);
+          assert(y > 60 && y < 400, zona + ' coperto o fuori schermo: ' + y);
+        }
         await A.ctx.close();
       });
-      await t('dal report: sotto i tre ruoli c\'è l\'invito a verificare e il link alla spiegazione', async () => {
+      await t('risultato del test e report restano com\'erano: nessuna spiegazione aggiunta, dal report si arriva alla pagina dal menu', async () => {
         const A = await newPage(browser, { session: true, reports: true });
         await A.page.goto(BASE + '/report.html?id=r-1');
-        await A.page.locator('#nota-ruoli').waitFor();
-        assert(/parla con una persona/.test(await A.page.locator('#nota-ruoli').textContent()));
-        await A.page.locator('#section-ruoli').screenshot({ path: SHOTS + '/report-nota-ruoli.png' });
-        await A.page.click('#nota-ruoli a'); await A.page.waitForURL('**/come-funziona.html#leggere-il-risultato');
+        await A.page.waitForSelector('#report-content:not(.hidden)');
+        const zona = await A.page.locator('#section-ruoli').evaluate((el) => [...el.children].map((x) => x.id || x.className));
+        assert(JSON.stringify(zona) === JSON.stringify(['report-section-label', 'ruoli-list']), 'sotto i ruoli: ' + zona);
+        assert(await A.page.locator('#report-content a[href*="come-funziona"]').count() === 0, 'link aggiunto nel report');
+        await A.page.click('.site-nav-links a[href="come-funziona.html"]'); await A.page.waitForURL('**/come-funziona.html');
         await A.ctx.close();
       });
     }

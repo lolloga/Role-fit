@@ -370,6 +370,11 @@ Correzioni dopo la verifica in produzione della PR #57.
 
 ## 16. Pagina «Come funziona» (dicembre 2026)
 
-Racconta il prodotto a chi arriva: scelte, sette dimensioni, tre ruoli alla pari, approfondimenti, limiti, qualità e numeri, aziende. Le affermazioni sono legate al codice da `tests/come-funziona.test.mjs`: se cambiano dimensioni, fasce o numero di mosse di precisione, il test avvisa che la pagina va aggiornata. Nessuna percentuale di precisione finché non ci sono dati con campione, periodo e metodo.
+Tutta la spiegazione del test sta qui: scelte, sette dimensioni, tre ruoli alla pari, approfondimenti, limiti, qualità e numeri. Home, risultato del test e report restano senza spiegazioni: la pagina si raggiunge dal menu.
 
-Il modulo del report non chiede ancora se il ruolo emerso era già tra quelli considerati: serve una colonna nuova nella tabella `feedback`. La pagina lo presenta come prossima domanda.
+`tests/come-funziona.test.mjs` controlla due cose:
+
+- le affermazioni della pagina coincidono con il codice (dimensioni, fasce, numero di mosse di precisione);
+- home, pagina aziende e parti per le aziende di Come funziona sono identiche alle copie in `tests/fixtures/approvate`. Se Lorenzo chiede una modifica, si aggiorna la copia nello stesso commit.
+
+Da correggere a parte, solo su richiesta: `azienda.html` e le parti per le aziende di Come funziona parlano ancora di 6 dimensioni, ma il test ne misura 7. Il modulo del report non chiede ancora se il ruolo emerso era già tra quelli considerati: serve una colonna nuova nella tabella `feedback`.
