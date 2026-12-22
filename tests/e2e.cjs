@@ -2,7 +2,7 @@
 //
 // Uso (Playwright installato globalmente, come negli ambienti cloud):
 //   NODE_PATH=$(npm root -g) node tests/e2e.cjs
-// Variabili: ONLY=v2|v1|lampo|ingressi|scelte|ritorno|profilo|azienda per una sezione sola,
+// Variabili: ONLY=v2|v1|lampo|ingressi|scrittura|scelte|ritorno|profilo|azienda per una sezione sola,
 //            CHROME_PATH per usare un Chromium diverso da quello di Playwright.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -1171,6 +1171,79 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(/capitoli/.test(await C.page.locator('#pf-retake').textContent()));
         await C.page.locator('#pf-retake a.pf-btn').click(); await eLampo(C.page);
         await C.ctx.close();
+      });
+    }
+
+    if (want('scrittura')) {
+      console.log('\nScrittura: niente trattini lunghi davanti alle persone');
+      const LUNGHI = /[\u2012-\u2015]/;
+      const { BOZZA, RISULTATO } = await import('./fixtures/report-esempio.mjs');
+      const { GREZZO } = await import('./esempio-report.mjs');
+      const vecchio = JSON.parse(JSON.stringify(GREZZO));
+      const riga = { id: 'r-vecchio', created_at: '2026-09-20T10:00:00Z', report_json: vecchio, aspiration: null, aspired_role_eval: { match: 71, titolo: 'Ti ci ritrovi \u2014 in parte', descrizione: 'Il contatto c\'è \u2014 ti mancherebbe un po\' di varietà.' }, test_history: { answers: [] } };
+      // Qui js/supabase.js è quello VERO: di finto c'è solo la libreria che parla con il database.
+      const conDatabase = async (righe, session = true) => {
+        const A = await newPage(browser, { session });
+        await A.page.unroute('**/js/supabase.js');
+        await A.page.route('https://esm.sh/**', (r) => r.fulfill({ contentType: 'application/javascript', headers: { 'access-control-allow-origin': '*' }, body: `
+          const RIGHE = ${JSON.stringify(righe)};
+          const log = (window.__DB = []);
+          const session = ${session ? "{ access_token: 'tok', user: { id: 'u-1', email: 'test@example.com', created_at: '2026-09-01T10:00:00Z' } }" : 'null'};
+          const catena = (tabella) => { let una = false; let nuova = null; const c = {
+            insert: (v) => { log.push([tabella, v]); nuova = { id: 'r-nuovo', ...v }; return c; },
+            single: () => { una = true; return c; }, maybeSingle: () => { una = true; return c; },
+            then: (ok, ko) => { const dati = nuova ? [nuova] : tabella === 'reports' ? RIGHE : tabella === 'profiles' ? [{ nome: 'Giulia', email: 'test@example.com' }] : []; return Promise.resolve({ data: una ? dati[0] || null : dati, error: null }).then(ok, ko); },
+          }; for (const m of ['select', 'eq', 'order', 'limit', 'update', 'upsert', 'delete', 'not', 'in']) c[m] = () => c; return c; };
+          export const createClient = () => ({ from: catena, rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session } }), getUser: async () => ({ data: { user: session && session.user } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), signOut: async () => ({}) } });` }));
+        return A;
+      };
+      const testoPagina = (p) => p.evaluate(() => [document.title, document.body.innerText, ...[...document.querySelectorAll('meta[content]')].map((m) => m.content), ...[...document.querySelectorAll('[placeholder],[aria-label],[title],[alt]')].flatMap((e) => ['placeholder', 'aria-label', 'title', 'alt'].map((k) => e.getAttribute(k) || ''))].join('\n'));
+      const pulita = async (p, dove) => { const x = await testoPagina(p); const m = x.match(/.{0,50}[\u2012-\u2015].{0,50}/); assert(!m, `${dove}: «${m}»`); return x; };
+      const attivita = { _v2: { versione: 2, formato: 'lampo', contesto: { nome: 'Giulia', mondi: ['Tecnologia e digitale'] }, risultato: { ...RISULTATO, tensioni: [], prove: RISULTATO.prove.map((x) => ({ asse: 'Relazione', segno: 1, ...x })) } } };
+      const finito = (p) => p.evaluate((a) => { localStorage.setItem('rf_activities', JSON.stringify(a)); localStorage.setItem('rf_history', JSON.stringify([{ role: 'user', content: 'Test completato' }])); localStorage.setItem('rf_answers', '[]'); }, attivita);
+
+      await t('report appena generato con trattini lunghi: a schermo e nel database arriva pulito', async () => {
+        const A = await conDatabase([]);
+        await A.page.route('**/api/claude', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ content: [{ type: 'text', text: JSON.stringify(BOZZA) }] }) }));
+        await A.page.goto(BASE + '/index.html'); await finito(A.page);
+        await A.page.goto(BASE + '/report.html');
+        await A.page.waitForSelector('#report-content:not(.hidden)', { timeout: 15000 });
+        await A.page.waitForFunction(() => (window.__DB || []).some((x) => x[0] === 'reports'), null, { timeout: 8000 });
+        const x = await pulita(A.page, 'report nuovo');
+        assert(x.includes('Con i giornalisti succede qualcosa di simile. Prima capisci'), 'testo atteso mancante');
+        const salvato = await A.page.evaluate(() => window.__DB.find((r) => r[0] === 'reports')[1].report_json);
+        assert(LUNGHI.test(JSON.stringify(BOZZA)) && !LUNGHI.test(JSON.stringify(salvato)), 'salvato con trattini');
+        assert(salvato.ruoli[0].match === 88 && salvato.assi.Relazione === 93, 'numeri cambiati');
+        assert(A.errors.length === 0, A.errors.join(' | '));
+        await A.ctx.close();
+      });
+      await t('report salvato prima della regola: report, profilo e storico lo mostrano pulito', async () => {
+        const A = await conDatabase([riga]);
+        await A.page.goto(BASE + '/report.html?id=r-vecchio');
+        await A.page.waitForSelector('#report-content:not(.hidden)', { timeout: 15000 });
+        await A.page.waitForTimeout(500);
+        const x = await pulita(A.page, 'report salvato');
+        assert(x.includes('stage di 6-12 mesi'), 'intervallo di numeri rovinato');
+        await A.page.screenshot({ path: SHOTS + '/scrittura-report.png', fullPage: true });
+        for (const f of ['account.html', 'storico.html']) { await A.page.goto(`${BASE}/${f}`); await A.page.waitForTimeout(700); await pulita(A.page, f); }
+        assert(A.errors.length === 0, A.errors.join(' | '));
+        await A.ctx.close();
+      });
+      await t('cancello email: compare senza login e i suoi testi sono puliti', async () => {
+        const A = await conDatabase([], false);
+        await A.page.goto(BASE + '/index.html'); await finito(A.page);
+        await A.page.goto(BASE + '/report.html');
+        await A.page.waitForSelector('input[type="email"]:visible', { timeout: 8000 });
+        await pulita(A.page, 'cancello');
+        await A.page.screenshot({ path: SHOTS + '/scrittura-cancello.png' });
+        await A.ctx.close();
+      });
+      await t('tutte le pagine, con e senza login: titolo, anteprime social, testi ed etichette senza trattini lunghi', async () => {
+        for (const cfg of [{}, { session: true, reports: true }]) {
+          const A = await newPage(browser, cfg);
+          for (const f of fs.readdirSync(ROOT).filter((x) => x.endsWith('.html'))) { await A.page.goto(`${BASE}/${f}${f === 'test.html' ? '?classico=1' : ''}`); await A.page.waitForTimeout(250); await pulita(A.page, f); }
+          await A.ctx.close();
+        }
       });
     }
 

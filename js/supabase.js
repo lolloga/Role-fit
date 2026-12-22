@@ -6,6 +6,16 @@
 // nel frontend, la sicurezza dei dati la fanno le Row Level Security policies.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { urlRitorno } from './sito.js';
+import { pulisciDati, pulisciTesto } from './pulizia-testo.js';
+
+// I report salvati prima del divieto dei trattini lunghi si puliscono quando si
+// leggono. Il database e le risposte della persona (test_history) non cambiano.
+function pulisciReport(r) {
+  if (!r) return r;
+  const out = { ...r };
+  for (const k of ['report_json', 'aspired_role_eval', 'current_role_eval']) if (out[k]) out[k] = pulisciDati(out[k]);
+  return out;
+}
 
 const SUPABASE_URL = 'https://uotigvgippyrpmpwchhf.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_kNaHcC7rA2MqfgRtcVOdfg_VzhekP0I';
@@ -65,7 +75,7 @@ export async function saveReport({ report_json, aspiration = null, test_history 
   if (!session) throw new Error('Non autenticato');
   const { data, error } = await sb
     .from('reports')
-    .insert({ user_id: session.user.id, report_json, aspiration, test_history })
+    .insert({ user_id: session.user.id, report_json: pulisciDati(report_json), aspiration, test_history })
     .select()
     .single();
   if (error) throw error;
@@ -74,7 +84,7 @@ export async function saveReport({ report_json, aspiration = null, test_history 
 
 // Aggiorna le valutazioni ruolo attuale/aspirato calcolate dopo il salvataggio.
 export async function updateReportEval(id, patch) {
-  const { error } = await sb.from('reports').update(patch).eq('id', id);
+  const { error } = await sb.from('reports').update(pulisciReport(patch)).eq('id', id);
   if (error) throw error;
 }
 
@@ -85,14 +95,14 @@ export async function listReports() {
     .select('id, created_at, report_json, aspiration, aspired_role_eval')
     .order('created_at', { ascending: false });
   if (error) throw error;
-  return data || [];
+  return (data || []).map(pulisciReport);
 }
 
 // Un singolo report per id (per report.html?id=...).
 export async function getReport(id) {
   const { data, error } = await sb.from('reports').select('*').eq('id', id).single();
   if (error) throw error;
-  return data;
+  return pulisciReport(data);
 }
 
 // test_history completo dell'ultimo test (per chi rifà il test da loggato):
@@ -129,7 +139,7 @@ export async function getHistoricalProfile(limit = 5) {
     .order('created_at', { ascending: false })
     .limit(limit);
   if (error) throw error;
-  return data || [];
+  return (data || []).map(pulisciReport);
 }
 
 // ─── CV ────────────────────────────────────────────────────────
@@ -186,7 +196,7 @@ export async function listSavedRoles() {
     .select('id, nome, settore, match, nota, fonte, created_at, updated_at')
     .order('updated_at', { ascending: false });
   if (error) throw error;
-  return data || [];
+  return (data || []).map((r) => ({ ...r, nota: pulisciTesto(r.nota) }));
 }
 
 // Salva (o aggiorna, se c'è già lo stesso ruolo nello stesso settore) un

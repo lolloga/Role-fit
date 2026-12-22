@@ -142,7 +142,7 @@ function renderIdentity() {
   const sbName = document.getElementById('sb-name');
   sbName.textContent = nome;
   sbName.classList.toggle('hidden', !nome);
-  document.getElementById('sb-email').textContent = email || '—';
+  document.getElementById('sb-email').textContent = email || 'n.d.';
   const since = SESSION.user?.created_at;
   document.getElementById('sb-since').textContent = since ? 'da ' + formatMonth(since) : '';
 
@@ -271,7 +271,7 @@ function profiloSintesi(report_json) {
 async function valutaRuoloControReport(ruoloInput, settore, report_json) {
   const sintesi = profiloSintesi(report_json);
   const settoreBlock = settore
-    ? `Valuta il ruolo specificamente nel settore "${settore}" — lo stesso ruolo richiede pesi diversi sulle dimensioni a seconda del settore in cui si vive, non è lo stesso lavoro ovunque.`
+    ? `Valuta il ruolo specificamente nel settore "${settore}": lo stesso ruolo richiede pesi diversi sulle dimensioni a seconda del settore in cui si vive.`
     : '';
   const messages = [
     {
@@ -348,7 +348,7 @@ async function runBanco() {
     card.innerHTML =
       '<div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px;">' +
         '<div style="min-width:0;"><p class="pcard-label">Ruolo valutato</p>' +
-        '<p class="pcard-title" style="font-size:19px; overflow-wrap:anywhere;">' + esc(ruolo) + (settore ? ' <span style="font-size:13px; font-weight:normal; color:rgba(240,255,244,0.5);">— ' + esc(settore) + '</span>' : '') + '</p>' +
+        '<p class="pcard-title" style="font-size:19px; overflow-wrap:anywhere;">' + esc(ruolo) + (settore ? ' <span style="font-size:13px; font-weight:normal; color:rgba(240,255,244,0.5);">· ' + esc(settore) + '</span>' : '') + '</p>' +
         '<p class="pcard-sub" style="color:#5DCAA5;">' + esc(valLast.titolo) + '</p></div>' +
         '<div style="text-align:right; flex-shrink:0;">' +
         '<p style="font-family:var(--font-display,Georgia),serif; font-size:34px; font-weight:300; color:' + matchColor(valLast.match) + '; line-height:1; margin:0;">' + esc(valLast.match) + '%</p>' +
@@ -487,7 +487,7 @@ function renderSaved() {
           '<button type="button" class="link-btn rose" data-act="remove">Rimuovi</button>' +
         '</div>' +
       '</div>' +
-      '<p class="list-pct' + (hasMatch ? '' : ' none') + '"' + (hasMatch ? ' style="color:' + matchColor(r.match) + ';"' : '') + '>' + (hasMatch ? esc(r.match) + '%' : '—') + '</p>';
+      '<p class="list-pct' + (hasMatch ? '' : ' none') + '"' + (hasMatch ? ' style="color:' + matchColor(r.match) + ';"' : '') + '>' + (hasMatch ? esc(r.match) + '%' : 'n.d.') + '</p>';
     item.querySelector('[data-act="eval"]').addEventListener('click', () => runBancoFor(r.nome, r.settore || ''));
     item.querySelector('[data-act="remove"]').addEventListener('click', async (ev) => {
       const b = ev.currentTarget;
@@ -595,7 +595,7 @@ function setupSettings() {
   const emailBtn = document.getElementById('set-email-btn');
   const emailMsg = document.getElementById('set-email-msg');
   const current = SESSION.user?.email || '';
-  emailCurrent.textContent = current || '—';
+  emailCurrent.textContent = current || 'n.d.';
 
   const doChange = async () => {
     const email = emailInput.value.trim();
@@ -947,7 +947,7 @@ function skyFrame(now) {
     fillClampedText(ctx, k, lx, ly, W);
     ctx.font = (small ? '9px ' : '11px ') + 'ui-monospace, monospace';
     ctx.fillStyle = 'rgba(240,255,244,0.35)';
-    fillClampedText(ctx, manca ? '—' : Math.round(sky.current[k] ?? 0) + '', lx, ly + (small ? 12 : 14), W);
+    fillClampedText(ctx, manca ? 'n.d.' : Math.round(sky.current[k] ?? 0) + '', lx, ly + (small ? 12 : 14), W);
   });
 
   sky.roles.forEach((r, i) => {
@@ -1013,9 +1013,9 @@ function openRolePanel(i) {
   const hint = document.getElementById('skyHint');
 
   document.getElementById('rpName').textContent = r.nome;
-  document.getElementById('rpPct').textContent = (typeof r.match === 'number') ? r.match + '%' : '—';
-  document.getElementById('rpPerche').textContent = r.perche || '—';
-  document.getElementById('rpSorpresa').textContent = r.sorpresa || '—';
+  document.getElementById('rpPct').textContent = (typeof r.match === 'number') ? r.match + '%' : 'n.d.';
+  document.getElementById('rpPerche').textContent = r.perche || 'Nessun dettaglio salvato.';
+  document.getElementById('rpSorpresa').textContent = r.sorpresa || 'Nessun dettaglio salvato.';
 
   if (isMobileLayout()) {
     panel.classList.add('mobile-sheet');

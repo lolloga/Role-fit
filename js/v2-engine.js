@@ -977,9 +977,9 @@ export function testoSpinte(r) {
   return r.spinte?.length ? `Ti ${r.spinte.length > 1 ? 'avvicinano' : 'avvicina'}: ${r.spinte.join(' e ')}` : '';
 }
 export function notaRuoli(formato) {
-  const inizio = 'Prendili come tre piste alla pari, non come una classifica: pochi punti di differenza non contano.';
+  const inizio = 'Prendili come tre piste alla pari, perché pochi punti di differenza contano poco.';
   return formato === 'lampo'
-    ? `${inizio} Questo è un test rapido: il ruolo giusto per te può essere uno qualsiasi dei tre, o uno simile.`
+    ? `${inizio} È un test rapido, quindi il ruolo giusto per te può essere uno qualsiasi dei tre, o uno simile.`
     : `${inizio} Il ruolo giusto per te può essere uno qualsiasi dei tre, o uno simile.`;
 }
 
@@ -1210,16 +1210,16 @@ export function buildAnswers(state) {
     const sc = sceneContent(state, s.id);
     const t = (id, list = sc.opzioni) => list.find((o) => o.id === id)?.testo || '';
     let risposta = '';
-    if (s.tipo === 'rank') risposta = (ans.order || []).map((id, i) => `${i + 1}. ${t(id)}`).join(' — ');
+    if (s.tipo === 'rank') risposta = (ans.order || []).map((id, i) => `${i + 1}. ${t(id)}`).join('; ');
     else if (s.tipo === 'pick') risposta = t(ans.pick);
-    else if (s.tipo === 'twostep') risposta = `Prima: ${t(ans.first)} — Poi: ${t(ans.second)}`;
+    else if (s.tipo === 'twostep') risposta = `Prima: ${t(ans.first)}. Poi: ${t(ans.second)}`;
     else if (s.tipo === 'budget') {
       risposta = sc.opzioni
         .filter((o) => (ans.tokens?.[o.id] || 0) > 0)
         .sort((x, y) => (ans.tokens[y.id] || 0) - (ans.tokens[x.id] || 0))
         .map((o) => `${o.testo} (${ans.tokens[o.id]})`).join('; ');
     } else if (s.tipo === 'energia') {
-      risposta = `Energia: ${(ans.energia || []).map((id) => t(id)).join('; ')} — Fatica: ${t(ans.drain, sc.opzioni2)}`;
+      risposta = `Energia: ${(ans.energia || []).map((id) => t(id)).join('; ')}. Fatica: ${t(ans.drain, sc.opzioni2)}`;
     }
     out.push({ id: 'scena_' + s.id, question: `${state.formato === 'lampo' ? '' : sc.ora + ' · '}${sc.titolo}. ${sc.domanda}`, answer: risposta, indiretta: false });
   }
@@ -1327,7 +1327,7 @@ export function buildReportRequest(payload, { storico = null, cvText = null } = 
   }
   if (r.qualita?.nota) blocchi.push(`QUALITÀ DELLE RISPOSTE\n${r.qualita.nota} Scrivi con più prudenza del solito.`);
 
-  blocchi.push(`RUOLI (già scelti dal motore: usa ESATTAMENTE questi nomi, in quest'ordine; sono tre ruoli vicini presentati alla pari: non dire che uno è "il migliore" e non trattare le percentuali come misure precise)\n${r.ruoli.map((x, i) => `${i + 1}. ${x.nome}${x.fascia ? ` (${(FASCE.find((f) => f.id === x.fascia) || {}).testo || ''}${x.spinte?.length ? `; ti avvicinano: ${x.spinte.join(' e ')}` : ''})` : ''} — ${x.desc}`).join('\n')}\nBonus: ${r.bonus ? `${r.bonus.nome} — ${r.bonus.desc}` : 'nessuno'}\nNon fanno per lei/lui:\n${r.mismatch.map((x) => `- ${x.nome} — ${x.desc}`).join('\n')}`);
+  blocchi.push(`RUOLI (già scelti dal motore: usa ESATTAMENTE questi nomi, in quest'ordine; sono tre ruoli vicini presentati alla pari: non dire che uno è "il migliore" e non trattare le percentuali come misure precise)\n${r.ruoli.map((x, i) => `${i + 1}. ${x.nome}${x.fascia ? ` (${(FASCE.find((f) => f.id === x.fascia) || {}).testo || ''}${x.spinte?.length ? `; ti avvicinano: ${x.spinte.join(' e ')}` : ''})` : ''}: ${x.desc}`).join('\n')}\nBonus: ${r.bonus ? `${r.bonus.nome}: ${r.bonus.desc}` : 'nessuno'}\nNon fanno per lei/lui:\n${r.mismatch.map((x) => `- ${x.nome}: ${x.desc}`).join('\n')}`);
 
   if (c.aspirazione) blocchi.push(`RUOLO A CUI ASPIRA (valutato a parte: qui serve solo come contesto)\n${c.aspirazione}`);
   if (c.racconto) blocchi.push(`UN MOMENTO IN CUI IL TEMPO È VOLATO (scritto dalla persona, privato: usalo con delicatezza, mai nel riepilogo per le aziende)\n"""\n${c.racconto.slice(0, 1200)}\n"""`);

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Il tuo profilo — RoleFit</title>
+  <title>Il tuo profilo | RoleFit</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -314,8 +314,8 @@
   <aside class="app-sidebar">
     <div id="sb-avatar" class="sb-avatar">··</div>
     <p id="sb-name" class="sb-name hidden"></p>
-    <p id="sb-email" class="sb-email">—</p>
-    <p id="sb-since" class="sb-since">—</p>
+    <p id="sb-email" class="sb-email">…</p>
+    <p id="sb-since" class="sb-since">…</p>
     <nav class="sb-nav">
       <button class="sb-item active" data-sec="panoramica"><span class="ico">◈</span> Panoramica</button>
       <button class="sb-item" data-sec="storico"><span class="ico">🕒</span> Storico</button>
@@ -367,16 +367,16 @@
 
           <div class="role-panel" id="rolePanel">
             <div class="role-panel-top">
-              <div class="role-panel-name" id="rpName">—</div>
+              <div class="role-panel-name" id="rpName">…</div>
               <div style="display:flex; align-items:flex-start; gap:10px;">
-                <div class="role-panel-pct" id="rpPct">—</div>
+                <div class="role-panel-pct" id="rpPct">…</div>
                 <button class="role-panel-close" id="rpClose" aria-label="Chiudi">✕</button>
               </div>
             </div>
             <div class="role-panel-label">Perché ti si addice</div>
-            <p class="role-panel-text" id="rpPerche">—</p>
+            <p class="role-panel-text" id="rpPerche">…</p>
             <div class="role-panel-label">Una cosa che non ti aspetti</div>
-            <p class="role-panel-text" id="rpSorpresa">—</p>
+            <p class="role-panel-text" id="rpSorpresa">…</p>
           </div>
         </div>
 
@@ -384,7 +384,7 @@
 
         <div class="legend-axes" id="cnst-legend"></div>
         <p class="legend-note hidden" id="cnst-versione">◦ Test fatto con la versione precedente del test: non del tutto confrontabile con quelli nuovi, che hanno anche la dimensione Concretezza.</p>
-        <p class="legend-note hidden" id="cnst-nota">○ L'alone che pulsa piano indica dimensioni su cui il test ha ancora pochi segnali — non un giudizio più basso, solo meno certezza per ora.</p>
+        <p class="legend-note hidden" id="cnst-nota">○ L'alone che pulsa piano segna le dimensioni su cui il test ha ancora pochi segnali. Il valore potrebbe spostarsi quando rifai il test.</p>
       </div>
 
       <div id="pf-aspiration" class="hidden" style="margin-top:22px;"></div>
@@ -396,7 +396,7 @@
     <!-- STORICO -->
     <section class="app-sec hidden" data-sec="storico">
       <h1 class="sec-title">Il tuo storico</h1>
-      <p id="st-count" style="font-size:12px; color:rgba(240,255,244,0.35); margin:-12px 0 18px;">—</p>
+      <p id="st-count" style="font-size:12px; color:rgba(240,255,244,0.35); margin:-12px 0 18px;">…</p>
       <div id="st-list"></div>
       <div id="st-empty" class="hidden" style="text-align:center; padding:40px 0; color:rgba(240,255,244,0.65);">
         Non hai ancora fatto nessun test.<br /><a href="test-lampo.html" style="color:#5DCAA5;">Fai il primo →</a>
@@ -408,7 +408,7 @@
       <h1 class="sec-title">Ruoli</h1>
       <div class="pcard">
         <p class="pcard-label">Banco di prova</p>
-        <p class="pcard-sub" id="banco-intro" style="margin-bottom:14px;">Scrivi un ruolo e scopri quanto combacia con il tuo profilo. Lo stesso ruolo cambia da settore a settore — indicane uno se vuoi un confronto più preciso. Se hai fatto più test, vedrai anche come la compatibilità è cambiata nel tempo.</p>
+        <p class="pcard-sub" id="banco-intro" style="margin-bottom:14px;">Scrivi un ruolo e scopri quanto combacia con il tuo profilo. Lo stesso ruolo cambia da settore a settore, quindi indicane uno se vuoi un confronto più preciso. Se hai fatto più test, vedrai anche come la compatibilità è cambiata nel tempo.</p>
         <input id="banco-input" type="text" placeholder="Es. Product Manager, Data Analyst, HR Specialist…" class="pf-input" style="margin-bottom:10px;" />
         <select id="banco-settore" class="pf-input" style="margin-bottom:10px;">
           <option value="">Nessun settore specifico</option>
@@ -456,7 +456,7 @@
 
       <div class="pcard hidden" id="cv-current">
         <p class="pcard-label" style="color:#5DCAA5;">CV caricato · sei visibile alle aziende</p>
-        <p class="pcard-sub" id="cv-status">—</p>
+        <p class="pcard-sub" id="cv-status">…</p>
         <button id="cv-remove-btn" type="button" style="margin-top:12px; background:none; border:none; padding:0; color:#FF6496; font-size:12px; cursor:pointer; text-decoration:underline;">Rimuovi il CV e non essere più visibile</button>
       </div>
 
@@ -495,7 +495,7 @@
 
       <div class="pcard">
         <p class="pcard-label">Email di accesso</p>
-        <p class="pcard-sub">Attuale: <strong id="set-email-current" style="color:#F0FFF4; overflow-wrap:anywhere;">—</strong></p>
+        <p class="pcard-sub">Attuale: <strong id="set-email-current" style="color:#F0FFF4; overflow-wrap:anywhere;">…</strong></p>
         <div class="form-row">
           <input id="set-email" type="email" class="pf-input" placeholder="nuova@email.it" autocomplete="email" />
           <button id="set-email-btn" type="button" class="pf-btn">Cambia</button>

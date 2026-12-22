@@ -505,7 +505,7 @@ backBtn.addEventListener('click', () => {
 });
 
 document.getElementById('v2-exit').addEventListener('click', () => {
-  if (window.confirm('Vuoi uscire? Il test resta salvato su questo dispositivo: lo riprendi dalla home quando vuoi.')) {
+  if (window.confirm('Vuoi uscire? Il test resta salvato su questo dispositivo e lo riprendi dalla home quando vuoi.')) {
     window.location.href = 'index.html';
   }
 });
@@ -663,7 +663,7 @@ function screenCapitolo(step) {
     },
     2: {
       titolo: 'La tua giornata',
-      testo: `${n ? `${n}, sono` : 'Sono'} le 8:58 e la giornata sta per cominciare: sette momenti, dalle 9 alle 18, con le persone con cui lavori. Fai quello che faresti davvero, non quello che sembra più giusto: la giornata andrà avanti in base alle tue scelte.`,
+      testo: `${n ? `${n}, sono` : 'Sono'} le 8:58 e la giornata sta per cominciare: sette momenti, dalle 9 alle 18, con le persone con cui lavori. Rispondi come faresti in una giornata vera, perché quello che succede dopo dipende dalle tue scelte.`,
       bottone: 'Entra nella giornata',
       // La mattina scritta dall'AI di solito è già pronta; se è ancora in
       // viaggio la aspettiamo qualche secondo, poi si parte comunque.
@@ -1139,8 +1139,8 @@ function screenReveal() {
     h('p', { class: 'v2-eyebrow', text: 'Il tuo risultato' }),
     h('h2', { class: 'v2-title' }, ctx.nome ? `${ctx.nome}, ecco la tua ` : 'Ecco la tua ', h('em', { text: 'costellazione.' })),
     h('p', { class: 'v2-reveal-text' },
-      'Brilli soprattutto in ', h('strong', { text: top[0] }), ' e ', h('strong', { text: top[1] }),
-      `: ${AXIS_SHORT[top[0]]} e ${AXIS_SHORT[top[1]]}.`),
+      'Nelle tue scelte tornano spesso ', h('strong', { text: top[0] }), ' e ', h('strong', { text: top[1] }),
+      ` (${AXIS_SHORT[top[0]]} e ${AXIS_SHORT[top[1]]}).`),
   );
   if (r.qualita?.nota) wrap.append(h('p', { class: 'v2-quality', text: r.qualita.nota }));
   // Tre ruoli con lo stesso peso: il primo della lista non è "quello giusto".
@@ -1155,8 +1155,8 @@ function screenReveal() {
       h('p', { class: 'v2-role-spinte' }, testoSpinte(rl), h('span', { class: 'v2-role-pct', text: `circa ${rl.match}%` }))));
   });
   wrap.append(
-    h('p', { class: 'v2-teaser', text: 'Questo è il risultato. Il report lo scriviamo per te e lo mandiamo a un indirizzo che ci dici: spiega il perché di ogni scelta con le tue risposte, il ruolo che non ti aspetti e come arrivarci.' }),
-    ...(inAnteprima(location.origin) ? [h('p', { class: 'v2-note', id: 'v2-nota-anteprima', text: 'Stai usando una versione di prova del sito: per ricevere il report ti chiediamo l\'email e il link ti porta al sito vero, dove ritrovi questo test.' })] : []),
+    h('p', { class: 'v2-teaser', text: 'Questo è il risultato. Il report lo scriviamo per te e lo mandiamo a un indirizzo che ci dici. Dentro trovi il perché di ogni ruolo, spiegato con le tue risposte, e i passi per arrivarci.' }),
+    ...(inAnteprima(location.origin) ? [h('p', { class: 'v2-note', id: 'v2-nota-anteprima', text: 'Stai usando una versione di prova del sito. Per ricevere il report ti chiediamo l\'email, poi il link ti porta al sito vero e lì ritrovi questo test.' })] : []),
     h('div', { class: 'v2-actions' },
       mainButton('Leggi il report completo →', () => {
         try { localStorage.removeItem(STORE); } catch { /* niente */ }

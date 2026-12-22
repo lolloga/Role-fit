@@ -21,7 +21,7 @@ function mostraAvvisoAccesso() {
   box.className = 'accesso-avviso';
   box.setAttribute('role', 'status');
   const p = document.createElement('p');
-  p.textContent = 'Accesso fatto ✓. Se avevi appena finito un test, il report si apre dal link che ti arriva per email: se sei finito qui è perché il link è stato chiesto da una versione di prova del sito. Rifai il test dal sito vero, oppure guarda i tuoi report salvati.';
+  p.textContent = 'Accesso fatto ✓. Se avevi appena finito un test, il report si apre dal link che ti arriva per email. Se vedi questa pagina, probabilmente il link è stato chiesto da una versione di prova del sito. Rifai il test dal sito vero, oppure guarda i tuoi report salvati.';
   const azioni = document.createElement('div');
   azioni.className = 'accesso-avviso-azioni';
   const report = Object.assign(document.createElement('a'), { href: 'account.html', textContent: 'I tuoi report' });

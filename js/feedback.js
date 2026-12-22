@@ -84,7 +84,7 @@ function injectStyles() {
 function renderPromemoria(host) {
   const div = document.createElement('div');
   div.className = 'rf-fb-promemoria';
-  div.textContent = 'Il tuo feedback ci aiuta a migliorare RoleFit — lo trovi in fondo alla pagina ↓';
+  div.textContent = 'Il tuo feedback ci aiuta a migliorare RoleFit: il modulo è in fondo alla pagina ↓';
   div.addEventListener('click', () => {
     document.getElementById('rf-feedback-form')?.scrollIntoView({ behavior: 'smooth' });
   });

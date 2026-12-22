@@ -1,4 +1,5 @@
 import { inAnteprima, SITO_UFFICIALE } from './sito.js';
+import { pulisciDati } from './pulizia-testo.js';
 import { getSession, signInWithMagicLink, getAccessToken, saveReport, updateReportEval, getReport, createDraft, claimDraft, deleteDraft, getProfile, uploadCv, saveCvPath, getHistoricalProfile, saveUserName } from './supabase.js';
 import './feedback.js'; // [feedback] carica la sezione feedback (si attiva via evento 'rf-report-shown')
 import { buildReportRequest, mergeReport, testoFascia, testoSpinte, notaRuoli } from './v2-engine.js';
@@ -404,7 +405,7 @@ function renderRuoloAspirato(ruoloInput, data) {
 
 // ─── RENDER REPORT ───────────────────────────────────────────
 function renderReport(data, { savedView = false } = {}) {
-  const report = data.report;
+  const report = pulisciDati(data.report); // nessun trattino lungo a schermo
 
   const chiSeiEl = document.getElementById('chi-sei-text');
   ['come_funzioni', 'cosa_ti_alimenta', 'di_cosa_hai_bisogno'].forEach(key => {
@@ -467,7 +468,7 @@ function renderReport(data, { savedView = false } = {}) {
       <div class="ruolo-detail">
         <div class="ruolo-detail-label">Dove brilla per te</div>
         ${items}
-        <div style="font-size:0.72rem;color:var(--text-muted);font-style:italic;margin-top:8px;">Esempi orientativi per darti un punto di partenza — verifica sempre le posizioni effettivamente aperte.</div>
+        <div style="font-size:0.72rem;color:var(--text-muted);font-style:italic;margin-top:8px;">Sono esempi per darti un punto di partenza. Controlla sempre quali posizioni sono aperte.</div>
       </div>`;
       }
     }
@@ -887,7 +888,7 @@ function mostraAnteprimaRisultato() {
   const nome = payload.contesto?.nome;
   box.replaceChildren(
     crea('div', nome ? `${nome}, il tuo risultato` : 'Il tuo risultato', 'label'),
-    ordinate.length >= 2 ? crea('p', `Brilli soprattutto in ${ordinate[0][0]} e ${ordinate[1][0]}.`, 'auth-preview-testo') : document.createTextNode(''),
+    ordinate.length >= 2 ? crea('p', `Nelle tue scelte tornano spesso ${ordinate[0][0]} e ${ordinate[1][0]}.`, 'auth-preview-testo') : document.createTextNode(''),
   );
   // Le sette dimensioni, tutte: una barra per ognuna.
   const dim = document.createElement('div');
@@ -920,7 +921,7 @@ function mostraAnteprimaRisultato() {
     dim,
     crea('p', notaRuoli(payload.formato), 'auth-preview-testo'),
     lista,
-    crea('p', 'Il risultato è questo, e resta tuo. Il report completo (come funzioni, cosa evitare, il ruolo che non ti aspetti, come arrivarci) lo scriviamo per te e lo mandiamo a un indirizzo che ci dici: serve anche a ritrovarlo da qualsiasi dispositivo.', 'auth-preview-nota'),
+    crea('p', 'Il risultato è questo, e resta tuo. Il report completo (come funzioni, cosa evitare, il ruolo che non ti aspetti, come arrivarci) lo scriviamo per te e lo mandiamo a un indirizzo che ci dici. Così lo ritrovi anche da un altro dispositivo.', 'auth-preview-nota'),
   );
   box.classList.remove('hidden');
 }
@@ -942,7 +943,7 @@ function showAuthGate(bozzaEsistente = null) {
   // Su un'anteprima il link della mail porta al sito vero: lo diciamo prima, non dopo.
   const anteprima = document.getElementById('auth-anteprima');
   if (anteprima && inAnteprima(location.origin)) {
-    anteprima.textContent = `Stai usando una versione di prova del sito. Il link nella mail ti porta al sito vero (${SITO_UFFICIALE.replace('https://', '')}): lì trovi il tuo report, con il test che hai appena fatto.`;
+    anteprima.textContent = `Stai usando una versione di prova del sito. Il link nella mail ti porta al sito vero (${SITO_UFFICIALE.replace('https://', '')}) e lì trovi il tuo report, con il test che hai appena fatto.`;
     anteprima.classList.remove('hidden');
   }
 
@@ -1213,7 +1214,7 @@ function startLoadingTimer() {
     } else if (seconds === 30) {
       textEl.textContent = 'Ci vuole di solito tra 30 e 90 secondi.';
     } else if (seconds === 60) {
-      textEl.textContent = 'Ancora un po\' — il tuo profilo ha diversi segnali da mettere insieme.';
+      textEl.textContent = 'Ancora un po\', stiamo mettendo insieme tutte le tue risposte.';
     } else if (seconds === 100) {
       textEl.textContent = 'Sta impiegando più del solito, ma sta ancora lavorando: capita con i profili più ricchi.';
     }
