@@ -2,7 +2,7 @@
 //
 // Uso (Playwright installato globalmente, come negli ambienti cloud):
 //   NODE_PATH=$(npm root -g) node tests/e2e.cjs
-// Variabili: ONLY=v2|v1|profilo|azienda per una sezione sola,
+// Variabili: ONLY=v2|v1|lampo|scelte|ritorno|profilo|azienda per una sezione sola,
 //            CHROME_PATH per usare un Chromium diverso da quello di Playwright.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const PORT = 8765;
+const PORT = Number(process.env.PORT) || 8765; // PORT diversa per far girare più sezioni insieme
 const BASE = `http://127.0.0.1:${PORT}`;
 const SHOTS = process.env.SHOTS || path.join(require('os').tmpdir(), 'rolefit-shots');
 fs.mkdirSync(SHOTS, { recursive: true });
@@ -19,6 +19,49 @@ const want = (section) => !ONLY || ONLY.split(',').includes(section);
 
 let pass = 0, fail = 0;
 const failures = [];
+// Che cosa risulta "scelto" nella mossa a schermo: per l'occhio (classe e stile a
+// confronto con le altre opzioni), per chi usa un lettore di schermo (aria) e per il focus.
+const OPZIONI = '.v2-opt, .v2-chip, .v2-dil-opt, .v2-swipe-btn, .v2-slider-estremo, .v2-slider-meta';
+const statoScelte = (page) => page.evaluate((sel) => {
+  const stage = document.getElementById('v2-stage');
+  const ops = [...stage.querySelectorAll(sel)];
+  const nome = (el) => el.textContent.trim().slice(0, 40);
+  const stile = (el) => [el, el.querySelector('span')].filter(Boolean).map((x) => {
+    const c = getComputedStyle(x);
+    return [c.borderTopColor, c.borderTopStyle, c.borderTopWidth, c.backgroundColor, c.backgroundImage, c.boxShadow, c.outlineStyle, c.opacity, c.fontWeight, c.color, x === el ? '' : c.width].join(' ');
+  }).join(' | ');
+  const gruppi = {};
+  ops.forEach((el) => { (gruppi[el.classList[0]] ||= []).push(el); });
+  const diverse = Object.values(gruppi).filter((g) => g.length > 1).flatMap((g) => {
+    const conta = {}; g.forEach((el) => { conta[stile(el)] = (conta[stile(el)] || 0) + 1; });
+    const comune = Object.entries(conta).sort((x, y) => y[1] - x[1])[0][0];
+    return new Set(g.map(stile)).size > 1 ? g.filter((el) => stile(el) !== comune).map(nome) : [];
+  });
+  const range = stage.querySelector('.v2-range');
+  const testo = stage.querySelector('.v2-input, .v2-textarea');
+  const formato = range ? 'cursore' : stage.querySelector('.v2-swipe-btn') ? 'carta' : stage.querySelector('.v2-dil-opt') ? 'duello'
+    : stage.querySelector('.v2-chip') ? 'settori' : stage.querySelector('.v2-budget') ? 'gettoni' : testo ? 'testo'
+      : stage.querySelector('.v2-scene-head') ? (stage.querySelector('.v2-conta') ? 'scena in ordine' : 'scena') : ops.length ? 'elenco' : 'altro';
+  return {
+    formato, n: ops.length, titolo: stage.querySelector('.v2-title, .v2-question')?.textContent || '',
+    accese: ops.filter((el) => el.classList.contains('is-on')).map(nome),
+    aria: [...stage.querySelectorAll('[aria-pressed="true"], [aria-checked="true"], [aria-selected="true"], input:checked')].map(nome),
+    senzaAria: ops.filter((el) => !el.hasAttribute('aria-pressed')).map(nome),
+    diverse,
+    focus: ops.includes(document.activeElement) || document.activeElement === range ? nome(document.activeElement) || 'cursore' : null,
+    sotto: ops.filter((el) => el.matches(':hover')).map(nome), // il puntatore è rimasto qui dal tocco di prima
+    cursore: range ? { neutro: range.classList.contains('is-neutro'), v: range.value, aria: range.getAttribute('aria-valuetext'), conferma: !stage.querySelector('.v2-main-btn').disabled } : null,
+    gettoni: [...stage.querySelectorAll('.v2-budget output')].map((x) => x.textContent).join(''),
+    testo: testo ? testo.value : '',
+  };
+}, OPZIONI);
+const difettiArrivo = (s) => [
+  s.accese.length && `già accese: ${s.accese}`, s.aria.length && `aria già scelte: ${s.aria}`, s.senzaAria.length && `senza aria-pressed: ${s.senzaAria}`,
+  s.diverse.length && `aspetto diverso dalle altre: ${s.diverse}`, s.focus && `focus automatico su: ${s.focus}`,
+  s.cursore && (!s.cursore.neutro || s.cursore.conferma || !/^Nessuna scelta/.test(s.cursore.aria)) && `cursore che sembra già risposto: ${JSON.stringify(s.cursore)}`,
+  /[1-9]/.test(s.gettoni) && 'gettoni già assegnati', s.testo && `testo già scritto: ${s.testo}`,
+].filter(Boolean);
+
 // Schermata del risultato: tre ruoli alla pari, con fascia e due dimensioni, senza "il più vicino".
 async function controllaTreRuoli(page) {
   const testo = await page.locator('#v2-stage').textContent();
@@ -38,7 +81,7 @@ async function controllaTreRuoli(page) {
 
 async function t(name, fn) {
   try { await fn(); pass++; console.log('  ✓', name); }
-  catch (e) { fail++; failures.push(name); console.log('  ✗', name, '\n    ', (e.message || String(e)).split('\n')[0]); }
+  catch (e) { fail++; failures.push(name); console.log('  ✗', name, '\n    ', (e.message || String(e)).split('\n').slice(0, /difetti:/.test(e.message) ? 16 : 1).join('\n')); }
 }
 function assert(cond, msg) { if (!cond) throw new Error(msg || 'asserzione fallita'); }
 
@@ -839,12 +882,19 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         const dx = await lp.locator('.v2-slider-estremo.dx').boundingBox();
         assert(sx.x < dx.x && sx.height >= 44 && dx.height >= 44, 'estremi troppo piccoli o nell\'ordine sbagliato');
         assert(/^Muovi il cursore/.test(await lp.locator('.v2-slider-stato').textContent()), await lp.locator('.v2-slider-stato').textContent());
-        assert((await lp.locator('#v2-stage .v2-main-btn').textContent()) === 'Metà e metà');
+        const conferma = lp.locator('#v2-stage .v2-main-btn');
+        assert((await conferma.textContent()) === 'Conferma' && await conferma.isDisabled(), 'un cursore non toccato non si può confermare');
+        const risposte = () => lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).slider.length);
+        const nPrima = await risposte();
+        await lp.keyboard.press('Enter'); await lp.locator('.v2-range').click(); await lp.waitForTimeout(400); // tocco sul pollice, che resta al centro
+        assert(await risposte() === nPrima && (await statoScelte(lp)).cursore.neutro, 'Invio o un tocco al centro non sono una risposta');
+        assert((await lp.locator('.v2-slider-meta').boundingBox()).height >= 44, '"Metà e metà" troppo piccolo');
+        await lp.screenshot({ path: SHOTS + '/lampo-03a-cursore-neutro.png' });
         assert(((await lp.locator('#v2-stage').textContent()).match(/Metà e metà/g) || []).length === 1, '"Metà e metà" ripetuto');
         await lp.locator('.v2-range').evaluate((el) => { el.value = '10'; el.dispatchEvent(new Event('input', { bubbles: true })); });
         assert(/^Tutto verso: /.test(await lp.locator('.v2-slider-stato').textContent()), await lp.locator('.v2-slider-stato').textContent());
         assert((await lp.locator('#v2-stage .v2-main-btn').textContent()) === 'Conferma');
-        assert(((await lp.locator('#v2-stage').textContent()).match(/Metà e metà/g) || []).length === 0, 'compare "Metà e metà" mentre il cursore è su un lato');
+        assert((await conferma.isEnabled()) && !(await statoScelte(lp)).accese.length, 'spostato in parte: si conferma, nessun pulsante acceso');
         await noOverflow(lp, 'cursore');
         await lp.screenshot({ path: SHOTS + '/lampo-03-cursore.png' });
         await lp.locator('#v2-stage .v2-main-btn').click(); await lp.waitForTimeout(350);
@@ -876,8 +926,9 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         // "Metà e metà" avanza al primo tocco
         await runV2Until(lp, () => visible(lp, '.v2-range'), {}, 80);
         const n0 = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).slider.length);
-        await lp.locator('#v2-stage .v2-main-btn', { hasText: 'Metà e metà' }).click();
+        await lp.locator('.v2-slider-meta').click();
         await lp.waitForTimeout(500);
+        assert(await lp.evaluate(() => { const s = JSON.parse(localStorage.getItem('rf_lampo_state')); const r = s.answers['sld:' + s.slider.at(-1)]; return r.v === 50 && r.mosso === true; }), '"Metà e metà" deve valere 50, scelto apposta');
         assert(await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).slider.length) === n0 + 1, '"Metà e metà" non avanza al primo tocco');
       });
       await t('percorso completo: 18-22 mosse (più prologo e ultime), formati vari, risultato con ruolo e percentuale', async () => {
@@ -1028,6 +1079,105 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         await D.page.screenshot({ path: SHOTS + '/lampo-06-cursore-desktop.png' });
         assert(D.errors.length === 0, D.errors.join(' | '));
         await D.ctx.close();
+      });
+    }
+
+    if (want('scelte')) {
+      console.log('\nNessuna risposta già scelta');
+      cardTurn = 0;
+      // Lorenzo, 22 dicembre: all'arrivo una risposta sembrava già scelta. Si gioca tutto il
+      // test con tocchi veri, lasciando il puntatore dov'è, e si controlla ogni mossa.
+      // I quattro percorsi girano insieme, ognuno nel suo browser separato.
+      await Promise.all([['Lampo, telefono', 'test-lampo', true], ['Lampo, computer', 'test-lampo', false], ['capitoli, telefono', 'test-v2', true], ['capitoli, computer', 'test-v2', false]].map(async ([nome, file, mobile]) => {
+        await t(`nessuna risposta già scelta all'arrivo, e dopo il tocco solo quella toccata: ogni formato (${nome})`, async () => {
+          const N = await newPage(browser, { mobile });
+          const pg = N.page;
+          const tocca = async (loc) => { await loc.scrollIntoViewIfNeeded(); if (mobile) await loc.tap(); else await loc.click(); };
+          await pg.goto(`${BASE}/${file}.html`);
+          await pg.waitForSelector('#v2-stage .v2-screen');
+          const visti = {}; const sopra = {}; const difetti = [];
+          let giro = 0;
+          const arrivo = async () => {
+            await pg.waitForTimeout(520); // fine dell'ingresso e delle transizioni
+            const s = await statoScelte(pg);
+            visti[s.formato] = (visti[s.formato] || 0) + 1;
+            if (s.sotto.length) sopra[s.formato] = (sopra[s.formato] || 0) + 1;
+            difettiArrivo(s).forEach((d) => difetti.push(`${s.formato} «${s.titolo.slice(0, 30)}»: ${d}`));
+            return s;
+          };
+          // Tocca e legge subito lo stato, prima che la mossa avanzi.
+          const nudo = (x) => x.replace(/^[✓\d]+/, '').slice(0, 36); // dopo il tocco compare il numero d'ordine o la spunta
+          const scegli = async (loc, s) => {
+            const atteso = (await loc.textContent()).trim().slice(0, 40);
+            await loc.scrollIntoViewIfNeeded();
+            await pg.evaluate((sel) => {
+              window.__scelta = null;
+              document.getElementById('v2-stage').addEventListener('click', (e) => {
+                const el = e.target.closest(sel); if (!el) return;
+                const n = (x) => x.textContent.trim().slice(0, 40);
+                queueMicrotask(() => { window.__scelta = { accese: [...document.querySelectorAll('#v2-stage .is-on')].map(n), aria: [...document.querySelectorAll('#v2-stage [aria-pressed="true"]')].map(n) }; });
+              }, { once: true });
+            }, OPZIONI);
+            await tocca(loc);
+            const d = await pg.evaluate(() => window.__scelta);
+            for (const k of ['accese', 'aria']) if (!d || d[k].length !== 1 || nudo(d[k][0]) !== nudo(atteso)) difetti.push(`${s.formato} «${s.titolo.slice(0, 30)}»: dopo il tocco su «${atteso}» ${k} = ${JSON.stringify(d && d[k])}`);
+          };
+          const main = () => pg.locator('#v2-stage .v2-main-btn');
+          for (let i = 0; i < 90; i++) {
+            if (await visible(pg, '.v2-role-card')) break;
+            const s = await arrivo();
+            giro++;
+            const op = (sel) => pg.locator('#v2-stage ' + sel);
+            if (s.formato === 'carta') await scegli(op('.v2-swipe-btn').nth(giro % 3), s);
+            else if (s.formato === 'duello') await scegli(op('.v2-dil-opt').nth(giro % 2), s);
+            else if (s.formato === 'cursore') await scegli([op('.v2-slider-estremo.sx'), op('.v2-slider-estremo.dx'), op('.v2-slider-meta')][giro % 3], s);
+            else if (s.formato === 'settori') { await scegli(op('.v2-chip').nth(2), s); await tocca(main()); }
+            else if (s.formato === 'gettoni') { while (await main().isDisabled()) await tocca(op('.v2-budget-row button[data-op="+"]:not([disabled])').first()); await tocca(main()); }
+            else if (s.formato === 'testo') { if (/chiamiamo/.test(s.titolo)) { await op('.v2-input').fill('Giulia'); await tocca(main()); } else await tocca(op('.v2-link')); }
+            else if (s.n && await main().count()) { // più scelte, poi "Avanti"
+              await scegli(op('.v2-opt').nth(1), s);
+              for (const k of [0, 2]) if (await main().isDisabled()) await tocca(op('.v2-opt').nth(k));
+              await tocca(main());
+            } else if (s.n) await scegli(op('.v2-opt').nth(giro % s.n), s);
+            else await tocca(main());
+          }
+          assert(await visible(pg, '.v2-role-card'), 'risultato non raggiunto');
+          const attesi = file === 'test-lampo' ? ['testo', 'elenco', 'settori', 'carta', 'duello', 'cursore', 'scena', 'scena in ordine'] : ['testo', 'elenco', 'settori', 'carta', 'scena', 'scena in ordine', 'gettoni', 'duello'];
+          console.log(`      mosse viste: ${JSON.stringify(visti)}; arrivi con il puntatore già sopra una risposta: ${JSON.stringify(sopra)}`);
+          assert(difetti.length === 0, `${difetti.length} difetti:\n        ` + [...new Set(difetti)].slice(0, 14).join('\n        '));
+          attesi.forEach((f) => assert(visti[f], 'formato non incontrato: ' + f));
+          assert(mobile || Object.values(sopra).reduce((x, y) => x + y, 0) >= 3, 'la prova vale solo se il puntatore resta sopra qualche risposta');
+          assert(N.errors.length === 0, N.errors.join(' | '));
+          await N.ctx.close();
+        });
+      }));
+      await t('mouse e tastiera: passare sopra o arrivare con Tab non accende una risposta; "Indietro" riapre la mossa pulita', async () => {
+        const M = await newPage(browser, { mobile: false });
+        const pg = M.page;
+        await pg.goto(BASE + '/test-lampo.html');
+        await runV2Until(pg, () => visible(pg, '.v2-slider-estremo'), {}, 60);
+        await pg.waitForTimeout(500);
+        assert(!(await pg.evaluate(() => document.body.classList.contains('v2-mouse'))), 'evidenza del mouse attiva prima che il mouse si muova');
+        const bordo = () => pg.locator('.v2-slider-estremo.dx').evaluate((el) => getComputedStyle(el).borderTopColor);
+        const fermo = await bordo();
+        await pg.locator('.v2-slider-estremo.sx').hover(); await pg.locator('.v2-slider-estremo.dx').hover(); await pg.waitForTimeout(300);
+        const sopra = await bordo();
+        const [r, g, b] = sopra.match(/[\d.]+/g).map(Number);
+        assert(sopra !== fermo && r === g && g === b, 'il passaggio del mouse deve vedersi, in grigio: ' + sopra);
+        let s = await statoScelte(pg);
+        assert(!s.accese.length && !s.aria.length && s.cursore.neutro, 'il passaggio del mouse ha acceso qualcosa');
+        await pg.locator('.v2-slider-estremo.sx').focus();
+        s = await statoScelte(pg);
+        assert(!s.accese.length && !s.aria.length, 'il focus ha acceso qualcosa');
+        const quanti = () => pg.evaluate(() => { const x = JSON.parse(localStorage.getItem('rf_lampo_state')); return x.slider.map((id) => x.answers['sld:' + id].v); });
+        const n = (await quanti()).length;
+        await pg.keyboard.press('Enter'); await pg.waitForTimeout(700);
+        const v = await quanti();
+        assert(v.length === n + 1 && [0, 100].includes(v.at(-1)), 'Invio su un estremo deve scegliere quell\'estremo: ' + v);
+        await pg.locator('#v2-back').click(); await pg.waitForTimeout(600);
+        assert(!difettiArrivo(await statoScelte(pg)).length, 'dopo "Indietro": ' + difettiArrivo(await statoScelte(pg)));
+        assert(M.errors.length === 0, M.errors.join(' | '));
+        await M.ctx.close();
       });
     }
 

@@ -163,7 +163,9 @@ body.v2::before { z-index: 1; }
   backdrop-filter: blur(6px);
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
-.v2-opt:hover { border-color: rgba(93,202,165,0.5); }
+/* Il passaggio del mouse è grigio, mai verde (il verde vuol dire "scelto"), e vale
+   solo con .v2-mouse: vedi mossaNuova() in js/test-v2.js. */
+.v2-mouse .v2-opt:not(.is-on):hover { border-color: rgba(255,255,255,0.38); }
 .v2-opt:active { transform: scale(0.985); }
 .v2-opt.is-on {
   border-color: var(--emerald-light); background: rgba(29,158,117,0.16);
@@ -197,7 +199,10 @@ body.v2::before { z-index: 1; }
   color: var(--text-primary); font-family: var(--font-body); font-size: 1rem;
   outline: none; transition: border-color var(--transition);
 }
-.v2-input:focus, .v2-textarea:focus { border-color: var(--emerald-light); }
+.v2-input:focus, .v2-textarea:focus { border-color: rgba(255,255,255,0.55); }
+/* Tastiera: contorno bianco, distinto dal verde della scelta. */
+.v2-stage button:focus-visible { outline-color: #fff; }
+.v2-stage button { -webkit-tap-highlight-color: transparent; }
 .v2-textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
 .v2-mic {
   display: inline-flex; align-items: center; gap: 8px; margin-top: 10px;
@@ -246,15 +251,15 @@ body.v2::before { z-index: 1; }
 .v2-swipe-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--text-muted); }
 .v2-swipe-btn span:first-child {
   width: 58px; height: 58px; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem;
-  border: 1.5px solid var(--card-border); background: rgba(3,15,10,0.6);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem; color: var(--text-primary);
+  border: 1.5px solid rgba(255,255,255,0.24); background: rgba(3,15,10,0.6);
   transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
-.v2-swipe-btn.no span:first-child { color: var(--rose-light); border-color: rgba(255,100,150,0.5); }
-.v2-swipe-btn.si span:first-child { color: var(--emerald-light); border-color: rgba(93,202,165,0.55); }
-.v2-swipe-btn.forse span:first-child { width: 48px; height: 48px; margin-top: 5px; font-size: 1rem; color: var(--text-secondary); }
+/* Uguali per misura e colore finché non se ne tocca uno. */
+.v2-swipe-btn.is-on { color: var(--text-primary); }
+.v2-swipe-btn.is-on span:first-child { background: var(--emerald); border-color: var(--emerald-light); color: var(--night); box-shadow: 0 0 0 3px rgba(93,202,165,0.32); }
 .v2-swipe-btn:active span:first-child { transform: scale(0.9); }
-.v2-swipe-btn:hover span:first-child { background: rgba(255,255,255,0.05); }
+.v2-mouse .v2-swipe-btn:not(.is-on):hover span:first-child { border-color: rgba(255,255,255,0.38); }
 .v2-counter { text-align: center; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-top: 14px; }
 
 /* ─── GETTONI ───────────────────────────────────────────── */
@@ -287,7 +292,7 @@ body.v2::before { z-index: 1; }
   border: 1px solid var(--card-border);
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
 }
-.v2-dil-opt:hover { border-color: rgba(93,202,165,0.5); }
+.v2-mouse .v2-dil-opt:not(.is-on):hover { border-color: rgba(255,255,255,0.38); }
 .v2-dil-opt.is-on { border-color: var(--emerald-light); box-shadow: 0 0 0 3px rgba(29,158,117,0.18); transform: scale(1.01); }
 .v2-dil-opt.is-dim { opacity: 0.35; }
 .v2-oppure { text-align: center; font-family: var(--font-display); font-style: italic; color: var(--text-muted); font-size: 0.95rem; }
@@ -380,11 +385,17 @@ body.v2::before { z-index: 1; }
   background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
   transition: border-color 0.18s ease, background 0.18s ease;
 }
-.v2-slider-estremo:hover, .v2-slider-estremo:focus-visible { border-color: var(--emerald-light); background: rgba(29,158,117,0.14); outline: none; }
+.v2-mouse .v2-slider-estremo:not(.is-on):hover, .v2-mouse .v2-slider-meta:not(.is-on):hover { border-color: rgba(255,255,255,0.38); }
+.v2-slider-estremo.is-on, .v2-slider-meta.is-on { border-color: var(--emerald-light); background: rgba(29,158,117,0.3); box-shadow: 0 0 0 3px rgba(93,202,165,0.32); }
+.v2-slider-meta {
+  display: block; margin: 2px auto 10px; min-height: 44px; padding: 8px 20px; border-radius: 999px; font-size: 0.92rem;
+  color: var(--text-primary); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
 .v2-slider-estremo.dx { text-align: right; }
 .v2-range-wrap { position: relative; }
 .v2-range-centro { position: absolute; left: 50%; top: 50%; width: 2px; height: 22px; margin: -11px 0 0 -1px; background: rgba(255,255,255,0.35); border-radius: 1px; pointer-events: none; }
-.v2-slider-freccia { display: block; font-size: 0.7rem; color: var(--emerald-light); margin-bottom: 6px; }
+.v2-slider-freccia { display: block; font-size: 0.7rem; color: var(--text-muted); margin-bottom: 6px; }
 .v2-range {
   --da: 50%; --db: 50%;
   -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y;
@@ -403,9 +414,12 @@ body.v2::before { z-index: 1; }
   width: 30px; height: 30px; border-radius: 50%; background: var(--emerald-light, #5DCAA5);
   border: 3px solid #04130d; box-shadow: 0 0 0 2px rgba(93,202,165,0.5), 0 6px 16px rgba(0,0,0,0.4);
 }
+/* Non ancora mosso: pollice vuoto e tratteggiato, non è una risposta. */
+.v2-range.is-neutro::-webkit-slider-thumb { background: #1b2b24; border: 2px dashed rgba(255,255,255,0.5); box-shadow: none; }
+.v2-range.is-neutro::-moz-range-thumb { background: #1b2b24; border: 2px dashed rgba(255,255,255,0.5); box-shadow: none; }
 .v2-range:focus-visible { outline: none; }
-.v2-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(93,202,165,0.85); }
-.v2-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(93,202,165,0.85); }
+.v2-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px rgba(255,255,255,0.7); }
+.v2-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px rgba(255,255,255,0.7); }
 .v2-slider-stato { text-align: center; min-height: 2.9em; margin: 4px 0 0; font-family: var(--font-display); font-style: italic; font-size: 1rem; line-height: 1.45; color: var(--text-secondary); }
 @media (prefers-reduced-motion: reduce) { .v2-range::-webkit-slider-thumb { transition: none; } }
 

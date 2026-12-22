@@ -316,3 +316,23 @@ Le prime tre correzioni nate dalle 102 personas.
 | Più precisione, correlazione col profilo vero | 0,922 | 0,919 |
 
 Le differenze sono piccole (il margine è di circa 3-4 punti), ma non c'è un miglioramento. In queste simulazioni si risponde in base al profilo, e ruoli con profili quasi uguali restano difficili da separare. Le scene nuove servono solo se una persona vera riconosce il proprio mestiere nella frase: va verificato con persone vere. Se non succede, conviene toglierle.
+
+## 13. Nessuna risposta già scelta all'arrivo
+Dalla prova di Lorenzo: all'arrivo su una mossa una risposta sembrava già selezionata.
+
+**Causa.** Nessuna risposta era davvero registrata prima del tocco, ma tre cose lo facevano sembrare:
+1. **Passaggio del mouse (`:hover`).** La mossa nuova compare dove si è appena toccato: il pulsante lì sotto prendeva subito il bordo verde, lo stesso colore della scelta.
+2. **Cursore.** Partiva a 50 con il pollice verde e il pulsante principale «Metà e metà» già attivo: bastava premerlo per dare una risposta mai scelta. Anche Invio, con un estremo a fuoco, inviava 50.
+3. **Carte.** «Sì» era verde come la scelta, «No» rosso, «Forse» più piccolo e grigio.
+
+| Formato | Ora |
+|---|---|
+| Carte | Tre pulsanti identici; si colora solo quello toccato (o trascinato) |
+| Duelli, scene, momento, studi | Nessuna evidenza finché il mouse non si muove davvero, e mai con il tocco; l'evidenza è grigia, il verde vuol dire solo «scelto» |
+| Cursore | Pollice vuoto e tratteggiato, «Conferma» spento finché non lo si muove; «Metà e metà» è un pulsante a parte e vale solo se toccato |
+| Settori, posta, energia, gettoni | Partono da zero, «Avanti» spento |
+| Nome, ruolo in mente | Campo vuoto, «Continua» spento finché non si scrive; tolti i mestieri d'esempio, che suggerivano una risposta. Il nome mantiene il cursore di scrittura pronto, con bordo bianco |
+
+Ogni opzione ha `aria-pressed` e segue lo stato vero (`segna()` in `js/test-v2.js`). Il focus da tastiera è un contorno bianco. «Indietro» annulla la risposta e riapre la mossa pulita. Nessun cambiamento nel calcolo.
+
+**Prova.** `ONLY=scelte node tests/e2e.cjs` gioca Lampo e capitoli interi, su telefono e computer, e a ogni mossa confronta l'aspetto delle opzioni, `aria-pressed` e focus; dopo il tocco deve risultare scelta solo quella toccata.

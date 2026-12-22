@@ -431,7 +431,33 @@ document.addEventListener('keydown', (e) => {
   if (keyHandler && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLTextAreaElement)) keyHandler(e);
 });
 
+// ─── NESSUNA RISPOSTA GIÀ SCELTA ───────────────────────────────
+// Dopo un tocco la mossa nuova compare sotto il dito o il puntatore fermo: il
+// browser la considera "sotto il mouse" e l'opzione lì sotto si accendeva come
+// se fosse già scelta. L'evidenza al passaggio del mouse vale quindi solo dopo
+// che il mouse si è mosso davvero sulla mossa nuova, e mai con il tocco.
+const mouse = { x: null, y: null };
+function mossaNuova() { document.body.classList.remove('v2-mouse'); }
+document.addEventListener('pointerdown', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, true);
+document.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse' || document.body.classList.contains('v2-mouse')) return;
+  if (mouse.x !== null && Math.hypot(e.clientX - mouse.x, e.clientY - mouse.y) < 6) return;
+  mouse.x = e.clientX; mouse.y = e.clientY;
+  document.body.classList.add('v2-mouse');
+}, true);
+document.addEventListener('pointermove', (e) => {
+  if (document.body.classList.contains('v2-mouse')) { mouse.x = e.clientX; mouse.y = e.clientY; }
+}, true);
+
+// Stato "scelto" di un'opzione: per l'occhio e per i lettori di schermo insieme,
+// sempre e solo dopo un'azione della persona.
+function segna(el, on) {
+  el.classList.toggle('is-on', on);
+  el.setAttribute('aria-pressed', String(on));
+}
+
 function render() {
+  mossaNuova();
   const step = nextS(state);
   if (LAMPO) {
     save(); // la mossa scelta resta ferma anche se si ricarica la pagina
@@ -489,6 +515,13 @@ function mainButton(label, onClick, { disabled = false } = {}) {
   return h('button', { type: 'button', class: 'btn btn--primary v2-main-btn', disabled, onclick: onClick }, label);
 }
 
+// "Continua" resta spento finché il campo è vuoto.
+function continuaCon(input, go) {
+  const btn = mainButton('Continua', go, { disabled: true });
+  input.addEventListener('input', () => { btn.disabled = !input.value.trim(); });
+  return btn;
+}
+
 function screenIntro() {
   const wrap = h('div');
   const nome = state.nomeNoto;
@@ -535,13 +568,14 @@ function screenNome(step) {
   const go = () => { const v = input.value.trim(); if (v) respond(step.key, { v }); };
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
   setTimeout(() => input.focus(), 60);
+  const continua = continuaCon(input, go);
   return h('div', {},
     h('p', { class: 'v2-eyebrow', text: 'Prologo' }),
     h('h2', { class: 'v2-title', text: 'Come ti chiamiamo?' }),
     h('p', { class: 'v2-text', text: 'Solo il nome: lo useremo per parlarti, niente di più.' }),
     input,
     h('div', { class: 'v2-actions' },
-      mainButton('Continua', go),
+      continua,
       h('button', { type: 'button', class: 'v2-link', onclick: () => respond(step.key, { v: '' }) }, 'Preferisco non dirlo')),
   );
 }
@@ -550,13 +584,13 @@ function optionList(options, onPick, { badge = (o, i) => LETTERS[i], from = null
   const list = h('div', { class: 'v2-options' });
   let done = false;
   options.forEach((o, i) => {
-    const b = h('button', { type: 'button', class: 'v2-opt' },
+    const b = h('button', { type: 'button', class: 'v2-opt', 'aria-pressed': 'false' },
       h('span', { class: 'v2-opt-badge', text: badge(o, i) }),
       h('span', { class: 'v2-opt-body' }, from ? h('span', { class: 'v2-opt-from', text: from(o) }) : null, h('span', { text: o.testo })));
     b.addEventListener('click', () => {
       if (done) return;
       done = true;
-      b.classList.add('is-on');
+      segna(b, true);
       list.querySelectorAll('.v2-opt').forEach((x) => { if (x !== b) x.classList.add('is-dim'); });
       vibrate();
       setTimeout(() => onPick(o, i), 260);
@@ -587,8 +621,7 @@ function screenMondi(step) {
     chips.querySelectorAll('.v2-chip').forEach((c) => {
       const v = c.dataset.v;
       const on = scelti.includes(v);
-      c.classList.toggle('is-on', on);
-      c.setAttribute('aria-pressed', String(on));
+      segna(c, on);
       c.disabled = !on && (scelti.length >= MAX || scelti.includes(MONDO_NON_SO) || (v === MONDO_NON_SO && scelti.length > 0));
     });
     btn.disabled = scelti.length === 0;
@@ -684,9 +717,11 @@ function screenCard(step) {
   deck.append(c);
 
   let done = false;
+  const pulsanti = {};
   const commit = (v) => {
     if (done) return;
     done = true;
+    segna(pulsanti[v], true);
     c.classList.remove('is-dragging');
     c.style.transform = '';
     c.classList.add('fly-' + v);
@@ -734,8 +769,9 @@ function screenCard(step) {
     else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); commit('forse'); }
   };
 
-  const btn = (v, icon, label) => h('button', { type: 'button', class: `v2-swipe-btn ${v}`, 'aria-label': label, onclick: () => commit(v) },
-    h('span', { text: icon }), h('span', { text: label }));
+  // I tre pulsanti sono identici finché non se ne tocca uno: il colore arriva con la scelta.
+  const btn = (v, icon, label) => (pulsanti[v] = h('button', { type: 'button', class: `v2-swipe-btn ${v}`, 'aria-label': label, 'aria-pressed': 'false', onclick: () => commit(v) },
+    h('span', { text: icon }), h('span', { text: label })));
 
   return h('div', {},
     h('p', { class: 'v2-eyebrow', text: LAMPO ? 'Carta' : `Carta ${step.indice + 1} di ${step.totale}` }),
@@ -776,8 +812,7 @@ function screenScene(step) {
     const refresh = () => {
       list.querySelectorAll('.v2-opt').forEach((b) => {
         const pos = order.indexOf(b.dataset.id);
-        b.classList.toggle('is-on', pos >= 0);
-        b.setAttribute('aria-pressed', String(pos >= 0));
+        segna(b, pos >= 0);
         b.querySelector('.v2-opt-badge').textContent = pos >= 0 ? String(pos + 1) : '';
       });
       btn.disabled = order.length < sc.scegli;
@@ -807,12 +842,14 @@ function screenScene(step) {
   if (sc.tipo === 'twostep') {
     const body = h('div');
     const fase1 = () => {
+      mossaNuova();
       body.replaceChildren(
         h('p', { class: 'v2-question', text: sc.domanda }),
         optionList(sc.opzioni, (o) => fase2(o)),
       );
     };
     const fase2 = (primo) => {
+      mossaNuova();
       body.replaceChildren(
         h('span', { class: 'v2-pill' }, `1ª mossa: ${primo.testo}`),
         h('p', { class: 'v2-question', text: sc.domanda2 }),
@@ -870,11 +907,12 @@ function screenScene(step) {
   if (sc.tipo === 'energia') {
     const body = h('div');
     const fase1 = () => {
+      mossaNuova();
       const scelte = [];
       const list = h('div', { class: 'v2-options' });
       const btn = mainButton('Avanti', () => fase2([...scelte]), { disabled: true });
       sc.opzioni.forEach((o) => {
-        const b = h('button', { type: 'button', class: 'v2-opt', 'data-id': o.id },
+        const b = h('button', { type: 'button', class: 'v2-opt', 'data-id': o.id, 'aria-pressed': 'false' },
           h('span', { class: 'v2-opt-badge' }), h('span', { class: 'v2-opt-body' }, h('span', { text: o.testo })));
         b.addEventListener('click', () => {
           const i = scelte.indexOf(o.id);
@@ -882,7 +920,7 @@ function screenScene(step) {
           else if (scelte.length < sc.max) { scelte.push(o.id); vibrate(); }
           list.querySelectorAll('.v2-opt').forEach((x) => {
             const on = scelte.includes(x.dataset.id);
-            x.classList.toggle('is-on', on);
+            segna(x, on);
             x.querySelector('.v2-opt-badge').textContent = on ? '✓' : '';
           });
           btn.disabled = scelte.length === 0;
@@ -892,6 +930,7 @@ function screenScene(step) {
       body.replaceChildren(h('p', { class: 'v2-question', text: sc.domanda }), list, h('div', { class: 'v2-actions' }, btn));
     };
     const fase2 = (energia) => {
+      mossaNuova();
       body.replaceChildren(
         h('p', { class: 'v2-question', text: sc.domanda2 }),
         optionList(sc.opzioni2, (o) => respond(step.key, { energia, drain: o.id })),
@@ -913,7 +952,7 @@ function screenDilemma(step) {
   const pick = (v, el) => {
     if (done) return;
     done = true;
-    el.classList.add('is-on');
+    segna(el, true);
     box.querySelectorAll('.v2-dil-opt').forEach((x) => { if (x !== el) x.classList.add('is-dim'); });
     vibrate();
     setTimeout(() => respond(step.key, { pick: v }), 280);
@@ -921,7 +960,7 @@ function screenDilemma(step) {
   // Quale opzione sta sopra cambia da un test all'altro (ma resta ferma
   // ricaricando la pagina): la posizione non deve influenzare la scelta.
   const [sopra, sotto] = orderFor(state, 'dil:' + step.id, ['a', 'b']).map((k) => {
-    const el = h('button', { type: 'button', class: 'v2-dil-opt', text: d[k].testo });
+    const el = h('button', { type: 'button', class: 'v2-dil-opt', 'aria-pressed': 'false', text: d[k].testo });
     el.addEventListener('click', () => pick(k, el));
     return { k, el };
   });
@@ -941,62 +980,71 @@ function screenDilemma(step) {
 // Due preferenze agli estremi e un cursore in mezzo: dove ti metti? Le due
 // estremità sono anche pulsanti (toccandole il cursore va tutto da quel lato) e
 // la barra si colora dal centro verso il lato scelto: la direzione si legge a
-// colpo d'occhio. Metà e metà è una risposta valida. I lati cambiano a ogni
-// test, così la posizione non influenza la scelta.
+// colpo d'occhio. I lati cambiano a ogni test, così la posizione non influenza.
+// All'arrivo il cursore è spento e non c'è nessuna risposta: "Conferma" si
+// accende solo dopo averlo mosso, e "Metà e metà" vale solo se la si tocca.
 function screenSlider(step) {
   const d = dilemmaContent(state, step.id);
   const [sx, dx] = orderFor(state, 'sld:' + step.id, ['a', 'b']);
   const invertito = sx === 'b'; // a destra c'è "a": il valore salvato va rovesciato
-  const input = h('input', { type: 'range', class: 'v2-range', min: '0', max: '100', step: '5', value: '50', 'aria-label': `Tra «${d[sx].testo}» e «${d[dx].testo}»` });
-  const STATO_NEUTRO = 'Muovi il cursore verso quello che preferisci';
-  const stato = h('p', { class: 'v2-slider-stato', 'aria-live': 'polite', text: STATO_NEUTRO });
+  const input = h('input', { type: 'range', class: 'v2-range is-neutro', min: '0', max: '100', step: '5', value: '50', 'aria-label': `Tra «${d[sx].testo}» e «${d[dx].testo}»` });
+  const stato = h('p', { class: 'v2-slider-stato', 'aria-live': 'polite' });
   let moved = false;
-  const btn = mainButton('Metà e metà', () => {
-    if (btn.dataset.inviato) return;
-    btn.dataset.inviato = '1';
-    const raw = Number(input.value);
-    respond(step.key, { v: invertito ? 100 - raw : raw, mosso: moved });
-  });
-  const aggiorna = () => {
-    const v = Number(input.value);
-    input.style.setProperty('--da', Math.min(v, 50) + '%');
-    input.style.setProperty('--db', Math.max(v, 50) + '%');
-    const forza = Math.abs(v - 50);
-    if (forza < 8) {
-      stato.textContent = STATO_NEUTRO;
-      btn.textContent = 'Metà e metà';
-    } else {
-      stato.textContent = `${forza >= 35 ? 'Tutto' : 'Più'} verso: ${d[v < 50 ? sx : dx].testo}`;
-      btn.textContent = 'Conferma';
-    }
-    input.setAttribute('aria-valuetext', stato.textContent);
-  };
-  // Un tocco su un estremo è una risposta: il cursore scatta da quel lato e la
-  // mossa avanza subito (dopo un attimo, per vedere dove è andato). Niente secondo tocco.
   let inviata = false;
-  const vai = (v) => {
-    if (inviata) return;
+  const invia = () => {
+    if (inviata || !moved) return;
     inviata = true;
+    const raw = Number(input.value);
+    respond(step.key, { v: invertito ? 100 - raw : raw, mosso: true });
+  };
+  const btn = mainButton('Conferma', invia, { disabled: true });
+  // Un tocco su un estremo o su "Metà e metà" è una risposta: il cursore scatta
+  // lì e la mossa avanza subito (dopo un attimo, per vedere dove è andato).
+  let toccata = false;
+  const vai = (v) => {
+    if (toccata || inviata) return;
+    toccata = true;
     input.value = String(v); moved = true; vibrate(); aggiorna();
     input.disabled = true;
-    setTimeout(() => btn.click(), 220);
+    setTimeout(invia, 220);
   };
-  input.addEventListener('input', () => { moved = true; aggiorna(); });
-  aggiorna();
-  keyHandler = (e) => { if (e.key === 'Enter') btn.click(); };
   const estremo = (lato, k, valore) => h('button', {
     type: 'button',
     class: `v2-slider-estremo ${lato}`,
     'aria-label': `Scegli: ${d[k].testo}`,
+    'aria-pressed': 'false',
     onclick: () => vai(valore),
   }, h('span', { class: 'v2-slider-freccia', 'aria-hidden': 'true', text: lato === 'sx' ? '◀' : '▶' }), h('span', { text: d[k].testo }));
+  const elSx = estremo('sx', sx, 0);
+  const elDx = estremo('dx', dx, 100);
+  const meta = h('button', { type: 'button', class: 'v2-slider-meta', 'aria-pressed': 'false', onclick: () => vai(50) }, 'Metà e metà');
+  const aggiorna = () => {
+    const v = Number(input.value);
+    const forza = Math.abs(v - 50);
+    input.classList.toggle('is-neutro', !moved);
+    input.style.setProperty('--da', Math.min(v, 50) + '%');
+    input.style.setProperty('--db', Math.max(v, 50) + '%');
+    segna(elSx, moved && v === 0);
+    segna(elDx, moved && v === 100);
+    segna(meta, moved && forza < 8);
+    btn.disabled = !moved;
+    if (!moved) stato.textContent = 'Muovi il cursore o tocca una risposta';
+    else if (forza < 8) stato.textContent = 'Nel mezzo: un po\' e un po\'';
+    else stato.textContent = `${forza >= 35 ? 'Tutto' : 'Più'} verso: ${d[v < 50 ? sx : dx].testo}`;
+    input.setAttribute('aria-valuetext', moved ? stato.textContent : 'Nessuna scelta ancora');
+  };
+  input.addEventListener('input', () => { if (toccata) return; moved = true; aggiorna(); });
+  aggiorna();
+  // Invio conferma solo un cursore già mosso; su un pulsante a fuoco vale quel pulsante.
+  keyHandler = (e) => { if (e.key === 'Enter' && !e.target.closest?.('button')) invia(); };
   return h('div', {},
     h('p', { class: 'v2-eyebrow', text: 'Un cursore' }),
     d.intro ? h('p', { class: 'v2-dil-intro', text: d.intro }) : null,
     h('p', { class: 'v2-question', text: 'Dove ti metti?' }),
     h('div', { class: 'v2-slider' },
-      h('div', { class: 'v2-slider-estremi' }, estremo('sx', sx, 0), estremo('dx', dx, 100)),
+      h('div', { class: 'v2-slider-estremi' }, elSx, elDx),
       h('div', { class: 'v2-range-wrap' }, input, h('span', { class: 'v2-range-centro', 'aria-hidden': 'true' })),
+      meta,
       stato),
     h('div', { class: 'v2-actions' }, btn),
   );
@@ -1013,7 +1061,7 @@ function screenBackground(step) {
 }
 
 function screenAspirazione(step) {
-  const input = h('input', { class: 'v2-input', type: 'text', maxlength: '80', placeholder: 'Es. Product Manager, architetto, chef…', 'aria-label': 'Il ruolo che hai in mente' });
+  const input = h('input', { class: 'v2-input', type: 'text', maxlength: '80', placeholder: 'Scrivilo qui, se ce l\'hai', autocomplete: 'off', 'aria-label': 'Il ruolo che hai in mente' });
   const go = () => { const v = input.value.trim(); if (v) respond(step.key, { v }); };
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
   return h('div', {},
@@ -1022,7 +1070,7 @@ function screenAspirazione(step) {
     h('p', { class: 'v2-text', text: 'Un lavoro che sogni o a cui stai pensando: nel report ti diremo quanto è vicino a te.' }),
     input,
     h('div', { class: 'v2-actions' },
-      mainButton('Continua', go),
+      continuaCon(input, go),
       h('button', { type: 'button', class: 'v2-link', onclick: () => respond(step.key, { v: '' }) }, 'No, sorprendimi')),
   );
 }
