@@ -23,7 +23,7 @@ export const ENGINE_VERSION = '2.1';
 
 // Peso di ogni tipo di risposta. Le carte valgono di più (giudizio diretto
 // su un'attività).
-const WEIGHTS = {
+export const WEIGHTS = {
   card: 1,
   rank: 0.8,
   pick: 0.8,
@@ -36,7 +36,7 @@ const WEIGHTS = {
 };
 // I testi riscritti dall'AI pesano un po' meno di quelli scritti da noi: la
 // dimensione di ogni opzione è fissa, ma le parole che la esprimono no.
-const AI_FACTOR = 0.85;
+export const AI_FACTOR = 0.85;
 
 const CARD_BY_ID = Object.fromEntries(CARDS.map((c) => [c.id, c]));
 const SCENE_BY_ID = Object.fromEntries(SCENES.map((s) => [s.id, s]));
@@ -655,8 +655,9 @@ export function collectEvidence(state) {
 
 const CONF_ORDER = ['bassa', 'media', 'alta'];
 
-export function computeProfile(state) {
-  const ev = collectEvidence(state);
+// Dalle prove ai punteggi: la stessa formula per le persone e per i ruoli
+// descritti dalle aziende (azienda-engine.js), così le due misure si parlano.
+export function statisticheDaProve(ev, shrinkK = 1.5) {
   const stats = {};
   for (const k of AXES) {
     const list = ev.filter((x) => x.asse === k);
@@ -668,12 +669,16 @@ export function computeProfile(state) {
     const se = nEff ? sd / Math.sqrt(nEff) : 1;
     // Con pochi segnali il punteggio resta vicino al centro invece di
     // saltare agli estremi per una risposta sola.
-    const shrink = W / (W + (state.shrinkK ?? 1.5));
+    const shrink = W / (W + shrinkK);
     const score = Math.round(clamp(50 + 50 * clamp(m * 1.15, -1, 1) * shrink, 3, 97));
     const conf = W >= 6 && se <= 0.2 ? 'alta' : W >= 3.5 && se <= 0.3 ? 'media' : 'bassa';
     stats[k] = { score, conf, W: round2(W), m: round2(m), se: round2(se), n: list.length };
   }
+  return stats;
+}
 
+export function computeProfile(state) {
+  const stats = statisticheDaProve(collectEvidence(state), state.shrinkK);
   const qualita = assessQuality(state, stats);
   const assi = {};
   const confidenza = {};

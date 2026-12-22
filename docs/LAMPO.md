@@ -377,4 +377,4 @@ Tutta la spiegazione del test sta qui: scelte, sette dimensioni, tre ruoli alla 
 - le affermazioni della pagina coincidono con il codice (dimensioni, fasce, numero di mosse di precisione);
 - home, pagina aziende e parti per le aziende di Come funziona sono identiche alle copie in `tests/fixtures/approvate`. Se Lorenzo chiede una modifica, si aggiorna la copia nello stesso commit.
 
-Da correggere a parte, solo su richiesta: `azienda.html` e le parti per le aziende di Come funziona parlano ancora di 6 dimensioni, ma il test ne misura 7. Il modulo del report non chiede ancora se il ruolo emerso era già tra quelli considerati: serve una colonna nuova nella tabella `feedback`.
+I testi per le aziende sono passati a 7 dimensioni con il test per le aziende: vedi `docs/LAMPO-AZIENDE.md`. Il modulo del report non chiede ancora se il ruolo emerso era già tra quelli considerati: serve una colonna nuova nella tabella `feedback`.

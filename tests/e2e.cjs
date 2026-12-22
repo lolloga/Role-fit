@@ -196,12 +196,10 @@ function claudeReply(fase, body, counters) {
   if (fase === 'carte' || fase === 'giornata' || fase === 'dilemmi') return text(aiV2(fase, body));
   if (fase === 'compatibilita') return text({ match: 64, titolo: 'Compatibile in parte', descrizione: 'Ti somiglia per metà: serve più metodo.' });
   if (fase === 'dizionario') return text({ ruolo: { nome: 'Data Analyst', titoli_alternativi: ['Analista dati'], descrizione: 'Trasforma dati in decisioni.', giornata_tipo: 'SQL e riunioni.', con_chi_lavora: ['Product'], come_si_entra: 'Stage.', stipendio_junior: '28k', stipendio_senior: '50k', trend: 'in crescita', trend_descrizione: 'Richiesto.', cosa_non_sai: 'Parla molto.', titoli_adiacenti: ['BI Analyst'] } });
-  if (fase === 'azienda_test') {
-    counters.az = (counters.az || 0) + 1;
-    if (counters.az > 3) return text({ action: 'report' });
-    return text({ action: 'ask', question: { text: `Domanda azienda ${counters.az}?`, type: 'multiple_choice', options: ['Uno', 'Due', 'Tre', 'Quattro'] } });
+  if (fase === 'azienda_scene') {
+    const req = JSON.parse(body.messages[0].content);
+    return text({ scene: req.scene.map((x) => ({ id: x.id, titolo: `Su misura ${x.id}`, testo: `Una situazione scritta per: ${req.ruolo}.`, domanda: x.domanda, opzioni: x.opzioni.map((o) => ({ asse: o.asse, testo: `Per ${req.ruolo}: ${o.asse}` })) })) });
   }
-  if (fase === 'azienda_report') return text({ target_profile: { sintesi: 'Junior BDM relazionale.', assi: { ...ASSI, Concretezza: 40 } } });
   return text({});
 }
 
@@ -225,17 +223,21 @@ async function newPage(browser, { session = false, cv = false, reports = false, 
     apiLog.push({ url, body, headers: r.request().headers() });
     if (url.endsWith('/api/claude')) {
       if (counters.fail429) { counters.fail429--; return r.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ error: 'Troppe richieste' }) }); }
-      if (['carte', 'giornata', 'dilemmi'].includes(body.fase) && aiFail) return r.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"x"}' });
+      if (['carte', 'giornata', 'dilemmi', 'azienda_scene'].includes(body.fase) && aiFail) return r.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"x"}' });
       return r.fulfill({ contentType: 'application/json', body: JSON.stringify(claudeReply(body.fase, body, counters)) });
     }
     if (url.endsWith('/api/azienda')) {
-      const a = body.action;
-      const out = a === 'crea_azienda' ? { id: 'c-1' }
-        : a === 'crea_job' ? { id: '44444444-4444-4444-8444-444444444444' }
-        : a === 'match' ? { job: { id: 'j', role_title: 'Junior BDM', target_profile: { sintesi: 'Junior BDM relazionale.', assi: { ...ASSI, Concretezza: 40 } } }, candidates: [{ user_id: '11111111-1111-4111-8111-111111111111', nome: 'Anna', match: 88, ruoli: ['Business Analyst'], perche_azienda: 'Adatta.' }], soglia: 80 }
-        : a === 'dettaglio_candidato' ? { nome: 'Anna', email: 'anna@example.com', report: { riepilogo_aziende: 'Anna è...', ruoli: [{ nome: 'Business Analyst', match: 90, cosa_fa: 'x' }], assi: { ...ASSI, Concretezza: 35 }, assi_confidenza: MOCK_REPORT.assi_confidenza }, qa_log: [{ domanda: 'D?', risposta: 'R' }], qa_disponibile: true, cv_url: null }
-        : { error: 'x' };
-      return r.fulfill({ contentType: 'application/json', body: JSON.stringify(out) });
+      // Come il server vero: salva le risposte, ricalcola il report e lo restituisce dal link.
+      if (counters.salvaRotto) { counters.salvaRotto--; return r.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"x"}' }); }
+      const AZ = await import('../js/azienda-engine.js');
+      if (body.action === 'salva_ruolo') {
+        const stato = AZ.convalidaStato(body.stato);
+        if (!stato) return r.fulfill({ status: 400, contentType: 'application/json', body: '{"error":"x"}' });
+        counters.ruolo = { ruolo: stato.answers.ruolo.testo, azienda: body.company_name, creato: '2026-12-22T10:00:00Z', report: AZ.creaReport(stato) };
+        return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ id: '44444444-4444-4444-8444-444444444444' }) });
+      }
+      if (body.action === 'leggi_ruolo' && counters.ruolo) return r.fulfill({ contentType: 'application/json', body: JSON.stringify(counters.ruolo) });
+      return r.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"x"}' });
     }
     if (url.endsWith('/api/account')) return r.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true }) });
     return r.fulfill({ status: 404, contentType: 'application/json', body: '{}' });
@@ -1894,29 +1896,208 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
     }
 
     if (want('azienda')) {
-      console.log('\nFlusso azienda');
-      await t('test azienda → risultati con 7 dimensioni → dettaglio candidato', async () => {
-        const Z = await newPage(browser, { mobile: false });
-        await Z.page.goto(BASE + '/test-azienda.html');
-        const fill = async (v) => { await Z.page.fill('#question-input input', v); await Z.page.click('#question-input .btn--primary'); await Z.page.waitForTimeout(300); };
-        assert((await Z.page.locator('#question-context').textContent()).includes('candidati compatibili vedranno'), 'manca l\'avviso sul nome visibile ai candidati');
-        await fill('CBRE');
-        assert((await Z.page.locator('#question-context').textContent()).includes('beta'), 'manca la frase sulla beta');
-        await fill('prova');
-        await fill('Junior BDM');
-        await Z.page.locator('.option-btn').first().click(); await Z.page.waitForTimeout(300);
-        await Z.page.locator('.option-btn').first().dblclick(); await Z.page.waitForTimeout(700);
-        for (let i = 0; i < 3; i++) { await Z.page.locator('.option-btn').first().click(); await Z.page.waitForTimeout(700); }
-        await Z.page.waitForURL('**/risultati-azienda.html?id=*', { timeout: 10000 });
-        await Z.page.waitForSelector('text=Anna');
-        assert((await Z.page.locator('#target-assi').textContent()).includes('Concretezza'), 'profilo cercato senza Concretezza');
-        await Z.page.click('text=Anna');
-        await Z.page.waitForURL('**/candidato-azienda.html*');
-        await Z.page.waitForSelector('#candidato-email');
-        await Z.page.waitForTimeout(500);
-        await Z.page.screenshot({ path: SHOTS + '/v2-12-candidato.png' });
-        assert(Z.errors.length === 0, Z.errors.join(' | '));
-        await Z.ctx.close();
+      console.log('\nAziende: descrivere un ruolo');
+      const UFFICIALE = 'https://role-fit-beta.vercel.app';
+      // Il sito ufficiale simulato: stesse pagine del server locale, stesse API finte.
+      const comeUfficiale = (page) => page.route(UFFICIALE + '/**', async (r) => {
+        const u = new URL(r.request().url());
+        if (u.pathname.startsWith('/api/') || u.pathname.endsWith('/supabase.js') || u.pathname.startsWith('/_vercel/')) return r.fallback();
+        const res = await fetch(BASE + u.pathname + u.search);
+        return r.fulfill({ status: res.status, contentType: res.headers.get('content-type') || 'text/plain', body: Buffer.from(await res.arrayBuffer()) });
+      });
+      const mossa = (page) => page.locator('#v2-ora').textContent();
+      // Una mossa: controlla che niente sia già scelto, risponde, e misura quanto ci mette ad arrivare la successiva.
+      async function rispondi(page, { ruolo = 'Account manager' } = {}) {
+        const stato = await page.evaluate(() => ({
+          scelti: document.querySelectorAll('#v2-stage .is-on, #v2-stage [aria-pressed="true"], #v2-stage :checked').length,
+          acceso: [...document.querySelectorAll('#v2-stage .v2-main-btn')].some((b) => !b.disabled),
+          tipo: document.querySelector('#az-ruolo') ? 'ruolo' : document.querySelector('#az-anteprima') ? 'anteprima' : document.querySelector('.v2-budget') ? 'gettoni' : document.querySelector('.v2-conta') ? 'multi'
+            : document.querySelector('.v2-dil-opt') ? 'duello' : document.querySelector('.v2-range') ? 'cursore' : document.querySelector('.v2-opt') ? 'scelta' : document.querySelector('#az-fine') ? 'fine' : 'intro',
+          testo: document.querySelector('#v2-stage').innerText,
+        }));
+        if (stato.tipo === 'fine') return stato;
+        const prima = await page.evaluate(() => { const s = document.querySelector('.v2-screen'); s.dataset.vecchia = '1'; return document.querySelector('#v2-ora').textContent; });
+        const btn = page.locator('#v2-stage .v2-main-btn').first();
+        if (stato.tipo === 'ruolo') { await page.fill('#az-ruolo', ruolo); await page.click('.v2-chip[data-id="esperto"]'); await btn.click(); }
+        else if (stato.tipo === 'gettoni') { for (const k of [0, 1, 2]) for (let i = 0; i < 4; i++) { const piu = page.locator('.v2-budget-row').nth(k).locator('[data-op="+"]'); if (await piu.isEnabled()) await piu.click(); } await btn.click(); }
+        else if (stato.tipo === 'multi') { await page.locator('.v2-opt').nth(1).click(); await btn.click(); }
+        else if (stato.tipo === 'duello') await page.locator('.v2-dil-opt').first().click();
+        else if (stato.tipo === 'cursore') await page.locator('.v2-slider-estremo').first().click();
+        else if (stato.tipo === 'scelta') await page.locator('.v2-opt').first().click();
+        else await btn.click();
+        const t0 = Date.now();
+        await page.waitForFunction(() => !document.querySelector('.v2-screen[data-vecchia]'), null, { timeout: 5000 });
+        return { ...stato, prima, attesa: Date.now() - t0 };
+      }
+      async function finoA(page, tipo, opz) {
+        const viste = [];
+        for (let i = 0; i < 30; i++) {
+          if (tipo !== 'fine' && await page.locator({ anteprima: '#az-anteprima', gettoni: '.v2-budget', scena: '.v2-scene-titolo' }[tipo]).count()) return viste;
+          const m = await rispondi(page, opz);
+          viste.push(m);
+          if (m.tipo === 'fine') return viste;
+        }
+        throw new Error('percorso senza fine');
+      }
+
+      await t('anteprima, telefono: 21 mosse senza niente di già scelto e senza attese anche se l\'AI non risponde mai; report completo, niente salvato', async () => {
+        const A = await newPage(browser);
+        await A.page.route('**/api/claude', (r) => { A.apiLog.push({ url: r.request().url(), body: JSON.parse(r.request().postData()) }); /* mai una risposta */ });
+        await A.page.goto(BASE + '/test-azienda.html');
+        assert(await visible(A.page, '#az-prova'), 'manca l\'avviso di versione di prova');
+        const viste = await finoA(A.page, 'fine');
+        const mosse = viste.filter((v) => /^Mossa/.test(v.prima || ''));
+        assert(mosse.length === 21, 'mosse: ' + mosse.length);
+        mosse.forEach((m, i) => assert(m.prima === `Mossa ${i + 1} di circa 21`, m.prima));
+        viste.forEach((v) => assert(v.scelti === 0, `già scelto in ${v.prima || v.tipo}`));
+        mosse.filter((v) => ['ruolo', 'gettoni', 'multi', 'cursore'].includes(v.tipo)).forEach((v) => assert(!v.acceso, 'pulsante già acceso: ' + v.prima));
+        const lenta = Math.max(...mosse.map((m) => m.attesa));
+        assert(lenta < 1500, `una mossa ha fatto aspettare ${lenta} ms`);
+        const iAnteprima = viste.findIndex((v) => v.tipo === 'anteprima');
+        assert(iAnteprima > 15 && iAnteprima < viste.length - 5, 'anteprima fuori posto: ' + iAnteprima);
+        viste.slice(0, -1).forEach((v) => assert(!/La vostra email|Nome dell'azienda\n/.test(v.testo), 'dati chiesti prima della fine: ' + v.prima));
+        viste.forEach((v) => assert(!/[\u2012-\u2015]/.test(v.testo), 'trattino lungo: ' + v.prima));
+        assert(viste[viste.length - 1].testo.includes('Conta molto'), 'profilo non mostrato prima dei dati');
+        await noOverflow(A.page, 'fine test azienda');
+        assert(await A.page.locator('.az-form [type=submit]').isDisabled(), 'report apribile senza nome');
+        await A.page.fill('#az-azienda', 'Officina Prova'); await A.page.fill('#az-email', 'prova@example.com');
+        await A.page.click('.az-form [type=submit]');
+        await A.page.waitForURL('**/risultati-azienda.html?locale=1');
+        await A.page.waitForSelector('#metodo');
+        for (const id of ['in-breve', 'dimensioni', 'rischi', 'domande', 'realta', 'metodo']) assert(await visible(A.page, '#' + id), id);
+        assert(await A.page.locator('.az-domande li').count() >= 6, 'poche domande');
+        assert(await A.page.locator('.az-vicini li').count() === 3, 'ruoli vicini');
+        assert(await A.page.locator('.az-indispensabili li').count() <= 3, 'troppi indispensabili');
+        assert(await A.page.locator('#dimensioni .az-dim-numero').count() === 7, 'dimensioni');
+        assert((await A.page.locator('#az-nota-locale').textContent()).includes('solo in questo browser'), 'nota locale');
+        assert(!(await A.page.locator('body').innerText()).match(/[\u2012-\u2015]|undefined|\[object/), 'testo sporco nel report');
+        await noOverflow(A.page, 'report azienda');
+        await A.page.screenshot({ path: SHOTS + '/az-report-telefono.png', fullPage: true });
+        assert(!A.apiLog.some((x) => x.url.endsWith('/api/azienda')), 'l\'anteprima ha chiamato il salvataggio');
+        const memoria = await A.page.evaluate(() => JSON.stringify(localStorage));
+        assert(!memoria.includes('prova@example.com'), 'email rimasta nel browser');
+        const aiCorpi = JSON.stringify(A.apiLog.filter((x) => x.body.fase === 'azienda_scene'));
+        assert(aiCorpi.includes('Account manager') && !/Officina|example\.com/.test(aiCorpi), 'dati di troppo mandati all\'AI');
+        assert(A.errors.length === 0, A.errors.join(' | '));
+        await A.ctx.close();
+      });
+
+      await t('sito ufficiale, computer: scene su misura dichiarate, salvataggio delle sole risposte, report riaperto dal link', async () => {
+        const B = await newPage(browser, { mobile: false });
+        await comeUfficiale(B.page);
+        await B.page.goto(UFFICIALE + '/test-azienda.html');
+        assert(!(await visible(B.page, '#az-prova')), 'avviso di prova sul sito ufficiale');
+        await finoA(B.page, 'scena', { ruolo: 'Responsabile acquisti' });
+        assert((await B.page.locator('.v2-scene-titolo').textContent()) === 'Su misura regola', 'scena su misura non usata');
+        assert(await visible(B.page, '#az-scena-ai'), 'manca la dichiarazione sull\'AI');
+        await finoA(B.page, 'fine');
+        assert((await B.page.locator('#az-uso-dati').textContent()).includes('Non mandiamo email'), 'uso dei dati');
+        await B.page.fill('#az-azienda', 'Officina Prova'); await B.page.fill('#az-email', 'prova@example.com');
+        await B.page.click('.az-form [type=submit]');
+        await B.page.waitForURL('**/risultati-azienda.html?id=*');
+        await B.page.waitForSelector('#metodo');
+        const chiamate = B.apiLog.filter((x) => x.url.endsWith('/api/azienda'));
+        assert(chiamate.map((x) => x.body.action).join() === 'salva_ruolo,leggi_ruolo', chiamate.map((x) => x.body.action).join());
+        assert(!('report' in chiamate[0].body) && !('assi' in chiamate[0].body), 'il browser manda i numeri');
+        const testo = await B.page.locator('#az-report').innerText();
+        assert(testo.includes('Responsabile acquisti') && testo.includes('Officina Prova') && testo.includes('4 scene su quattro'), 'report dal link');
+        assert(!/candidat/i.test(testo), 'il report parla di candidati');
+        assert(await visible(B.page, '#az-copia'), 'manca copia link');
+        assert(await B.page.evaluate(() => !localStorage.getItem('rf_azienda_lampo')), 'risposte rimaste dopo il salvataggio');
+        await B.page.emulateMedia({ media: 'print' });
+        const stampa = await B.page.evaluate(() => ({ menu: getComputedStyle(document.querySelector('.site-nav')).display, azioni: getComputedStyle(document.querySelector('.az-azioni')).display, sfondo: getComputedStyle(document.body).backgroundColor }));
+        assert(stampa.menu === 'none' && stampa.azioni === 'none' && stampa.sfondo === 'rgb(255, 255, 255)', JSON.stringify(stampa));
+        assert(B.errors.length === 0, B.errors.join(' | '));
+        await B.ctx.close();
+      });
+
+      await t('salvataggio non riuscito: le risposte restano, si riprova o si apre il report solo sul dispositivo', async () => {
+        const C = await newPage(browser);
+        await comeUfficiale(C.page);
+        C.counters.salvaRotto = 2;
+        await C.page.goto(UFFICIALE + '/test-azienda.html');
+        await finoA(C.page, 'fine');
+        await C.page.fill('#az-azienda', 'Officina Prova'); await C.page.fill('#az-email', 'prova');
+        await C.page.click('.az-form [type=submit]');
+        await C.page.waitForSelector('.az-errore button');
+        assert((await C.page.locator('.az-form [type=submit]').textContent()) === 'Riprova', 'manca riprova');
+        await C.page.click('.az-form [type=submit]');
+        await C.page.waitForFunction(() => document.querySelector('.az-errore button') && document.querySelector('.az-form [type=submit]').textContent === 'Riprova');
+        await C.page.click('.az-errore button');
+        await C.page.waitForURL('**/risultati-azienda.html?locale=1');
+        await C.page.waitForSelector('#domande');
+        await C.ctx.close();
+      });
+
+      await t('indietro, ricarica e ripresa: stessa mossa, stessa scena, niente di già scelto', async () => {
+        const D = await newPage(browser, { aiFail: true });
+        await D.page.goto(BASE + '/test-azienda.html');
+        await finoA(D.page, 'scena');
+        const scena = await D.page.locator('#v2-stage').innerText();
+        await D.page.reload(); await D.page.waitForSelector('.v2-scene-titolo');
+        assert((await D.page.locator('#v2-stage').innerText()) === scena, 'la scena è cambiata ricaricando');
+        assert((await D.page.locator('#v2-toast').textContent()).includes('riprendiamo'), 'avviso di ripresa');
+        await rispondi(D.page);
+        assert((await mossa(D.page)) === 'Mossa 13 di circa 21', await mossa(D.page));
+        await D.page.click('#v2-back'); await D.page.waitForTimeout(200);
+        assert((await mossa(D.page)) === 'Mossa 12 di circa 21', 'indietro');
+        assert(await D.page.locator('#v2-stage .is-on, #v2-stage [aria-pressed="true"]').count() === 0, 'risposta di prima ancora accesa');
+        await D.ctx.close();
+      });
+
+      await t('anteprima del profilo: si può dire "Non del tutto" e indicare cosa deve contare di più', async () => {
+        const E = await newPage(browser);
+        await E.page.goto(BASE + '/test-azienda.html');
+        await finoA(E.page, 'anteprima');
+        assert((await E.page.locator('#az-anteprima .az-gruppo').count()) === 3, 'tre gruppi');
+        assert((await E.page.locator('#az-anteprima .az-dimensioni li').count()) === 7, 'sette dimensioni');
+        await E.page.click('text=Non del tutto');
+        await E.page.click('[data-asse="Curiosità"]');
+        await E.page.waitForTimeout(200);
+        assert((await mossa(E.page)) === 'Mossa 17 di circa 21', await mossa(E.page));
+        const a = await E.page.evaluate(() => JSON.parse(localStorage.getItem('rf_azienda_lampo')).answers.anteprima);
+        assert(a.v === 'no' && a.asse === 'Curiosità', JSON.stringify(a));
+        await E.ctx.close();
+      });
+
+      await t('candidati non raggiungibili: il vecchio indirizzo del profilo e i vecchi link non chiedono né mostrano candidati', async () => {
+        const F = await newPage(browser);
+        const id = '44444444-4444-4444-8444-444444444444';
+        await F.page.goto(`${BASE}/candidato-azienda.html?job_id=${id}&user_id=11111111-1111-4111-8111-111111111111`);
+        assert((await F.page.locator('main').innerText()).includes('non è disponibile'), 'pagina candidato');
+        assert(F.apiLog.length === 0, 'la pagina candidato chiama il server');
+        F.counters.ruolo = { ruolo: 'Junior BDM', azienda: 'Officina Prova', creato: null, report: { sintesi: 'Una persona che ascolta.', assi: ASSI } };
+        await F.page.goto(`${BASE}/risultati-azienda.html?id=${id}`);
+        await F.page.waitForSelector('#in-breve');
+        const testo = await F.page.locator('#az-report').innerText();
+        assert(testo.includes('Una persona che ascolta.') && testo.includes('Il confronto con i candidati non è attivo') && !/Anna|@/.test(testo), 'link vecchio');
+        assert(F.apiLog.map((x) => x.body.action).join() === 'leggi_ruolo', 'chiamate: ' + F.apiLog.map((x) => x.body.action).join());
+        F.counters.ruolo = null;
+        await F.page.goto(`${BASE}/risultati-azienda.html?id=x`);
+        await F.page.waitForSelector('#az-errore');
+        await F.ctx.close();
+      });
+
+      await t('dalla pagina aziende si arriva al test; solo tastiera: campi con etichetta, duello con le frecce, focus visibile', async () => {
+        const G = await newPage(browser, { mobile: false });
+        await G.page.goto(BASE + '/come-funziona.html');
+        await G.page.click('#per-le-aziende .btn'); await G.page.waitForURL('**/azienda.html');
+        await G.page.locator('main .btn--primary').first().click(); await G.page.waitForURL('**/test-azienda.html');
+        const tab = async (sel) => { for (let i = 0; i < 25; i++) { await G.page.keyboard.press('Tab'); if (await G.page.evaluate((x) => document.activeElement.matches(x), sel)) return; } throw new Error('non raggiungibile da tastiera: ' + sel); };
+        await tab('.v2-main-btn'); await G.page.keyboard.press('Enter'); await G.page.waitForSelector('#az-ruolo');
+        assert(await G.page.evaluate(() => document.querySelector('#az-ruolo').labels.length === 1), 'campo senza etichetta');
+        await tab('#az-ruolo'); await G.page.keyboard.type('Magazziniere');
+        await tab('.v2-chip'); await G.page.keyboard.press('Space');
+        await tab('.v2-main-btn'); await G.page.keyboard.press('Enter');
+        for (let i = 0; i < 3; i++) { await G.page.waitForFunction((n) => document.querySelector('#v2-ora').textContent.startsWith(`Mossa ${n} `), i + 2); await tab('.v2-opt'); const c = await G.page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle); assert(c !== 'none', 'focus non visibile'); await G.page.keyboard.press('Enter'); }
+        await G.page.waitForSelector('.v2-dil-opt'); await G.page.keyboard.press('ArrowUp');
+        await G.page.waitForSelector('.v2-range');
+        await tab('.v2-range'); await G.page.keyboard.press('ArrowRight'); await G.page.keyboard.press('Enter');
+        await G.page.waitForFunction(() => document.querySelector('#v2-ora').textContent.startsWith('Mossa 7 '));
+        const senzaNome = await G.page.evaluate(() => [...document.querySelectorAll('button, a, input')].filter((e) => e.offsetParent && !(e.textContent.trim() || e.getAttribute('aria-label') || e.labels?.length)).length);
+        assert(senzaNome === 0, 'controlli senza nome');
+        assert(G.errors.length === 0, G.errors.join(' | '));
+        await G.ctx.close();
       });
     }
   } finally {

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/static.test.mjs && node tests/pulizia.test.mjs && node tests/come-funziona.test.mjs && node tests/report-testi.test.mjs && node tests/sito.test.mjs && node tests/engine.test.mjs && node tests/lampo.test.mjs && node tests/personas.test.mjs && node tests/api.test.mjs",
+    "test": "node tests/static.test.mjs && node tests/pulizia.test.mjs && node tests/come-funziona.test.mjs && node tests/report-testi.test.mjs && node tests/sito.test.mjs && node tests/engine.test.mjs && node tests/lampo.test.mjs && node tests/personas.test.mjs && node tests/azienda.test.mjs && node tests/api.test.mjs",
     "test:e2e": "node tests/e2e.cjs"
   },
   "dependencies": {

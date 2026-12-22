@@ -159,7 +159,7 @@ function renderStats() {
     chips.push(`<button type="button" class="stat-chip" data-goto="storico"><strong>${REPORTS.length}</strong> ${REPORTS.length === 1 ? 'test fatto' : 'test fatti'} · ultimo ${esc(formatShort(REPORTS[0].created_at))}</button>`);
   }
   const visibile = !!PROFILE?.cv_path;
-  chips.push(`<button type="button" class="stat-chip${visibile ? '' : ' off'}" data-goto="aziende">${visibile ? '● Visibile alle aziende' : '○ Non visibile alle aziende'}</button>`);
+  chips.push(`<button type="button" class="stat-chip${visibile ? '' : ' off'}" data-goto="aziende">${visibile ? '● CV caricato' : '○ CV non caricato'}</button>`);
   if (MATCHES.length) {
     chips.push(`<button type="button" class="stat-chip" data-goto="aziende"><strong>${MATCHES.length}</strong> ${MATCHES.length === 1 ? 'ricerca ti ha trovato' : 'ricerche ti hanno trovato'}</button>`);
   }
@@ -512,11 +512,12 @@ function renderVisibility() {
   const text = document.getElementById('visib-text');
   if (!pill || !text) return;
   const visibile = !!PROFILE?.cv_path;
-  pill.textContent = visibile ? 'Visibile alle aziende' : 'Non visibile';
-  pill.className = 'status-pill ' + (visibile ? 'on' : 'off');
+  // Il confronto con le aziende è spento (vedi docs/LAMPO-AZIENDE.md).
+  pill.textContent = 'Non visibile';
+  pill.className = 'status-pill off';
   text.textContent = visibile
-    ? 'Le aziende che cercano un profilo compatibile con il tuo possono trovarti e vedere nome, email, profilo e CV. Per smettere di essere visibile, rimuovi il CV qui sotto.'
-    : 'Le aziende non ti vedono. Carica il CV qui sotto per comparire nelle ricerche compatibili con il tuo profilo.';
+    ? "Per ora nessuna azienda può vedere il tuo profilo, il tuo nome o il CV: apriremo questa parte quando potremo verificare chi c'è dall'altra parte. Il tuo CV resta caricato, e lo puoi rimuovere qui sotto."
+    : "Per ora nessuna azienda può vedere il tuo profilo, il tuo nome o il CV: apriremo questa parte quando potremo verificare chi c'è dall'altra parte.";
 }
 
 async function refreshMatches() {
@@ -535,14 +536,11 @@ async function refreshMatches() {
 function renderMatches() {
   const list = document.getElementById('matches-list');
   if (!list) return;
-  const visibile = !!PROFILE?.cv_path;
   if (!MATCHES_OK || !MATCHES.length) {
-    list.innerHTML = visibile
-      ? '<p class="empty-note">Nessuna ricerca per ora. Quando un\'azienda cerca un profilo come il tuo, la vedrai qui.</p>'
-      : '<p class="empty-note">Non compari nelle ricerche delle aziende perché non sei visibile. Se carichi il CV, qui vedrai le ricerche compatibili con te.</p>';
+    list.innerHTML = '<p class="empty-note">Nessuna ricerca. Per ora il confronto con le aziende non è attivo.</p>';
     return;
   }
-  list.innerHTML = visibile ? '' : '<p class="empty-note" style="margin-bottom:10px;">Ora non sei visibile: queste sono le ricerche in cui eri comparso prima.</p>';
+  list.innerHTML = '<p class="empty-note" style="margin-bottom:10px;">Queste sono le ricerche in cui eri comparso prima.</p>';
   MATCHES.forEach((m) => {
     const item = document.createElement('div');
     item.className = 'list-item';
@@ -699,7 +697,7 @@ function setupCv() {
   const removeBtn = document.getElementById('cv-remove-btn');
   if (removeBtn) {
     removeBtn.addEventListener('click', async () => {
-      if (!window.confirm('Vuoi rimuovere il CV? Non sarai più visibile alle aziende. I tuoi report restano.')) return;
+      if (!window.confirm('Vuoi rimuovere il CV? I tuoi report restano.')) return;
       removeBtn.disabled = true;
       errEl.classList.add('hidden');
       try {

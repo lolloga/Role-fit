@@ -1,394 +1,352 @@
-// Le opzioni delle domande adattive sono generate dall'AI: senza escaping,
-// un payload HTML/script infilato dal modello finirebbe nel DOM.
-function esc(str) {
-  if (str == null) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+// RoleFit, interfaccia del test per le aziende (Lampo aziende).
+//
+// Disegna le mosse e raccoglie le risposte. Percorso, punteggi e report stanno
+// in azienda-engine.js; duelli, cursori, gettoni e costellazione sono gli stessi
+// del test delle persone (mosse.js). Le risposte vivono in localStorage a ogni
+// mossa: ricaricando la pagina si riparte da lì.
+import {
+  AXES, VERSIONE, RUOLO_MAX, MOSSE, GRUPPI_SCENE, creaStato, prossimaMossa, avanzamento, rispondi, indietro, orderFor,
+  richiestaScene, accettaScene, bloccaScena, contenutoScena, profilo, creaReport, convalidaStato,
+} from './azienda-engine.js';
+import {
+  LIVELLI, FUNZIONI, COMPILA, MOTIVI, DUELLI, CURSORI, GETTONI, TEAM, INDISPENSABILI, ALLARMI, ESPERIENZE,
+  MAX_INDISPENSABILI, MAX_ALLARMI, MAX_TEAM,
+} from './azienda-items.js';
+import {
+  h, wait, vibrate, showToast, askAi, segna, mossaNuova, mainButton, optionList, duello, cursore, gettoni, creaStelle,
+} from './mosse.js';
+import { gruppi } from './azienda-vista.js';
+import { inAnteprima } from './sito.js';
+
+const STORE = 'rf_azienda_lampo';
+const REPORT_LOCALE = 'rf_azienda_report';
+// Fuori dal sito ufficiale non si salva niente: il report resta nel browser.
+const PROVA = inAnteprima(location.origin);
+
+const stage = document.getElementById('v2-stage');
+const backBtn = document.getElementById('v2-back');
+const starsWrap = document.getElementById('v2-stars-wrap');
+
+// ─── STATO ─────────────────────────────────────────────────────
+function carica() {
+  try {
+    localStorage.removeItem('rf_azienda_state'); // il test precedente, che non esiste più
+    const s = JSON.parse(localStorage.getItem(STORE) || 'null');
+    if (s?.v === VERSIONE && Array.isArray(s.trail) && s.answers && s.ai && s.scene) return s;
+  } catch { /* stato illeggibile: si riparte */ }
+  return null;
+}
+function salva() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* storage pieno o bloccato */ } }
+const ripreso = carica();
+const state = ripreso || creaStato();
+
+// ─── SCENE SU MISURA, IN SOTTOFONDO ────────────────────────────
+// Partono appena si conoscono ruolo e funzione. Nessuna mossa le aspetta.
+let giro = 0;
+function preparaScene() {
+  const mio = ++giro; // le risposte chieste per un altro ruolo si buttano
+  GRUPPI_SCENE.forEach(async (ids) => {
+    for (let tentativo = 0; tentativo < 2 && mio === giro; tentativo++) {
+      const richiesta = richiestaScene(state, ids);
+      if (!richiesta) return;
+      const dati = await askAi('azienda_scene', richiesta, 45000);
+      if (mio !== giro) return;
+      if (dati && accettaScene(state, dati)) { salva(); return; }
+      await wait(1500);
+    }
+  });
 }
 
-// ─── FRASI AI THINKING ───────────────────────────────────────
-const THINKING_PHRASES = [
-  "Sto leggendo il contesto...",
-  "Traducendo in un profilo...",
-  "Confrontando con gli scenari giusti...",
-  "Quasi ci sono...",
-  "Sto capendo chi vi serve..."
-];
-
-let thinkingInterval = null;
-
-function startThinking() {
-  const el = document.getElementById('thinking-phrase');
-  let i = Math.floor(Math.random() * THINKING_PHRASES.length);
-  el.textContent = THINKING_PHRASES[i];
-  thinkingInterval = setInterval(() => {
-    i = (i + 1) % THINKING_PHRASES.length;
-    el.textContent = THINKING_PHRASES[i];
-  }, 2500);
+// ─── CORNICE ───────────────────────────────────────────────────
+const stelle = creaStelle(document.getElementById('v2-stars'), starsWrap);
+function cornice(step) {
+  const a = avanzamento(state);
+  document.getElementById('v2-ora').textContent = step.mossa ? `Mossa ${a.fatte + 1} di circa ${MOSSE}` : step.tipo === 'fine' ? 'Fatto' : step.tipo === 'anteprima' ? 'Anteprima' : 'Per le aziende';
+  document.getElementById('v2-cap').textContent = step.capitolo;
+  const f = step.tipo === 'fine' ? 1 : a.frazione;
+  const fase = f < 0.2 ? 'alba' : f < 0.45 ? 'mattino' : f < 0.7 ? 'pomeriggio' : f < 0.95 ? 'tramonto' : 'notte';
+  document.querySelectorAll('.v2-layer').forEach((l) => l.classList.toggle('on', l.dataset.fase === fase));
+  document.getElementById('v2-progress-fill').style.width = `${Math.round(f * 100)}%`;
+  backBtn.classList.toggle('hidden', !state.trail.length || step.tipo === 'intro');
+  const svela = step.tipo === 'anteprima' || step.tipo === 'fine';
+  starsWrap.classList.toggle('is-big', svela);
+  stelle.setReveal(svela);
 }
 
-function stopThinking() {
-  if (thinkingInterval) {
-    clearInterval(thinkingInterval);
-    thinkingInterval = null;
+// ─── CICLO ─────────────────────────────────────────────────────
+let corrente = null;
+let dalle = 0;
+let tasti = null;
+document.addEventListener('keydown', (e) => {
+  if (tasti && !(e.target instanceof HTMLInputElement && e.target.type !== 'range')) tasti(e);
+});
+
+function mostra() {
+  mossaNuova();
+  const step = prossimaMossa(state);
+  if (step.tipo === 'scena' && bloccaScena(state, step.id)) salva(); // quello che si legge non cambia più
+  corrente = step.key;
+  dalle = performance.now();
+  tasti = null;
+  cornice(step);
+  const schermata = SCHERMATE[step.tipo](step);
+  schermata.classList.add('v2-screen');
+  schermata.tabIndex = -1;
+  stage.replaceChildren(schermata, backBtn);
+  window.scrollTo({ top: 0 });
+}
+// La chiave scarta i tocchi arrivati tardi su una mossa già superata.
+function avanti(key, value) {
+  if (key !== corrente) return;
+  const prima = profilo(state).stats;
+  rispondi(state, key, { ...value, ms: Math.round(performance.now() - dalle) });
+  salva();
+  if (key === 'funzione') preparaScene();
+  stelle.update(profilo(state), prima);
+  mostra();
+}
+backBtn.addEventListener('click', () => {
+  if (!indietro(state)) return;
+  salva();
+  stelle.update(profilo(state));
+  mostra();
+});
+document.getElementById('v2-exit').addEventListener('click', () => {
+  if (window.confirm('Volete uscire? Le risposte restano su questo dispositivo e riprendete quando volete.')) window.location.href = 'azienda.html';
+});
+
+// ─── SCHERMATE ─────────────────────────────────────────────────
+const occhiello = (text) => h('p', { class: 'v2-eyebrow', text });
+const titolo = (text) => h('h2', { class: 'v2-title', text });
+const testo = (text) => h('p', { class: 'v2-text', text });
+const domanda = (text) => h('p', { class: 'v2-question', text });
+
+function intro(step) {
+  return h('div', {},
+    occhiello('RoleFit per le aziende'),
+    h('h1', { class: 'v2-title' }, 'Un ruolo, ', h('em', { text: `circa ${MOSSE} mosse.` })),
+    testo('Pensate a una posizione precisa che dovete coprire. Vi mettiamo davanti a scelte concrete e ne ricaviamo il profilo della persona che serve, con i rischi da chiarire e le domande per il colloquio.'),
+    h('ul', { class: 'v2-meta-list' },
+      h('li', {}, h('span', { 'aria-hidden': 'true', text: '◷' }), 'Ci vogliono circa 5 minuti'),
+      h('li', {}, h('span', { 'aria-hidden': 'true', text: '↺' }), 'Potete tornare indietro o uscire: salviamo da soli'),
+      h('li', {}, h('span', { 'aria-hidden': 'true', text: '✎' }), 'Nome dell\'azienda ed email solo alla fine')),
+    h('div', { class: 'v2-actions' }, mainButton('Cominciamo', () => avanti(step.key, { v: true }))),
+    h('p', { class: 'v2-note', text: 'L\'intelligenza artificiale adatta quattro scene al ruolo che scrivete. Il profilo e le domande escono invece da regole fisse.' }),
+    PROVA ? h('p', { class: 'v2-note az-prova', id: 'az-prova', text: 'State usando una versione di prova: le risposte non vengono salvate da noi. Usate un ruolo e un\'azienda inventati.' }) : null);
+}
+
+function ruolo(step) {
+  let livello = null;
+  // Il testo scritto prima di tornare indietro si ritrova; il livello si sceglie di nuovo.
+  const input = h('input', { class: 'v2-input', id: 'az-ruolo', type: 'text', maxlength: String(RUOLO_MAX), placeholder: 'Per esempio: Account manager', autocomplete: 'off', value: state.bozzaRuolo || null });
+  const chips = h('div', { class: 'v2-chips', role: 'group', 'aria-labelledby': 'az-livello' });
+  const go = () => {
+    const v = input.value.trim();
+    if (!v || !livello) return;
+    state.bozzaRuolo = v;
+    avanti(step.key, { testo: v, livello });
+  };
+  const btn = mainButton('Continua', go, { disabled: true });
+  const aggiorna = () => { btn.disabled = !input.value.trim() || !livello; };
+  LIVELLI.forEach((l) => {
+    const b = h('button', { type: 'button', class: 'v2-chip', 'data-id': l.id, 'aria-pressed': 'false', text: l.testo });
+    b.addEventListener('click', () => {
+      livello = l.id;
+      chips.querySelectorAll('.v2-chip').forEach((x) => segna(x, x === b));
+      vibrate();
+      aggiorna();
+    });
+    chips.append(b);
+  });
+  input.addEventListener('input', aggiorna);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  return h('div', {},
+    occhiello('Il ruolo'), titolo('Chi state cercando?'),
+    h('label', { class: 'az-etichetta', for: 'az-ruolo', text: 'Il nome del ruolo, come lo scrivereste in un annuncio' }), input,
+    h('p', { class: 'az-etichetta', id: 'az-livello', text: 'Che livello deve avere?' }), chips,
+    h('div', { class: 'v2-actions' }, btn));
+}
+
+const TESTI_SCELTA = {
+  funzione: ['Il ruolo', 'In quale parte dell\'azienda lavorerà?', null, FUNZIONI],
+  compila: ['Il ruolo', 'Chi siete, rispetto a questo ruolo?', 'Chi ci lavora ogni giorno vede cose diverse da chi seleziona.', COMPILA],
+  motivo: ['Il ruolo', 'Perché la posizione è aperta?', null, MOTIVI],
+  esperienza: ['L\'esperienza vera', 'L\'ultima volta che qualcuno non ha funzionato in un ruolo simile, perché?', 'È l\'ultima mossa. Scegliete il motivo che ha pesato di più, senza scrivere nomi.', ESPERIENZE],
+};
+function scelta(step) {
+  const [o, t, nota, opzioni] = TESTI_SCELTA[step.key];
+  return h('div', {}, occhiello(o), titolo(t), nota ? testo(nota) : null, optionList(opzioni, (x) => avanti(step.key, { v: x.id })));
+}
+
+function schermataDuello(step) {
+  const d = DUELLI.find((x) => x.id === step.id);
+  const m = duello(d, orderFor(state, step.key, ['a', 'b']), (pick) => avanti(step.key, { pick }));
+  tasti = m.tasti;
+  return h('div', {}, occhiello('Due strade'), h('p', { class: 'v2-dil-intro', text: d.intro }), domanda(d.domanda), m.nodo);
+}
+function schermataCursore(step) {
+  const d = CURSORI.find((x) => x.id === step.id);
+  const m = cursore(d, orderFor(state, step.key, ['a', 'b']), (v) => avanti(step.key, { v }), 'Spostate il cursore o toccate una risposta');
+  tasti = m.tasti;
+  return h('div', {}, occhiello('Un cursore'), domanda(d.intro), ...m.nodi);
+}
+function scena(step) {
+  const sc = contenutoScena(state, step.id);
+  const ordine = orderFor(state, step.key, sc.opzioni);
+  return h('div', {},
+    occhiello('Una scena'),
+    h('h2', { class: 'v2-scene-titolo', text: sc.titolo }),
+    h('p', { class: 'v2-text az-scena', text: sc.testo }),
+    domanda(sc.domanda),
+    optionList(ordine, (o) => avanti(step.key, { pick: o.asse })),
+    sc.fonte === 'ai' ? h('p', { class: 'v2-note', id: 'az-scena-ai', text: 'Scena adattata al vostro ruolo dall\'intelligenza artificiale.' }) : null);
+}
+function schermataGettoni(step) {
+  return h('div', {}, occhiello('I primi mesi'), domanda(GETTONI.domanda),
+    ...gettoni({ ...GETTONI, opzioni: orderFor(state, step.key, GETTONI.opzioni) }, (tokens) => avanti(step.key, { tokens })));
+}
+
+function anteprima(step) {
+  const corpo = h('div', {});
+  const chiedi = () => {
+    corpo.replaceChildren(
+      domanda('Cosa dovrebbe contare di più?'),
+      h('div', { class: 'v2-options' }, AXES.map((k) => h('button', { type: 'button', class: 'v2-opt', 'aria-pressed': 'false', 'data-asse': k, onclick: () => avanti(step.key, { v: 'no', asse: k }) },
+        h('span', { class: 'v2-opt-body' }, h('strong', { text: k }), h('span', { text: TEAM[k] }))))),
+      h('button', { type: 'button', class: 'v2-link', onclick: () => avanti(step.key, { v: 'ok' }) }, 'Ci ho ripensato, va bene così'));
+    corpo.querySelector('.v2-opt').focus({ preventScroll: true });
+    corpo.scrollIntoView({ block: 'nearest' });
+  };
+  corpo.append(h('div', { class: 'v2-actions' },
+    mainButton('Sì, andiamo avanti', () => avanti(step.key, { v: 'ok' })),
+    h('button', { type: 'button', class: 'btn btn--ghost', onclick: chiedi }, 'Non del tutto')));
+  return h('div', { id: 'az-anteprima' },
+    occhiello('Profilo provvisorio'),
+    h('h2', { class: 'v2-title' }, 'Finora conta soprattutto questo. ', h('em', { text: 'Vi ritrovate?' })),
+    gruppi(profilo(state).dimensioni),
+    corpo,
+    h('p', { class: 'v2-note', text: 'Mancano cinque mosse: il team, i punti fermi e la vostra esperienza.' }));
+}
+
+// Scelta multipla con un massimo. Nessuna voce parte già scelta.
+function multipla(step, { occ, tit, nota, opzioni, max, vuoto }) {
+  const scelte = [];
+  const list = h('div', { class: 'v2-options' });
+  const conta = h('p', { class: 'v2-conta', 'aria-live': 'polite' });
+  const btn = mainButton('Avanti', () => avanti(step.key, { v: [...scelte] }), { disabled: true });
+  const aggiorna = () => {
+    list.querySelectorAll('.v2-opt').forEach((b) => {
+      const on = scelte.includes(b.dataset.id);
+      segna(b, on);
+      b.querySelector('.v2-opt-badge').textContent = on ? '✓' : '';
+    });
+    btn.disabled = !scelte.length;
+    conta.replaceChildren(h('strong', { text: `${scelte.length} di ${max}` }), document.createTextNode(scelte.length >= max ? ' scelti: per cambiare toccate una voce scelta' : ` scelti, al massimo ${max}`));
+    conta.classList.toggle('is-pieno', scelte.length >= max);
+  };
+  opzioni.forEach((o) => {
+    const b = h('button', { type: 'button', class: 'v2-opt', 'data-id': o.id, 'aria-pressed': 'false' },
+      h('span', { class: 'v2-opt-badge', 'aria-hidden': 'true' }), h('span', { class: 'v2-opt-body' }, h('span', { text: o.testo })));
+    b.addEventListener('click', () => {
+      const i = scelte.indexOf(o.id);
+      if (i >= 0) scelte.splice(i, 1);
+      else if (scelte.length < max) { scelte.push(o.id); vibrate(); }
+      aggiorna();
+    });
+    list.append(b);
+  });
+  aggiorna();
+  return h('div', {}, occhiello(occ), titolo(tit), nota ? testo(nota) : null, list, conta,
+    h('div', { class: 'v2-actions' }, btn, vuoto ? h('button', { type: 'button', class: 'v2-link', onclick: () => avanti(step.key, { v: [] }) }, vuoto) : null));
+}
+const vociTeam = (escluse = []) => AXES.filter((k) => !escluse.includes(k)).map((k) => ({ id: k, testo: TEAM[k] }));
+const team = (step) => multipla(step, step.key === 'abbonda'
+  ? { occ: 'Il team', tit: 'Cosa avete già in abbondanza?', nota: 'Pensate alle persone che lavoreranno con chi arriva.', opzioni: orderFor(state, step.key, vociTeam()), max: MAX_TEAM, vuoto: 'Niente in particolare, o non c\'è ancora un team' }
+  : { occ: 'Il team', tit: 'E cosa manca, oggi?', nota: null, opzioni: orderFor(state, step.key, vociTeam(state.answers.abbonda.v)), max: MAX_TEAM, vuoto: 'Non manca niente in particolare' });
+const multi = (step) => multipla(step, step.key === 'indispensabili'
+  ? { occ: 'I punti fermi', tit: 'A cosa non rinunciate?', nota: 'Sono comportamenti che si possono riconoscere. Sceglietene pochi: al massimo tre.', opzioni: orderFor(state, step.key, INDISPENSABILI), max: MAX_INDISPENSABILI }
+  : { occ: 'I punti fermi', tit: 'Cosa vi farebbe dire di no?', nota: 'Anche davanti a un ottimo curriculum.', opzioni: orderFor(state, step.key, ALLARMI), max: MAX_ALLARMI, vuoto: 'Niente in particolare' });
+
+// ─── FINE: prima il profilo, poi nome ed email ─────────────────
+function apriLocale(report, azienda) {
+  localStorage.setItem(REPORT_LOCALE, JSON.stringify({ report, azienda, ruolo: report.contesto.ruolo, creato: new Date().toISOString() }));
+  window.location.href = 'risultati-azienda.html?locale=1';
+}
+function fine() {
+  const pulito = convalidaStato(state);
+  if (!pulito) { // risposte di una versione diversa: meglio ripartire che mostrare un profilo sbagliato
+    localStorage.removeItem(STORE);
+    return h('div', {}, titolo('Il test è cambiato.'), testo('Queste risposte erano di una versione precedente e non bastano più.'), h('div', { class: 'v2-actions' }, mainButton('Ricominciamo', () => window.location.reload())));
   }
+  const report = creaReport(pulito);
+  const azienda = h('input', { class: 'v2-input', id: 'az-azienda', type: 'text', maxlength: '120', autocomplete: PROVA ? 'off' : 'organization', required: true });
+  const email = h('input', { class: 'v2-input', id: 'az-email', type: 'email', inputmode: 'email', maxlength: '254', autocomplete: PROVA ? 'off' : 'email', required: true });
+  const errore = h('p', { class: 'az-errore', role: 'alert' });
+  const btn = h('button', { type: 'submit', class: 'btn btn--primary v2-main-btn', disabled: true }, 'Apri il report completo');
+  const pronto = () => azienda.value.trim() && email.value.trim();
+  const form = h('form', { class: 'az-form', novalidate: true },
+    h('h3', { text: 'Per aprire il report' }),
+    h('p', { class: 'v2-note', id: 'az-uso-dati', text: PROVA
+      ? 'Versione di prova: non salviamo e non inviamo niente. Scrivete un nome e un\'email inventati, il report resta in questo browser.'
+      : 'Salviamo nome, email e risposte per farvi ritrovare il report dal suo link. Non mandiamo email, e i candidati non vedono questa ricerca.' }),
+    h('label', { class: 'az-etichetta', for: 'az-azienda', text: 'Nome dell\'azienda' }), azienda,
+    h('label', { class: 'az-etichetta', for: 'az-email', text: 'La vostra email' }), email,
+    errore, h('div', { class: 'v2-actions' }, btn));
+  form.addEventListener('input', () => { btn.disabled = !pronto(); });
+  let invio = false;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (invio || !pronto()) return;
+    if (PROVA) { apriLocale(report, azienda.value.trim()); return; }
+    invio = true;
+    btn.disabled = true;
+    btn.textContent = 'Salvo il report…';
+    errore.replaceChildren();
+    try {
+      const res = await fetch('/api/azienda', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'salva_ruolo', company_name: azienda.value.trim(), contact_email: email.value.trim(), stato: pulito }),
+      });
+      const dati = await res.json().catch(() => null);
+      if (!res.ok || !dati?.id) throw new Error(`risposta ${res.status}`);
+      localStorage.removeItem(STORE);
+      window.location.href = `risultati-azienda.html?id=${encodeURIComponent(dati.id)}`;
+    } catch (err) {
+      console.warn('Salvataggio del ruolo non riuscito:', err?.message || err);
+      invio = false;
+      btn.disabled = false;
+      btn.textContent = 'Riprova';
+      errore.replaceChildren('Non siamo riusciti a salvare. Le risposte sono ancora qui: riprovate, oppure ',
+        h('button', { type: 'button', class: 'v2-link', onclick: () => apriLocale(report, azienda.value.trim()) }, 'aprite il report solo su questo dispositivo'), '.');
+    }
+  });
+  return h('div', { id: 'az-fine' },
+    occhiello('Il profilo del ruolo'),
+    h('h2', { class: 'v2-title' }, 'Ecco chi ', h('em', { text: 'vi serve.' })),
+    h('p', { class: 'v2-reveal-text', text: report.sintesi }),
+    gruppi(report.dimensioni),
+    h('p', { class: 'v2-teaser', text: `Nel report trovate ${report.rischi.length ? 'i punti da chiarire prima di cercare, ' : ''}${report.domande.length === 6 ? 'sei' : 'sette'} domande da colloquio con cosa ascoltare e i ruoli più simili del nostro catalogo.` }),
+    form,
+    h('button', {
+      type: 'button',
+      class: 'v2-link',
+      onclick: () => {
+        if (!window.confirm('Volete descrivere il ruolo da capo? Le risposte di adesso andranno perse.')) return;
+        localStorage.removeItem(STORE);
+        window.location.reload();
+      },
+    }, 'Ricomincia da capo'));
 }
 
-// ─── STATO ────────────────────────────────────────────────────
-const state = {
-  step: 'company_name', // company_name → contact_email → role_title → settore → seniority → adaptive → report
-  company_name: null,
-  contact_email: null,
-  role_title: null,
-  settore: null,
-  seniority: null,
-  conversationHistory: [],
-  adaptiveCount: 0,
+const SCHERMATE = {
+  intro, ruolo, scelta, duello: schermataDuello, cursore: schermataCursore, scena, gettoni: schermataGettoni, anteprima, team, multi, fine,
 };
 
-function saveState() {
-  localStorage.setItem('rf_azienda_state', JSON.stringify(state));
+// ─── AVVIO ─────────────────────────────────────────────────────
+stelle.update(profilo(state));
+mostra();
+if (ripreso && state.trail.length) {
+  showToast('Bentornati: riprendiamo da dove eravate.');
+  if (state.answers.funzione) preparaScene();
 }
-
-function loadState() {
-  const saved = localStorage.getItem('rf_azienda_state');
-  if (!saved) return false;
-  try {
-    Object.assign(state, JSON.parse(saved));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-// ─── DOMANDE STANDARD (no AI) ──────────────────────────────────
-const STANDARD_STEPS = [
-  { step: 'company_name', text: 'Come si chiama la tua azienda?', context: 'I candidati compatibili vedranno nel loro profilo il nome dell\'azienda e il ruolo per cui li avete trovati.', type: 'text', placeholder: 'Nome azienda' },
-  { step: 'contact_email', text: 'A quale email possiamo ricontattarvi?', context: 'RoleFit è in beta: per provarlo potete scrivere anche un indirizzo di prova, il test va avanti lo stesso. I risultati li vedete subito, alla fine, con un link da salvare per ritrovarli.', type: 'email', placeholder: 'latua@azienda.com' },
-  { step: 'role_title', text: 'Per quale ruolo state cercando questa persona?', type: 'text', placeholder: 'Es. Account Manager, Data Analyst...' },
-  {
-    step: 'settore', text: 'In che area si inserisce questo ruolo?', type: 'multiple_choice',
-    options: [
-      'Tecnologia e digitale', 'Finanza, banche e assicurazioni', 'Sanità e farmaceutico',
-      'Industria, energia e ambiente', 'Moda, lusso e design', 'Commercio, retail e largo consumo',
-      'Media, comunicazione e marketing', 'Arte, cultura e intrattenimento', 'Turismo, ristorazione e ospitalità',
-      'Istruzione, formazione e ricerca', 'Pubblica amministrazione e non profit', 'Edilizia, immobiliare e infrastrutture',
-      'Difesa'
-    ]
-  },
-  {
-    step: 'seniority', text: 'Che livello di seniority cercate?', type: 'multiple_choice',
-    options: ['Junior', 'Mid-level', 'Senior', 'Executive / management']
-  },
-];
-
-function nextStandardStep(currentStep) {
-  const idx = STANDARD_STEPS.findIndex((s) => s.step === currentStep);
-  return STANDARD_STEPS[idx + 1] || null;
-}
-
-// ─── API ────────────────────────────────────────────────────────
-async function callClaude(fase) {
-  try {
-    const response = await fetch('/api/claude', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: state.conversationHistory, fase }),
-    });
-    const data = await response.json();
-    if (!data.content || !data.content[0] || !data.content[0].text) {
-      console.error('Errore API Claude (fase ' + fase + '):', data.error || data);
-      return null;
-    }
-    return JSON.parse(data.content[0].text);
-  } catch (e) {
-    console.error('Chiamata Claude fallita (fase ' + fase + '):', e);
-    return null;
-  }
-}
-
-async function callAzienda(action, payload) {
-  try {
-    const response = await fetch('/api/azienda', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action, ...payload }),
-    });
-    return await response.json();
-  } catch (e) {
-    console.error('Chiamata /api/azienda fallita (' + action + '):', e);
-    return { error: 'network' };
-  }
-}
-
-// Errore recuperabile: un messaggio e un pulsante che riprova l'ultima
-// operazione. Prima l'errore veniva mostrato come una "domanda" con un campo
-// di testo: se l'utente ci scriveva qualcosa, finiva nella conversazione come
-// risposta e la corrompeva.
-function renderError(message, retry) {
-  stopThinking();
-  document.getElementById('thinking-state').classList.add('hidden');
-  document.getElementById('active-question').classList.remove('hidden');
-  document.getElementById('question-text').textContent = message;
-  document.getElementById('question-context').classList.add('hidden');
-  const input = document.getElementById('question-input');
-  input.innerHTML = '';
-  const btn = document.createElement('button');
-  btn.className = 'btn btn--primary';
-  btn.textContent = 'Riprova';
-  btn.addEventListener('click', retry);
-  input.appendChild(btn);
-}
-
-// ─── PROGRESS / FASE ──────────────────────────────────────────
-function updateProgress() {
-  const total = 5 + 8; // 5 standard + ~8 adattive attese
-  const done = STANDARD_STEPS.findIndex((s) => s.step === state.step) >= 0
-    ? STANDARD_STEPS.findIndex((s) => s.step === state.step)
-    : 5 + state.adaptiveCount;
-  document.getElementById('progress-bar').style.width = Math.min(95, Math.round((done / total) * 100)) + '%';
-}
-
-function updatePhaseLabel(text, dots) {
-  document.getElementById('phase-label').textContent = text;
-  dots.forEach((active, i) => {
-    const dot = document.getElementById(`dot-${i + 1}`);
-    if (!dot) return;
-    dot.className = 'phase-dot';
-    if (active) dot.classList.add('active');
-  });
-}
-
-// ─── RENDER ─────────────────────────────────────────────────────
-function showThinking() {
-  document.getElementById('active-question').classList.add('hidden');
-  document.getElementById('thinking-state').classList.remove('hidden');
-  startThinking();
-}
-
-// Griglia di opzioni + link per rispondere con parole proprie, identico
-// al comportamento del test utente (js/test.js).
-function renderOptionsGrid(container, questionData) {
-  container.innerHTML = '';
-  const grid = document.createElement('div');
-  grid.className = 'options-grid';
-  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-  questionData.options.forEach((opt, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'option-btn';
-    btn.innerHTML = `<span class="option-letter">${esc(letters[i] || i + 1)}</span><span>${esc(opt)}</span>`;
-    btn.addEventListener('click', () => handleAnswer(opt));
-    grid.appendChild(btn);
-  });
-  container.appendChild(grid);
-
-  const openLink = document.createElement('button');
-  openLink.className = 'open-toggle';
-  openLink.textContent = 'Preferisco rispondere con parole mie';
-  openLink.style.color = 'var(--rose)';
-  openLink.addEventListener('click', () => renderOpenInput(container, questionData));
-  container.appendChild(openLink);
-}
-
-function renderOpenInput(container, questionData) {
-  container.innerHTML = '';
-  const area = document.createElement('div');
-  area.className = 'open-input-area';
-
-  const textarea = document.createElement('textarea');
-  textarea.className = 'open-input';
-  textarea.placeholder = 'Scrivi qui la tua risposta...';
-
-  const actions = document.createElement('div');
-  actions.className = 'open-input-actions';
-
-  const backLink = document.createElement('button');
-  backLink.className = 'open-toggle';
-  backLink.textContent = '← Torna alle opzioni';
-  backLink.style.marginRight = 'auto';
-  backLink.addEventListener('click', () => renderOptionsGrid(container, questionData));
-  actions.appendChild(backLink);
-
-  const submit = () => {
-    const val = textarea.value.trim();
-    if (val) handleAnswer(val);
-  };
-
-  const btn = document.createElement('button');
-  btn.className = 'btn btn--primary';
-  btn.textContent = 'Continua';
-  btn.addEventListener('click', submit);
-
-  textarea.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      submit();
-    }
-  });
-
-  actions.appendChild(btn);
-  area.appendChild(textarea);
-  area.appendChild(actions);
-  container.appendChild(area);
-
-  setTimeout(() => textarea.focus(), 100);
-}
-
-function renderQuestion({ text, context, type, options, placeholder }) {
-  answering = false;
-  stopThinking();
-  document.getElementById('thinking-state').classList.add('hidden');
-  document.getElementById('active-question').classList.remove('hidden');
-
-  document.getElementById('question-text').textContent = text;
-  const ctxEl = document.getElementById('question-context');
-  ctxEl.style.color = '';
-  if (context) {
-    ctxEl.textContent = context;
-    ctxEl.classList.remove('hidden');
-  } else {
-    ctxEl.classList.add('hidden');
-  }
-
-  const input = document.getElementById('question-input');
-  input.innerHTML = '';
-
-  if (type === 'multiple_choice') {
-    renderOptionsGrid(input, { text, context, type, options });
-  } else {
-    const wrap = document.createElement('div');
-    const field = document.createElement('input');
-    field.type = type === 'email' ? 'email' : 'text';
-    field.placeholder = placeholder || '';
-    field.style.cssText = 'width:100%;padding:14px 18px;background:var(--deep);border:1px solid var(--card-border);border-radius:var(--radius-md);font-family:var(--font-body);font-size:1rem;color:var(--text-primary);outline:none;margin-bottom:16px;';
-    field.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && field.value.trim()) handleAnswer(field.value.trim());
-    });
-    const btn = document.createElement('button');
-    btn.className = 'btn btn--primary';
-    btn.textContent = 'Continua →';
-    btn.addEventListener('click', () => {
-      if (field.value.trim()) handleAnswer(field.value.trim());
-    });
-    wrap.appendChild(field);
-    wrap.appendChild(btn);
-    input.appendChild(wrap);
-    field.focus();
-  }
-
-  updateProgress();
-}
-
-// ─── FLUSSO ─────────────────────────────────────────────────────
-// Un doppio tocco (o Invio + click) mandava la stessa risposta due volte,
-// duplicandola nella conversazione. Si riapre a ogni nuova domanda o errore.
-let answering = false;
-
-async function handleAnswer(value) {
-  if (answering) return;
-  const standardStep = STANDARD_STEPS.find((s) => s.step === state.step);
-
-  answering = true;
-  if (standardStep) {
-    state[state.step] = value;
-    const next = nextStandardStep(state.step);
-    saveState();
-    if (next) {
-      state.step = next.step;
-      saveState();
-      renderQuestion(next);
-    } else {
-      // Fine domande standard → passa all'adattivo
-      state.step = 'adaptive';
-      state.conversationHistory.push({
-        role: 'user',
-        content: `Ruolo da ricoprire: ${state.role_title}. Area: ${state.settore}. Seniority: ${state.seniority}. Azienda: ${state.company_name}.`,
-      });
-      saveState();
-      await askAdaptive();
-    }
-    return;
-  }
-
-  if (state.step === 'adaptive') {
-    state.conversationHistory.push({ role: 'assistant', content: JSON.stringify({ question: state._lastQuestion }) });
-    state.conversationHistory.push({ role: 'user', content: value });
-    state.adaptiveCount++;
-    saveState();
-    await askAdaptive();
-  }
-}
-
-async function askAdaptive() {
-  showThinking();
-  const result = await callClaude('azienda_test');
-  if (!result) {
-    renderError('Qualcosa è andato storto. Le tue risposte sono salvate: riprova.', askAdaptive);
-    return;
-  }
-  if (result.action === 'report') {
-    updatePhaseLabel('Costruiamo il profilo', [1, 1, 0]);
-    await generateReport();
-    return;
-  }
-  state._lastQuestion = result.question;
-  updatePhaseLabel(state.adaptiveCount < 4 ? 'Stiamo entrando nel dettaglio' : 'Quasi fatto', [1, state.adaptiveCount >= 2 ? 1 : 0, 0]);
-  renderQuestion(result.question);
-}
-
-async function generateReport() {
-  showThinking();
-  document.getElementById('phase-label').textContent = 'Sto costruendo il profilo target';
-
-  const reportResult = await callClaude('azienda_report');
-  if (!reportResult || !reportResult.target_profile) {
-    renderError('Non sono riuscito a generare il profilo. Le tue risposte sono salvate: riprova.', generateReport);
-    return;
-  }
-
-  // Se un tentativo precedente ha già creato l'azienda, non ne creiamo una
-  // seconda riprovando dopo un errore sul salvataggio della ricerca.
-  if (!state.company_id) {
-    const aziendaRes = await callAzienda('crea_azienda', {
-      company_name: state.company_name,
-      contact_email: state.contact_email,
-    });
-    if (aziendaRes.error || !aziendaRes.id) {
-      renderError('Errore nel salvataggio. Riprova tra poco.', generateReport);
-      return;
-    }
-    state.company_id = aziendaRes.id;
-    saveState();
-  }
-
-  const jobRes = await callAzienda('crea_job', {
-    company_id: state.company_id,
-    role_title: state.role_title,
-    test_history: state.conversationHistory,
-    target_profile: reportResult.target_profile,
-  });
-  if (jobRes.error || !jobRes.id) {
-    renderError('Errore nel salvataggio della ricerca. Riprova tra poco.', generateReport);
-    return;
-  }
-
-  localStorage.removeItem('rf_azienda_state');
-  window.location.href = `risultati-azienda.html?id=${jobRes.id}`;
-}
-
-// ─── AVVIO ────────────────────────────────────────────────────
-(function init() {
-  if (!loadState()) {
-    state.step = 'company_name';
-  }
-  const standardStep = STANDARD_STEPS.find((s) => s.step === state.step);
-  if (standardStep) {
-    renderQuestion(standardStep);
-  } else if (state.step === 'adaptive') {
-    askAdaptive();
-  }
-})();
