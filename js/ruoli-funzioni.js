@@ -144,7 +144,15 @@ export function livelloDalTitolo(titolo) {
 }
 
 // La persona ha un campo dichiarato (CAMPI) invece di un ruolo: quanto è lo stesso?
-export const campoCoerente = (campo, funzione) => (funzione && funzione !== 'altro' ? (campo === funzione ? 1 : 0) : null);
+// Molti lavori stanno in più campi (un perito fa operazioni e amministrazione): se
+// il lavoro scritto nel titolo sta anche in quello detto dalla persona, vale 0,7.
+export function campoCoerente(campo, funzione, titolo = '') {
+  const nota = !!funzione && funzione !== 'altro';
+  if (nota && campo === funzione) return 1;
+  const temi = [...ruoliDalTitolo(titolo)];
+  if (temi.some((id) => funzioniDi(id).includes(campo))) return nota ? 0.7 : 1;
+  return nota || temi.length ? 0 : null;
+}
 export const campiDi = (id) => funzioniDi(id);
 
 // Quanto un ruolo del catalogo parla dello stesso lavoro: da 0 a 1.
@@ -153,16 +161,21 @@ export const campiDi = (id) => funzioniDi(id);
 // che il lavoro è lo stesso (massimo 0,6, sotto COERENTE di azienda-engine.js).
 // Restituisce null se di quel lavoro non sappiamo niente (funzione "altro",
 // settore non detto e titolo che non riconosciamo): meglio dirlo che inventare.
+// «Responsabile», «coordinatrice», «direttore»: qualunque sia il campo, una parte
+// del lavoro è organizzare persone e attività, cioè quello che fanno questi ruoli.
+const COORDINANO = ['operations-manager', 'project-manager'];
 export function creaCoerenza({ titolo, funzione, settore = null }) {
   const temi = ruoliDalTitolo(titolo);
   const nota = funzione && funzione !== 'altro';
   const aree = AREE_PER_MONDO[SETTORI.find((s) => s.id === settore)?.testo] || null;
-  if (!temi.size && !nota && !aree) return null;
-  return (id) => {
+  const guida = livelloDalTitolo(titolo) === 3;
+  if (!temi.size && !nota && !aree && !guida) return null;
+  const lavoro = (id) => {
     const i = nota ? funzioniDi(id).indexOf(funzione) : -1;
     const f = i === 0 ? 1 : i > 0 ? 0.7 : 0;
     const s = aree?.includes(AREA[id]) || false;
     if (!temi.size) return nota ? f * (aree && !s ? 0.85 : 1) : s ? 0.6 : 0;
     return temi.has(id) ? (f || !nota ? 1 : 0.85) : f * 0.55;
   };
+  return (id) => (guida && COORDINANO.includes(id) ? Math.max(lavoro(id), 0.85) : lavoro(id));
 }

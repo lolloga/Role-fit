@@ -283,6 +283,7 @@ export const DOMANDE = {
   ],
 };
 export const DOMANDA_AFFIDABILITA = { d: 'Ci racconti di un errore suo che ha dovuto comunicare a qualcuno.', ascolta: 'L\'ha detto presto e ha proposto un rimedio.', attenzione: 'L\'hanno scoperto gli altri, oppure non le viene in mente nessun errore.' };
+export const DOMANDA_PIU_ESPERIENZA = { d: 'Che cosa la attira di questo ruolo, rispetto a quello che fa oggi?', ascolta: 'Dà motivi concreti, legati al lavoro di ogni giorno.', attenzione: 'Ne parla come di una soluzione provvisoria.' };
 export const DOMANDE_MOTIVO = {
   crescita: { d: 'Ci racconti di quando ha iniziato a lavorare con un gruppo già formato. Come ha fatto a inserirsi?', ascolta: 'Ha capito le abitudini del gruppo prima di proporre cambiamenti.', attenzione: 'Racconta solo cosa non andava negli altri.' },
   sostituzione: { d: 'Se prendesse il posto di una persona molto apprezzata, cosa farebbe nel primo mese?', ascolta: 'Chiede cosa funzionava e poi pensa a cosa portare di suo.', attenzione: 'Vuole cambiare tutto subito, o copiare tutto.' },

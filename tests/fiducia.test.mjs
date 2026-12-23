@@ -188,7 +188,7 @@ t('un indispensabile non provato, un allarme, un altro lavoro, troppa distanza d
     [conRelazione(54), 'indispensabile'],
     [profilo({}, { assi: { ...report().assi, Relazione: 85, Metodo: 75, Concretezza: 30 } }), 'allarme'],
     [profilo({ conferma: { profilo: 'si', ruolo: 'chef' } }, { candidati: [{ id: 'chef', nome: 'Chef' }] }), 'mestiere'],
-    [profilo({ livello: 'guida' }), 'livello'],
+    [profilo({ livello: 'guida', conferma: { profilo: 'si' } }), 'livello'],
   ];
   casi.forEach(([p, id]) => {
     const r = uno(p);

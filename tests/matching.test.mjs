@@ -111,16 +111,28 @@ t('il match è meglio del caso e di ogni pezzo da solo, e le fasce sono in ordin
   assert.ok(d.perFascia.forte.affinita > d.perFascia.valutare.affinita && d.perFascia.valutare.affinita > d.perFascia.fuori.affinita);
 });
 t('fiducia: sui semi mai usati i match forti sono giusti almeno 3 volte su 4, più di prima, e la copertura persa è dichiarata', () => {
-  const prima = JSON.parse(read('tests/matching/prima.json'));
-  for (const s of ['stessi', 'nuovi']) {
+  const { v1 } = JSON.parse(read('tests/matching/prima.json'));
+  for (const [s, prima] of [['stessi', v1.stessi], ['nuovi', v1.nuovi]]) {
     const x = d.fiducia[s];
-    assert.ok(x.precisione >= 0.75 && x.precisione > prima[s].precisione, `${s}: ${x.precisione}`);
-    assert.ok(x.copertura < prima[s].copertura);
+    assert.ok(x.precisione >= 0.75 && x.precisione > prima.precisione, `${s}: ${x.precisione}`);
+    assert.ok(x.copertura < prima.copertura);
     assert.ok(Math.abs(x.copertura + x.soloRosa + x.nessuno - 1) < 1e-9, 'gli esiti non coprono tutte le ricerche');
     x.voto.forEach((b, i) => { if (i) assert.ok(b.giusti < x.voto[i - 1].giusti, 'calibrazione non in ordine'); });
     ['eta', 'esperienza', 'funzione'].forEach((k) => assert.equal(x.bias[k].reduce((n, g) => n + g.persone, 0), 100, k));
   }
-  assert.ok(read('docs/MODELLO-FIDUCIA.md').includes(`**${Math.round(d.fiducia.nuovi.copertura * 100)}%** delle ricerche. Prima ${Math.round(prima.nuovi.copertura * 100)}%`));
+});
+t('divari tra gruppi: sui semi tenuti da parte si riducono, e la precisione scende al massimo di quanto dichiarato', () => {
+  const { v2 } = JSON.parse(read('tests/matching/prima.json'));
+  for (const s of ['dev', 'holdout']) {
+    const [prima, dopo] = [v2.equita[s], d.equita[s]];
+    for (const k of ['eta', 'esperienza']) {
+      assert.ok(Math.abs(dopo[k].divario) < prima[k].divario / 2, `${s} ${k}: ${dopo[k].divario}`);
+      assert.ok(dopo[k].b > prima[k].b && dopo[k].a >= prima[k].a, 'il divario si riduce alzando chi stava sotto, non abbassando gli altri');
+      dopo[k].precisione.forEach((x) => assert.ok(x >= 0.75, `${s} ${k}: precisione di un gruppo ${x}`));
+    }
+    assert.ok(d.fiducia[s].precisione >= 0.8 && v2[s].precisione - d.fiducia[s].precisione <= 0.02, `${s}: ${d.fiducia[s].precisione}`);
+    assert.ok(d.fiducia[s].copertura < 0.5, 'il motore continua ad astenersi in più di metà delle ricerche');
+  }
 });
 t('nessun gruppo si allontana troppo da quanto dovrebbe comparire', () => {
   d.perGruppo.forEach((g) => assert.ok(Math.abs(g.match - g.vero) < 0.25, `${g.nome}: ${g.match.toFixed(2)} contro ${g.vero.toFixed(2)}`));

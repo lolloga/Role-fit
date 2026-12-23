@@ -29,6 +29,7 @@ import { CAMPI } from '../../js/v2-items.js';
 import { ROLES } from '../../js/v2-roles.js';
 import { campiDi } from '../../js/ruoli-funzioni.js';
 import { audit } from './audit.mjs';
+import { equita, coppie, altraVerita } from './equita.mjs';
 import { leggiAziende, settoreRisposto, MODI } from './aziende-100.mjs';
 
 const { AXES } = AZ;
@@ -42,6 +43,8 @@ const gauss = (r) => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math
 
 export const PROVE = 30;          // ripetizioni con semi diversi, per numeri stabili
 export const PRIMA_PROVA = 1000;  // gli stessi semi pubblicati per il motore di prima
+export const DEV = 0;              // semi 0-29: diagnosi e scelta delle correzioni sul divario tra gruppi
+export const HOLDOUT = 3000;      // semi 3000-3029: guardati una volta sola, a correzioni già scelte
 export const NUOVA_PROVA = 2000;  // semi mai usati prima, né per scegliere le soglie (lì: 0-11 e 100-103) né altrove
 export const RUMORE = { responsabile: 9, titolare: 12, hr: 14, altro: 14 }; // IPOTESI: chi è più lontano dal lavoro risponde con più incertezza
 
@@ -143,10 +146,12 @@ export function reportResponsabile(A, prova) {
 // Da 0 a 100: metà tratti (distanza semplice, senza le regole del match), 35%
 // mestiere vero (lo stesso, o la stessa area del catalogo), 15% livello vero.
 export const PESI_VERITA = { tratti: 0.5, mestiere: 0.35, livello: 0.15 };
-export function affinita(A, T, P) {
+// `sopra`: quanto costa ogni gradino di esperienza in più. Vale 35, come quella in
+// meno; si cambia solo per la prova di sensibilità di equita.mjs.
+export function affinita(A, T, P, sopra = 35) {
   const tratti = Math.max(0, 100 - 2 * Math.sqrt(media(AXES.map((k) => (P.tratti[k] - T[k]) ** 2))));
   const mestiere = A.veri.includes(P.ruolo) ? 100 : A.veri.some((id) => RUOLO[id].area === RUOLO[P.ruolo].area) ? 60 : 0;
-  const livello = Math.max(0, 100 - 35 * Math.abs(LIV.indexOf(A.livello) - P.livelloVero));
+  const livello = Math.max(0, 100 - (P.livelloVero > LIV.indexOf(A.livello) ? sopra : 35) * Math.abs(LIV.indexOf(A.livello) - P.livelloVero));
   return PESI_VERITA.tratti * tratti + PESI_VERITA.mestiere * mestiere + PESI_VERITA.livello * livello;
 }
 
@@ -193,7 +198,7 @@ function conPesi(pesi, f) {
   Object.assign(M.PESI, pesi);
   try { return f(); } finally { Object.assign(M.PESI, prima); }
 }
-function conIpotesi({ conferma: risponde, tace }, f) {
+export function conIpotesi({ conferma: risponde, tace }, f) {
   const prima = [CONFERMA.risponde, IPOTESI.livello.tace];
   CONFERMA.risponde = risponde;
   IPOTESI.livello.tace = tace;
@@ -256,12 +261,15 @@ export function tutto(prove = PROVE) {
     ora: media(inCatalogo.map((x) => (x.report.realta.vicini.some((y) => x.A.veri.includes(y.id)) ? 1 : 0))),
   };
   const nuove = Array.from({ length: prove }, (_, i) => unaProva(NUOVA_PROVA + i, gente, aziende));
+  // Il divario tra gruppi: semi usati per capirlo e semi tenuti da parte.
+  const [dev, holdout] = [DEV, HOLDOUT].map((da) => Array.from({ length: prove }, (_, i) => unaProva(da + i, gente, aziende)));
   // Quanto dipende dalle nostre ipotesi: nessuno conferma il profilo, nessuno dice il livello.
   const muti = conIpotesi({ conferma: 0, tace: 1 }, () => Array.from({ length: 10 }, (_, i) => unaProva(NUOVA_PROVA + i, gente, aziende)));
   const inFila = (l) => audit(l.flatMap((x) => x.ricerche).map((x) => ({ A: x.A, vere: x.vere, ordine: x.esito.ordine })), gente);
   const solo = (k) => mediaMetriche(lista.slice(0, 10).map((_, i) => conPesi({ dimensioni: 0, mestiere: 0, livello: 0, fermi: 0, [k]: 1 }, () => metriche(unaProva(PRIMA_PROVA + i, gente, aziende)))));
   return {
-    fiducia: { stessi: inFila(lista), nuovi: inFila(nuove), muti: inFila(muti) },
+    fiducia: { stessi: inFila(lista), nuovi: inFila(nuove), muti: inFila(muti), dev: inFila(dev), holdout: inFila(holdout) },
+    equita: { dev: { ...equita(coppie(dev), M), altraVerita: altraVerita(dev, affinita) }, holdout: equita(coppie(holdout), M) },
     gente, aziende, ufficiale, prove, costanti: { PESI_VERITA, RUMORE, PRIMA_PROVA },
     uno: metriche(ufficiale), media: mediaMetriche(M30),
     campo: Object.fromEntries(['top1', 'top3', 'top10'].map((k) => { const v = M30.map((m) => m[k]).sort((a, b) => a - b); return [k, [v[0], v[v.length - 1]]]; })),

@@ -30,6 +30,7 @@ Adatta le quattro scene al ruolo, in sottofondo, mentre si risponde a duelli e c
 
 - Regole, soglie, misure e limiti: `docs/MODELLO-FIDUCIA.md`. Compatibilità e confidenza sono due numeri separati, e sotto soglia il motore si astiene.
 - Compatibilità: dimensioni 50%, mestiere 30%, livello 10%, punti fermi e allarmi 10%. Quello che non si può misurare non conta.
+- Livello: un gradino di esperienza in meno pesa 40 punti, uno in più 20. Da due gradini in più il match forte richiede che la persona abbia detto che quel lavoro le interessa. L'età non è un dato del motore. Diagnosi e numeri in `docs/MODELLO-FIDUCIA.md`.
 - Il mestiere viene da titolo e funzione, e dal settore quando il titolo non basta. Si confrontano con i ruoli usciti dal test della persona. Anche i ruoli simili del report partono da lì.
 - Oggi si calcola nel browser, solo sui profili simulati, e la pagina lo scrive. Risultati e limiti: `docs/MATCHING-100.md`.
 

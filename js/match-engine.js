@@ -12,9 +12,9 @@ import { AXES, MOMENTI, MOMENTI_LAVORO } from './v2-items.js';
 import { matchScore, confermaPulita } from './v2-engine.js';
 import { ROLES } from './v2-roles.js';
 import { creaCoerenza, campoCoerente, campiDi, ruoliDalTitolo } from './ruoli-funzioni.js';
-import { LIVELLI, SETTORI, INDISPENSABILI, ALLARMI, DOMANDE, DOMANDA_AFFIDABILITA } from './azienda-items.js';
+import { LIVELLI, SETTORI, INDISPENSABILI, ALLARMI, DOMANDE, DOMANDA_AFFIDABILITA, DOMANDA_PIU_ESPERIENZA } from './azienda-items.js';
 
-export const VERSIONE_MATCH = 2; // 2: confidenza a parte, astensione, livello e conferma dichiarati
+export const VERSIONE_MATCH = 3; // 3: chi ha più esperienza del richiesto non pesa come chi ne ha meno
 export const VERSIONE_CONSENSO = 1;
 
 // ─── PROFILO ───────────────────────────────────────────────────
@@ -107,6 +107,13 @@ export const SOGLIE = {
   mestiere: 60,        // quanto il lavoro deve essere lo stesso
   allarme: 42,
 };
+// Il livello non è simmetrico. Con MENO esperienza del richiesto i dubbi sono due:
+// se la persona sa già farlo e se le interessa. Con PIÙ esperienza ne resta uno,
+// se le interessa: ogni gradino pesa la metà. A due gradini o più non si dice mai
+// «match forte» a chi ne ha meno; a chi ne ha più solo se ha detto che quel lavoro
+// le interessa. Vale per chiunque: qui l'età non c'è.
+export const LIVELLO = { sotto: 40, sopra: 20, salto: 2 };
+const INTERESSE = 0.65; // da qui in su il lavoro che la persona ha indicato è questo
 export const FASCE_MATCH = [
   { id: 'forte', testo: 'match forte' },
   { id: 'valutare', testo: 'da valutare' },
@@ -144,11 +151,14 @@ function votoMestiere(r, p, coerenza) {
   if (!migliore) return { mestiere: null, migliore: null, detto: null };
   const dalTest = 0.6 * migliore.c + 0.4 * media(vicini.slice(0, 3).map((x) => x.c));
   const { ruolo, campo } = p.conferma || {};
-  const detto = ruolo ? coerenza(ruolo) : campo ? campoCoerente(campo, r.funzione) : null;
+  const detto = ruolo ? coerenza(ruolo) : campo ? campoCoerente(campo, r.funzione, r.titolo) : null;
   // Un campo è più largo di un mestiere: stesso campo vale 0,8, non 1.
   const peso = ruolo ? detto : detto === null ? null : detto * 0.8;
   return { mestiere: 100 * (peso === null ? dalTest : 0.6 * peso + 0.4 * dalTest), migliore, detto };
 }
+
+// scarto > 0: la persona ha meno esperienza di quella richiesta; < 0: ne ha di più.
+const costoLivello = (scarto) => Math.max(0, 100 - (scarto > 0 ? LIVELLO.sotto * scarto : -LIVELLO.sopra * scarto));
 
 function punteggi(r, p, coerenza) {
   const conf = Object.fromEntries(r.dimensioni.map((d) => [d.asse, d.sicurezza]));
@@ -164,7 +174,7 @@ function punteggi(r, p, coerenza) {
   const passi = l < a ? a - l : l > b ? l - b : 0;
   // Livello incerto = media dei casi possibili. Dare il voto pieno a chi "potrebbe"
   // andare bene premiava chi ha esperienza e nascondeva chi comincia.
-  const livello = media(Array.from({ length: b - a + 1 }, (_, i) => Math.max(0, 100 - 40 * Math.abs(l - a - i))));
+  const livello = media(Array.from({ length: b - a + 1 }, (_, i) => costoLivello(l - a - i)));
 
   const misurabili = r.indispensabili.map((id) => IND[id]).filter((x) => x?.asse);
   const voti = misurabili.map((x) => tra((p.assi[x.asse] - 30) * 3, 0, 100));
@@ -252,7 +262,8 @@ function blocchi(r, p, s, conf) {
   const no = (id, testo) => out.push({ id, testo });
   if (s.mestiere === null) no('mestiere-ignoto', 'non riconosciamo il lavoro che cercate');
   else if (s.mestiere < SOGLIE.mestiere) no('mestiere', 'il suo lavoro sembra un altro');
-  if (Math.abs(s.passi) >= 2) no('livello', s.passi > 0 ? 'ha molta meno esperienza di quella che chiedete' : 'ha molta più esperienza di quella che chiedete');
+  if (s.passi >= LIVELLO.salto) no('livello', 'ha molta meno esperienza di quella che chiedete');
+  else if (s.passi <= -LIVELLO.salto && !(s.detto >= INTERESSE)) no('livello', 'ha molta più esperienza di quella che chiedete, e non ha detto se questo lavoro le interessa');
   const scoperti = s.misurabili.filter((x) => p.assi[x.asse] < SOGLIE.indispensabile);
   if (scoperti.length) no('indispensabile', scoperti.length === 1 ? `un vostro indispensabile non è provato: «${minuscola(scoperti[0].testo)}»` : `${scoperti.length} vostri indispensabili non sono provati`);
   if (s.scattati.length) no('allarme', `scatta un vostro allarme: «${minuscola(s.scattati[0].testo)}»`);
@@ -296,7 +307,7 @@ function spiega(r, p, s) {
   }
 
   // Prove. L'interesse dichiarato non diventa mai un'esperienza.
-  if (s.detto >= 0.65) prova(c.ruolo ? `Sente vicino il lavoro di ${NOME[c.ruolo]}. È un interesse, non un'esperienza che abbiamo controllato.` : 'Il campo in cui si vede è lo stesso del ruolo che cercate.', 'dichiarato');
+  if (s.detto >= INTERESSE) prova(c.ruolo ? `Sente vicino il lavoro di ${NOME[c.ruolo]}. È un interesse, non un'esperienza che abbiamo controllato.` : 'Il campo in cui si vede è lo stesso del ruolo che cercate.', 'dichiarato');
   if (s.passi === 0 && p.livello[0] === p.livello[1]) prova(`Il livello torna: ${minuscola(testoLivello(p.livello))}.`, 'dichiarato');
   forti.forEach((d) => prova(`${d.asse} ${v(d.asse)} su 100, voi chiedete circa ${d.livello}.`));
   s.misurabili.filter((x) => v(x.asse) >= SOGLIE.indispensabile).forEach((x) => prova(`Un vostro indispensabile, «${minuscola(x.testo)}», ha un segnale a favore: ${x.asse} è ${v(x.asse)}.`));
@@ -309,10 +320,10 @@ function spiega(r, p, s) {
   if (c.profilo === 'no') dubbi.push('Questa persona dice di non ritrovarsi nel suo profilo: partite da qui.');
   (c.dubbi || []).filter((k) => guida.some((d) => d.asse === k)).forEach((k) => dubita(k, `Su ${k} la persona non si ritrova nel suo risultato, e per voi conta molto.`));
   guida.filter((d) => !vicino(d)).forEach((d) => dubita(d.asse, `${d.asse} è ${v(d.asse)} su 100, voi chiedete circa ${d.livello}.`));
-  if (s.detto !== null && s.detto < 0.65) dubbi.push(c.ruolo ? `Sente più vicino un altro lavoro: ${NOME[c.ruolo]}. Chiedetele prima di tutto se questo ruolo le interessa.` : 'Si vede in un altro campo. Chiedetele prima di tutto se questo ruolo le interessa.');
+  if (s.detto !== null && s.detto < INTERESSE) dubbi.push(c.ruolo ? `Sente più vicino un altro lavoro: ${NOME[c.ruolo]}. Chiedetele prima di tutto se questo ruolo le interessa.` : 'Si vede in un altro campo. Chiedetele prima di tutto se questo ruolo le interessa.');
   else if (s.mestiere !== null && s.detto === null && s.migliore.c < 0.65) dubbi.push('Lavora in modo simile a quello che cercate, ma non è detto che questo mestiere le interessi: chiedetelo per primo.');
   if (s.passi > 0) dubbi.push('Potrebbe avere meno esperienza di quella che chiedete.');
-  if (s.passi < 0) dubbi.push('Ha già più esperienza: il ruolo potrebbe starle stretto.');
+  if (s.passi < 0) dubbi.push('Ha già più esperienza di quella che chiedete. Non è un limite: chiedetele se il ruolo le interessa così com\'è.');
   if (p.contraddizioni.includes('livello-momento')) dubbi.push('Il livello che dichiara non torna con il momento professionale che descrive: chiedete esempi.');
   if (p.attenzione) dubbi.push('Ha risposto al test molto in fretta o in modo uniforme: i suoi numeri valgono meno.');
   if (!dubbi.length) dubbi.push('I numeri non mostrano dubbi evidenti. Non vuol dire che non ce ne siano.');
@@ -330,6 +341,7 @@ function spiega(r, p, s) {
   const domande = [];
   const chiedi = (q, su) => { if (q && domande.length < 3 && !domande.some((x) => x.domanda === q.d)) domande.push({ domanda: q.d, ascolta: q.ascolta, su }); };
   const una = (k) => DOMANDE[k].find((q) => !r.giaChieste?.has(q.d)) || DOMANDE[k][1];
+  if (s.passi < 0) chiedi(DOMANDA_PIU_ESPERIENZA, 'l\'esperienza in più');
   dadubbio.slice(0, 2).forEach((k) => chiedi(una(k), `un dubbio su ${k}`));
   if ([...r.indispensabili.map((id) => IND[id]), ...r.allarmi.map((id) => ALL[id])].some((x) => x && !x.asse)) chiedi(DOMANDA_AFFIDABILITA, 'un vostro punto fermo che il test non misura');
   guida.forEach((d) => { if (domande.length < 2) chiedi(una(d.asse), `la conferma di ${d.asse}`); });
@@ -392,6 +404,6 @@ export function cercaMatch(ricerca, profili, { aziendaVerificata = false, quanti
     proposti: { forti: proposti.filter((x) => x.fascia.id === 'forte').length, valutare: proposti.filter((x) => x.fascia.id === 'valutare').length },
     match,
     nonAltri: nonAltri(lista.filter((x) => !mostrati.includes(x))),
-    ...(conOrdine ? { ordine: lista.map((x) => ({ codice: x.p.codice, voto: x.s.voto, fascia: x.fascia.id, confidenza: x.confidenza.valore, blocchi: x.blocchi.map((b) => b.id) })) } : {}),
+    ...(conOrdine ? { ordine: lista.map((x) => ({ codice: x.p.codice, voto: x.s.voto, fascia: x.fascia.id, confidenza: x.confidenza.valore, blocchi: x.blocchi.map((b) => b.id), pezzi: { dimensioni: x.s.dimensioni, mestiere: x.s.mestiere, livello: x.s.livello, fermi: x.s.fermi, passi: x.s.passi } })) } : {}),
   };
 }
