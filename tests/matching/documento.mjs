@@ -178,6 +178,7 @@ export function modello(d) {
     const p = v2.holdout.bias[chiave][i];
     return [g.nome, g.persone, `${n2(p.mostrati)} → ${n2(g.mostrati)} (${n2(g.attesi)})`, `${p1(v2.dev.bias[chiave][i].riconosciuti)} → ${p1(D.dev.bias[chiave][i].riconosciuti)}`, `${p1(p.riconosciuti)} → ${p1(g.riconosciuti)}`, `${q(p.precisione)} → ${q(g.precisione)}`];
   }));
+  const distanza = (x) => { const l = x.bias.funzione.map((g) => g.riconosciuti); return Math.max(...l) - Math.min(...l); };
   const banda = (l, prima) => tab(['Fascia', 'Profili per ricerca', 'Davvero giusti, prima', 'Davvero giusti, dopo'], l.map((x, i) => [x.a === 100 ? `da ${x.da}` : x.da ? `da ${x.da} a ${x.a}` : `fino a ${x.a}`, n2(x.n), q(prima[i].giusti), q(x.giusti)]));
   const div = (chiave) => tab(['Semi', 'Gruppo A', 'Gruppo B', 'Divario (punti)', 'B rispetto ad A', 'Precisione A', 'Precisione B'], [['dev, prima', PQ.dev[chiave]], ['dev, dopo', EQ.dev[chiave]], ['holdout, prima', PQ.holdout[chiave]], ['holdout, dopo', EQ.holdout[chiave]]].map(([n, x]) => [n, p1(x.a), p1(x.b), `${pt(x.divario)} ± ${pt(x.errore)}`, n2(x.rapporto), q(x.precisione[0]), q(x.precisione[1])]));
   const NOMI = { dimensioni: 'Le sette dimensioni', mestiere: 'Riconoscimento del mestiere', livello: 'Livello della persona e livello richiesto', fermi: 'Indispensabili e allarmi', confidenza: 'Confidenza, completezza compresa' };
@@ -405,7 +406,7 @@ ${bias('esperienza')}
 ${bias('funzione')}
 
 - I gruppi piccoli (12 persone o meno) oscillano molto.
-- Tra le funzioni il divario resta ampio e **non è stato corretto**: i match forti sono rari per negozio, vendite e cura, più frequenti per amministrazione e tecnologia.
+- Tra le funzioni il divario **è aumentato**, e non è stato corretto. Tra la funzione più riconosciuta e la meno riconosciuta c'erano ${pt(distanza(v2.holdout))} punti, ora ${pt(distanza(D.holdout))} (holdout). Le correzioni aiutano soprattutto amministrazione, tecnologia e produzione. Negozio e ristorazione restano quasi fermi.
 - Genere, origine e disabilità non sono misurati: non possiamo dire che non ci siano effetti.
 
 Per funzione cercata dall'azienda, semi holdout:

@@ -270,7 +270,7 @@ Prima → dopo. «Tra i primi 3», semi holdout: 1,00 è la media, tra parentesi
 | Negozio, ristorazione, accoglienza | 7 | 0,97 → 0,94 (0,86) | 1,6% → 1,5% | 1,9% → 1,9% | 95% → 87% |
 
 - I gruppi piccoli (12 persone o meno) oscillano molto.
-- Tra le funzioni il divario resta ampio e **non è stato corretto**: i match forti sono rari per negozio, vendite e cura, più frequenti per amministrazione e tecnologia.
+- Tra le funzioni il divario **è aumentato**, e non è stato corretto. Tra la funzione più riconosciuta e la meno riconosciuta c'erano 9,9 punti, ora 12,9 (holdout). Le correzioni aiutano soprattutto amministrazione, tecnologia e produzione. Negozio e ristorazione restano quasi fermi.
 - Genere, origine e disabilità non sono misurati: non possiamo dire che non ci siano effetti.
 
 Per funzione cercata dall'azienda, semi holdout:
