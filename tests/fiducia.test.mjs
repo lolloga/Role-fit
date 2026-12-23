@@ -112,7 +112,9 @@ console.log('\nFiducia: conferma della persona');
 t('la conferma si pulisce, si può cambiare e sparisce se il risultato cambia', () => {
   assert.equal(E.confermaPulita(null), null);
   assert.equal(E.confermaPulita({ profilo: 'forse', ruolo: 'astronauta', campo: 'circo' }), null);
-  assert.deepEqual(E.confermaPulita({ profilo: 'si', dubbi: ['Metodo'], ruolo: 'chef', campo: 'vendite' }), { profilo: 'si', dubbi: [], ruolo: 'chef', campo: null });
+  assert.deepEqual(E.confermaPulita({ profilo: 'si', dubbi: ['Metodo'], ruolo: 'chef', campo: 'vendite' }), { profilo: 'si', dubbi: [], ruolo: 'chef', campo: 'vendite' });
+  assert.equal(profilo({ conferma: { ruolo: 'chef', campo: 'vendite' } }).conferma.campo, null, 'il lavoro non sta in quel campo: conta il lavoro');
+  assert.equal(profilo({ conferma: { ruolo: 'chef', campo: 'servizi' } }).conferma.campo, 'servizi');
   assert.equal(E.confermaPulita({ profilo: 'no', dubbi: AXES }).dubbi.length, E.MAX_DUBBI);
   const st = L.createLampoState({ rand: () => 0.5 });
   E.answer(st, 'momento', { v: 'anni' });

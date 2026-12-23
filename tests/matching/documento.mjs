@@ -2,9 +2,11 @@
 // dai risultati di simulazione.mjs e da prima.json (confronto.mjs). Tutti i numeri sono calcolati: a mano ci sono solo le frasi.
 import fs from 'node:fs';
 import * as I from '../../js/azienda-items.js';
-import { PESI, PESI_CONFIDENZA, SOGLIE, LIVELLO, FASCE_MATCH, FASCE_CONFIDENZA } from '../../js/match-engine.js';
+import { PESI, PESI_CONFIDENZA, SOGLIE, LIVELLO, METRO, FASCE_MATCH, FASCE_CONFIDENZA } from '../../js/match-engine.js';
 import { GIUSTO } from './audit.mjs';
 import { CONTROFATTUALI } from './equita.mjs';
+import { LAVORO, VERIFICA } from './titoli-reali.mjs';
+import { ruoliDalTitolo } from '../../js/ruoli-funzioni.js';
 import { MODI } from './aziende-100.mjs';
 
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -165,27 +167,36 @@ ${tab(['N.', 'Azienda (inventata)', 'Settore', 'Ricerca', 'Migliori match', 'Per
 // ─── docs/MODELLO-FIDUCIA.md ───────────────────────────────────
 export function modello(d) {
   const P = JSON.parse(fs.readFileSync(new URL('./prima.json', import.meta.url), 'utf8'));
-  const { v1, v2 } = P;
+  const { v1, v2, v3 } = P;
   const D = d.fiducia;
   const EQ = d.equita;
   const PQ = v2.equita;
+  const DA = { dev: v3.equita.dev, holdout: v3.equita.holdoutEta }; // dopo la correzione su età ed esperienza
+  const DV = { dev: v3.dev, holdout: v3.holdoutEta };
+  const FP = v3.equita; // prima della correzione tra funzioni
   const q = (x) => (x === null || x === undefined ? 'nessun caso' : pct(x));
-  const coppie = (f, riga = q) => [riga(f(v2.dev)), riga(f(D.dev)), riga(f(v2.holdout)), riga(f(D.holdout))];
+  const coppie = (f, riga = q) => [riga(f(v3.dev)), riga(f(D.dev)), riga(f(v3.holdout)), riga(f(D.holdout))];
   const testa = ['Misura', 'Prima, dev', 'Dopo, dev', 'Prima, holdout', 'Dopo, holdout'];
   const p1 = (x) => (x === null ? 'nessun caso' : `${(100 * x).toFixed(1).replace('.', ',')}%`);
   const pt = (x) => (100 * x).toFixed(1).replace('.', ',');
   const bias = (chiave) => tab(['Gruppo', 'Persone', 'Tra i primi 3 (atteso)', 'Giusti riconosciuti, dev', 'Giusti riconosciuti, holdout', 'Precisione dei forti, holdout'], D.holdout.bias[chiave].map((g, i) => {
-    const p = v2.holdout.bias[chiave][i];
-    return [g.nome, g.persone, `${n2(p.mostrati)} → ${n2(g.mostrati)} (${n2(g.attesi)})`, `${p1(v2.dev.bias[chiave][i].riconosciuti)} → ${p1(D.dev.bias[chiave][i].riconosciuti)}`, `${p1(p.riconosciuti)} → ${p1(g.riconosciuti)}`, `${q(p.precisione)} → ${q(g.precisione)}`];
+    const p = v3.holdout.bias[chiave][i];
+    return [g.nome, g.persone, `${n2(p.mostrati)} → ${n2(g.mostrati)} (${n2(g.attesi)})`, `${p1(v3.dev.bias[chiave][i].riconosciuti)} → ${p1(D.dev.bias[chiave][i].riconosciuti)}`, `${p1(p.riconosciuti)} → ${p1(g.riconosciuti)}`, `${q(p.precisione)} → ${q(g.precisione)}`];
   }));
   const distanza = (x) => { const l = x.bias.funzione.map((g) => g.riconosciuti); return Math.max(...l) - Math.min(...l); };
+  const [f0, f1, h0, h1] = [FP.dev.funzioni, EQ.dev.funzioni, FP.holdout.funzioni, EQ.holdout.funzioni];
+  const basso = (f) => f.voci.find((v) => v.nome === f0.basso);
+  const alto = (f) => f.voci.find((v) => v.nome === f0.alto);
+  const veri88 = (f) => { const l = f.voci.map((v) => v.veri88); return `dal ${q(Math.min(...l))} al ${q(Math.max(...l))}`; };
+  const visti = (l) => l.filter((x) => ruoliDalTitolo(x.titolo).has(x.ruolo));
+  const servizi = (l) => l.filter((x) => x.funzione === 'servizi');
+  const titoliPrima = (k, l) => l.filter((x) => v3.titoli[k].includes(x.titolo)).length;
   const banda = (l, prima) => tab(['Fascia', 'Profili per ricerca', 'Davvero giusti, prima', 'Davvero giusti, dopo'], l.map((x, i) => [x.a === 100 ? `da ${x.da}` : x.da ? `da ${x.da} a ${x.a}` : `fino a ${x.a}`, n2(x.n), q(prima[i].giusti), q(x.giusti)]));
-  const div = (chiave) => tab(['Semi', 'Gruppo A', 'Gruppo B', 'Divario (punti)', 'B rispetto ad A', 'Precisione A', 'Precisione B'], [['dev, prima', PQ.dev[chiave]], ['dev, dopo', EQ.dev[chiave]], ['holdout, prima', PQ.holdout[chiave]], ['holdout, dopo', EQ.holdout[chiave]]].map(([n, x]) => [n, p1(x.a), p1(x.b), `${pt(x.divario)} ± ${pt(x.errore)}`, n2(x.rapporto), q(x.precisione[0]), q(x.precisione[1])]));
+  const div = (chiave) => tab(['Semi', 'Gruppo A', 'Gruppo B', 'Divario (punti)', 'B rispetto ad A', 'Precisione A', 'Precisione B'], [['dev, prima', PQ.dev[chiave]], ['dev, dopo', DA.dev[chiave]], ['holdout, prima', PQ.holdout[chiave]], ['holdout, dopo', DA.holdout[chiave]]].map(([n, x]) => [n, p1(x.a), p1(x.b), `${pt(x.divario)} ± ${pt(x.errore)}`, n2(x.rapporto), q(x.precisione[0]), q(x.precisione[1])]));
   const NOMI = { dimensioni: 'Le sette dimensioni', mestiere: 'Riconoscimento del mestiere', livello: 'Livello della persona e livello richiesto', fermi: 'Indispensabili e allarmi', confidenza: 'Confidenza, completezza compresa' };
   const parte = (x, k) => `${pt(k === 'resto' ? x.resto : x.parti[k])} (${pct((k === 'resto' ? x.resto : x.parti[k]) / x.totale)})`;
   const [ca, cb] = PQ.dev.catena.eta;
   const [ea, eb] = PQ.dev.catena.esperienza;
-  const [da, db] = EQ.dev.catena.eta;
   const conBlocco = (k) => [ca, cb, ea, eb].map((x) => p1(x.blocchi[k]));
   return `# Il modello fiducia di RoleFit
 
@@ -200,13 +211,13 @@ Documento generato da \`node tests/matching/simulazione.mjs\`. Non modificarlo a
 - Quando dice «match forte», nella simulazione il motore ha ragione **${pct(D.holdout.precisione)}** delle volte (semi holdout).
 - Trova almeno un match forte in **${pct(D.holdout.copertura)}** delle ricerche. Nelle altre dice «da valutare» o non propone nessuno.
 - Una parte del risultato dipende dalle risposte in più che chiediamo. Se nessuno dichiara il livello e nessuno conferma il profilo, la precisione è ${pct(D.muti.precisione)} e la copertura scende a ${pct(D.muti.copertura)}.
-- Da 40 anni in su le persone giuste ricevevano «match forte» ${n2(PQ.holdout.eta.rapporto)} volte quanto le altre. Dopo la correzione ${n2(EQ.holdout.eta.rapporto)}. Il divario è più piccolo, **non è chiuso**, e la correzione ha un prezzo: è scritto sotto.
+- **I divari tra gruppi sono più piccoli, non chiusi.** Tra la funzione più riconosciuta e la meno riconosciuta c'erano ${pt(h0.divario)} punti, ora ${pt(h1.divario)}. Per età ${pt(FP.holdout.eta.divario)}, ora ${pt(EQ.holdout.eta.divario)}. Negozio e ristorazione restano i meno riconosciuti.
 
 ## Le regole
 
 ### Due numeri separati
 
-**Compatibilità** (0-100): quanto le risposte dell'azienda somigliano al test di una persona. Pesa dimensioni ${pct(PESI.dimensioni)}, mestiere ${pct(PESI.mestiere)}, livello ${pct(PESI.livello)}, indispensabili e allarmi ${pct(PESI.fermi)}. I pesi sono quelli di prima.
+**Compatibilità** (0-100): quanto le risposte dell'azienda somigliano al test di una persona. Pesa dimensioni ${pct(PESI.dimensioni)}, mestiere ${pct(PESI.mestiere)}, livello ${pct(PESI.livello)}, indispensabili e allarmi ${pct(PESI.fermi)}. I pesi sono quelli di prima. Le sette dimensioni si misurano **con lo stesso metro per ogni ricerca**: si calcola quanto prenderebbe, su quel profilo, chi dista ${METRO} punti su ogni dimensione, e si riporta alla media del catalogo.
 
 **Confidenza** (0-100): quanto ci fidiamo di quel numero. Non lo cambia mai.
 
@@ -240,6 +251,7 @@ ${tab(['Condizione', 'Soglia'], [
 
 - **Test delle persone:** «Nel lavoro di oggi, dove ti ritrovi?». Si chiede solo a chi lavora già. Le risposte descrivono fatti, non titoli, e si può non rispondere.
 - **Test aziende:** «In quale settore lavorate?». Aiuta a capire il lavoro quando il titolo non basta. Non cambia il voto.
+- **Lavoro preciso:** chi non si ritrova nei tre ruoli sceglie il campo e poi, se vuole, il suo lavoro tra tutti quelli del catalogo in quel campo.
 - Nessuna risposta è già scelta.
 
 ### Il mestiere e i titoli
@@ -264,9 +276,9 @@ Per ogni profilo mostrato: compatibilità, confidenza e il suo perché, prove co
 
 Prima di guardare i risultati abbiamo fissato due obiettivi: almeno 8 match forti su 10 giusti, almeno 5 proposte su 10 giuste. «Giusto» vuol dire che la persona è davvero tra le ${GIUSTO} più affini su 100, secondo la verità simulata. Le soglie sono state scelte sui semi 0-11 e 100-103 e poi non sono più state toccate, nemmeno con la correzione dei divari.
 
-## Prima e dopo la correzione dei divari
+## Prima e dopo
 
-${d.prove} prove da 100 persone per 100 ricerche, per ogni colonna. «Prima» è il motore del commit ${v2.commit}. I semi **dev** (0-29) sono serviti per la diagnosi e per scegliere. I semi **holdout** (3000-3029) sono stati guardati a regole già ferme, e dopo non è cambiato niente.
+${d.prove} prove da 100 persone per 100 ricerche, per ogni colonna. «Prima» è il motore del commit ${v3.commit}, cioè dopo la correzione su età ed esperienza. I semi **dev** (0-29) sono serviti per la diagnosi e per scegliere. I semi **holdout** (4000-4029) non erano mai stati usati: li abbiamo aperti a regole già ferme, e dopo le regole non sono cambiate.
 
 ${tab(testa, [
     ['La più affine è prima (top1)', ...coppie((x) => x.top1, p1)],
@@ -278,14 +290,107 @@ ${tab(testa, [
     ['di cui solo profili da valutare', ...coppie((x) => x.soloRosa, p1)],
     ['di cui nessun profilo sopra la soglia', ...coppie((x) => x.nessuno, p1)],
     ['Match forti per ricerca', ...coppie((x) => x.fortiPerRicerca, n2)],
+    ['**Divario tra funzioni** (punti)', pt(f0.divario), pt(f1.divario), pt(h0.divario), pt(h1.divario)],
+    ['**Divario per età** (punti)', ...[FP.dev, EQ.dev, FP.holdout, EQ.holdout].map((x) => `${pt(x.eta.divario)} ± ${pt(x.eta.errore)}`)],
+    ['**Divario per esperienza** (punti)', ...[FP.dev, EQ.dev, FP.holdout, EQ.holdout].map((x) => `${pt(x.esperienza.divario)} ± ${pt(x.esperienza.errore)}`)],
+    ['Precisione, sotto i 40 anni / da 40', ...[FP.dev, EQ.dev, FP.holdout, EQ.holdout].map((x) => x.eta.precisione.map(q).join(' / '))],
   ])}
 
-## Il divario tra gruppi
+## Il divario tra funzioni
+
+**Metrica:** la stessa di sempre. Tra le coppie davvero giuste di un gruppo, quante ricevono «match forte». Il divario è la distanza tra la funzione più riconosciuta e la meno riconosciuta.
+
+${tab(['Lavoro della persona', 'Persone', 'Dev, prima → dopo', 'Holdout, prima → dopo', 'Stesso mestiere, holdout', 'Precisione dei forti, holdout'], h1.voci.map((v, i) => [v.nome, D.holdout.bias.funzione[i].persone, `${p1(f0.voci[i].riconosciuti)} → ${p1(f1.voci[i].riconosciuti)}`, `${p1(h0.voci[i].riconosciuti)} → ${p1(v.riconosciuti)}`, `${p1(h0.voci[i].stesso)} → ${p1(v.stesso)}`, `${q(h0.voci[i].precisione)} → ${q(v.precisione)}`]))}
+
+«Stesso mestiere»: solo le coppie in cui l'azienda cerca proprio il lavoro di quella persona.
+
+### Quanto è colpa nostra e quanto della simulazione
+
+Non tutte le coppie «giuste» sono ugualmente forti. Giusto vuol dire tra le ${GIUSTO} persone più affini su 100: se in una ricerca nessuno fa quel mestiere, entrano anche persone di un altro lavoro. Per ogni funzione abbiamo calcolato quanti forti avrebbe **a parità di forza**, cioè se le sue coppie fossero riconosciute quanto la media di quelle con lo stesso tipo di lavoro e la stessa affinità.
+
+${tab(['Lavoro della persona', 'Coppie giuste per un altro mestiere', 'Affinità media', 'Attesi a pari forza', 'Riconosciuti prima', 'Differenza prima', 'Differenza dopo'], f0.voci.map((v, i) => [v.nome, q(v.tipi[2]), n1(v.affinita), p1(v.attesi), p1(v.riconosciuti), pt(v.riconosciuti - v.attesi), pt(f1.voci[i].riconosciuti - f1.voci[i].attesi)]))}
+
+Semi dev. Differenza sotto zero: riconosciuti meno di quanto meritano. Sopra zero: più di quanto meritano.
+
+- **Limite della simulazione: circa ${pt(f0.forza)} punti su ${pt(f0.divario)}.** Per negozio e ristorazione il ${q(basso(f0).tipi[2])} delle coppie «giuste» riguarda un altro mestiere. Sono match deboli davvero, e lì non dire «forte» è corretto. Pesa anche la composizione: ci sono 7 persone e 9 ricerche per negozio e ristorazione, 14 e 11 per amministrazione.
+- **Il resto, circa ${pt(f0.divario - f0.forza)} punti, è del motore.** Prima riconosceva l'amministrazione più del doppio di quanto meritava, e negozio e ristorazione meno della metà.
+- **Non dipende dal rumore che abbiamo inventato.** Abbiamo supposto che chi fa un lavoro manuale o di cura risponda con più incertezza alle scene d'ufficio, e tutte e 7 le persone di negozio e ristorazione sono in questo gruppo. Pensavamo che contasse. Senza quell'ipotesi il divario di prima è ${pt(v3.rumore.manuale.divario)} punti, e con la stessa incertezza per tutti ${pt(v3.rumore.uguale.divario)}: non scende.
+- **La prova più chiara è il voto.** A compatibilità da ${SOGLIE.forte}, per negozio e ristorazione era giusto il ${q(basso(f0).veri88)} dei profili, per l'amministrazione il ${q(alto(f0).veri88)}. Lo stesso numero voleva dire cose diverse.
+
+### Dove si perdono
+
+Motore di prima, semi dev, coppie giuste. Una coppia può fermarsi a più controlli.
+
+${tab(['Lavoro della persona', 'Compatibilità sotto 88', 'Lavoro non riconosciuto', 'Lavoro non riconosciuto anche se è lo stesso', 'Indispensabile non provato', 'Livello', 'Allarme', 'Confidenza sotto 75'], f0.voci.map((v) => [v.nome, ...[v.blocchi.voto, v.blocchi.mestiere, v.stessoNonVisto, v.blocchi.indispensabile, v.blocchi.livello, v.blocchi.allarme, v.blocchi.confidenza].map(q)]))}
+
+Quanto spiega ogni parte del punteggio, tra ${f0.alto} e ${f0.basso} (valori di Shapley, punti, semi dev):
+
+${tab(['Parte', 'Prima', 'Dopo'], [...Object.keys(NOMI).map((k) => [NOMI[k], parte(f0.tra, k), parte(f1.tra, k)]), ['Resto: come le parti si combinano', parte(f0.tra, 'resto'), parte(f1.tra, 'resto')], ['**Totale**', pt(f0.tra.totale), pt(f1.tra.totale)]])}
+
+Questa tabella comprende anche la parte dovuta alla simulazione: una coppia più debole ha dimensioni e mestiere più lontani.
+
+### Le cause che abbiamo trovato
+
+1. **Il metro cambiava con il profilo.** La formula guarda la forma del profilo. Con picchi netti, come Analisi e Metodo in amministrazione, la forma si riconosce anche da lontano. Con profili più equilibrati bastano poche risposte incerte per perderla.
+2. **I titoli reali non venivano letti.** Su ${LAVORO.length + VERIFICA.length} titoli da annuncio, in tutte le funzioni, il motore ne riconosceva ${v3.titoli.lavoro.length + v3.titoli.verifica.length}. Per negozio, ristorazione e accoglienza ${titoliPrima('lavoro', servizi(LAVORO)) + titoliPrima('verifica', servizi(VERIFICA))} su ${servizi(LAVORO).length + servizi(VERIFICA).length}. Due errori curiosi: «Commessa abbigliamento» era letta come gestione di una commessa, «Governante ai piani» come intelligenza artificiale.
+3. **Dodici lavori del catalogo non potevano uscire.** Sommelier, guida, restauratore e altri si mostrano solo come «ruolo in più», e il match non li vedeva. Per negozio e ristorazione erano 2 persone su 7, per amministrazione e vendite nessuna.
+4. **Chi non trovava il suo lavoro poteva dire solo il campo.** Il mestiere vero esce tra i primi tre per metà delle persone di negozio e ristorazione, per tre su quattro nelle vendite.
+5. **La correzione precedente ha peggiorato il divario** da ${pt(distanza(v2.dev))} a ${pt(distanza(v3.dev))} punti (dev). Provando una modifica alla volta: solo il livello 13,6, solo il campo 10,9, solo i titoli di coordinamento 10,8. Quindi quasi tutto viene dal livello. Sui semi holdout di allora da ${pt(distanza(v2.holdout))} a ${pt(distanza(v3.holdoutEta))}. Dava più forti a tutti, e ne guadagnava di più chi era già vicino alla soglia.
+
+**Che cosa non è una causa.** Il livello, tra le funzioni, conta pochissimo. La confidenza pesa poco e segue le altre parti. Gli indispensabili fermano spesso vendite e produzione, ma chiedono proprio le dimensioni che l'azienda ha messo per prime: allentarli vorrebbe dire ignorare quello che ha chiesto. Non li abbiamo toccati.
+
+### Che cosa abbiamo corretto, e perché vale per tutti
+
+${tab(['Correzione', 'Regola generale'], [
+    ['Stesso metro per ogni profilo cercato', `Dipende solo dai sette numeri chiesti. Non conosce funzione, titolo o settore. Alza alcuni voti e ne abbassa altri: la media del catalogo resta ferma`],
+    ['Vocabolario dei titoli', 'Femminili, plurali e nomi da annuncio per tutte e sette le funzioni. Ogni ruolo del catalogo ora riconosce almeno il proprio nome: prima 12 non ci riuscivano'],
+    ['Tutti i ruoli del catalogo possono essere candidati', 'Un sommelier e una curatrice museale fanno un lavoro come gli altri'],
+    ['La persona può indicare il suo lavoro', 'Vale per ogni campo, è facoltativo, niente è già scelto. Resta un interesse, non un\'esperienza controllata'],
+    ['Scene scritte per tutti', 'Il test delle persone parlava di posta, riunioni e file: ora le stesse situazioni esistono anche in negozio, in cucina, in reparto e in cantiere. Nel test aziende ogni scena deve reggere per tutti i mestieri della sua funzione. Le dimensioni misurate sono le stesse'],
+  ])}
+
+Nessuna quota, nessun punto in più e nessuna soglia diversa per funzione. **Soglie, pesi e indispensabili non sono cambiati**, e non sono cambiate la verità simulata e la definizione di «giusto».
+
+**Le scene nuove non hanno effetto su questi numeri.** La simulazione suppone che chi fa un lavoro manuale risponda con più incertezza alle scene d'ufficio. Anche togliendola il divario non scende, quindi non diciamo che le scene nuove lo riducano. Le abbiamo cambiate perché chi fa quei lavori deve potersi riconoscere: se ci riusciamo lo diranno persone vere.
+
+### Come abbiamo scelto, e il prezzo
+
+Il criterio, scritto dopo i semi dev e prima di aprire l'holdout: precisione non sotto quella di prima, divari per età ed esperienza non sopra quelli di prima, nessuna funzione che perda più di 2 punti di precisione. Poi il divario tra funzioni più piccolo.
+
+${tab(['Regole provate sui semi dev', 'Divario tra funzioni', 'Precisione', 'Copertura', 'Negozio e ristorazione'], [
+    ['Prima', pt(f0.divario), p1(v3.dev.precisione), p1(v3.dev.copertura), p1(basso(f0).riconosciuti)],
+    ['Solo i titoli', '13,8', '82,2%', '39,1%', '1,5%'],
+    ['Solo lo stesso metro', '11,0', '82,8%', '37,9%', '1,5%'],
+    ['Solo tutti i ruoli candidati', '13,5', '81,4%', '39,5%', '1,9%'],
+    ['Solo la domanda sul lavoro preciso', '13,3', '83,0%', '40,8%', '1,7%'],
+    ['Tutte, ma nessuno risponde alla domanda nuova', '10,7', '83,7%', '37,2%', '1,7%'],
+    ['**Tutte (scelta)**', pt(f1.divario), p1(D.dev.precisione), p1(D.dev.copertura), p1(basso(f1).riconosciuti)],
+    ['Tutte, più una correzione per i campi con pochi ruoli in catalogo', '11,0', '85,7%', '41,8%', '2,1%'],
+  ])}
+
+- L'ultima riga è stata scartata per il criterio: più copertura, ma divario un po' più grande. È una scelta discutibile, perché a negozio e ristorazione darebbe qualcosa in più.
+- Il metro è di ${METRO} punti. Con 25 o 30 i risultati sui dev sono quasi uguali: non è un numero cercato apposta.
+- Le righe intermedie vengono da prove fatte durante la scelta e non si rigenerano con questo documento.
+- **Il divario si riduce soprattutto dall'alto.** Sui semi holdout l'amministrazione passa da ${p1(alto(h0).riconosciuti)} a ${p1(alto(h1).riconosciuti)}, la tecnologia da ${p1(h0.voci[2].riconosciuti)} a ${p1(h1.voci[2].riconosciuti)}: erano le due riconosciute più di quanto meritavano. Negozio e ristorazione da ${p1(basso(h0).riconosciuti)} a ${p1(basso(h1).riconosciuti)}.
+- **Il motore dice «forte» meno spesso:** ${n2(v3.holdout.fortiPerRicerca)} volte per ricerca, ora ${n2(D.holdout.fortiPerRicerca)}. Quando lo dice sbaglia meno. I giusti riconosciuti passano da ${p1(FP.holdout.eta.a)} a ${p1(EQ.holdout.eta.a)} sotto i 40 anni e da ${p1(FP.holdout.eta.b)} a ${p1(EQ.holdout.eta.b)} da 40 in su (holdout): il divario per età si riduce, ma nessuno dei due gruppi ne riceve di più.
+- **Una parte del guadagno è un'ipotesi.** Supponiamo che 6 persone su 10, tra chi indica il campo giusto, dicano anche il lavoro preciso. Se non lo fa nessuno, sui semi holdout: precisione ${p1(D.senzaPreciso.precisione)}, copertura ${p1(D.senzaPreciso.copertura)}, divario tra funzioni ${pt(EQ.senzaPreciso.funzioni.divario)}, per età ${pt(EQ.senzaPreciso.eta.divario)}.
+
+### Che cosa resta
+
+- **Il divario non è chiuso.** Restano ${pt(h1.divario)} punti sui semi holdout, di cui circa ${pt(h1.forza)} dipendono dalla forza dei match simulati.
+- A compatibilità da ${SOGLIE.forte} i profili giusti vanno ${veri88(h1)} secondo la funzione, prima ${veri88(h0)}. L'amministrazione resta la meno precisa.
+- **Il catalogo ha pochi lavori di negozio e ristorazione:** sei, e nessuno è cameriere, barista o addetto alle vendite. Ora quei titoli si leggono, ma si collegano al lavoro più vicino. Aggiungere quei ruoli cambia i risultati del test delle persone: è una decisione da prendere a parte.
+- **Il vocabolario non sarà mai completo.** Completato sulla prima lista di titoli, sulla seconda passava solo da 25 a 31 su ${VERIFICA.length}. Poi abbiamo aggiunto anche quelli, quindi il ${visti(LAVORO).length + visti(VERIFICA).length} su ${LAVORO.length + VERIFICA.length} di oggi non è una verifica indipendente. Le liste le abbiamo scritte noi.
+- Con 7 persone e 9 ricerche, i numeri di negozio e ristorazione oscillano molto.
+
+## Il divario per età ed esperienza
+
+Correzione del passo precedente, dal commit ${v2.commit} al commit ${v3.commit}. I numeri di questa parte sono fermi a quel momento: holdout 3000-3029, «dopo» vuol dire prima della correzione tra funzioni. **I valori di oggi sono nella tabella in alto.**
 
 ### Quale numero guardiamo
 
 - **Metrica principale, «giusti riconosciuti»:** tra le coppie persona-ricerca davvero giuste, quante ricevono «match forte». Si confronta chi sarebbe giusto in un gruppo con chi sarebbe giusto nell'altro.
-- **Di contorno, i forti su tutte le coppie:** è molto più bassa, perché quasi tutte le coppie sono sbagliate. Prima, sui semi dev: ${n2(100 * PQ.dev.eta.suTutte[0])}% sotto i 40 anni e ${n2(100 * PQ.dev.eta.suTutte[1])}% da 40. Dopo: ${n2(100 * EQ.dev.eta.suTutte[0])}% e ${n2(100 * EQ.dev.eta.suTutte[1])}%.
+- **Di contorno, i forti su tutte le coppie:** è molto più bassa, perché quasi tutte le coppie sono sbagliate. Prima, sui semi dev: ${n2(100 * PQ.dev.eta.suTutte[0])}% sotto i 40 anni e ${n2(100 * PQ.dev.eta.suTutte[1])}% da 40. Dopo: ${n2(100 * DA.dev.eta.suTutte[0])}% e ${n2(100 * DA.dev.eta.suTutte[1])}%.
 - Nella simulazione **gli anni di esperienza non esistono**. C'è il livello, e il livello vero è ricavato dall'età e dal momento professionale. Quindi età ed esperienza qui sono quasi la stessa misura, non due conferme indipendenti.
 
 **Età.** A: sotto i 40 anni. B: da 40 anni. Il ± è l'errore dovuto al caso.
@@ -319,9 +424,9 @@ ${tab(['', 'Sotto i 40', 'Da 40', 'Meno esperienza', 'Più esperienza'], [
 Per ogni parte del punteggio abbiamo dato al gruppo B gli stessi valori del gruppo A e contato quanti match forti in più avrebbe avuto. In tutti gli ordini possibili, poi la media (valori di Shapley). Punti di divario, e quota del totale. Semi dev.
 
 ${tab(['Meccanismo', 'Età, prima', 'Esperienza, prima', 'Età, dopo', 'Esperienza, dopo'], [
-    ...Object.keys(NOMI).map((k) => [NOMI[k], parte(PQ.dev.scomposizione.eta, k), parte(PQ.dev.scomposizione.esperienza, k), `${pt(EQ.dev.scomposizione.eta.parti[k])}`, `${pt(EQ.dev.scomposizione.esperienza.parti[k])}`]),
-    ['**Resto non spiegato**', parte(PQ.dev.scomposizione.eta, 'resto'), parte(PQ.dev.scomposizione.esperienza, 'resto'), pt(EQ.dev.scomposizione.eta.resto), pt(EQ.dev.scomposizione.esperienza.resto)],
-    ['**Totale**', ...[PQ, EQ].flatMap((x) => [pt(x.dev.scomposizione.eta.totale), pt(x.dev.scomposizione.esperienza.totale)])],
+    ...Object.keys(NOMI).map((k) => [NOMI[k], parte(PQ.dev.scomposizione.eta, k), parte(PQ.dev.scomposizione.esperienza, k), `${pt(DA.dev.scomposizione.eta.parti[k])}`, `${pt(DA.dev.scomposizione.esperienza.parti[k])}`]),
+    ['**Resto non spiegato**', parte(PQ.dev.scomposizione.eta, 'resto'), parte(PQ.dev.scomposizione.esperienza, 'resto'), pt(DA.dev.scomposizione.eta.resto), pt(DA.dev.scomposizione.esperienza.resto)],
+    ['**Totale**', ...[PQ, DA].flatMap((x) => [pt(x.dev.scomposizione.eta.totale), pt(x.dev.scomposizione.esperienza.totale)])],
   ])}
 
 - **Il livello è la causa principale.** Tra le coppie giuste, da 40 anni in su il ${pct(cb.piuEsperienza)} ha più esperienza di quella richiesta, sotto i 40 il ${pct(ca.piuEsperienza)}. Il motore di prima toglieva gli stessi punti a chi ne aveva di più e a chi ne aveva di meno. Con una soglia severa, pochi punti fanno perdere molti «forte».
@@ -349,29 +454,29 @@ Le stesse regole valgono per una persona di 28 anni con livello senior e per una
 
 ### Il prezzo
 
-- **La precisione scende** da ${p1(v2.holdout.precisione)} a ${p1(D.holdout.precisione)} (holdout). La copertura sale da ${p1(v2.holdout.copertura)} a ${p1(D.holdout.copertura)}.
-- **Da 40 anni in su «forte» è un po' meno affidabile:** la precisione passa da ${p1(PQ.holdout.eta.precisione[1])} a ${p1(EQ.holdout.eta.precisione[1])}, sotto i 40 da ${p1(PQ.holdout.eta.precisione[0])} a ${p1(EQ.holdout.eta.precisione[0])}.
-- **Nella classifica il vantaggio si è spostato.** Tra i primi tre, chi ha meno di 27 anni ora compare ${n2(D.holdout.bias.eta[0].mostrati)} volte la media, prima ${n2(v2.holdout.bias.eta[0].mostrati)}, atteso ${n2(D.holdout.bias.eta[0].attesi)}. Tra i 40 e i 49 anni ${n2(D.holdout.bias.eta[2].mostrati)}, prima ${n2(v2.holdout.bias.eta[2].mostrati)}, atteso ${n2(D.holdout.bias.eta[2].attesi)}. I match forti dei più giovani non diminuiscono, ma sopra di loro ora ci sono più persone con esperienza. È lo stesso effetto visto dall'altra parte, e va guardato con persone vere.
+- **La precisione scende** da ${p1(v2.holdout.precisione)} a ${p1(DV.holdout.precisione)} (holdout). La copertura sale da ${p1(v2.holdout.copertura)} a ${p1(DV.holdout.copertura)}.
+- **Da 40 anni in su «forte» è un po' meno affidabile:** la precisione passa da ${p1(PQ.holdout.eta.precisione[1])} a ${p1(DA.holdout.eta.precisione[1])}, sotto i 40 da ${p1(PQ.holdout.eta.precisione[0])} a ${p1(DA.holdout.eta.precisione[0])}.
+- **Nella classifica il vantaggio si è spostato.** Tra i primi tre, chi ha meno di 27 anni ora compare ${n2(DV.holdout.bias.eta[0].mostrati)} volte la media, prima ${n2(v2.holdout.bias.eta[0].mostrati)}, atteso ${n2(DV.holdout.bias.eta[0].attesi)}. Tra i 40 e i 49 anni ${n2(DV.holdout.bias.eta[2].mostrati)}, prima ${n2(v2.holdout.bias.eta[2].mostrati)}, atteso ${n2(DV.holdout.bias.eta[2].attesi)}. I match forti dei più giovani non diminuiscono, ma sopra di loro ora ci sono più persone con esperienza. È lo stesso effetto visto dall'altra parte, e va guardato con persone vere.
 - **Come abbiamo scelto.** Il criterio: precisione almeno 80% in totale e almeno 75% in tutti e due i gruppi, poi il divario più piccolo tra le regole con una ragione di merito. L'abbiamo scritto dopo aver visto i semi dev e prima di aprire l'holdout. Un «forte» meno vero per un gruppo non è equità.
 
 ${tab(['Regole provate sui semi dev', 'Precisione', 'Copertura', 'Divario per età (punti)', 'Precisione da 40 anni'], [
     ['Un gradino in più costa 30 punti, blocco solo da tre gradini', '82,3%', '37,4%', '2,0', '79%'],
-    ['**Costa 20, da due gradini serve l\'interesse dichiarato (scelta)**', p1(D.dev.precisione), p1(D.dev.copertura), pt(EQ.dev.eta.divario), q(EQ.dev.eta.precisione[1])],
+    ['**Costa 20, da due gradini serve l\'interesse dichiarato (scelta)**', p1(DV.dev.precisione), p1(DV.dev.copertura), pt(DA.dev.eta.divario), q(DA.dev.eta.precisione[1])],
     ['Costa 20, blocco solo da tre gradini', '81,3%', '39,4%', '1,1', '75%'],
     ['Costa 20, e 10 a chi si è detto interessato', '80,0%', '41,7%', '0,5', '72%'],
   ])}
 
 La terza riga ha un divario un po' più piccolo, ma dà un «forte» a chi ha molta più esperienza senza sapere se il lavoro le interessa. La prima è più prudente: chi preferisce la precisione al divario può scegliere quella. Le righe non scelte vengono da prove fatte durante la scelta e non si rigenerano con questo documento.
 
-- **La verità simulata è contro questa scelta.** L'abbiamo scritta noi, e toglie gli stessi punti a chi ha più esperienza e a chi ne ha meno. A parità di voto, infatti, ora chi ha più esperienza risulta giusto meno spesso (tabella qui sotto). Non l'abbiamo cambiata per migliorare i numeri. Se un gradino in più costasse la metà anche lì, sui semi dev la precisione sarebbe ${p1(PQ.dev.altraVerita.precisione)} prima e ${p1(EQ.dev.altraVerita.precisione)} dopo, il divario ${pt(PQ.dev.altraVerita.eta.divario)} e ${pt(EQ.dev.altraVerita.eta.divario)} punti. Quale delle due sia più vera lo dicono solo le persone vere.
+- **La verità simulata è contro questa scelta.** L'abbiamo scritta noi, e toglie gli stessi punti a chi ha più esperienza e a chi ne ha meno. A parità di voto, infatti, ora chi ha più esperienza risulta giusto meno spesso (tabella qui sotto). Non l'abbiamo cambiata per migliorare i numeri. Se un gradino in più costasse la metà anche lì, sui semi dev la precisione sarebbe ${p1(PQ.dev.altraVerita.precisione)} prima e ${p1(DA.dev.altraVerita.precisione)} dopo, il divario ${pt(PQ.dev.altraVerita.eta.divario)} e ${pt(DA.dev.altraVerita.eta.divario)} punti. Quale delle due sia più vera lo dicono solo le persone vere.
 
 Coppie davvero giuste a parità di voto, semi dev, prima → dopo:
 
-${tab(['Voto', 'Meno esperienza', 'Livello giusto', 'Un gradino in più', 'Due o tre in più'], EQ.dev.perScarto.map((x, i) => [x.a === 100 ? `da ${x.da}` : `da ${x.da} a ${x.a}`, ...x.colonne.map((c, j) => `${q(PQ.dev.perScarto[i].colonne[j].giusti)} → ${q(c.giusti)}`)]))}
+${tab(['Voto', 'Meno esperienza', 'Livello giusto', 'Un gradino in più', 'Due o tre in più'], DA.dev.perScarto.map((x, i) => [x.a === 100 ? `da ${x.da}` : `da ${x.da} a ${x.a}`, ...x.colonne.map((c, j) => `${q(PQ.dev.perScarto[i].colonne[j].giusti)} → ${q(c.giusti)}`)]))}
 
-### Che cosa resta
+### Che cosa restava
 
-Sui semi holdout il divario per età è ${pt(EQ.holdout.eta.divario)} punti, prima ${pt(PQ.holdout.eta.divario)}. Sui semi dev quello che resta si divide tra più cause, nessuna dominante: dimensioni, mestiere, il mezzo peso del livello. Il resto è negativo: a parità di ogni singola parte, da 40 anni in su le parti si combinano un po' meglio nella stessa persona. La parte che nasce dall'incertezza delle risposte non si corregge nel punteggio senza indovinare: serve chiedere di più a chi ha risposto con incertezza, a qualunque età.
+Sui semi holdout il divario per età è ${pt(DA.holdout.eta.divario)} punti, prima ${pt(PQ.holdout.eta.divario)}. Sui semi dev quello che restava si divide tra più cause, nessuna dominante: dimensioni, mestiere, il mezzo peso del livello. Il resto è negativo: a parità di ogni singola parte, da 40 anni in su le parti si combinano un po' meglio nella stessa persona. La parte che nasce dall'incertezza delle risposte non si corregge nel punteggio senza indovinare: serve chiedere di più a chi ha risposto con incertezza, a qualunque età.
 
 ## Calibrazione
 
@@ -379,11 +484,11 @@ Un numero alto deve voler dire «più spesso giusto». Semi holdout.
 
 **Per compatibilità:**
 
-${banda(D.holdout.voto, v2.holdout.voto)}
+${banda(D.holdout.voto, v3.holdout.voto)}
 
 **Per confidenza**, tra i profili con compatibilità da ${SOGLIE.valutare}:
 
-${banda(D.holdout.confidenza, v2.holdout.confidenza)}
+${banda(D.holdout.confidenza, v3.holdout.confidenza)}
 
 La compatibilità è ordinata bene. La confidenza **distingue poco**: tra la fascia più alta e quella da 65 a 74 ci sono ${Math.round((D.holdout.confidenza[0].giusti - D.holdout.confidenza[2].giusti) * 100)} punti. Una causa probabile: le persone simulate si contraddicono poco, quindi quello che la confidenza dovrebbe notare qui succede di rado. Non l'abbiamo verificato. Va tarata con persone vere.
 
@@ -406,36 +511,36 @@ ${bias('esperienza')}
 ${bias('funzione')}
 
 - I gruppi piccoli (12 persone o meno) oscillano molto.
-- Tra le funzioni il divario **è aumentato**, e non è stato corretto. Tra la funzione più riconosciuta e la meno riconosciuta c'erano ${pt(distanza(v2.holdout))} punti, ora ${pt(distanza(D.holdout))} (holdout). Le correzioni aiutano soprattutto amministrazione, tecnologia e produzione. Negozio e ristorazione restano quasi fermi.
+- Il divario tra funzioni ha una parte tutta sua, sopra.
 - Genere, origine e disabilità non sono misurati: non possiamo dire che non ci siano effetti.
 
 Per funzione cercata dall'azienda, semi holdout:
 
-${tab(['Funzione', 'Ricerche', 'Precisione', 'Copertura', 'top3'], D.holdout.perFunzione.map((x, i) => { const p = v2.holdout.perFunzione[i]; return [x.nome, x.n / d.prove, `${q(p.precisione)} → ${q(x.precisione)}`, `${q(p.copertura)} → ${q(x.copertura)}`, `${q(p.top3)} → ${q(x.top3)}`]; }))}
+${tab(['Funzione', 'Ricerche', 'Precisione', 'Copertura', 'top3'], D.holdout.perFunzione.map((x, i) => { const p = v3.holdout.perFunzione[i]; return [x.nome, x.n / d.prove, `${q(p.precisione)} → ${q(x.precisione)}`, `${q(p.copertura)} → ${q(x.copertura)}`, `${q(p.top3)} → ${q(x.top3)}`]; }))}
 
 Per livello cercato, semi holdout:
 
-${tab(['Livello', 'Ricerche', 'Precisione', 'Copertura', 'top3'], D.holdout.perLivello.map((x, i) => { const p = v2.holdout.perLivello[i]; return [x.nome, x.n / d.prove, `${q(p.precisione)} → ${q(x.precisione)}`, `${q(p.copertura)} → ${q(x.copertura)}`, `${q(p.top3)} → ${q(x.top3)}`]; }))}
+${tab(['Livello', 'Ricerche', 'Precisione', 'Copertura', 'top3'], D.holdout.perLivello.map((x, i) => { const p = v3.holdout.perLivello[i]; return [x.nome, x.n / d.prove, `${q(p.precisione)} → ${q(x.precisione)}`, `${q(p.copertura)} → ${q(x.copertura)}`, `${q(p.top3)} → ${q(x.top3)}`]; }))}
 
 ## La storia del motore
 
-Gli stessi semi (2000-2029) per tre versioni: prima del modello fiducia (${v1.commit}), con il modello fiducia (${v2.commit}), adesso.
+Gli stessi semi (2000-2029) per quattro versioni: prima del modello fiducia (${v1.commit}), con il modello fiducia (${v2.commit}), dopo la correzione su età ed esperienza (${v3.commit}), adesso.
 
-${tab(['Misura', 'Senza fiducia', 'Con fiducia', 'Adesso'], [['top1', 'top1'], ['top3', 'top3'], ['top10', 'top10'], ['Precisione dei match forti', 'precisione'], ['Copertura', 'copertura']].map(([n, k]) => [n, ...[v1.nuovi, v2.nuovi, D.nuovi].map((x) => q(x[k]))]))}
+${tab(['Misura', 'Senza fiducia', 'Con fiducia', 'Età ed esperienza', 'Adesso'], [['top1', 'top1'], ['top3', 'top3'], ['top10', 'top10'], ['Precisione dei match forti', 'precisione'], ['Copertura', 'copertura']].map(([n, k]) => [n, ...[v1.nuovi, v2.nuovi, v3.nuovi, D.nuovi].map((x) => q(x[k]))]))}
 
 Se nessuno risponde alla domanda sul livello e alla conferma (10 prove, stessi semi): top3 ${pct(D.muti.top3)}, precisione ${pct(D.muti.precisione)}, copertura ${pct(D.muti.copertura)}. Con meno informazioni il motore si astiene di più.
 
 ## Limiti
 
 - **Il giro è chiuso.** Persone, bisogni e «verità» nascono dallo stesso modello a sette dimensioni che il match usa. Con persone vere i numeri saranno quasi certamente più bassi.
-- **La conferma è un'ipotesi favorevole.** Supponiamo che 7 persone su 10 rispondano e che riconoscano quasi sempre il proprio lavoro. Il mestiere pesa anche nella verità simulata, quindi il vantaggio è in parte costruito da noi.
+- **La conferma è un'ipotesi favorevole.** Supponiamo che 7 persone su 10 rispondano, che riconoscano quasi sempre il proprio lavoro e che, se non c'è, spesso lo cerchino nel campo. Il mestiere pesa anche nella verità simulata, quindi il vantaggio è in parte costruito da noi.
 - **Il livello dichiarato può essere sbagliato.** Nella simulazione il 12% si mette un gradino sopra. Nella realtà non lo sappiamo.
-- **Le 100 aziende sono le stesse in tutti i semi.** I semi holdout cambiano le risposte, non i titoli. La regola sui titoli di coordinamento è nata guardando questi titoli: un test la prova su altri, ma sono pochi.
+- **Le 100 aziende sono le stesse in tutti i semi.** I semi holdout cambiano le risposte, non i titoli. Le regole sui titoli sono nate anche guardando questi: otto su 100 ora si collegano al lavoro giusto, prima no. Un test le prova su altri titoli, scritti però da noi.
 - **L'interesse per un lavoro non è un sì al livello più basso.** Per questo il dubbio e la domanda restano nel report.
 - **Le contraddizioni sono poche** nella simulazione: quanto debbano pesare è una scelta ragionata, non misurata.
 - **Il settore** non è stato validato: per questo non entra nel voto.
 - Competenze, titoli, abilitazioni, stipendio, sede e disponibilità non sono nel modello.
-- Le soglie sono uguali per tutti i lavori. Per funzione la precisione cambia molto.
+- Le soglie sono uguali per tutti i lavori. Per funzione la precisione cambia ancora.
 
 ## Validazione reale ancora necessaria
 
@@ -444,7 +549,7 @@ Prima di usare «match forte» con persone vere servono, con il loro consenso:
 1. **Giudizio alla cieca.** Responsabili veri leggono profili anonimi senza voto e dicono chi inviterebbero. Si confronta con il motore. Indicativamente almeno 30 ricerche e 200 giudizi, per avere un primo ordine di grandezza.
 2. **Conferma delle persone.** Quante rispondono, quante si ritrovano, quante correggono e su che cosa.
 3. **Taratura.** Per ogni fascia di compatibilità e confidenza, quanti profili sono stati giudicati adatti. Se «forte» non arriva a 8 su 10, la soglia si alza o la parola si toglie.
-4. **Bias con dati veri**, raccolti a parte, facoltativi e mai mostrati alle aziende. In particolare: chi ha più esperienza del richiesto viene invitato, accetta e resta?
+4. **Bias con dati veri**, raccolti a parte, facoltativi e mai mostrati alle aziende. In particolare: chi ha più esperienza del richiesto viene invitato, accetta e resta? E chi lavora in negozio, in cucina o in reparto si riconosce nelle scene del test?
 5. **Esito nel tempo.** Che cosa è successo dopo il colloquio e dopo sei mesi.
 
 Fino ad allora il match resta una dimostrazione con profili simulati.
@@ -453,7 +558,7 @@ Fino ad allora il match resta una dimostrazione con profili simulati.
 
 - \`node tests/matching/simulazione.mjs\` riscrive documenti, dati e profili dimostrativi.
 - \`node tests/fiducia.test.mjs\` controlla le regole, \`node tests/matching.test.mjs\` che i documenti siano aggiornati.
-- \`tests/matching/equita.mjs\` misura e scompone i divari tra gruppi.
+- \`tests/matching/equita.mjs\` misura e scompone i divari tra gruppi. \`tests/matching/titoli-reali.mjs\` contiene i titoli di prova.
 - \`tests/matching/confronto.mjs\` misura i motori di prima e scrive \`tests/matching/prima.json\`.
 `;
 }

@@ -6,11 +6,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as AZ from '../js/azienda-engine.js';
 import * as M from '../js/match-engine.js';
-import { AXES } from '../js/v2-items.js';
-import { campoCoerente, creaCoerenza } from '../js/ruoli-funzioni.js';
+import { AXES, SCENES } from '../js/v2-items.js';
+import { ROLES } from '../js/v2-roles.js';
+import { campoCoerente, creaCoerenza, ruoliDalTitolo, lavoriDelCampo, campiDi } from '../js/ruoli-funzioni.js';
+import { matchScore } from '../js/v2-engine.js';
+import { FUNZIONI } from '../js/azienda-items.js';
 import { PROFILI_SIMULATI } from '../js/profili-simulati.js';
 import { statoCompleto } from './fixtures/azienda-stato.mjs';
 import { scomponi, divario, DUE } from './matching/equita.mjs';
+import { LAVORO, VERIFICA } from './matching/titoli-reali.mjs';
 
 let pass = 0;
 let fail = 0;
@@ -117,7 +121,62 @@ t('la scomposizione torna: se due gruppi differiscono solo per il livello, il di
 });
 t('il documento dichiara divario, prezzo e limiti, senza promettere di averlo chiuso', () => {
   const doc = read('docs/MODELLO-FIDUCIA.md');
-  for (const x of ['**non è chiuso**', '### Il prezzo', 'La verità simulata è contro questa scelta', 'gli anni di esperienza non esistono', 'Resto non spiegato', 'Nella classifica il vantaggio si è spostato']) assert.ok(doc.includes(x), x);
+  for (const x of ['non chiusi', '### Il prezzo', 'La verità simulata è contro questa scelta', 'gli anni di esperienza non esistono', 'Resto non spiegato', 'Nella classifica il vantaggio si è spostato']) assert.ok(doc.includes(x), x);
+});
+
+console.log('\nDivari tra funzioni: regole uguali per tutte');
+const ALTA = Object.fromEntries(AXES.map((k) => [k, 'alta']));
+t('il match non nomina nessuna funzione: niente quote, punti in più o soglie per campo', () => {
+  const codice = read('js/match-engine.js').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const x of ['vendite', 'operazioni', 'tecnologia', 'amministrazione', 'comunicazione', 'persone', 'servizi', 'negozio', 'ristorazione']) assert.ok(!new RegExp(`['"\`]${x}['"\`]|\\b${x}\\s*:`).test(codice), x);
+  assert.ok(!/quota|bonus/i.test(codice));
+  assert.equal(M.correzioneMetro.length, 1, 'il metro riceve solo i sette numeri');
+});
+t('stesso metro: chi è alla stessa distanza prende voti più vicini tra un profilo cercato e l\'altro, e la media non sale', () => {
+  const lontano = (r, d) => { const v = [1, -1, 1, 1, -1, 1, -1].map((s, i) => Object.fromEntries(AXES.map((k, j) => [k, Math.max(0, Math.min(100, 50 + (r.assi[j] - 50) / 1.15 + (([1, -1, 1, 1, -1, 1, -1][(i + j) % 7]) * d)))]))); return v.reduce((x, p) => x + matchScore(p, ALTA, r), 0) / v.length; };
+  for (const d of [15, 20, 25]) {
+    const prima = ROLES.map((r) => lontano(r, d));
+    const dopo = ROLES.map((r, i) => prima[i] * M.correzioneMetro(r.assi));
+    const m = (l) => l.reduce((x, y) => x + y, 0) / l.length;
+    const largo = (l) => Math.sqrt(l.reduce((x, y) => x + (y - m(l)) ** 2, 0) / l.length);
+    assert.ok(largo(dopo) < largo(prima) * 0.7, `distanza ${d}: ${largo(prima).toFixed(2)} e ${largo(dopo).toFixed(2)}`);
+    assert.ok(Math.abs(m(dopo) - m(prima)) < 1, `distanza ${d}: la media si sposta`);
+  }
+  const k = ROLES.map((r) => M.correzioneMetro(r.assi));
+  assert.ok(Math.min(...k) < 1 && Math.max(...k) > 1, 'vale nelle due direzioni');
+});
+t('i titoli reali di tutte le funzioni si riconoscono, compresi quelli di negozio e ristorazione', () => {
+  const persi = [...LAVORO, ...VERIFICA].filter((x) => !ruoliDalTitolo(x.titolo).has(x.ruolo)).map((x) => x.titolo);
+  assert.deepEqual(persi, []);
+  assert.equal(new Set(LAVORO.map((x) => x.funzione)).size, 7);
+  assert.deepEqual(ROLES.filter((r) => !ruoliDalTitolo(r.nome).has(r.id)).map((r) => r.nome), [], 'ogni ruolo riconosce il proprio nome');
+});
+t('le parole ambigue non portano altrove', () => {
+  const ha = (titolo, id) => ruoliDalTitolo(titolo).has(id);
+  assert.ok(!ha('Commessa abbigliamento', 'project-manager') && ha('Responsabile di commessa', 'project-manager'));
+  assert.ok(!ha('Governante ai piani', 'ai-engineer') && ha('AI engineer', 'ai-engineer'));
+  for (const x of ['Persona seria e motivata', 'Varie mansioni', 'Collaboratore']) assert.equal(ruoliDalTitolo(x).size, 0, x);
+});
+t('ogni lavoro del catalogo si può indicare e può essere candidato, in ogni campo', () => {
+  const campi = ['vendite', 'operazioni', 'tecnologia', 'amministrazione', 'comunicazione', 'persone', 'servizi'];
+  const tutti = new Set(campi.flatMap((c) => lavoriDelCampo(c).map((x) => x.id)));
+  assert.deepEqual(ROLES.filter((r) => !tutti.has(r.id)).map((r) => r.id), []);
+  for (const c of campi) assert.ok(lavoriDelCampo(c).every((x) => campiDi(x.id).includes(c)));
+  assert.ok(PROFILI_SIMULATI.some((p) => p.ruoli.some((x) => ROLES.find((r) => r.id === x.id)?.bonus)), 'i ruoli in più non compaiono mai');
+});
+t('astensione e indispensabili restano: a parità di voto alto una condizione che manca ferma ancora', () => {
+  assert.deepEqual(M.SOGLIE, { forte: 88, valutare: 74, confidenza: 75, indispensabile: M.SOGLIE.indispensabile, allarme: M.SOGLIE.allarme, mestiere: M.SOGLIE.mestiere });
+  const x = uno(profilo({}, { Relazione: 30 }));
+  assert.notEqual(x.fascia, 'forte');
+});
+t('le scene parlano anche a chi non lavora in ufficio, e nessuna risposta è già scelta', () => {
+  const testo = JSON.stringify(SCENES);
+  for (const x of ['La posta del mattino', 'foglio di calcolo', 'brainstorming', 'prototipo', 'Una riunione salta']) assert.ok(!testo.includes(x), x);
+  assert.ok(!/"(scelto|predefinito|selezionato|default|checked)"/.test(testo + JSON.stringify(FUNZIONI)));
+});
+t('il documento dice quanto è del motore, quanto della simulazione e che cosa resta tra le funzioni', () => {
+  const doc = read('docs/MODELLO-FIDUCIA.md');
+  for (const x of ['Limite della simulazione: circa', 'è del motore', 'Il divario non è chiuso', 'Se non lo fa nessuno', 'scritto dopo i semi dev e prima di aprire l\'holdout']) assert.ok(doc.includes(x), x);
 });
 
 console.log(`\n${pass} superati, ${fail} falliti`);

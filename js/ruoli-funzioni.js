@@ -65,7 +65,7 @@ const TEMI = [
   [/\b(sviluppator\w*|developer|software|programmator\w*|backend|frontend|front end|back end|app)\b/, ['sviluppatore-software', 'sviluppatore-frontend', 'devops', 'qa-tester', 'solution-architect']],
   [/\b(sistemist\w*|cloud|devops|infrastruttur\w* it|reti|tecnic[oai] it)\b/, ['devops', 'tecnico-it', 'cybersecurity', 'solution-architect']],
   [/\b(sicurezza informatica|cyber\w*)\b/, ['cybersecurity', 'devops']],
-  [/\b(intelligenza artificiale|machine learning|ai)\b/, ['ai-engineer', 'data-scientist']],
+  [/\b(intelligenza artificiale|machine learning|deep learning|(?<!governante |cameriera |camerieri |addett[oaie] )ai(?! (piani|clienti|reparti|servizi|tavoli|pazienti|banchi|progetti)))\b/, ['ai-engineer', 'data-scientist']],
   [/\b(collaud\w*|test(er|ing)?|qualita|quality)\b/, ['qa-tester', 'responsabile-qualita', 'tecnico-laboratorio']],
   [/\b(prodotto|product)\b/, ['product-manager', 'product-owner', 'brand-manager']],
   [/\b(ux|esperienza utente|service design\w*)\b/, ['ux-designer', 'ux-researcher', 'service-designer']],
@@ -76,7 +76,7 @@ const TEMI = [
   [/\b(stampa|relazioni esterne|media relations|pr)\b/, ['ufficio-stampa', 'giornalista']],
   [/\b(marketing|campagne|advertising|brand|marchio)\b/, ['marketing-specialist', 'performance-marketing', 'brand-manager']],
   [/\b(event[io]|fier[ae]|congress\w*)\b/, ['event-manager', 'organizzatore-festival']],
-  [/\b(progett[io]|project|commess[ae]|pmo)\b/, ['project-manager', 'operations-manager']],
+  [/\b(progett[io]|project|(gestione|responsabile|capo) commess[ae]|di commessa|commesse|pmo)\b/, ['project-manager', 'operations-manager']],
   [/\b(operation[si]?|stabilimento|produzione|linea)\b/, ['operations-manager', 'ingegnere-produzione', 'manutentore']],
   [/\b(logistic\w*|magazzin\w*|spedizion\w*|trasport\w*|supply chain|flotta)\b/, ['logistica', 'operations-manager']],
   [/\b(manuten\w*|meccanic\w*|installator\w*|elettricist\w*|impianti\w*|officina)\b/, ['manutentore', 'elettricista', 'tecnico-rinnovabili']],
@@ -125,6 +125,64 @@ const TEMI = [
   [/\b(mediator\w*|interpret[ei]|cultural\w*)\b/, ['mediatore-culturale']],
 ];
 
+// Come si scrivono davvero i mestieri negli annunci, in tutte le funzioni: il
+// titolo del catalogo è uno solo, chi cerca una persona ne usa molti. Quando il
+// catalogo non ha quel mestiere (per esempio cameriere), si indicano i più vicini.
+// Controllo su titoli reali: tests/matching/titoli-reali.mjs.
+TEMI.push(
+  // negozio, ristorazione, accoglienza
+  [/\b((?<!gestione |responsabile |capo |di |su )commess[oaie]|cassier\w*|banconist\w*|banchist\w*|scaffalist\w*|visual merchandiser|addett[oaie] (alla |alle )?vendit[ae])\b/, ['store-manager', 'commerciale']],
+  [/\b(camerier\w*(?! (ai|al) pian[io])|barist\w*|barman|barlady|bartender|chef de rang|maitre)\b/, ['sommelier', 'hotel-manager', 'store-manager']],
+  [/\b(pizzaiol\w*|panettier\w*|fornai\w*|cuoch[ie]|pasticci\w*|gelatai\w*|lavapiatti|macellai\w*)\b/, ['chef']],
+  [/\b(receptionist|governant[ei]|camerier\w* (ai|al) pian[io]|portier[ei]|concierge|albergh\w*|direzione hotel)\b/, ['hotel-manager']],
+  [/\b(guid[ae] (turistic\w*|escursionistic\w*|naturalistic\w*|ambiental[ei]|alpin\w*|museal\w*)|escursion\w*|accompagnat\w*)\b/, ['guida-naturalistica', 'travel-designer']],
+  // vendite e clienti
+  [/\b(vendit(or[ei]|rice|rici)|informat(or[ei]|rice|rici) scientific\w*|promoter|rappresentant[ei]|area manager|immobiliar\w*|business developer)\b/, ['commerciale', 'business-developer', 'account-manager']],
+  [/\b(call center|contact center)\b/, ['customer-success', 'commerciale']],
+  [/\b(assicurativ\w*|consulent[ei] bancari\w*|promotor[ei] finanziari\w*)\b/, ['consulente-finanziario', 'perito-assicurativo']],
+  // produzione, logistica, cantiere
+  [/\b(opera[io]\w*|saldat\w*|tornit\w*|fresat\w*|cnc|confezionament\w*|montat(or[ei]|rice|rici)(?! video)|idraulic\w*|termoidraulic\w*|caldai[ae])\b/, ['manutentore', 'elettricista']],
+  [/\b(mulettist\w*|carrellist\w*|autist\w*|autotrasport\w*|corrier[ei]|consegne)\b/, ['logistica']],
+  [/\b(murator\w*|carpentier\w*|cantieri|direttor[ei] lavori)\b/, ['tecnico-cantiere']],
+  [/\b(falegnam\w*|ebanist\w*)\b/, ['restauratore', 'manutentore']],
+  [/\b(giardinier\w*|vivaist\w*)\b/, ['agronomo']],
+  [/\b(disegnat(or[ei]|rice|rici) (tecnic\w*|meccanic\w*|cad)|perit[oi] (meccanic\w*|industrial\w*|elettrotecnic\w*))\b/, ['ingegnere-progettista', 'tecnico-cantiere']],
+  [/\b(dron[ei])\b/, ['pilota-droni']],
+  [/\b(imprendit\w*|founder|fondat\w*)\b/, ['founder']],
+  // tecnologia e dati
+  [/\b(programmatic[ei]|web developer|webmaster|full stack)\b/, ['sviluppatore-software', 'sviluppatore-frontend']],
+  [/\b(amministrat(or[ei]|rice|rici) di sistema|system administrator|network engineer|database administrator|dba)\b/, ['devops', 'tecnico-it']],
+  [/\b(architett[oaie] (cloud|software|di sistemi)|solution architect)\b/, ['solution-architect', 'devops']],
+  [/\b((?<!sicurezza )informatic[oaie]|hardware)\b/, ['tecnico-it', 'sviluppatore-software']],
+  [/\b(business intelligence|bi)\b/, ['data-analyst', 'business-analyst']],
+  [/\b(data engineer)\b/, ['data-scientist', 'devops']],
+  [/\b(ethical hacker)\b/, ['cybersecurity']],
+  // amministrazione, finanza, legale
+  [/\b(ragionier\w*|recupero crediti|buste paga)\b/, ['contabile', 'commercialista']],
+  [/\b(consulent[ei] del lavoro)\b/, ['commercialista', 'hr-generalist']],
+  [/\b(nota(io|ia|i)|giurist\w*)\b/, ['avvocato']],
+  [/\b(funzionari[oae]? pubblic\w*|comunal[ei]|anagrafe|pubblica amministrazione|ente pubblico)\b/, ['funzionario-pubblico']],
+  [/\b(credit manager)\b/, ['analista-finanziario', 'risk-analyst']],
+  [/\b(back office|segretari[oa])\b/, ['office-manager', 'contabile']],
+  // comunicazione, prodotto, spettacolo
+  [/\b(illustrat\w*)\b/, ['art-director', 'ui-designer']],
+  [/\b(digital strategist|web marketing)\b/, ['marketing-specialist', 'content-strategist', 'performance-marketing']],
+  [/\b(seo|sem)\b/, ['performance-marketing', 'content-strategist']],
+  [/\b(podcast|musical[ei]|music\w*|fonic[oaie]|tecnic[oaie] del suono|speaker|radiofonic\w*)\b/, ['producer-musicale']],
+  [/\b(game designer|level designer|videogioc\w*|giochi)\b/, ['game-designer']],
+  [/\b(tradutt\w*|traduzion\w*|correttor\w*|bozze)\b/, ['copywriter', 'mediatore-culturale']],
+  [/\b(sondagg\w*|ricerche di mercato|ricercat\w* di mercato)\b/, ['ricercatore-mercato']],
+  [/\b(festival|rassegn[ae]|event manager|wedding planner)\b/, ['organizzatore-festival', 'event-manager']],
+  // persone, formazione, cura
+  [/\b(operat\w* socio ?sanitari\w*|oss|ostetric\w*)\b/, ['infermiere', 'assistente-sociale']],
+  [/\b(badant[ei]|assistent[ei] familiar[ei]|(maestr[oaie]|insegnant[ei]) d asilo|animat(or[ei]|rice|rici))\b/, ['educatore', 'assistente-sociale']],
+  [/\b(maestr[oaie]|professor\w*|scuol[ae] (primaria|media|superiore))\b/, ['insegnante', 'educatore']],
+  [/\b(logopedist\w*|ortopedic\w*)\b/, ['fisioterapista', 'educatore']],
+  [/\b(dentist\w*|odontoiatr\w*)\b/, ['medico']],
+  [/\b(istrutt(or[ei]|rice|rici) (di|sportiv\w*)|personal trainer)\b/, ['formatore', 'educatore']],
+  [/\b(divulgat\w*|divulgazione)\b/, ['divulgatore', 'giornalista', 'insegnante']],
+);
+
 export const semplice = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9& ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 export function ruoliDalTitolo(titolo) {
@@ -154,6 +212,11 @@ export function campoCoerente(campo, funzione, titolo = '') {
   return nota || temi.length ? 0 : null;
 }
 export const campiDi = (id) => funzioniDi(id);
+// I lavori del catalogo che stanno in un campo: prima quelli che ci stanno del
+// tutto, poi quelli che ci stanno in parte. In ordine alfabetico, senza preferenze.
+export const lavoriDelCampo = (campo) => [0, 1].flatMap((parte) => ROLES
+  .filter((r) => { const i = funzioniDi(r.id).indexOf(campo); return parte ? i > 0 : i === 0; })
+  .sort((a, b) => a.nome.localeCompare(b.nome, 'it')).map(({ id, nome }) => ({ id, nome })));
 
 // Quanto un ruolo del catalogo parla dello stesso lavoro: da 0 a 1.
 // Il titolo pesa più della funzione. Il settore serve solo quando il titolo non

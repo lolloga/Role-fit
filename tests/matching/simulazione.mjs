@@ -44,7 +44,8 @@ const gauss = (r) => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math
 export const PROVE = 30;          // ripetizioni con semi diversi, per numeri stabili
 export const PRIMA_PROVA = 1000;  // gli stessi semi pubblicati per il motore di prima
 export const DEV = 0;              // semi 0-29: diagnosi e scelta delle correzioni sul divario tra gruppi
-export const HOLDOUT = 3000;      // semi 3000-3029: guardati una volta sola, a correzioni già scelte
+export const HOLDOUT_ETA = 3000;  // semi 3000-3029: tenuti da parte per la correzione su età ed esperienza, poi già visti
+export const HOLDOUT = 4000;      // semi 4000-4029: tenuti da parte per la correzione tra funzioni, guardati una volta sola
 export const NUOVA_PROVA = 2000;  // semi mai usati prima, né per scegliere le soglie (lì: 0-11 e 100-103) né altrove
 export const RUMORE = { responsabile: 9, titolare: 12, hr: 14, altro: 14 }; // IPOTESI: chi è più lontano dal lavoro risponde con più incertezza
 
@@ -59,8 +60,9 @@ export function persone() {
 // IPOTESI: dopo il risultato 7 persone su 10 rispondono a «Abbiamo capito bene?».
 // Chi risponde riconosce il proprio mestiere, se è tra i tre, quasi sempre. Se non
 // c'è, a volte sceglie un ruolo della stessa area, altrimenti indica un campo.
+// Chi ha indicato il campo giusto, 6 volte su 10 indica anche il lavoro preciso.
 // È un'ipotesi FAVOREVOLE: il confronto la prova anche a zero (nessuno conferma).
-export const CONFERMA = { risponde: 0.7, riconosce: 0.85, stessaArea: 0.4, campoGiusto: 0.8, notaErrore: 0.5 };
+export const CONFERMA = { risponde: 0.7, riconosce: 0.85, stessaArea: 0.4, campoGiusto: 0.8, preciso: 0.6, notaErrore: 0.5 };
 function conferma(P, st, risultato, prova) {
   const r = rng(P.id * 6131 + prova * 3301 + 7); // sorte a parte: non sposta le altre risposte
   if (r() >= CONFERMA.risponde) return;
@@ -73,7 +75,8 @@ function conferma(P, st, risultato, prova) {
   const [a, b, c, d] = [r(), r(), r(), r()];
   const scelto = mostrati.includes(P.ruolo) ? (a < CONFERMA.riconosce ? P.ruolo : null) : vicino && b < CONFERMA.stessaArea ? vicino : null;
   const campo = scelto ? null : c < CONFERMA.campoGiusto ? campiDi(P.ruolo)[0] : CAMPI[Math.floor(d * CAMPI.length)].id;
-  E.confermaProfilo(st, { profilo, dubbi, ruolo: scelto, campo });
+  const dice = campo && c < CONFERMA.campoGiusto && rng(P.id * 911 + prova * 53 + 3)() < CONFERMA.preciso; // sorte a parte anche qui
+  E.confermaProfilo(st, { profilo, dubbi, ruolo: dice ? P.ruolo : scelto, campo });
 }
 export function profiloPersona(P, prova) {
   const affina = rng(P.id * 131 + prova * 977)() < IPOTESI.usaPrecisione(P, 85);
@@ -198,6 +201,11 @@ function conPesi(pesi, f) {
   Object.assign(M.PESI, pesi);
   try { return f(); } finally { Object.assign(M.PESI, prima); }
 }
+export function conPreciso(quota, f) {
+  const prima = CONFERMA.preciso;
+  CONFERMA.preciso = quota;
+  try { return f(); } finally { CONFERMA.preciso = prima; }
+}
 export function conIpotesi({ conferma: risponde, tace }, f) {
   const prima = [CONFERMA.risponde, IPOTESI.livello.tace];
   CONFERMA.risponde = risponde;
@@ -265,11 +273,13 @@ export function tutto(prove = PROVE) {
   const [dev, holdout] = [DEV, HOLDOUT].map((da) => Array.from({ length: prove }, (_, i) => unaProva(da + i, gente, aziende)));
   // Quanto dipende dalle nostre ipotesi: nessuno conferma il profilo, nessuno dice il livello.
   const muti = conIpotesi({ conferma: 0, tace: 1 }, () => Array.from({ length: 10 }, (_, i) => unaProva(NUOVA_PROVA + i, gente, aziende)));
+  // La domanda sul lavoro preciso è nuova: e se non risponde nessuno?
+  const senzaPreciso = conPreciso(0, () => Array.from({ length: prove }, (_, i) => unaProva(HOLDOUT + i, gente, aziende)));
   const inFila = (l) => audit(l.flatMap((x) => x.ricerche).map((x) => ({ A: x.A, vere: x.vere, ordine: x.esito.ordine })), gente);
   const solo = (k) => mediaMetriche(lista.slice(0, 10).map((_, i) => conPesi({ dimensioni: 0, mestiere: 0, livello: 0, fermi: 0, [k]: 1 }, () => metriche(unaProva(PRIMA_PROVA + i, gente, aziende)))));
   return {
-    fiducia: { stessi: inFila(lista), nuovi: inFila(nuove), muti: inFila(muti), dev: inFila(dev), holdout: inFila(holdout) },
-    equita: { dev: { ...equita(coppie(dev), M), altraVerita: altraVerita(dev, affinita) }, holdout: equita(coppie(holdout), M) },
+    fiducia: { stessi: inFila(lista), nuovi: inFila(nuove), muti: inFila(muti), dev: inFila(dev), holdout: inFila(holdout), senzaPreciso: inFila(senzaPreciso) },
+    equita: { dev: { ...equita(coppie(dev), M), altraVerita: altraVerita(dev, affinita) }, holdout: equita(coppie(holdout), M), senzaPreciso: equita(coppie(senzaPreciso), M) },
     gente, aziende, ufficiale, prove, costanti: { PESI_VERITA, RUMORE, PRIMA_PROVA },
     uno: metriche(ufficiale), media: mediaMetriche(M30),
     campo: Object.fromEntries(['top1', 'top3', 'top10'].map((k) => { const v = M30.map((m) => m[k]).sort((a, b) => a - b); return [k, [v[0], v[v.length - 1]]]; })),

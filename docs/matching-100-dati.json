@@ -2,43 +2,43 @@
  "avviso": "Persone, aziende e ricerche inventate. La verità è simulata: vedi docs/MATCHING-100.md.",
  "metriche": {
   "tabella": {
-   "top1": 0.42,
-   "top3": 0.6,
-   "top10": 0.83,
-   "mestiere1": 0.442,
-   "mestiere3": 0.663,
-   "mestiere10": 0.842,
+   "top1": 0.43,
+   "top3": 0.66,
+   "top10": 0.89,
+   "mestiere1": 0.474,
+   "mestiere3": 0.716,
+   "mestiere10": 0.905,
    "nMestiere": 95,
-   "nei10": 0.7,
-   "affinitaTop3": 60.409,
+   "nei10": 0.713,
+   "affinitaTop3": 61.618,
    "affinitaCaso": 34.221,
    "affinitaMax": 73.578
   },
   "media_prove": {
-   "top1": 0.348,
-   "top3": 0.61,
-   "top10": 0.862,
-   "mestiere1": 0.384,
-   "mestiere3": 0.647,
-   "mestiere10": 0.882,
+   "top1": 0.398,
+   "top3": 0.679,
+   "top10": 0.9,
+   "mestiere1": 0.438,
+   "mestiere3": 0.715,
+   "mestiere10": 0.919,
    "nMestiere": 95,
-   "nei10": 0.68,
-   "affinitaTop3": 60.67,
+   "nei10": 0.705,
+   "affinitaTop3": 61.863,
    "affinitaCaso": 34.221,
    "affinitaMax": 73.578
   },
   "minimo_massimo": {
    "top1": [
-    0.27,
-    0.46
+    0.32,
+    0.52
    ],
    "top3": [
-    0.54,
-    0.74
+    0.61,
+    0.79
    ],
    "top10": [
-    0.78,
-    0.94
+    0.84,
+    0.96
    ]
   },
   "prove": 30,
@@ -56,22 +56,22 @@
    "affinitaMax": 73.578
   },
   "solo_mestiere": {
-   "top1": 0.286,
-   "top3": 0.526,
-   "top10": 0.797,
-   "mestiere1": 0.325,
-   "mestiere3": 0.582,
-   "mestiere10": 0.826,
+   "top1": 0.323,
+   "top3": 0.62,
+   "top10": 0.863,
+   "mestiere1": 0.371,
+   "mestiere3": 0.674,
+   "mestiere10": 0.891,
    "nMestiere": 95,
-   "nei10": 0.615,
-   "affinitaTop3": 57.071,
+   "nei10": 0.648,
+   "affinitaTop3": 58.89,
    "affinitaCaso": 34.221,
    "affinitaMax": 73.578
   },
   "senza_rumore": {
-   "top1": 0.37,
-   "top3": 0.74,
-   "top10": 0.92
+   "top1": 0.39,
+   "top3": 0.76,
+   "top10": 0.94
   }
  },
  "ricerche": [
@@ -118,15 +118,15 @@
    "match": [
     {
      "profilo": "P-077",
-     "voto": 90,
-     "confidenza": 78,
+     "voto": 91,
+     "confidenza": 80,
      "fascia": "forte",
      "posto_vero": 5
     },
     {
      "profilo": "P-033",
-     "voto": 85,
-     "confidenza": 74,
+     "voto": 86,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 23
     },
@@ -139,15 +139,15 @@
     },
     {
      "profilo": "P-055",
-     "voto": 84,
-     "confidenza": 73,
+     "voto": 85,
+     "confidenza": 72,
      "fascia": "valutare",
      "posto_vero": 42
     },
     {
      "profilo": "P-037",
-     "voto": 82,
-     "confidenza": 84,
+     "voto": 83,
+     "confidenza": 82,
      "fascia": "valutare",
      "posto_vero": 39
     },
@@ -159,6 +159,13 @@
      "posto_vero": 14
     },
     {
+     "profilo": "P-004",
+     "voto": 82,
+     "confidenza": 77,
+     "fascia": "valutare",
+     "posto_vero": 4
+    },
+    {
      "profilo": "P-099",
      "voto": 80,
      "confidenza": 77,
@@ -167,24 +174,17 @@
     },
     {
      "profilo": "P-036",
-     "voto": 79,
-     "confidenza": 74,
+     "voto": 80,
+     "confidenza": 75,
      "fascia": "valutare",
      "posto_vero": 9
     },
     {
      "profilo": "P-041",
-     "voto": 79,
-     "confidenza": 79,
+     "voto": 80,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 3
-    },
-    {
-     "profilo": "P-050",
-     "voto": 79,
-     "confidenza": 80,
-     "fascia": "valutare",
-     "posto_vero": 29
     }
    ],
    "esito": "forte",
@@ -235,57 +235,57 @@
    "match": [
     {
      "profilo": "P-026",
-     "voto": 92,
-     "confidenza": 79,
+     "voto": 93,
+     "confidenza": 81,
      "fascia": "forte",
      "posto_vero": 2
     },
     {
      "profilo": "P-044",
-     "voto": 90,
-     "confidenza": 83,
+     "voto": 91,
+     "confidenza": 84,
      "fascia": "forte",
      "posto_vero": 3
     },
     {
      "profilo": "P-012",
-     "voto": 87,
-     "confidenza": 66,
+     "voto": 88,
+     "confidenza": 65,
      "fascia": "valutare",
      "posto_vero": 9
     },
     {
      "profilo": "P-092",
-     "voto": 84,
-     "confidenza": 74,
+     "voto": 85,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-032",
-     "voto": 83,
-     "confidenza": 70,
+     "voto": 84,
+     "confidenza": 68,
      "fascia": "valutare",
      "posto_vero": 21
     },
     {
      "profilo": "P-042",
-     "voto": 80,
-     "confidenza": 87,
+     "voto": 81,
+     "confidenza": 89,
      "fascia": "valutare",
      "posto_vero": 8
     },
     {
      "profilo": "P-052",
-     "voto": 79,
-     "confidenza": 83,
+     "voto": 80,
+     "confidenza": 84,
      "fascia": "valutare",
      "posto_vero": 24
     },
     {
      "profilo": "P-030",
-     "voto": 77,
-     "confidenza": 67,
+     "voto": 78,
+     "confidenza": 69,
      "fascia": "valutare",
      "posto_vero": 75
     },
@@ -298,8 +298,8 @@
     },
     {
      "profilo": "P-024",
-     "voto": 76,
-     "confidenza": 68,
+     "voto": 77,
+     "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 19
     }
@@ -365,18 +365,18 @@
      "posto_vero": 5
     },
     {
-     "profilo": "P-100",
-     "voto": 83,
-     "confidenza": 77,
-     "fascia": "valutare",
-     "posto_vero": 9
-    },
-    {
      "profilo": "P-072",
      "voto": 82,
      "confidenza": 67,
      "fascia": "valutare",
      "posto_vero": 15
+    },
+    {
+     "profilo": "P-100",
+     "voto": 82,
+     "confidenza": 79,
+     "fascia": "valutare",
+     "posto_vero": 9
     },
     {
      "profilo": "P-068",
@@ -414,11 +414,11 @@
      "posto_vero": 2
     },
     {
-     "profilo": "P-054",
+     "profilo": "P-030",
      "voto": 76,
-     "confidenza": 67,
+     "confidenza": 71,
      "fascia": "valutare",
-     "posto_vero": 12
+     "posto_vero": 11
     }
    ],
    "esito": "rosa",
@@ -468,17 +468,10 @@
    "match": [
     {
      "profilo": "P-034",
-     "voto": 87,
-     "confidenza": 88,
+     "voto": 86,
+     "confidenza": 89,
      "fascia": "valutare",
      "posto_vero": 6
-    },
-    {
-     "profilo": "P-086",
-     "voto": 86,
-     "confidenza": 75,
-     "fascia": "valutare",
-     "posto_vero": 43
     },
     {
      "profilo": "P-002",
@@ -489,10 +482,17 @@
     },
     {
      "profilo": "P-045",
-     "voto": 85,
-     "confidenza": 76,
+     "voto": 84,
+     "confidenza": 78,
      "fascia": "valutare",
      "posto_vero": 9
+    },
+    {
+     "profilo": "P-086",
+     "voto": 83,
+     "confidenza": 79,
+     "fascia": "valutare",
+     "posto_vero": 43
     },
     {
      "profilo": "P-070",
@@ -500,13 +500,6 @@
      "confidenza": 92,
      "fascia": "valutare",
      "posto_vero": 2
-    },
-    {
-     "profilo": "P-011",
-     "voto": 81,
-     "confidenza": 89,
-     "fascia": "valutare",
-     "posto_vero": 8
     },
     {
      "profilo": "P-090",
@@ -517,29 +510,36 @@
     },
     {
      "profilo": "P-022",
-     "voto": 80,
-     "confidenza": 78,
+     "voto": 79,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 3
     },
     {
      "profilo": "P-080",
-     "voto": 80,
-     "confidenza": 94,
+     "voto": 79,
+     "confidenza": 92,
      "fascia": "valutare",
      "posto_vero": 4
     },
     {
      "profilo": "P-074",
-     "voto": 80,
-     "confidenza": 80,
+     "voto": 79,
+     "confidenza": 79,
      "fascia": "valutare",
      "posto_vero": 54
+    },
+    {
+     "profilo": "P-028",
+     "voto": 77,
+     "confidenza": 76,
+     "fascia": "valutare",
+     "posto_vero": 10
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-002",
-   "posto_nel_match": 3
+   "posto_nel_match": 2
   },
   {
    "n": 5,
@@ -584,73 +584,73 @@
    "match": [
     {
      "profilo": "P-076",
-     "voto": 94,
-     "confidenza": 90,
+     "voto": 93,
+     "confidenza": 88,
      "fascia": "forte",
      "posto_vero": 8
     },
     {
      "profilo": "P-086",
-     "voto": 92,
-     "confidenza": 80,
+     "voto": 91,
+     "confidenza": 79,
      "fascia": "forte",
      "posto_vero": 2
     },
     {
      "profilo": "P-049",
-     "voto": 92,
-     "confidenza": 81,
+     "voto": 91,
+     "confidenza": 79,
      "fascia": "forte",
      "posto_vero": 1
     },
     {
      "profilo": "P-083",
-     "voto": 92,
-     "confidenza": 69,
+     "voto": 90,
+     "confidenza": 66,
      "fascia": "valutare",
      "posto_vero": 14
     },
     {
      "profilo": "P-007",
-     "voto": 91,
-     "confidenza": 75,
-     "fascia": "forte",
+     "voto": 89,
+     "confidenza": 72,
+     "fascia": "valutare",
      "posto_vero": 11
     },
     {
+     "profilo": "P-091",
+     "voto": 85,
+     "confidenza": 79,
+     "fascia": "valutare",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-004",
+     "voto": 85,
+     "confidenza": 79,
+     "fascia": "valutare",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-089",
+     "voto": 83,
+     "confidenza": 84,
+     "fascia": "valutare",
+     "posto_vero": 10
+    },
+    {
      "profilo": "P-090",
-     "voto": 87,
-     "confidenza": 76,
+     "voto": 83,
+     "confidenza": 82,
      "fascia": "valutare",
      "posto_vero": 3
     },
     {
      "profilo": "P-014",
-     "voto": 87,
-     "confidenza": 78,
+     "voto": 81,
+     "confidenza": 89,
      "fascia": "valutare",
      "posto_vero": 19
-    },
-    {
-     "profilo": "P-091",
-     "voto": 86,
-     "confidenza": 78,
-     "fascia": "valutare",
-     "posto_vero": 5
-    },
-    {
-     "profilo": "P-089",
-     "voto": 84,
-     "confidenza": 82,
-     "fascia": "valutare",
-     "posto_vero": 10
-    },
-    {
-     "profilo": "P-004",
-     "voto": 83,
-     "confidenza": 81,
-     "fascia": "valutare",
-     "posto_vero": 4
     }
    ],
    "esito": "forte",
@@ -700,76 +700,76 @@
    "match": [
     {
      "profilo": "P-027",
-     "voto": 94,
-     "confidenza": 75,
-     "fascia": "forte",
+     "voto": 93,
+     "confidenza": 74,
+     "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-046",
-     "voto": 88,
-     "confidenza": 73,
+     "voto": 87,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 3
     },
     {
      "profilo": "P-035",
-     "voto": 85,
-     "confidenza": 70,
+     "voto": 84,
+     "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 4
     },
     {
      "profilo": "P-060",
-     "voto": 85,
-     "confidenza": 76,
+     "voto": 84,
+     "confidenza": 78,
      "fascia": "valutare",
      "posto_vero": 18
     },
     {
      "profilo": "P-039",
-     "voto": 79,
-     "confidenza": 73,
+     "voto": 78,
+     "confidenza": 72,
      "fascia": "valutare",
      "posto_vero": 5
     },
     {
-     "profilo": "P-023",
+     "profilo": "P-078",
      "voto": 72,
-     "confidenza": 69,
+     "confidenza": 71,
      "fascia": "fuori",
-     "posto_vero": 12
+     "posto_vero": 11
     },
     {
      "profilo": "P-095",
-     "voto": 72,
-     "confidenza": 74,
+     "voto": 71,
+     "confidenza": 76,
      "fascia": "fuori",
      "posto_vero": 23
     },
     {
+     "profilo": "P-023",
+     "voto": 71,
+     "confidenza": 70,
+     "fascia": "fuori",
+     "posto_vero": 12
+    },
+    {
      "profilo": "P-013",
-     "voto": 70,
-     "confidenza": 83,
+     "voto": 69,
+     "confidenza": 85,
      "fascia": "fuori",
      "posto_vero": 16
     },
     {
      "profilo": "P-064",
-     "voto": 69,
-     "confidenza": 89,
+     "voto": 68,
+     "confidenza": 90,
      "fascia": "fuori",
      "posto_vero": 9
-    },
-    {
-     "profilo": "P-094",
-     "voto": 68,
-     "confidenza": 79,
-     "fascia": "fuori",
-     "posto_vero": 27
     }
    ],
-   "esito": "forte",
+   "esito": "rosa",
    "persona_piu_affine": "P-027",
    "posto_nel_match": 1
   },
@@ -815,18 +815,18 @@
    ],
    "match": [
     {
-     "profilo": "P-100",
-     "voto": 90,
-     "confidenza": 78,
-     "fascia": "forte",
-     "posto_vero": 1
-    },
-    {
      "profilo": "P-032",
-     "voto": 89,
-     "confidenza": 77,
+     "voto": 88,
+     "confidenza": 75,
      "fascia": "forte",
      "posto_vero": 18
+    },
+    {
+     "profilo": "P-100",
+     "voto": 88,
+     "confidenza": 75,
+     "fascia": "forte",
+     "posto_vero": 1
     },
     {
      "profilo": "P-042",
@@ -837,57 +837,57 @@
     },
     {
      "profilo": "P-012",
-     "voto": 86,
-     "confidenza": 78,
+     "voto": 85,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 13
     },
     {
      "profilo": "P-030",
-     "voto": 85,
-     "confidenza": 77,
+     "voto": 84,
+     "confidenza": 78,
      "fascia": "valutare",
      "posto_vero": 10
     },
     {
-     "profilo": "P-054",
-     "voto": 83,
-     "confidenza": 82,
-     "fascia": "valutare",
-     "posto_vero": 8
-    },
-    {
      "profilo": "P-026",
-     "voto": 82,
-     "confidenza": 88,
+     "voto": 81,
+     "confidenza": 90,
      "fascia": "valutare",
      "posto_vero": 56
     },
     {
      "profilo": "P-092",
-     "voto": 80,
-     "confidenza": 82,
+     "voto": 79,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 58
     },
     {
+     "profilo": "P-054",
+     "voto": 79,
+     "confidenza": 82,
+     "fascia": "valutare",
+     "posto_vero": 8
+    },
+    {
      "profilo": "P-024",
-     "voto": 78,
-     "confidenza": 78,
+     "voto": 77,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
      "profilo": "P-016",
-     "voto": 78,
-     "confidenza": 77,
+     "voto": 77,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 4
     }
    ],
    "esito": "forte",
    "persona_piu_affine": "P-100",
-   "posto_nel_match": 1
+   "posto_nel_match": 2
   },
   {
    "n": 8,
@@ -933,8 +933,8 @@
    "match": [
     {
      "profilo": "P-040",
-     "voto": 89,
-     "confidenza": 82,
+     "voto": 90,
+     "confidenza": 83,
      "fascia": "forte",
      "posto_vero": 1
     },
@@ -951,13 +951,6 @@
      "confidenza": 61,
      "fascia": "valutare",
      "posto_vero": 9
-    },
-    {
-     "profilo": "P-014",
-     "voto": 84,
-     "confidenza": 77,
-     "fascia": "valutare",
-     "posto_vero": 33
     },
     {
      "profilo": "P-007",
@@ -988,6 +981,13 @@
      "posto_vero": 40
     },
     {
+     "profilo": "P-014",
+     "voto": 79,
+     "confidenza": 80,
+     "fascia": "valutare",
+     "posto_vero": 33
+    },
+    {
      "profilo": "P-036",
      "voto": 77,
      "confidenza": 66,
@@ -996,8 +996,8 @@
     },
     {
      "profilo": "P-074",
-     "voto": 77,
-     "confidenza": 71,
+     "voto": 76,
+     "confidenza": 69,
      "fascia": "valutare",
      "posto_vero": 10
     }
@@ -1049,71 +1049,71 @@
    "match": [
     {
      "profilo": "P-044",
-     "voto": 90,
-     "confidenza": 84,
+     "voto": 92,
+     "confidenza": 87,
      "fascia": "forte",
      "posto_vero": 7
     },
     {
      "profilo": "P-026",
-     "voto": 86,
-     "confidenza": 77,
+     "voto": 87,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 12
     },
     {
      "profilo": "P-092",
-     "voto": 83,
-     "confidenza": 79,
+     "voto": 84,
+     "confidenza": 78,
      "fascia": "valutare",
      "posto_vero": 5
     },
     {
-     "profilo": "P-078",
-     "voto": 81,
-     "confidenza": 81,
-     "fascia": "valutare",
-     "posto_vero": 6
-    },
-    {
      "profilo": "P-075",
-     "voto": 79,
-     "confidenza": 89,
+     "voto": 80,
+     "confidenza": 90,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
+     "profilo": "P-078",
+     "voto": 78,
+     "confidenza": 78,
+     "fascia": "valutare",
+     "posto_vero": 6
+    },
+    {
      "profilo": "P-060",
-     "voto": 76,
-     "confidenza": 68,
+     "voto": 77,
+     "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-071",
-     "voto": 76,
-     "confidenza": 72,
+     "voto": 77,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 4
     },
     {
      "profilo": "P-039",
-     "voto": 72,
-     "confidenza": 69,
+     "voto": 73,
+     "confidenza": 68,
      "fascia": "fuori",
      "posto_vero": 23
     },
     {
      "profilo": "P-085",
-     "voto": 69,
-     "confidenza": 65,
+     "voto": 70,
+     "confidenza": 64,
      "fascia": "fuori",
      "posto_vero": 8
     },
     {
      "profilo": "P-095",
-     "voto": 68,
-     "confidenza": 85,
+     "voto": 69,
+     "confidenza": 84,
      "fascia": "fuori",
      "posto_vero": 27
     }
@@ -1165,38 +1165,31 @@
    "match": [
     {
      "profilo": "P-031",
-     "voto": 78,
-     "confidenza": 77,
+     "voto": 74,
+     "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
-     "profilo": "P-069",
-     "voto": 75,
-     "confidenza": 67,
-     "fascia": "valutare",
-     "posto_vero": 3
-    },
-    {
      "profilo": "P-057",
-     "voto": 71,
-     "confidenza": 86,
+     "voto": 72,
+     "confidenza": 84,
      "fascia": "fuori",
      "posto_vero": 14
     },
     {
-     "profilo": "P-065",
-     "voto": 69,
-     "confidenza": 76,
+     "profilo": "P-069",
+     "voto": 72,
+     "confidenza": 73,
      "fascia": "fuori",
-     "posto_vero": 12
+     "posto_vero": 3
     },
     {
-     "profilo": "P-078",
-     "voto": 65,
-     "confidenza": 75,
+     "profilo": "P-065",
+     "voto": 69,
+     "confidenza": 77,
      "fascia": "fuori",
-     "posto_vero": 18
+     "posto_vero": 12
     },
     {
      "profilo": "P-093",
@@ -1213,25 +1206,32 @@
      "posto_vero": 13
     },
     {
+     "profilo": "P-078",
+     "voto": 61,
+     "confidenza": 77,
+     "fascia": "fuori",
+     "posto_vero": 18
+    },
+    {
      "profilo": "P-095",
-     "voto": 56,
+     "voto": 55,
      "confidenza": 78,
      "fascia": "fuori",
      "posto_vero": 27
     },
     {
-     "profilo": "P-005",
-     "voto": 55,
-     "confidenza": 92,
+     "profilo": "P-092",
+     "voto": 54,
+     "confidenza": 80,
      "fascia": "fuori",
-     "posto_vero": 17
+     "posto_vero": 54
     },
     {
-     "profilo": "P-048",
-     "voto": 55,
-     "confidenza": 82,
+     "profilo": "P-018",
+     "voto": 53,
+     "confidenza": 86,
      "fascia": "fuori",
-     "posto_vero": 34
+     "posto_vero": 7
     }
    ],
    "esito": "rosa",
@@ -1281,73 +1281,73 @@
    "match": [
     {
      "profilo": "P-001",
-     "voto": 92,
-     "confidenza": 80,
+     "voto": 91,
+     "confidenza": 78,
      "fascia": "forte",
      "posto_vero": 1
     },
     {
      "profilo": "P-029",
-     "voto": 91,
-     "confidenza": 84,
+     "voto": 90,
+     "confidenza": 82,
      "fascia": "forte",
      "posto_vero": 6
     },
     {
      "profilo": "P-009",
-     "voto": 88,
-     "confidenza": 72,
+     "voto": 87,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 11
     },
     {
-     "profilo": "P-079",
-     "voto": 87,
-     "confidenza": 82,
-     "fascia": "valutare",
-     "posto_vero": 5
-    },
-    {
      "profilo": "P-087",
-     "voto": 86,
-     "confidenza": 88,
+     "voto": 85,
+     "confidenza": 90,
      "fascia": "valutare",
      "posto_vero": 9
     },
     {
+     "profilo": "P-079",
+     "voto": 85,
+     "confidenza": 85,
+     "fascia": "valutare",
+     "posto_vero": 5
+    },
+    {
      "profilo": "P-019",
-     "voto": 84,
-     "confidenza": 89,
+     "voto": 83,
+     "confidenza": 90,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
-     "profilo": "P-097",
-     "voto": 83,
-     "confidenza": 87,
+     "profilo": "P-073",
+     "voto": 81,
+     "confidenza": 93,
      "fascia": "valutare",
-     "posto_vero": 12
+     "posto_vero": 24
     },
     {
      "profilo": "P-067",
-     "voto": 83,
+     "voto": 78,
      "confidenza": 85,
      "fascia": "valutare",
      "posto_vero": 17
     },
     {
-     "profilo": "P-073",
-     "voto": 83,
-     "confidenza": 90,
+     "profilo": "P-097",
+     "voto": 78,
+     "confidenza": 86,
      "fascia": "valutare",
-     "posto_vero": 24
+     "posto_vero": 12
     },
     {
-     "profilo": "P-010",
-     "voto": 76,
-     "confidenza": 76,
+     "profilo": "P-061",
+     "voto": 75,
+     "confidenza": 71,
      "fascia": "valutare",
-     "posto_vero": 15
+     "posto_vero": 10
     }
    ],
    "esito": "forte",
@@ -1396,6 +1396,13 @@
    ],
    "match": [
     {
+     "profilo": "P-030",
+     "voto": 86,
+     "confidenza": 70,
+     "fascia": "valutare",
+     "posto_vero": 3
+    },
+    {
      "profilo": "P-062",
      "voto": 86,
      "confidenza": 82,
@@ -1403,39 +1410,32 @@
      "posto_vero": 2
     },
     {
-     "profilo": "P-048",
-     "voto": 85,
-     "confidenza": 71,
-     "fascia": "valutare",
-     "posto_vero": 4
-    },
-    {
-     "profilo": "P-030",
-     "voto": 84,
-     "confidenza": 73,
-     "fascia": "valutare",
-     "posto_vero": 3
-    },
-    {
      "profilo": "P-100",
-     "voto": 82,
-     "confidenza": 73,
+     "voto": 84,
+     "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 8
     },
     {
+     "profilo": "P-048",
+     "voto": 81,
+     "confidenza": 78,
+     "fascia": "valutare",
+     "posto_vero": 4
+    },
+    {
      "profilo": "P-012",
-     "voto": 78,
-     "confidenza": 70,
+     "voto": 79,
+     "confidenza": 72,
      "fascia": "valutare",
      "posto_vero": 11
     },
     {
-     "profilo": "P-018",
+     "profilo": "P-032",
      "voto": 78,
-     "confidenza": 78,
+     "confidenza": 70,
      "fascia": "valutare",
-     "posto_vero": 1
+     "posto_vero": 40
     },
     {
      "profilo": "P-054",
@@ -1445,30 +1445,30 @@
      "posto_vero": 5
     },
     {
-     "profilo": "P-032",
-     "voto": 76,
-     "confidenza": 67,
-     "fascia": "valutare",
-     "posto_vero": 40
-    },
-    {
-     "profilo": "P-011",
+     "profilo": "P-018",
      "voto": 75,
-     "confidenza": 82,
+     "confidenza": 75,
      "fascia": "valutare",
-     "posto_vero": 16
+     "posto_vero": 1
     },
     {
      "profilo": "P-045",
-     "voto": 72,
-     "confidenza": 70,
+     "voto": 73,
+     "confidenza": 69,
      "fascia": "fuori",
      "posto_vero": 15
+    },
+    {
+     "profilo": "P-042",
+     "voto": 72,
+     "confidenza": 69,
+     "fascia": "fuori",
+     "posto_vero": 9
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-018",
-   "posto_nel_match": 6
+   "posto_nel_match": 8
   },
   {
    "n": 13,
@@ -1534,8 +1534,8 @@
     },
     {
      "profilo": "P-068",
-     "voto": 85,
-     "confidenza": 83,
+     "voto": 84,
+     "confidenza": 85,
      "fascia": "valutare",
      "posto_vero": 2
     },
@@ -1547,13 +1547,6 @@
      "posto_vero": 18
     },
     {
-     "profilo": "P-072",
-     "voto": 82,
-     "confidenza": 73,
-     "fascia": "valutare",
-     "posto_vero": 13
-    },
-    {
      "profilo": "P-024",
      "voto": 81,
      "confidenza": 82,
@@ -1561,16 +1554,16 @@
      "posto_vero": 3
     },
     {
-     "profilo": "P-014",
+     "profilo": "P-072",
      "voto": 81,
-     "confidenza": 87,
+     "confidenza": 75,
      "fascia": "valutare",
-     "posto_vero": 34
+     "posto_vero": 13
     },
     {
      "profilo": "P-062",
-     "voto": 81,
-     "confidenza": 97,
+     "voto": 79,
+     "confidenza": 94,
      "fascia": "valutare",
      "posto_vero": 4
     },
@@ -1580,6 +1573,13 @@
      "confidenza": 85,
      "fascia": "valutare",
      "posto_vero": 11
+    },
+    {
+     "profilo": "P-083",
+     "voto": 79,
+     "confidenza": 70,
+     "fascia": "valutare",
+     "posto_vero": 22
     }
    ],
    "esito": "forte",
@@ -1628,79 +1628,79 @@
    ],
    "match": [
     {
-     "profilo": "P-054",
-     "voto": 85,
-     "confidenza": 79,
-     "fascia": "valutare",
-     "posto_vero": 3
-    },
-    {
      "profilo": "P-100",
-     "voto": 85,
-     "confidenza": 80,
+     "voto": 82,
+     "confidenza": 84,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
+     "profilo": "P-054",
+     "voto": 81,
+     "confidenza": 85,
+     "fascia": "valutare",
+     "posto_vero": 3
+    },
+    {
      "profilo": "P-062",
-     "voto": 83,
-     "confidenza": 92,
+     "voto": 80,
+     "confidenza": 94,
      "fascia": "valutare",
      "posto_vero": 9
     },
     {
      "profilo": "P-042",
-     "voto": 80,
-     "confidenza": 94,
+     "voto": 79,
+     "confidenza": 92,
      "fascia": "valutare",
      "posto_vero": 7
     },
     {
      "profilo": "P-030",
-     "voto": 79,
-     "confidenza": 80,
+     "voto": 78,
+     "confidenza": 79,
      "fascia": "valutare",
      "posto_vero": 4
     },
     {
-     "profilo": "P-032",
-     "voto": 78,
-     "confidenza": 81,
-     "fascia": "valutare",
-     "posto_vero": 19
-    },
-    {
      "profilo": "P-012",
-     "voto": 78,
-     "confidenza": 82,
+     "voto": 76,
+     "confidenza": 79,
      "fascia": "valutare",
      "posto_vero": 12
     },
     {
-     "profilo": "P-035",
+     "profilo": "P-032",
      "voto": 75,
-     "confidenza": 72,
+     "confidenza": 77,
+     "fascia": "valutare",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-035",
+     "voto": 74,
+     "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 26
     },
     {
-     "profilo": "P-048",
-     "voto": 75,
+     "profilo": "P-016",
+     "voto": 73,
      "confidenza": 73,
-     "fascia": "valutare",
-     "posto_vero": 13
+     "fascia": "fuori",
+     "posto_vero": 5
     },
     {
      "profilo": "P-064",
-     "voto": 74,
-     "confidenza": 87,
-     "fascia": "valutare",
+     "voto": 72,
+     "confidenza": 90,
+     "fascia": "fuori",
      "posto_vero": 14
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-024",
-   "posto_nel_match": 12
+   "posto_nel_match": 11
   },
   {
    "n": 15,
@@ -1752,22 +1752,22 @@
     },
     {
      "profilo": "P-021",
-     "voto": 81,
-     "confidenza": 75,
+     "voto": 80,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 28
     },
     {
      "profilo": "P-057",
-     "voto": 80,
-     "confidenza": 92,
+     "voto": 79,
+     "confidenza": 90,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
      "profilo": "P-046",
-     "voto": 78,
-     "confidenza": 81,
+     "voto": 77,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 4
     },
@@ -1787,24 +1787,17 @@
     },
     {
      "profilo": "P-063",
-     "voto": 71,
-     "confidenza": 73,
+     "voto": 69,
+     "confidenza": 76,
      "fascia": "fuori",
      "posto_vero": 14
     },
     {
      "profilo": "P-033",
-     "voto": 70,
-     "confidenza": 66,
+     "voto": 69,
+     "confidenza": 68,
      "fascia": "fuori",
      "posto_vero": 20
-    },
-    {
-     "profilo": "P-055",
-     "voto": 69,
-     "confidenza": 72,
-     "fascia": "fuori",
-     "posto_vero": 32
     },
     {
      "profilo": "P-043",
@@ -1812,6 +1805,13 @@
      "confidenza": 74,
      "fascia": "fuori",
      "posto_vero": 18
+    },
+    {
+     "profilo": "P-023",
+     "voto": 67,
+     "confidenza": 79,
+     "fascia": "fuori",
+     "posto_vero": 17
     }
    ],
    "esito": "rosa",
@@ -1875,8 +1875,8 @@
     },
     {
      "profilo": "P-064",
-     "voto": 71,
-     "confidenza": 83,
+     "voto": 70,
+     "confidenza": 85,
      "fascia": "fuori",
      "posto_vero": 11
     },
@@ -1923,11 +1923,11 @@
      "posto_vero": 24
     },
     {
-     "profilo": "P-078",
-     "voto": 66,
-     "confidenza": 76,
+     "profilo": "P-033",
+     "voto": 65,
+     "confidenza": 80,
      "fascia": "fuori",
-     "posto_vero": 29
+     "posto_vero": 33
     }
    ],
    "esito": "rosa",
@@ -1977,23 +1977,23 @@
    "match": [
     {
      "profilo": "P-078",
-     "voto": 82,
-     "confidenza": 81,
+     "voto": 85,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-060",
-     "voto": 74,
-     "confidenza": 61,
-     "fascia": "valutare",
+     "voto": 73,
+     "confidenza": 63,
+     "fascia": "fuori",
      "posto_vero": 5
     },
     {
      "profilo": "P-092",
-     "voto": 74,
-     "confidenza": 73,
-     "fascia": "valutare",
+     "voto": 73,
+     "confidenza": 74,
+     "fascia": "fuori",
      "posto_vero": 4
     },
     {
@@ -2012,8 +2012,8 @@
     },
     {
      "profilo": "P-042",
-     "voto": 69,
-     "confidenza": 89,
+     "voto": 68,
+     "confidenza": 90,
      "fascia": "fuori",
      "posto_vero": 9
     },
@@ -2039,11 +2039,11 @@
      "posto_vero": 41
     },
     {
-     "profilo": "P-094",
-     "voto": 65,
+     "profilo": "P-046",
+     "voto": 64,
      "confidenza": 74,
      "fascia": "fuori",
-     "posto_vero": 3
+     "posto_vero": 27
     }
    ],
    "esito": "rosa",
@@ -2093,13 +2093,6 @@
    ],
    "match": [
     {
-     "profilo": "P-100",
-     "voto": 82,
-     "confidenza": 77,
-     "fascia": "valutare",
-     "posto_vero": 4
-    },
-    {
      "profilo": "P-052",
      "voto": 81,
      "confidenza": 89,
@@ -2107,18 +2100,18 @@
      "posto_vero": 1
     },
     {
-     "profilo": "P-054",
+     "profilo": "P-100",
      "voto": 81,
      "confidenza": 79,
      "fascia": "valutare",
-     "posto_vero": 3
+     "posto_vero": 4
     },
     {
-     "profilo": "P-018",
+     "profilo": "P-054",
      "voto": 78,
-     "confidenza": 72,
+     "confidenza": 75,
      "fascia": "valutare",
-     "posto_vero": 2
+     "posto_vero": 3
     },
     {
      "profilo": "P-042",
@@ -2135,9 +2128,16 @@
      "posto_vero": 19
     },
     {
-     "profilo": "P-024",
+     "profilo": "P-018",
      "voto": 73,
-     "confidenza": 65,
+     "confidenza": 69,
+     "fascia": "fuori",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-024",
+     "voto": 72,
+     "confidenza": 66,
      "fascia": "fuori",
      "posto_vero": 8
     },
@@ -2149,23 +2149,23 @@
      "posto_vero": 12
     },
     {
-     "profilo": "P-062",
-     "voto": 69,
-     "confidenza": 83,
-     "fascia": "fuori",
-     "posto_vero": 9
-    },
-    {
      "profilo": "P-016",
      "voto": 68,
      "confidenza": 70,
      "fascia": "fuori",
      "posto_vero": 5
+    },
+    {
+     "profilo": "P-062",
+     "voto": 68,
+     "confidenza": 85,
+     "fascia": "fuori",
+     "posto_vero": 9
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-052",
-   "posto_nel_match": 2
+   "posto_nel_match": 1
   },
   {
    "n": 19,
@@ -2217,13 +2217,6 @@
      "posto_vero": 1
     },
     {
-     "profilo": "P-065",
-     "voto": 75,
-     "confidenza": 62,
-     "fascia": "valutare",
-     "posto_vero": 16
-    },
-    {
      "profilo": "P-087",
      "voto": 74,
      "confidenza": 78,
@@ -2252,18 +2245,18 @@
      "posto_vero": 45
     },
     {
-     "profilo": "P-001",
-     "voto": 71,
-     "confidenza": 68,
-     "fascia": "fuori",
-     "posto_vero": 72
-    },
-    {
      "profilo": "P-029",
      "voto": 71,
      "confidenza": 78,
      "fascia": "fuori",
      "posto_vero": 15
+    },
+    {
+     "profilo": "P-065",
+     "voto": 71,
+     "confidenza": 66,
+     "fascia": "fuori",
+     "posto_vero": 16
     },
     {
      "profilo": "P-019",
@@ -2278,6 +2271,13 @@
      "confidenza": 70,
      "fascia": "fuori",
      "posto_vero": 2
+    },
+    {
+     "profilo": "P-061",
+     "voto": 70,
+     "confidenza": 70,
+     "fascia": "fuori",
+     "posto_vero": 7
     }
    ],
    "esito": "rosa",
@@ -2327,22 +2327,22 @@
    "match": [
     {
      "profilo": "P-056",
-     "voto": 86,
-     "confidenza": 89,
+     "voto": 85,
+     "confidenza": 91,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-016",
-     "voto": 85,
-     "confidenza": 79,
+     "voto": 84,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 7
     },
     {
      "profilo": "P-024",
-     "voto": 80,
-     "confidenza": 81,
+     "voto": 79,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 68
     },
@@ -2362,8 +2362,8 @@
     },
     {
      "profilo": "P-032",
-     "voto": 76,
-     "confidenza": 78,
+     "voto": 75,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 43
     },
@@ -2383,17 +2383,17 @@
     },
     {
      "profilo": "P-049",
-     "voto": 72,
-     "confidenza": 78,
+     "voto": 71,
+     "confidenza": 80,
      "fascia": "fuori",
      "posto_vero": 38
     },
     {
-     "profilo": "P-072",
-     "voto": 72,
-     "confidenza": 68,
+     "profilo": "P-089",
+     "voto": 71,
+     "confidenza": 81,
      "fascia": "fuori",
-     "posto_vero": 13
+     "posto_vero": 26
     }
    ],
    "esito": "rosa",
@@ -2444,73 +2444,73 @@
    "match": [
     {
      "profilo": "P-066",
-     "voto": 86,
-     "confidenza": 68,
+     "voto": 88,
+     "confidenza": 65,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-083",
-     "voto": 73,
+     "voto": 75,
      "confidenza": 57,
-     "fascia": "fuori",
+     "fascia": "valutare",
      "posto_vero": 59
     },
     {
-     "profilo": "P-014",
-     "voto": 73,
-     "confidenza": 73,
-     "fascia": "fuori",
-     "posto_vero": 82
-    },
-    {
      "profilo": "P-036",
-     "voto": 72,
-     "confidenza": 66,
-     "fascia": "fuori",
+     "voto": 74,
+     "confidenza": 63,
+     "fascia": "valutare",
      "posto_vero": 15
     },
     {
-     "profilo": "P-004",
-     "voto": 71,
-     "confidenza": 72,
-     "fascia": "fuori",
-     "posto_vero": 65
-    },
-    {
-     "profilo": "P-050",
-     "voto": 71,
-     "confidenza": 72,
-     "fascia": "fuori",
-     "posto_vero": 13
-    },
-    {
      "profilo": "P-089",
-     "voto": 69,
-     "confidenza": 78,
+     "voto": 71,
+     "confidenza": 75,
      "fascia": "fuori",
      "posto_vero": 14
     },
     {
-     "profilo": "P-085",
-     "voto": 69,
-     "confidenza": 66,
-     "fascia": "fuori",
-     "posto_vero": 50
-    },
-    {
      "profilo": "P-040",
-     "voto": 69,
-     "confidenza": 85,
+     "voto": 71,
+     "confidenza": 82,
      "fascia": "fuori",
      "posto_vero": 8
     },
     {
+     "profilo": "P-085",
+     "voto": 70,
+     "confidenza": 65,
+     "fascia": "fuori",
+     "posto_vero": 50
+    },
+    {
      "profilo": "P-038",
-     "voto": 68,
-     "confidenza": 82,
+     "voto": 70,
+     "confidenza": 79,
      "fascia": "fuori",
      "posto_vero": 66
+    },
+    {
+     "profilo": "P-056",
+     "voto": 67,
+     "confidenza": 91,
+     "fascia": "fuori",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-041",
+     "voto": 66,
+     "confidenza": 80,
+     "fascia": "fuori",
+     "posto_vero": 40
+    },
+    {
+     "profilo": "P-058",
+     "voto": 62,
+     "confidenza": 75,
+     "fascia": "fuori",
+     "posto_vero": 2
     }
    ],
    "esito": "rosa",
@@ -2581,8 +2581,8 @@
     },
     {
      "profilo": "P-099",
-     "voto": 83,
-     "confidenza": 75,
+     "voto": 84,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 9
     },
@@ -2609,8 +2609,8 @@
     },
     {
      "profilo": "P-094",
-     "voto": 76,
-     "confidenza": 68,
+     "voto": 77,
+     "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 3
     },
@@ -2677,73 +2677,73 @@
    "match": [
     {
      "profilo": "P-029",
-     "voto": 93,
-     "confidenza": 83,
+     "voto": 92,
+     "confidenza": 82,
      "fascia": "forte",
      "posto_vero": 1
     },
     {
      "profilo": "P-001",
-     "voto": 93,
-     "confidenza": 78,
+     "voto": 92,
+     "confidenza": 76,
      "fascia": "forte",
      "posto_vero": 5
     },
     {
      "profilo": "P-079",
-     "voto": 92,
-     "confidenza": 84,
+     "voto": 90,
+     "confidenza": 81,
      "fascia": "forte",
      "posto_vero": 2
     },
     {
      "profilo": "P-073",
-     "voto": 86,
-     "confidenza": 82,
+     "voto": 85,
+     "confidenza": 84,
      "fascia": "valutare",
      "posto_vero": 8
     },
     {
-     "profilo": "P-067",
-     "voto": 84,
-     "confidenza": 82,
-     "fascia": "valutare",
-     "posto_vero": 11
-    },
-    {
      "profilo": "P-087",
-     "voto": 80,
-     "confidenza": 91,
+     "voto": 79,
+     "confidenza": 89,
      "fascia": "valutare",
      "posto_vero": 9
     },
     {
-     "profilo": "P-097",
-     "voto": 80,
+     "profilo": "P-067",
+     "voto": 79,
      "confidenza": 85,
      "fascia": "valutare",
-     "posto_vero": 15
-    },
-    {
-     "profilo": "P-010",
-     "voto": 78,
-     "confidenza": 77,
-     "fascia": "valutare",
-     "posto_vero": 23
+     "posto_vero": 11
     },
     {
      "profilo": "P-009",
-     "voto": 77,
-     "confidenza": 73,
+     "voto": 76,
+     "confidenza": 72,
      "fascia": "valutare",
      "posto_vero": 22
     },
     {
      "profilo": "P-019",
-     "voto": 77,
-     "confidenza": 85,
+     "voto": 76,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 3
+    },
+    {
+     "profilo": "P-097",
+     "voto": 74,
+     "confidenza": 78,
+     "fascia": "valutare",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-017",
+     "voto": 74,
+     "confidenza": 80,
+     "fascia": "valutare",
+     "posto_vero": 12
     }
    ],
    "esito": "forte",
@@ -2793,25 +2793,32 @@
    ],
    "match": [
     {
-     "profilo": "P-067",
-     "voto": 81,
-     "confidenza": 85,
-     "fascia": "valutare",
-     "posto_vero": 4
-    },
-    {
      "profilo": "P-073",
-     "voto": 79,
+     "voto": 83,
      "confidenza": 85,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
+     "profilo": "P-067",
+     "voto": 79,
+     "confidenza": 83,
+     "fascia": "valutare",
+     "posto_vero": 4
+    },
+    {
      "profilo": "P-087",
-     "voto": 77,
-     "confidenza": 84,
+     "voto": 78,
+     "confidenza": 86,
      "fascia": "valutare",
      "posto_vero": 6
+    },
+    {
+     "profilo": "P-079",
+     "voto": 77,
+     "confidenza": 80,
+     "fascia": "valutare",
+     "posto_vero": 26
     },
     {
      "profilo": "P-029",
@@ -2821,18 +2828,11 @@
      "posto_vero": 8
     },
     {
-     "profilo": "P-079",
-     "voto": 74,
-     "confidenza": 76,
+     "profilo": "P-017",
+     "voto": 75,
+     "confidenza": 80,
      "fascia": "valutare",
-     "posto_vero": 26
-    },
-    {
-     "profilo": "P-010",
-     "voto": 74,
-     "confidenza": 69,
-     "fascia": "valutare",
-     "posto_vero": 17
+     "posto_vero": 1
     },
     {
      "profilo": "P-001",
@@ -2842,30 +2842,30 @@
      "posto_vero": 91
     },
     {
+     "profilo": "P-009",
+     "voto": 72,
+     "confidenza": 70,
+     "fascia": "fuori",
+     "posto_vero": 13
+    },
+    {
      "profilo": "P-019",
-     "voto": 73,
-     "confidenza": 80,
+     "voto": 72,
+     "confidenza": 81,
      "fascia": "fuori",
      "posto_vero": 15
     },
     {
-     "profilo": "P-097",
-     "voto": 71,
-     "confidenza": 79,
+     "profilo": "P-020",
+     "voto": 72,
+     "confidenza": 70,
      "fascia": "fuori",
-     "posto_vero": 25
-    },
-    {
-     "profilo": "P-009",
-     "voto": 70,
-     "confidenza": 73,
-     "fascia": "fuori",
-     "posto_vero": 13
+     "posto_vero": 9
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-017",
-   "posto_nel_match": 11
+   "posto_nel_match": 6
   },
   {
    "n": 25,
@@ -2909,18 +2909,18 @@
    ],
    "match": [
     {
-     "profilo": "P-081",
-     "voto": 83,
-     "confidenza": 80,
-     "fascia": "valutare",
-     "posto_vero": 22
-    },
-    {
      "profilo": "P-036",
      "voto": 83,
      "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 8
+    },
+    {
+     "profilo": "P-081",
+     "voto": 82,
+     "confidenza": 81,
+     "fascia": "valutare",
+     "posto_vero": 22
     },
     {
      "profilo": "P-021",
@@ -2960,7 +2960,7 @@
     {
      "profilo": "P-050",
      "voto": 76,
-     "confidenza": 71,
+     "confidenza": 72,
      "fascia": "valutare",
      "posto_vero": 13
     },
@@ -2981,7 +2981,7 @@
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-095",
-   "posto_nel_match": 15
+   "posto_nel_match": 14
   },
   {
    "n": 26,
@@ -3026,73 +3026,73 @@
    "match": [
     {
      "profilo": "P-032",
-     "voto": 86,
-     "confidenza": 78,
+     "voto": 84,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 19
     },
     {
      "profilo": "P-072",
-     "voto": 85,
-     "confidenza": 66,
+     "voto": 83,
+     "confidenza": 69,
      "fascia": "valutare",
      "posto_vero": 14
     },
     {
      "profilo": "P-068",
-     "voto": 84,
-     "confidenza": 81,
+     "voto": 82,
+     "confidenza": 84,
      "fascia": "valutare",
      "posto_vero": 8
     },
     {
      "profilo": "P-098",
-     "voto": 83,
-     "confidenza": 83,
+     "voto": 82,
+     "confidenza": 84,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-030",
-     "voto": 82,
-     "confidenza": 81,
+     "voto": 81,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
      "profilo": "P-012",
-     "voto": 81,
-     "confidenza": 86,
+     "voto": 79,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 10
     },
     {
-     "profilo": "P-100",
-     "voto": 79,
-     "confidenza": 83,
-     "fascia": "valutare",
-     "posto_vero": 5
-    },
-    {
      "profilo": "P-016",
-     "voto": 78,
-     "confidenza": 77,
+     "voto": 77,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 4
     },
     {
-     "profilo": "P-054",
-     "voto": 78,
-     "confidenza": 80,
+     "profilo": "P-100",
+     "voto": 76,
+     "confidenza": 78,
      "fascia": "valutare",
-     "posto_vero": 3
+     "posto_vero": 5
     },
     {
      "profilo": "P-007",
-     "voto": 78,
-     "confidenza": 67,
+     "voto": 76,
+     "confidenza": 64,
      "fascia": "valutare",
      "posto_vero": 38
+    },
+    {
+     "profilo": "P-054",
+     "voto": 75,
+     "confidenza": 76,
+     "fascia": "valutare",
+     "posto_vero": 3
     }
    ],
    "esito": "rosa",
@@ -3142,73 +3142,73 @@
    "match": [
     {
      "profilo": "P-045",
-     "voto": 82,
-     "confidenza": 81,
+     "voto": 81,
+     "confidenza": 82,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-070",
-     "voto": 80,
-     "confidenza": 92,
+     "voto": 79,
+     "confidenza": 91,
      "fascia": "valutare",
      "posto_vero": 4
     },
     {
      "profilo": "P-062",
-     "voto": 76,
-     "confidenza": 84,
+     "voto": 74,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 5
     },
     {
      "profilo": "P-028",
-     "voto": 75,
-     "confidenza": 80,
+     "voto": 74,
+     "confidenza": 79,
      "fascia": "valutare",
      "posto_vero": 15
     },
     {
      "profilo": "P-100",
-     "voto": 73,
-     "confidenza": 74,
+     "voto": 72,
+     "confidenza": 75,
      "fascia": "fuori",
      "posto_vero": 28
     },
     {
      "profilo": "P-002",
-     "voto": 73,
-     "confidenza": 83,
+     "voto": 72,
+     "confidenza": 85,
      "fascia": "fuori",
      "posto_vero": 31
     },
     {
-     "profilo": "P-018",
-     "voto": 72,
-     "confidenza": 74,
-     "fascia": "fuori",
-     "posto_vero": 8
-    },
-    {
      "profilo": "P-034",
-     "voto": 72,
-     "confidenza": 89,
+     "voto": 70,
+     "confidenza": 92,
      "fascia": "fuori",
      "posto_vero": 10
     },
     {
-     "profilo": "P-011",
-     "voto": 70,
-     "confidenza": 85,
-     "fascia": "fuori",
-     "posto_vero": 6
-    },
-    {
      "profilo": "P-080",
-     "voto": 69,
-     "confidenza": 92,
+     "voto": 68,
+     "confidenza": 94,
      "fascia": "fuori",
      "posto_vero": 47
+    },
+    {
+     "profilo": "P-022",
+     "voto": 68,
+     "confidenza": 88,
+     "fascia": "fuori",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-066",
+     "voto": 68,
+     "confidenza": 80,
+     "fascia": "fuori",
+     "posto_vero": 7
     }
    ],
    "esito": "rosa",
@@ -3258,78 +3258,78 @@
    "match": [
     {
      "profilo": "P-026",
-     "voto": 89,
-     "confidenza": 80,
+     "voto": 88,
+     "confidenza": 78,
      "fascia": "forte",
      "posto_vero": 9
     },
     {
-     "profilo": "P-042",
-     "voto": 88,
-     "confidenza": 83,
-     "fascia": "forte",
-     "posto_vero": 1
-    },
-    {
      "profilo": "P-092",
-     "voto": 88,
-     "confidenza": 75,
-     "fascia": "forte",
+     "voto": 87,
+     "confidenza": 77,
+     "fascia": "valutare",
      "posto_vero": 8
     },
     {
-     "profilo": "P-044",
-     "voto": 83,
+     "profilo": "P-042",
+     "voto": 87,
      "confidenza": 85,
+     "fascia": "valutare",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-044",
+     "voto": 82,
+     "confidenza": 87,
      "fascia": "valutare",
      "posto_vero": 15
     },
     {
      "profilo": "P-052",
-     "voto": 79,
-     "confidenza": 85,
+     "voto": 78,
+     "confidenza": 84,
      "fascia": "valutare",
      "posto_vero": 5
     },
     {
      "profilo": "P-024",
-     "voto": 77,
-     "confidenza": 76,
+     "voto": 76,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
-     "profilo": "P-012",
-     "voto": 75,
-     "confidenza": 69,
-     "fascia": "valutare",
-     "posto_vero": 3
-    },
-    {
      "profilo": "P-035",
-     "voto": 73,
-     "confidenza": 64,
+     "voto": 72,
+     "confidenza": 66,
      "fascia": "fuori",
      "posto_vero": 35
     },
     {
-     "profilo": "P-048",
-     "voto": 69,
-     "confidenza": 68,
+     "profilo": "P-012",
+     "voto": 72,
+     "confidenza": 70,
      "fascia": "fuori",
-     "posto_vero": 11
+     "posto_vero": 3
     },
     {
      "profilo": "P-032",
-     "voto": 69,
-     "confidenza": 72,
+     "voto": 68,
+     "confidenza": 73,
      "fascia": "fuori",
      "posto_vero": 23
+    },
+    {
+     "profilo": "P-100",
+     "voto": 64,
+     "confidenza": 76,
+     "fascia": "fuori",
+     "posto_vero": 6
     }
    ],
    "esito": "forte",
    "persona_piu_affine": "P-042",
-   "posto_nel_match": 2
+   "posto_nel_match": 3
   },
   {
    "n": 29,
@@ -3382,22 +3382,15 @@
     },
     {
      "profilo": "P-005",
-     "voto": 81,
-     "confidenza": 82,
+     "voto": 82,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 32
     },
     {
-     "profilo": "P-065",
-     "voto": 81,
-     "confidenza": 73,
-     "fascia": "valutare",
-     "posto_vero": 24
-    },
-    {
      "profilo": "P-087",
-     "voto": 80,
-     "confidenza": 89,
+     "voto": 81,
+     "confidenza": 90,
      "fascia": "valutare",
      "posto_vero": 11
     },
@@ -3410,17 +3403,24 @@
     },
     {
      "profilo": "P-029",
-     "voto": 77,
-     "confidenza": 78,
+     "voto": 78,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 10
     },
     {
-     "profilo": "P-097",
+     "profilo": "P-065",
      "voto": 77,
-     "confidenza": 79,
+     "confidenza": 69,
      "fascia": "valutare",
-     "posto_vero": 33
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-031",
+     "voto": 76,
+     "confidenza": 70,
+     "fascia": "valutare",
+     "posto_vero": 39
     },
     {
      "profilo": "P-093",
@@ -3430,23 +3430,23 @@
      "posto_vero": 38
     },
     {
-     "profilo": "P-067",
+     "profilo": "P-018",
      "voto": 75,
-     "confidenza": 76,
+     "confidenza": 69,
      "fascia": "valutare",
-     "posto_vero": 26
+     "posto_vero": 1
     },
     {
      "profilo": "P-073",
-     "voto": 74,
-     "confidenza": 77,
+     "voto": 75,
+     "confidenza": 79,
      "fascia": "valutare",
      "posto_vero": 20
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-018",
-   "posto_nel_match": 17
+   "posto_nel_match": 9
   },
   {
    "n": 30,
@@ -3498,8 +3498,8 @@
     },
     {
      "profilo": "P-033",
-     "voto": 88,
-     "confidenza": 70,
+     "voto": 89,
+     "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 25
     },
@@ -3533,14 +3533,14 @@
     },
     {
      "profilo": "P-077",
-     "voto": 82,
-     "confidenza": 84,
+     "voto": 83,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 9
     },
     {
      "profilo": "P-063",
-     "voto": 82,
+     "voto": 80,
      "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 22
@@ -3606,65 +3606,58 @@
    ],
    "match": [
     {
-     "profilo": "P-083",
-     "voto": 90,
-     "confidenza": 66,
-     "fascia": "valutare",
-     "posto_vero": 4
-    },
-    {
      "profilo": "P-049",
-     "voto": 90,
-     "confidenza": 78,
+     "voto": 89,
+     "confidenza": 77,
      "fascia": "forte",
      "posto_vero": 6
     },
     {
+     "profilo": "P-083",
+     "voto": 89,
+     "confidenza": 65,
+     "fascia": "valutare",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-014",
+     "voto": 89,
+     "confidenza": 80,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
      "profilo": "P-038",
-     "voto": 87,
-     "confidenza": 82,
+     "voto": 86,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
-     "profilo": "P-014",
-     "voto": 86,
-     "confidenza": 80,
-     "fascia": "valutare",
-     "posto_vero": 1
-    },
-    {
      "profilo": "P-074",
-     "voto": 85,
-     "confidenza": 76,
+     "voto": 84,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 3
     },
     {
      "profilo": "P-007",
-     "voto": 85,
-     "confidenza": 76,
+     "voto": 84,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 9
     },
     {
-     "profilo": "P-004",
-     "voto": 80,
-     "confidenza": 83,
-     "fascia": "valutare",
-     "posto_vero": 10
-    },
-    {
      "profilo": "P-076",
-     "voto": 79,
-     "confidenza": 89,
+     "voto": 78,
+     "confidenza": 87,
      "fascia": "valutare",
      "posto_vero": 21
     },
     {
      "profilo": "P-085",
-     "voto": 77,
-     "confidenza": 67,
+     "voto": 76,
+     "confidenza": 65,
      "fascia": "valutare",
      "posto_vero": 59
     },
@@ -3674,11 +3667,18 @@
      "confidenza": 68,
      "fascia": "valutare",
      "posto_vero": 8
+    },
+    {
+     "profilo": "P-004",
+     "voto": 75,
+     "confidenza": 76,
+     "fascia": "valutare",
+     "posto_vero": 10
     }
    ],
    "esito": "forte",
    "persona_piu_affine": "P-014",
-   "posto_nel_match": 4
+   "posto_nel_match": 3
   },
   {
    "n": 32,
@@ -3736,6 +3736,13 @@
      "posto_vero": 2
     },
     {
+     "profilo": "P-014",
+     "voto": 87,
+     "confidenza": 78,
+     "fascia": "valutare",
+     "posto_vero": 5
+    },
+    {
      "profilo": "P-049",
      "voto": 86,
      "confidenza": 76,
@@ -3751,22 +3758,15 @@
     },
     {
      "profilo": "P-066",
-     "voto": 85,
-     "confidenza": 74,
+     "voto": 84,
+     "confidenza": 75,
      "fascia": "valutare",
      "posto_vero": 38
     },
     {
-     "profilo": "P-014",
-     "voto": 83,
-     "confidenza": 83,
-     "fascia": "valutare",
-     "posto_vero": 5
-    },
-    {
      "profilo": "P-007",
-     "voto": 82,
-     "confidenza": 78,
+     "voto": 81,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 6
     },
@@ -3778,16 +3778,16 @@
      "posto_vero": 28
     },
     {
-     "profilo": "P-004",
-     "voto": 79,
-     "confidenza": 80,
+     "profilo": "P-086",
+     "voto": 78,
+     "confidenza": 79,
      "fascia": "valutare",
-     "posto_vero": 15
+     "posto_vero": 13
     },
     {
      "profilo": "P-040",
-     "voto": 78,
-     "confidenza": 90,
+     "voto": 77,
+     "confidenza": 89,
      "fascia": "valutare",
      "posto_vero": 41
     }
@@ -3840,8 +3840,8 @@
    "match": [
     {
      "profilo": "P-047",
-     "voto": 81,
-     "confidenza": 76,
+     "voto": 82,
+     "confidenza": 75,
      "fascia": "valutare",
      "posto_vero": 1
     },
@@ -3854,31 +3854,10 @@
     },
     {
      "profilo": "P-031",
-     "voto": 75,
+     "voto": 73,
      "confidenza": 69,
-     "fascia": "valutare",
+     "fascia": "fuori",
      "posto_vero": 53
-    },
-    {
-     "profilo": "P-020",
-     "voto": 71,
-     "confidenza": 70,
-     "fascia": "fuori",
-     "posto_vero": 9
-    },
-    {
-     "profilo": "P-053",
-     "voto": 70,
-     "confidenza": 80,
-     "fascia": "fuori",
-     "posto_vero": 15
-    },
-    {
-     "profilo": "P-088",
-     "voto": 69,
-     "confidenza": 75,
-     "fascia": "fuori",
-     "posto_vero": 8
     },
     {
      "profilo": "P-058",
@@ -3889,10 +3868,24 @@
     },
     {
      "profilo": "P-022",
-     "voto": 68,
-     "confidenza": 80,
+     "voto": 69,
+     "confidenza": 78,
      "fascia": "fuori",
      "posto_vero": 17
+    },
+    {
+     "profilo": "P-088",
+     "voto": 68,
+     "confidenza": 77,
+     "fascia": "fuori",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-020",
+     "voto": 67,
+     "confidenza": 78,
+     "fascia": "fuori",
+     "posto_vero": 9
     },
     {
      "profilo": "P-082",
@@ -3902,11 +3895,18 @@
      "posto_vero": 25
     },
     {
-     "profilo": "P-065",
-     "voto": 64,
-     "confidenza": 75,
+     "profilo": "P-066",
+     "voto": 63,
+     "confidenza": 74,
      "fascia": "fuori",
-     "posto_vero": 33
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-053",
+     "voto": 61,
+     "confidenza": 88,
+     "fascia": "fuori",
+     "posto_vero": 15
     }
    ],
    "esito": "rosa",
@@ -3956,17 +3956,10 @@
    "match": [
     {
      "profilo": "P-071",
-     "voto": 91,
-     "confidenza": 72,
+     "voto": 92,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 1
-    },
-    {
-     "profilo": "P-053",
-     "voto": 75,
-     "confidenza": 79,
-     "fascia": "valutare",
-     "posto_vero": 51
     },
     {
      "profilo": "P-095",
@@ -3976,11 +3969,18 @@
      "posto_vero": 7
     },
     {
-     "profilo": "P-078",
-     "voto": 72,
-     "confidenza": 68,
+     "profilo": "P-053",
+     "voto": 71,
+     "confidenza": 83,
      "fascia": "fuori",
-     "posto_vero": 17
+     "posto_vero": 51
+    },
+    {
+     "profilo": "P-021",
+     "voto": 70,
+     "confidenza": 67,
+     "fascia": "fuori",
+     "posto_vero": 38
     },
     {
      "profilo": "P-037",
@@ -3990,18 +3990,11 @@
      "posto_vero": 12
     },
     {
-     "profilo": "P-021",
-     "voto": 68,
-     "confidenza": 70,
+     "profilo": "P-031",
+     "voto": 67,
+     "confidenza": 65,
      "fascia": "fuori",
-     "posto_vero": 38
-    },
-    {
-     "profilo": "P-067",
-     "voto": 66,
-     "confidenza": 92,
-     "fascia": "fuori",
-     "posto_vero": 54
+     "posto_vero": 44
     },
     {
      "profilo": "P-027",
@@ -4018,11 +4011,18 @@
      "posto_vero": 25
     },
     {
-     "profilo": "P-065",
-     "voto": 64,
-     "confidenza": 64,
+     "profilo": "P-055",
+     "voto": 65,
+     "confidenza": 76,
      "fascia": "fuori",
-     "posto_vero": 26
+     "posto_vero": 27
+    },
+    {
+     "profilo": "P-013",
+     "voto": 65,
+     "confidenza": 85,
+     "fascia": "fuori",
+     "posto_vero": 6
     }
    ],
    "esito": "rosa",
@@ -4072,8 +4072,8 @@
    "match": [
     {
      "profilo": "P-061",
-     "voto": 83,
-     "confidenza": 76,
+     "voto": 82,
+     "confidenza": 78,
      "fascia": "valutare",
      "posto_vero": 1
     },
@@ -4086,35 +4086,28 @@
     },
     {
      "profilo": "P-029",
-     "voto": 73,
-     "confidenza": 80,
+     "voto": 72,
+     "confidenza": 81,
      "fascia": "fuori",
      "posto_vero": 5
     },
     {
-     "profilo": "P-001",
-     "voto": 70,
+     "profilo": "P-069",
+     "voto": 71,
      "confidenza": 72,
      "fascia": "fuori",
-     "posto_vero": 55
-    },
-    {
-     "profilo": "P-067",
-     "voto": 68,
-     "confidenza": 89,
-     "fascia": "fuori",
-     "posto_vero": 19
+     "posto_vero": 4
     },
     {
      "profilo": "P-081",
-     "voto": 68,
-     "confidenza": 91,
+     "voto": 67,
+     "confidenza": 93,
      "fascia": "fuori",
      "posto_vero": 21
     },
     {
      "profilo": "P-087",
-     "voto": 66,
+     "voto": 65,
      "confidenza": 93,
      "fascia": "fuori",
      "posto_vero": 12
@@ -4127,18 +4120,25 @@
      "posto_vero": 9
     },
     {
-     "profilo": "P-019",
+     "profilo": "P-067",
      "voto": 63,
-     "confidenza": 94,
+     "confidenza": 93,
      "fascia": "fuori",
-     "posto_vero": 13
+     "posto_vero": 19
     },
     {
-     "profilo": "P-088",
+     "profilo": "P-055",
      "voto": 62,
+     "confidenza": 78,
+     "fascia": "fuori",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-084",
+     "voto": 61,
      "confidenza": 74,
      "fascia": "fuori",
-     "posto_vero": 34
+     "posto_vero": 3
     }
    ],
    "esito": "rosa",
@@ -4188,8 +4188,8 @@
    "match": [
     {
      "profilo": "P-001",
-     "voto": 92,
-     "confidenza": 73,
+     "voto": 91,
+     "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 4
     },
@@ -4223,31 +4223,17 @@
     },
     {
      "profilo": "P-029",
-     "voto": 79,
-     "confidenza": 87,
+     "voto": 78,
+     "confidenza": 85,
      "fascia": "valutare",
      "posto_vero": 5
     },
     {
-     "profilo": "P-067",
-     "voto": 78,
-     "confidenza": 87,
-     "fascia": "valutare",
-     "posto_vero": 23
-    },
-    {
      "profilo": "P-079",
-     "voto": 77,
-     "confidenza": 85,
+     "voto": 76,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 2
-    },
-    {
-     "profilo": "P-097",
-     "voto": 77,
-     "confidenza": 74,
-     "fascia": "valutare",
-     "posto_vero": 13
     },
     {
      "profilo": "P-061",
@@ -4255,6 +4241,20 @@
      "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 9
+    },
+    {
+     "profilo": "P-067",
+     "voto": 73,
+     "confidenza": 84,
+     "fascia": "fuori",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-097",
+     "voto": 73,
+     "confidenza": 72,
+     "fascia": "fuori",
+     "posto_vero": 13
     }
    ],
    "esito": "forte",
@@ -4305,17 +4305,10 @@
    "match": [
     {
      "profilo": "P-086",
-     "voto": 91,
-     "confidenza": 73,
+     "voto": 89,
+     "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 4
-    },
-    {
-     "profilo": "P-049",
-     "voto": 86,
-     "confidenza": 69,
-     "fascia": "valutare",
-     "posto_vero": 6
     },
     {
      "profilo": "P-090",
@@ -4325,58 +4318,65 @@
      "posto_vero": 1
     },
     {
-     "profilo": "P-028",
+     "profilo": "P-049",
      "voto": 85,
-     "confidenza": 79,
+     "confidenza": 71,
+     "fascia": "valutare",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-028",
+     "voto": 84,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 7
     },
     {
      "profilo": "P-091",
-     "voto": 85,
-     "confidenza": 76,
+     "voto": 84,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 3
     },
     {
      "profilo": "P-080",
-     "voto": 84,
-     "confidenza": 86,
+     "voto": 83,
+     "confidenza": 88,
      "fascia": "valutare",
      "posto_vero": 11
     },
     {
-     "profilo": "P-011",
-     "voto": 82,
-     "confidenza": 86,
-     "fascia": "valutare",
-     "posto_vero": 5
-    },
-    {
      "profilo": "P-076",
-     "voto": 82,
-     "confidenza": 79,
+     "voto": 81,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 9
     },
     {
-     "profilo": "P-034",
+     "profilo": "P-010",
      "voto": 80,
-     "confidenza": 91,
+     "confidenza": 86,
      "fascia": "valutare",
-     "posto_vero": 17
+     "posto_vero": 8
     },
     {
      "profilo": "P-089",
-     "voto": 80,
-     "confidenza": 80,
+     "voto": 78,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 10
+    },
+    {
+     "profilo": "P-034",
+     "voto": 78,
+     "confidenza": 88,
+     "fascia": "valutare",
+     "posto_vero": 17
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-090",
-   "posto_nel_match": 3
+   "posto_nel_match": 2
   },
   {
    "n": 38,
@@ -4421,31 +4421,45 @@
    "match": [
     {
      "profilo": "P-086",
-     "voto": 84,
-     "confidenza": 77,
+     "voto": 83,
+     "confidenza": 79,
      "fascia": "valutare",
      "posto_vero": 7
     },
     {
      "profilo": "P-028",
-     "voto": 83,
-     "confidenza": 86,
+     "voto": 82,
+     "confidenza": 87,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
      "profilo": "P-066",
-     "voto": 83,
-     "confidenza": 78,
+     "voto": 82,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 17
     },
     {
      "profilo": "P-080",
-     "voto": 81,
-     "confidenza": 95,
+     "voto": 80,
+     "confidenza": 93,
      "fascia": "valutare",
      "posto_vero": 16
+    },
+    {
+     "profilo": "P-090",
+     "voto": 80,
+     "confidenza": 81,
+     "fascia": "valutare",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-010",
+     "voto": 79,
+     "confidenza": 88,
+     "fascia": "valutare",
+     "posto_vero": 4
     },
     {
      "profilo": "P-091",
@@ -4462,16 +4476,9 @@
      "posto_vero": 12
     },
     {
-     "profilo": "P-090",
-     "voto": 79,
-     "confidenza": 79,
-     "fascia": "valutare",
-     "posto_vero": 3
-    },
-    {
      "profilo": "P-049",
-     "voto": 79,
-     "confidenza": 75,
+     "voto": 78,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 10
     },
@@ -4481,18 +4488,11 @@
      "confidenza": 78,
      "fascia": "valutare",
      "posto_vero": 8
-    },
-    {
-     "profilo": "P-070",
-     "voto": 78,
-     "confidenza": 88,
-     "fascia": "valutare",
-     "posto_vero": 11
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-091",
-   "posto_nel_match": 5
+   "posto_nel_match": 7
   },
   {
    "n": 39,
@@ -4537,38 +4537,24 @@
    "match": [
     {
      "profilo": "P-034",
-     "voto": 92,
-     "confidenza": 91,
+     "voto": 90,
+     "confidenza": 88,
      "fascia": "forte",
      "posto_vero": 5
     },
     {
-     "profilo": "P-011",
-     "voto": 88,
-     "confidenza": 85,
-     "fascia": "forte",
-     "posto_vero": 10
-    },
-    {
      "profilo": "P-080",
-     "voto": 88,
-     "confidenza": 84,
-     "fascia": "forte",
+     "voto": 86,
+     "confidenza": 87,
+     "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-086",
-     "voto": 87,
-     "confidenza": 76,
+     "voto": 84,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 12
-    },
-    {
-     "profilo": "P-072",
-     "voto": 83,
-     "confidenza": 72,
-     "fascia": "valutare",
-     "posto_vero": 3
     },
     {
      "profilo": "P-090",
@@ -4578,37 +4564,51 @@
      "posto_vero": 8
     },
     {
+     "profilo": "P-011",
+     "voto": 82,
+     "confidenza": 95,
+     "fascia": "valutare",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-072",
+     "voto": 80,
+     "confidenza": 74,
+     "fascia": "valutare",
+     "posto_vero": 3
+    },
+    {
      "profilo": "P-074",
-     "voto": 81,
-     "confidenza": 81,
+     "voto": 79,
+     "confidenza": 78,
      "fascia": "valutare",
      "posto_vero": 23
     },
     {
      "profilo": "P-062",
-     "voto": 77,
-     "confidenza": 92,
+     "voto": 76,
+     "confidenza": 90,
      "fascia": "valutare",
      "posto_vero": 16
     },
     {
      "profilo": "P-070",
-     "voto": 77,
-     "confidenza": 84,
+     "voto": 76,
+     "confidenza": 82,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
-     "profilo": "P-045",
-     "voto": 77,
-     "confidenza": 73,
+     "profilo": "P-049",
+     "voto": 75,
+     "confidenza": 76,
      "fascia": "valutare",
-     "posto_vero": 21
+     "posto_vero": 11
     }
    ],
    "esito": "forte",
    "persona_piu_affine": "P-080",
-   "posto_nel_match": 3
+   "posto_nel_match": 2
   },
   {
    "n": 40,
@@ -4660,8 +4660,8 @@
     },
     {
      "profilo": "P-084",
-     "voto": 80,
-     "confidenza": 83,
+     "voto": 78,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 9
     },
@@ -4673,20 +4673,6 @@
      "posto_vero": 6
     },
     {
-     "profilo": "P-034",
-     "voto": 77,
-     "confidenza": 74,
-     "fascia": "valutare",
-     "posto_vero": 5
-    },
-    {
-     "profilo": "P-072",
-     "voto": 77,
-     "confidenza": 57,
-     "fascia": "valutare",
-     "posto_vero": 2
-    },
-    {
      "profilo": "P-035",
      "voto": 76,
      "confidenza": 71,
@@ -4694,32 +4680,46 @@
      "posto_vero": 11
     },
     {
+     "profilo": "P-034",
+     "voto": 76,
+     "confidenza": 72,
+     "fascia": "valutare",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-072",
+     "voto": 74,
+     "confidenza": 52,
+     "fascia": "valutare",
+     "posto_vero": 2
+    },
+    {
      "profilo": "P-090",
-     "voto": 72,
-     "confidenza": 61,
+     "voto": 73,
+     "confidenza": 60,
      "fascia": "fuori",
      "posto_vero": 60
     },
     {
      "profilo": "P-054",
-     "voto": 69,
-     "confidenza": 72,
+     "voto": 68,
+     "confidenza": 73,
      "fascia": "fuori",
      "posto_vero": 12
     },
     {
-     "profilo": "P-100",
-     "voto": 69,
-     "confidenza": 73,
+     "profilo": "P-032",
+     "voto": 68,
+     "confidenza": 74,
      "fascia": "fuori",
-     "posto_vero": 14
+     "posto_vero": 26
     },
     {
-     "profilo": "P-011",
-     "voto": 69,
+     "profilo": "P-028",
+     "voto": 67,
      "confidenza": 76,
      "fascia": "fuori",
-     "posto_vero": 37
+     "posto_vero": 42
     }
    ],
    "esito": "forte",
@@ -4775,18 +4775,18 @@
      "posto_vero": 17
     },
     {
-     "profilo": "P-062",
-     "voto": 92,
-     "confidenza": 93,
-     "fascia": "forte",
-     "posto_vero": 2
-    },
-    {
      "profilo": "P-100",
      "voto": 91,
      "confidenza": 79,
      "fascia": "forte",
      "posto_vero": 8
+    },
+    {
+     "profilo": "P-062",
+     "voto": 90,
+     "confidenza": 90,
+     "fascia": "forte",
+     "posto_vero": 2
     },
     {
      "profilo": "P-012",
@@ -4797,15 +4797,15 @@
     },
     {
      "profilo": "P-030",
-     "voto": 89,
-     "confidenza": 76,
+     "voto": 88,
+     "confidenza": 75,
      "fascia": "forte",
      "posto_vero": 4
     },
     {
      "profilo": "P-016",
-     "voto": 85,
-     "confidenza": 79,
+     "voto": 84,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 3
     },
@@ -4818,24 +4818,24 @@
     },
     {
      "profilo": "P-072",
-     "voto": 81,
-     "confidenza": 75,
+     "voto": 80,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 15
     },
     {
-     "profilo": "P-054",
-     "voto": 79,
-     "confidenza": 74,
-     "fascia": "valutare",
-     "posto_vero": 10
-    },
-    {
      "profilo": "P-068",
-     "voto": 79,
-     "confidenza": 86,
+     "voto": 78,
+     "confidenza": 85,
      "fascia": "valutare",
      "posto_vero": 5
+    },
+    {
+     "profilo": "P-054",
+     "voto": 77,
+     "confidenza": 71,
+     "fascia": "valutare",
+     "posto_vero": 10
     }
    ],
    "esito": "forte",
@@ -4885,45 +4885,24 @@
    "match": [
     {
      "profilo": "P-030",
-     "voto": 88,
-     "confidenza": 72,
+     "voto": 87,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-100",
-     "voto": 85,
-     "confidenza": 80,
+     "voto": 83,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 7
     },
     {
      "profilo": "P-062",
-     "voto": 83,
-     "confidenza": 92,
+     "voto": 81,
+     "confidenza": 95,
      "fascia": "valutare",
      "posto_vero": 2
-    },
-    {
-     "profilo": "P-018",
-     "voto": 83,
-     "confidenza": 81,
-     "fascia": "valutare",
-     "posto_vero": 4
-    },
-    {
-     "profilo": "P-054",
-     "voto": 80,
-     "confidenza": 76,
-     "fascia": "valutare",
-     "posto_vero": 3
-    },
-    {
-     "profilo": "P-012",
-     "voto": 79,
-     "confidenza": 83,
-     "fascia": "valutare",
-     "posto_vero": 10
     },
     {
      "profilo": "P-032",
@@ -4933,25 +4912,46 @@
      "posto_vero": 27
     },
     {
-     "profilo": "P-048",
-     "voto": 77,
-     "confidenza": 69,
+     "profilo": "P-012",
+     "voto": 79,
+     "confidenza": 83,
      "fascia": "valutare",
-     "posto_vero": 5
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-018",
+     "voto": 79,
+     "confidenza": 82,
+     "fascia": "valutare",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-054",
+     "voto": 78,
+     "confidenza": 73,
+     "fascia": "valutare",
+     "posto_vero": 3
     },
     {
      "profilo": "P-072",
-     "voto": 75,
-     "confidenza": 63,
+     "voto": 74,
+     "confidenza": 62,
      "fascia": "valutare",
      "posto_vero": 31
     },
     {
      "profilo": "P-024",
-     "voto": 74,
-     "confidenza": 75,
-     "fascia": "valutare",
+     "voto": 73,
+     "confidenza": 77,
+     "fascia": "fuori",
      "posto_vero": 13
+    },
+    {
+     "profilo": "P-042",
+     "voto": 72,
+     "confidenza": 77,
+     "fascia": "fuori",
+     "posto_vero": 12
     }
    ],
    "esito": "rosa",
@@ -5029,8 +5029,8 @@
     },
     {
      "profilo": "P-037",
-     "voto": 71,
-     "confidenza": 78,
+     "voto": 72,
+     "confidenza": 77,
      "fascia": "fuori",
      "posto_vero": 36
     },
@@ -5051,7 +5051,7 @@
     {
      "profilo": "P-050",
      "voto": 68,
-     "confidenza": 80,
+     "confidenza": 81,
      "fascia": "fuori",
      "posto_vero": 19
     },
@@ -5118,78 +5118,78 @@
    "match": [
     {
      "profilo": "P-049",
-     "voto": 88,
-     "confidenza": 71,
+     "voto": 87,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 11
     },
     {
      "profilo": "P-083",
-     "voto": 88,
-     "confidenza": 60,
+     "voto": 87,
+     "confidenza": 62,
      "fascia": "valutare",
      "posto_vero": 7
     },
     {
-     "profilo": "P-038",
-     "voto": 88,
-     "confidenza": 77,
-     "fascia": "forte",
-     "posto_vero": 6
-    },
-    {
-     "profilo": "P-074",
-     "voto": 87,
-     "confidenza": 70,
-     "fascia": "valutare",
-     "posto_vero": 13
-    },
-    {
      "profilo": "P-014",
-     "voto": 84,
-     "confidenza": 79,
+     "voto": 87,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 36
     },
     {
+     "profilo": "P-038",
+     "voto": 87,
+     "confidenza": 79,
+     "fascia": "valutare",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-074",
+     "voto": 86,
+     "confidenza": 71,
+     "fascia": "valutare",
+     "posto_vero": 13
+    },
+    {
      "profilo": "P-085",
-     "voto": 82,
-     "confidenza": 70,
+     "voto": 81,
+     "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 65
     },
     {
-     "profilo": "P-007",
-     "voto": 81,
-     "confidenza": 79,
-     "fascia": "valutare",
-     "posto_vero": 2
-    },
-    {
      "profilo": "P-058",
-     "voto": 81,
-     "confidenza": 76,
+     "voto": 80,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 9
     },
     {
+     "profilo": "P-007",
+     "voto": 80,
+     "confidenza": 77,
+     "fascia": "valutare",
+     "posto_vero": 2
+    },
+    {
      "profilo": "P-039",
-     "voto": 78,
-     "confidenza": 75,
+     "voto": 77,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 34
     },
     {
-     "profilo": "P-076",
-     "voto": 77,
-     "confidenza": 82,
+     "profilo": "P-086",
+     "voto": 76,
+     "confidenza": 74,
      "fascia": "valutare",
-     "posto_vero": 45
+     "posto_vero": 17
     }
    ],
-   "esito": "forte",
+   "esito": "rosa",
    "persona_piu_affine": "P-006",
-   "posto_nel_match": 16
+   "posto_nel_match": 11
   },
   {
    "n": 45,
@@ -5247,18 +5247,18 @@
      "posto_vero": 69
     },
     {
+     "profilo": "P-050",
+     "voto": 78,
+     "confidenza": 79,
+     "fascia": "valutare",
+     "posto_vero": 1
+    },
+    {
      "profilo": "P-083",
      "voto": 77,
      "confidenza": 64,
      "fascia": "valutare",
      "posto_vero": 50
-    },
-    {
-     "profilo": "P-077",
-     "voto": 77,
-     "confidenza": 80,
-     "fascia": "valutare",
-     "posto_vero": 14
     },
     {
      "profilo": "P-049",
@@ -5268,44 +5268,44 @@
      "posto_vero": 65
     },
     {
-     "profilo": "P-038",
+     "profilo": "P-077",
      "voto": 76,
-     "confidenza": 83,
+     "confidenza": 78,
+     "fascia": "valutare",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-038",
+     "voto": 75,
+     "confidenza": 82,
      "fascia": "valutare",
      "posto_vero": 39
     },
     {
-     "profilo": "P-050",
-     "voto": 75,
-     "confidenza": 74,
-     "fascia": "valutare",
-     "posto_vero": 1
-    },
-    {
      "profilo": "P-008",
-     "voto": 73,
-     "confidenza": 87,
+     "voto": 72,
+     "confidenza": 89,
      "fascia": "fuori",
      "posto_vero": 41
     },
     {
-     "profilo": "P-074",
-     "voto": 69,
-     "confidenza": 72,
+     "profilo": "P-006",
+     "voto": 70,
+     "confidenza": 73,
      "fascia": "fuori",
-     "posto_vero": 68
+     "posto_vero": 3
     },
     {
      "profilo": "P-067",
-     "voto": 69,
-     "confidenza": 91,
+     "voto": 67,
+     "confidenza": 96,
      "fascia": "fuori",
      "posto_vero": 9
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-050",
-   "posto_nel_match": 7
+   "posto_nel_match": 3
   },
   {
    "n": 46,
@@ -5351,22 +5351,22 @@
    "match": [
     {
      "profilo": "P-046",
-     "voto": 88,
-     "confidenza": 70,
+     "voto": 87,
+     "confidenza": 72,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-035",
-     "voto": 83,
-     "confidenza": 71,
+     "voto": 82,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 3
     },
     {
      "profilo": "P-027",
-     "voto": 82,
-     "confidenza": 72,
+     "voto": 81,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 2
     },
@@ -5379,15 +5379,15 @@
     },
     {
      "profilo": "P-057",
-     "voto": 70,
-     "confidenza": 84,
+     "voto": 69,
+     "confidenza": 86,
      "fascia": "fuori",
      "posto_vero": 23
     },
     {
      "profilo": "P-064",
-     "voto": 68,
-     "confidenza": 89,
+     "voto": 67,
+     "confidenza": 90,
      "fascia": "fuori",
      "posto_vero": 9
     },
@@ -5400,8 +5400,8 @@
     },
     {
      "profilo": "P-023",
-     "voto": 67,
-     "confidenza": 77,
+     "voto": 66,
+     "confidenza": 79,
      "fascia": "fuori",
      "posto_vero": 10
     },
@@ -5414,7 +5414,7 @@
     },
     {
      "profilo": "P-025",
-     "voto": 64,
+     "voto": 63,
      "confidenza": 87,
      "fascia": "fuori",
      "posto_vero": 24
@@ -5467,8 +5467,8 @@
    "match": [
     {
      "profilo": "P-027",
-     "voto": 87,
-     "confidenza": 56,
+     "voto": 88,
+     "confidenza": 54,
      "fascia": "valutare",
      "posto_vero": 5
     },
@@ -5502,8 +5502,8 @@
     },
     {
      "profilo": "P-037",
-     "voto": 71,
-     "confidenza": 72,
+     "voto": 72,
+     "confidenza": 70,
      "fascia": "fuori",
      "posto_vero": 4
     },
@@ -5513,13 +5513,6 @@
      "confidenza": 80,
      "fascia": "fuori",
      "posto_vero": 49
-    },
-    {
-     "profilo": "P-094",
-     "voto": 69,
-     "confidenza": 71,
-     "fascia": "fuori",
-     "posto_vero": 32
     },
     {
      "profilo": "P-096",
@@ -5534,6 +5527,13 @@
      "confidenza": 76,
      "fascia": "fuori",
      "posto_vero": 29
+    },
+    {
+     "profilo": "P-055",
+     "voto": 68,
+     "confidenza": 76,
+     "fascia": "fuori",
+     "posto_vero": 66
     }
    ],
    "esito": "rosa",
@@ -5583,24 +5583,17 @@
    "match": [
     {
      "profilo": "P-063",
-     "voto": 88,
-     "confidenza": 67,
+     "voto": 87,
+     "confidenza": 68,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
      "profilo": "P-081",
-     "voto": 81,
-     "confidenza": 85,
+     "voto": 80,
+     "confidenza": 84,
      "fascia": "valutare",
      "posto_vero": 12
-    },
-    {
-     "profilo": "P-077",
-     "voto": 80,
-     "confidenza": 83,
-     "fascia": "valutare",
-     "posto_vero": 10
     },
     {
      "profilo": "P-003",
@@ -5610,9 +5603,16 @@
      "posto_vero": 1
     },
     {
+     "profilo": "P-077",
+     "voto": 79,
+     "confidenza": 81,
+     "fascia": "valutare",
+     "posto_vero": 10
+    },
+    {
      "profilo": "P-023",
-     "voto": 76,
-     "confidenza": 77,
+     "voto": 75,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 7
     },
@@ -5646,15 +5646,15 @@
     },
     {
      "profilo": "P-036",
-     "voto": 73,
-     "confidenza": 67,
+     "voto": 72,
+     "confidenza": 68,
      "fascia": "fuori",
      "posto_vero": 27
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-003",
-   "posto_nel_match": 4
+   "posto_nel_match": 3
   },
   {
    "n": 49,
@@ -5700,8 +5700,8 @@
    "match": [
     {
      "profilo": "P-077",
-     "voto": 83,
-     "confidenza": 79,
+     "voto": 84,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 13
     },
@@ -5721,15 +5721,15 @@
     },
     {
      "profilo": "P-095",
-     "voto": 69,
-     "confidenza": 82,
+     "voto": 70,
+     "confidenza": 81,
      "fascia": "fuori",
      "posto_vero": 18
     },
     {
      "profilo": "P-075",
-     "voto": 68,
-     "confidenza": 91,
+     "voto": 69,
+     "confidenza": 89,
      "fascia": "fuori",
      "posto_vero": 49
     },
@@ -5741,11 +5741,11 @@
      "posto_vero": 4
     },
     {
-     "profilo": "P-067",
+     "profilo": "P-055",
      "voto": 66,
-     "confidenza": 92,
+     "confidenza": 77,
      "fascia": "fuori",
-     "posto_vero": 12
+     "posto_vero": 21
     },
     {
      "profilo": "P-061",
@@ -5755,23 +5755,23 @@
      "posto_vero": 66
     },
     {
-     "profilo": "P-055",
-     "voto": 65,
-     "confidenza": 77,
-     "fascia": "fuori",
-     "posto_vero": 21
-    },
-    {
      "profilo": "P-064",
-     "voto": 64,
+     "voto": 65,
      "confidenza": 93,
      "fascia": "fuori",
      "posto_vero": 23
+    },
+    {
+     "profilo": "P-037",
+     "voto": 64,
+     "confidenza": 83,
+     "fascia": "fuori",
+     "posto_vero": 5
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-035",
-   "posto_nel_match": 30
+   "posto_nel_match": 31
   },
   {
    "n": 50,
@@ -5866,8 +5866,8 @@
     },
     {
      "profilo": "P-039",
-     "voto": 76,
-     "confidenza": 69,
+     "voto": 75,
+     "confidenza": 68,
      "fascia": "valutare",
      "posto_vero": 7
     },
@@ -5933,24 +5933,24 @@
    "match": [
     {
      "profilo": "P-087",
-     "voto": 91,
-     "confidenza": 89,
+     "voto": 92,
+     "confidenza": 90,
      "fascia": "forte",
      "posto_vero": 2
     },
     {
-     "profilo": "P-045",
-     "voto": 85,
-     "confidenza": 75,
-     "fascia": "valutare",
-     "posto_vero": 16
-    },
-    {
      "profilo": "P-097",
-     "voto": 82,
-     "confidenza": 87,
+     "voto": 86,
+     "confidenza": 82,
      "fascia": "valutare",
      "posto_vero": 1
+    },
+    {
+     "profilo": "P-045",
+     "voto": 84,
+     "confidenza": 77,
+     "fascia": "valutare",
+     "posto_vero": 16
     },
     {
      "profilo": "P-009",
@@ -5961,15 +5961,15 @@
     },
     {
      "profilo": "P-017",
-     "voto": 81,
-     "confidenza": 89,
+     "voto": 79,
+     "confidenza": 90,
      "fascia": "valutare",
      "posto_vero": 15
     },
     {
      "profilo": "P-073",
-     "voto": 79,
-     "confidenza": 89,
+     "voto": 78,
+     "confidenza": 88,
      "fascia": "valutare",
      "posto_vero": 14
     },
@@ -5981,6 +5981,13 @@
      "posto_vero": 20
     },
     {
+     "profilo": "P-065",
+     "voto": 78,
+     "confidenza": 73,
+     "fascia": "valutare",
+     "posto_vero": 21
+    },
+    {
      "profilo": "P-002",
      "voto": 78,
      "confidenza": 82,
@@ -5989,22 +5996,15 @@
     },
     {
      "profilo": "P-001",
-     "voto": 77,
-     "confidenza": 77,
+     "voto": 76,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 31
-    },
-    {
-     "profilo": "P-031",
-     "voto": 75,
-     "confidenza": 73,
-     "fascia": "valutare",
-     "posto_vero": 82
     }
    ],
    "esito": "forte",
    "persona_piu_affine": "P-097",
-   "posto_nel_match": 3
+   "posto_nel_match": 2
   },
   {
    "n": 52,
@@ -6049,15 +6049,22 @@
    "match": [
     {
      "profilo": "P-087",
-     "voto": 94,
-     "confidenza": 94,
+     "voto": 92,
+     "confidenza": 91,
      "fascia": "forte",
      "posto_vero": 1
     },
     {
-     "profilo": "P-001",
+     "profilo": "P-067",
      "voto": 86,
-     "confidenza": 77,
+     "confidenza": 82,
+     "fascia": "valutare",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-001",
+     "voto": 84,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 27
     },
@@ -6069,13 +6076,6 @@
      "posto_vero": 6
     },
     {
-     "profilo": "P-067",
-     "voto": 83,
-     "confidenza": 85,
-     "fascia": "valutare",
-     "posto_vero": 2
-    },
-    {
      "profilo": "P-009",
      "voto": 81,
      "confidenza": 82,
@@ -6083,25 +6083,18 @@
      "posto_vero": 10
     },
     {
+     "profilo": "P-065",
+     "voto": 80,
+     "confidenza": 77,
+     "fascia": "valutare",
+     "posto_vero": 15
+    },
+    {
      "profilo": "P-029",
-     "voto": 81,
-     "confidenza": 90,
+     "voto": 80,
+     "confidenza": 88,
      "fascia": "valutare",
      "posto_vero": 7
-    },
-    {
-     "profilo": "P-073",
-     "voto": 79,
-     "confidenza": 90,
-     "fascia": "valutare",
-     "posto_vero": 16
-    },
-    {
-     "profilo": "P-097",
-     "voto": 79,
-     "confidenza": 87,
-     "fascia": "valutare",
-     "posto_vero": 4
     },
     {
      "profilo": "P-005",
@@ -6111,11 +6104,18 @@
      "posto_vero": 3
     },
     {
-     "profilo": "P-065",
+     "profilo": "P-073",
      "voto": 77,
+     "confidenza": 87,
+     "fascia": "valutare",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-061",
+     "voto": 75,
      "confidenza": 71,
      "fascia": "valutare",
-     "posto_vero": 15
+     "posto_vero": 8
     }
    ],
    "esito": "forte",
@@ -6164,29 +6164,29 @@
    ],
    "match": [
     {
+     "profilo": "P-067",
+     "voto": 84,
+     "confidenza": 86,
+     "fascia": "valutare",
+     "posto_vero": 1
+    },
+    {
      "profilo": "P-045",
-     "voto": 85,
-     "confidenza": 76,
+     "voto": 84,
+     "confidenza": 78,
      "fascia": "valutare",
      "posto_vero": 19
     },
     {
      "profilo": "P-070",
-     "voto": 84,
-     "confidenza": 89,
+     "voto": 83,
+     "confidenza": 91,
      "fascia": "valutare",
      "posto_vero": 7
     },
     {
-     "profilo": "P-010",
-     "voto": 83,
-     "confidenza": 88,
-     "fascia": "valutare",
-     "posto_vero": 5
-    },
-    {
      "profilo": "P-087",
-     "voto": 82,
+     "voto": 80,
      "confidenza": 92,
      "fascia": "valutare",
      "posto_vero": 2
@@ -6206,37 +6206,37 @@
      "posto_vero": 6
     },
     {
-     "profilo": "P-017",
-     "voto": 78,
-     "confidenza": 86,
-     "fascia": "valutare",
-     "posto_vero": 30
-    },
-    {
-     "profilo": "P-062",
-     "voto": 78,
-     "confidenza": 87,
-     "fascia": "valutare",
-     "posto_vero": 40
-    },
-    {
-     "profilo": "P-011",
-     "voto": 77,
-     "confidenza": 83,
-     "fascia": "valutare",
-     "posto_vero": 20
-    },
-    {
      "profilo": "P-080",
      "voto": 77,
      "confidenza": 89,
      "fascia": "valutare",
      "posto_vero": 27
+    },
+    {
+     "profilo": "P-086",
+     "voto": 76,
+     "confidenza": 75,
+     "fascia": "valutare",
+     "posto_vero": 51
+    },
+    {
+     "profilo": "P-017",
+     "voto": 76,
+     "confidenza": 87,
+     "fascia": "valutare",
+     "posto_vero": 30
+    },
+    {
+     "profilo": "P-062",
+     "voto": 76,
+     "confidenza": 84,
+     "fascia": "valutare",
+     "posto_vero": 40
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-067",
-   "posto_nel_match": 11
+   "posto_nel_match": 1
   },
   {
    "n": 54,
@@ -6288,9 +6288,9 @@
     },
     {
      "profilo": "P-087",
-     "voto": 88,
-     "confidenza": 84,
-     "fascia": "forte",
+     "voto": 87,
+     "confidenza": 85,
+     "fascia": "valutare",
      "posto_vero": 3
     },
     {
@@ -6301,15 +6301,22 @@
      "posto_vero": 7
     },
     {
-     "profilo": "P-001",
+     "profilo": "P-065",
      "voto": 82,
-     "confidenza": 71,
+     "confidenza": 68,
+     "fascia": "valutare",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-001",
+     "voto": 81,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 5
     },
     {
      "profilo": "P-073",
-     "voto": 82,
+     "voto": 80,
      "confidenza": 90,
      "fascia": "valutare",
      "posto_vero": 12
@@ -6322,20 +6329,6 @@
      "posto_vero": 6
     },
     {
-     "profilo": "P-065",
-     "voto": 79,
-     "confidenza": 65,
-     "fascia": "valutare",
-     "posto_vero": 8
-    },
-    {
-     "profilo": "P-097",
-     "voto": 74,
-     "confidenza": 70,
-     "fascia": "valutare",
-     "posto_vero": 2
-    },
-    {
      "profilo": "P-009",
      "voto": 73,
      "confidenza": 67,
@@ -6343,11 +6336,18 @@
      "posto_vero": 15
     },
     {
-     "profilo": "P-067",
-     "voto": 72,
-     "confidenza": 82,
+     "profilo": "P-079",
+     "voto": 70,
+     "confidenza": 85,
      "fascia": "fuori",
-     "posto_vero": 4
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-031",
+     "voto": 70,
+     "confidenza": 69,
+     "fascia": "fuori",
+     "posto_vero": 72
     }
    ],
    "esito": "forte",
@@ -6396,6 +6396,13 @@
    ],
    "match": [
     {
+     "profilo": "P-065",
+     "voto": 86,
+     "confidenza": 70,
+     "fascia": "valutare",
+     "posto_vero": 1
+    },
+    {
      "profilo": "P-031",
      "voto": 84,
      "confidenza": 80,
@@ -6403,30 +6410,23 @@
      "posto_vero": 16
     },
     {
-     "profilo": "P-065",
-     "voto": 83,
-     "confidenza": 73,
-     "fascia": "valutare",
-     "posto_vero": 1
-    },
-    {
      "profilo": "P-015",
-     "voto": 79,
-     "confidenza": 85,
+     "voto": 78,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 9
     },
     {
      "profilo": "P-093",
-     "voto": 69,
-     "confidenza": 77,
+     "voto": 68,
+     "confidenza": 79,
      "fascia": "fuori",
      "posto_vero": 7
     },
     {
      "profilo": "P-087",
-     "voto": 69,
-     "confidenza": 81,
+     "voto": 68,
+     "confidenza": 83,
      "fascia": "fuori",
      "posto_vero": 33
     },
@@ -6438,25 +6438,11 @@
      "posto_vero": 28
     },
     {
-     "profilo": "P-053",
-     "voto": 65,
-     "confidenza": 89,
-     "fascia": "fuori",
-     "posto_vero": 2
-    },
-    {
      "profilo": "P-088",
-     "voto": 65,
+     "voto": 64,
      "confidenza": 78,
      "fascia": "fuori",
      "posto_vero": 10
-    },
-    {
-     "profilo": "P-097",
-     "voto": 64,
-     "confidenza": 83,
-     "fascia": "fuori",
-     "posto_vero": 38
     },
     {
      "profilo": "P-082",
@@ -6464,11 +6450,25 @@
      "confidenza": 85,
      "fascia": "fuori",
      "posto_vero": 21
+    },
+    {
+     "profilo": "P-001",
+     "voto": 61,
+     "confidenza": 74,
+     "fascia": "fuori",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-071",
+     "voto": 61,
+     "confidenza": 74,
+     "fascia": "fuori",
+     "posto_vero": 23
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-065",
-   "posto_nel_match": 2
+   "posto_nel_match": 1
   },
   {
    "n": 56,
@@ -6513,6 +6513,13 @@
    ],
    "match": [
     {
+     "profilo": "P-065",
+     "voto": 85,
+     "confidenza": 68,
+     "fascia": "valutare",
+     "posto_vero": 2
+    },
+    {
      "profilo": "P-093",
      "voto": 85,
      "confidenza": 69,
@@ -6520,39 +6527,39 @@
      "posto_vero": 1
     },
     {
-     "profilo": "P-065",
-     "voto": 82,
-     "confidenza": 71,
-     "fascia": "valutare",
-     "posto_vero": 2
-    },
-    {
      "profilo": "P-031",
-     "voto": 72,
-     "confidenza": 68,
+     "voto": 73,
+     "confidenza": 66,
      "fascia": "fuori",
      "posto_vero": 18
     },
     {
      "profilo": "P-005",
-     "voto": 70,
-     "confidenza": 73,
+     "voto": 71,
+     "confidenza": 71,
      "fascia": "fuori",
      "posto_vero": 8
     },
     {
      "profilo": "P-057",
-     "voto": 70,
-     "confidenza": 81,
+     "voto": 69,
+     "confidenza": 82,
      "fascia": "fuori",
      "posto_vero": 14
     },
     {
      "profilo": "P-069",
-     "voto": 65,
-     "confidenza": 72,
+     "voto": 63,
+     "confidenza": 78,
      "fascia": "fuori",
      "posto_vero": 12
+    },
+    {
+     "profilo": "P-018",
+     "voto": 62,
+     "confidenza": 74,
+     "fascia": "fuori",
+     "posto_vero": 9
     },
     {
      "profilo": "P-021",
@@ -6569,15 +6576,8 @@
      "posto_vero": 3
     },
     {
-     "profilo": "P-084",
-     "voto": 59,
-     "confidenza": 74,
-     "fascia": "fuori",
-     "posto_vero": 16
-    },
-    {
      "profilo": "P-019",
-     "voto": 59,
+     "voto": 60,
      "confidenza": 76,
      "fascia": "fuori",
      "posto_vero": 4
@@ -6585,7 +6585,7 @@
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-093",
-   "posto_nel_match": 1
+   "posto_nel_match": 2
   },
   {
    "n": 57,
@@ -6630,22 +6630,22 @@
    "match": [
     {
      "profilo": "P-029",
-     "voto": 88,
-     "confidenza": 80,
-     "fascia": "forte",
+     "voto": 87,
+     "confidenza": 81,
+     "fascia": "valutare",
      "posto_vero": 4
     },
     {
      "profilo": "P-021",
-     "voto": 86,
-     "confidenza": 74,
+     "voto": 85,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 15
     },
     {
      "profilo": "P-079",
-     "voto": 81,
-     "confidenza": 91,
+     "voto": 80,
+     "confidenza": 90,
      "fascia": "valutare",
      "posto_vero": 2
     },
@@ -6657,39 +6657,32 @@
      "posto_vero": 16
     },
     {
-     "profilo": "P-067",
-     "voto": 78,
-     "confidenza": 87,
-     "fascia": "valutare",
-     "posto_vero": 45
-    },
-    {
-     "profilo": "P-001",
-     "voto": 77,
-     "confidenza": 72,
-     "fascia": "valutare",
-     "posto_vero": 7
-    },
-    {
      "profilo": "P-073",
-     "voto": 76,
-     "confidenza": 83,
+     "voto": 75,
+     "confidenza": 82,
      "fascia": "valutare",
      "posto_vero": 18
     },
     {
-     "profilo": "P-033",
-     "voto": 74,
-     "confidenza": 63,
+     "profilo": "P-001",
+     "voto": 75,
+     "confidenza": 69,
      "fascia": "valutare",
-     "posto_vero": 10
+     "posto_vero": 7
     },
     {
-     "profilo": "P-055",
+     "profilo": "P-067",
+     "voto": 74,
+     "confidenza": 83,
+     "fascia": "valutare",
+     "posto_vero": 45
+    },
+    {
+     "profilo": "P-033",
      "voto": 73,
-     "confidenza": 69,
+     "confidenza": 65,
      "fascia": "fuori",
-     "posto_vero": 5
+     "posto_vero": 10
     },
     {
      "profilo": "P-082",
@@ -6697,11 +6690,18 @@
      "confidenza": 76,
      "fascia": "fuori",
      "posto_vero": 29
+    },
+    {
+     "profilo": "P-055",
+     "voto": 73,
+     "confidenza": 69,
+     "fascia": "fuori",
+     "posto_vero": 5
     }
    ],
-   "esito": "forte",
+   "esito": "rosa",
    "persona_piu_affine": "P-053",
-   "posto_nel_match": 21
+   "posto_nel_match": 15
   },
   {
    "n": 58,
@@ -6746,76 +6746,76 @@
    "match": [
     {
      "profilo": "P-051",
-     "voto": 88,
-     "confidenza": 82,
-     "fascia": "forte",
+     "voto": 86,
+     "confidenza": 85,
+     "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-091",
-     "voto": 84,
-     "confidenza": 79,
+     "voto": 83,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 5
     },
     {
      "profilo": "P-086",
-     "voto": 79,
-     "confidenza": 80,
+     "voto": 77,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 6
     },
     {
      "profilo": "P-009",
-     "voto": 77,
-     "confidenza": 67,
+     "voto": 76,
+     "confidenza": 66,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
-     "profilo": "P-010",
-     "voto": 77,
-     "confidenza": 80,
-     "fascia": "valutare",
-     "posto_vero": 15
-    },
-    {
      "profilo": "P-017",
-     "voto": 76,
-     "confidenza": 78,
+     "voto": 75,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 37
     },
     {
      "profilo": "P-090",
-     "voto": 74,
-     "confidenza": 73,
-     "fascia": "valutare",
+     "voto": 72,
+     "confidenza": 76,
+     "fascia": "fuori",
      "posto_vero": 3
     },
     {
      "profilo": "P-015",
-     "voto": 73,
-     "confidenza": 76,
+     "voto": 72,
+     "confidenza": 77,
      "fascia": "fuori",
      "posto_vero": 16
     },
     {
-     "profilo": "P-067",
-     "voto": 72,
+     "profilo": "P-010",
+     "voto": 70,
      "confidenza": 82,
      "fascia": "fuori",
-     "posto_vero": 32
+     "posto_vero": 15
     },
     {
      "profilo": "P-073",
-     "voto": 70,
-     "confidenza": 80,
+     "voto": 68,
+     "confidenza": 83,
      "fascia": "fuori",
      "posto_vero": 48
+    },
+    {
+     "profilo": "P-076",
+     "voto": 68,
+     "confidenza": 88,
+     "fascia": "fuori",
+     "posto_vero": 33
     }
    ],
-   "esito": "forte",
+   "esito": "rosa",
    "persona_piu_affine": "P-051",
    "posto_nel_match": 1
   },
@@ -6862,38 +6862,31 @@
    "match": [
     {
      "profilo": "P-051",
-     "voto": 90,
-     "confidenza": 84,
+     "voto": 91,
+     "confidenza": 85,
      "fascia": "forte",
      "posto_vero": 2
     },
     {
      "profilo": "P-009",
-     "voto": 86,
-     "confidenza": 65,
+     "voto": 87,
+     "confidenza": 63,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-091",
-     "voto": 84,
-     "confidenza": 78,
+     "voto": 85,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 25
     },
     {
      "profilo": "P-017",
-     "voto": 83,
-     "confidenza": 81,
+     "voto": 84,
+     "confidenza": 84,
      "fascia": "valutare",
      "posto_vero": 10
-    },
-    {
-     "profilo": "P-010",
-     "voto": 83,
-     "confidenza": 81,
-     "fascia": "valutare",
-     "posto_vero": 13
     },
     {
      "profilo": "P-073",
@@ -6903,18 +6896,11 @@
      "posto_vero": 4
     },
     {
-     "profilo": "P-067",
+     "profilo": "P-010",
      "voto": 78,
-     "confidenza": 84,
+     "confidenza": 81,
      "fascia": "valutare",
-     "posto_vero": 26
-    },
-    {
-     "profilo": "P-097",
-     "voto": 77,
-     "confidenza": 74,
-     "fascia": "valutare",
-     "posto_vero": 11
+     "posto_vero": 13
     },
     {
      "profilo": "P-079",
@@ -6924,11 +6910,25 @@
      "posto_vero": 17
     },
     {
+     "profilo": "P-087",
+     "voto": 75,
+     "confidenza": 81,
+     "fascia": "valutare",
+     "posto_vero": 12
+    },
+    {
      "profilo": "P-090",
      "voto": 75,
      "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 41
+    },
+    {
+     "profilo": "P-015",
+     "voto": 75,
+     "confidenza": 74,
+     "fascia": "valutare",
+     "posto_vero": 3
     }
    ],
    "esito": "forte",
@@ -6972,83 +6972,83 @@
     "nasconde"
    ],
    "ruoli_simili": [
+    "Ricercatore di mercato",
     "Ricercatore scientifico",
-    "Ingegnere progettista",
-    "Ricercatore di mercato"
+    "Ingegnere progettista"
    ],
    "match": [
     {
      "profilo": "P-010",
-     "voto": 83,
-     "confidenza": 84,
-     "fascia": "valutare",
+     "voto": 90,
+     "confidenza": 80,
+     "fascia": "forte",
      "posto_vero": 1
     },
     {
      "profilo": "P-091",
-     "voto": 82,
-     "confidenza": 80,
+     "voto": 83,
+     "confidenza": 79,
      "fascia": "valutare",
      "posto_vero": 3
     },
     {
+     "profilo": "P-066",
+     "voto": 78,
+     "confidenza": 74,
+     "fascia": "valutare",
+     "posto_vero": 24
+    },
+    {
      "profilo": "P-017",
      "voto": 77,
-     "confidenza": 81,
+     "confidenza": 84,
      "fascia": "valutare",
      "posto_vero": 36
     },
     {
-     "profilo": "P-067",
-     "voto": 76,
-     "confidenza": 79,
-     "fascia": "valutare",
-     "posto_vero": 16
-    },
-    {
      "profilo": "P-045",
-     "voto": 75,
-     "confidenza": 70,
+     "voto": 74,
+     "confidenza": 69,
      "fascia": "valutare",
      "posto_vero": 26
     },
     {
-     "profilo": "P-062",
-     "voto": 74,
+     "profilo": "P-067",
+     "voto": 73,
      "confidenza": 79,
-     "fascia": "valutare",
-     "posto_vero": 38
-    },
-    {
-     "profilo": "P-066",
-     "voto": 72,
-     "confidenza": 71,
      "fascia": "fuori",
-     "posto_vero": 24
-    },
-    {
-     "profilo": "P-086",
-     "voto": 72,
-     "confidenza": 72,
-     "fascia": "fuori",
-     "posto_vero": 8
+     "posto_vero": 16
     },
     {
      "profilo": "P-009",
-     "voto": 71,
-     "confidenza": 71,
+     "voto": 72,
+     "confidenza": 70,
      "fascia": "fuori",
      "posto_vero": 14
     },
     {
-     "profilo": "P-100",
+     "profilo": "P-062",
+     "voto": 72,
+     "confidenza": 82,
+     "fascia": "fuori",
+     "posto_vero": 38
+    },
+    {
+     "profilo": "P-003",
+     "voto": 71,
+     "confidenza": 75,
+     "fascia": "fuori",
+     "posto_vero": 40
+    },
+    {
+     "profilo": "P-086",
      "voto": 70,
      "confidenza": 75,
      "fascia": "fuori",
-     "posto_vero": 83
+     "posto_vero": 8
     }
    ],
-   "esito": "rosa",
+   "esito": "forte",
    "persona_piu_affine": "P-010",
    "posto_nel_match": 1
   },
@@ -7138,8 +7138,8 @@
     },
     {
      "profilo": "P-078",
-     "voto": 79,
-     "confidenza": 79,
+     "voto": 76,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 2
     },
@@ -7275,15 +7275,15 @@
     },
     {
      "profilo": "P-078",
-     "voto": 75,
-     "confidenza": 76,
-     "fascia": "valutare",
+     "voto": 72,
+     "confidenza": 79,
+     "fascia": "fuori",
      "posto_vero": 6
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-041",
-   "posto_nel_match": 26
+   "posto_nel_match": 24
   },
   {
    "n": 63,
@@ -7335,31 +7335,24 @@
     },
     {
      "profilo": "P-088",
-     "voto": 69,
-     "confidenza": 69,
+     "voto": 68,
+     "confidenza": 71,
      "fascia": "fuori",
      "posto_vero": 6
     },
     {
      "profilo": "P-096",
-     "voto": 69,
-     "confidenza": 88,
+     "voto": 68,
+     "confidenza": 90,
      "fascia": "fuori",
      "posto_vero": 20
     },
     {
-     "profilo": "P-031",
-     "voto": 67,
-     "confidenza": 77,
+     "profilo": "P-078",
+     "voto": 68,
+     "confidenza": 83,
      "fascia": "fuori",
-     "posto_vero": 55
-    },
-    {
-     "profilo": "P-047",
-     "voto": 65,
-     "confidenza": 87,
-     "fascia": "fuori",
-     "posto_vero": 14
+     "posto_vero": 7
     },
     {
      "profilo": "P-092",
@@ -7369,25 +7362,25 @@
      "posto_vero": 68
     },
     {
-     "profilo": "P-099",
+     "profilo": "P-031",
      "voto": 65,
+     "confidenza": 79,
+     "fascia": "fuori",
+     "posto_vero": 55
+    },
+    {
+     "profilo": "P-047",
+     "voto": 64,
+     "confidenza": 87,
+     "fascia": "fuori",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-099",
+     "voto": 64,
      "confidenza": 76,
      "fascia": "fuori",
      "posto_vero": 50
-    },
-    {
-     "profilo": "P-082",
-     "voto": 63,
-     "confidenza": 85,
-     "fascia": "fuori",
-     "posto_vero": 19
-    },
-    {
-     "profilo": "P-036",
-     "voto": 62,
-     "confidenza": 77,
-     "fascia": "fuori",
-     "posto_vero": 1
     },
     {
      "profilo": "P-044",
@@ -7395,11 +7388,18 @@
      "confidenza": 93,
      "fascia": "fuori",
      "posto_vero": 64
+    },
+    {
+     "profilo": "P-036",
+     "voto": 61,
+     "confidenza": 77,
+     "fascia": "fuori",
+     "posto_vero": 1
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-036",
-   "posto_nel_match": 9
+   "posto_nel_match": 10
   },
   {
    "n": 64,
@@ -7444,22 +7444,22 @@
    "match": [
     {
      "profilo": "P-099",
-     "voto": 93,
-     "confidenza": 75,
+     "voto": 95,
+     "confidenza": 78,
      "fascia": "forte",
      "posto_vero": 1
     },
     {
      "profilo": "P-037",
-     "voto": 87,
-     "confidenza": 76,
+     "voto": 88,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 8
     },
     {
      "profilo": "P-036",
-     "voto": 84,
-     "confidenza": 72,
+     "voto": 85,
+     "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 21
     },
@@ -7471,11 +7471,11 @@
      "posto_vero": 32
     },
     {
-     "profilo": "P-050",
-     "voto": 80,
-     "confidenza": 81,
+     "profilo": "P-043",
+     "voto": 79,
+     "confidenza": 73,
      "fascia": "valutare",
-     "posto_vero": 17
+     "posto_vero": 22
     },
     {
      "profilo": "P-077",
@@ -7485,32 +7485,32 @@
      "posto_vero": 6
     },
     {
-     "profilo": "P-043",
-     "voto": 78,
-     "confidenza": 72,
-     "fascia": "valutare",
-     "posto_vero": 22
-    },
-    {
      "profilo": "P-096",
-     "voto": 75,
-     "confidenza": 73,
+     "voto": 76,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 25
     },
     {
      "profilo": "P-041",
-     "voto": 72,
-     "confidenza": 74,
+     "voto": 73,
+     "confidenza": 73,
      "fascia": "fuori",
      "posto_vero": 16
     },
     {
      "profilo": "P-089",
-     "voto": 72,
-     "confidenza": 79,
+     "voto": 73,
+     "confidenza": 77,
      "fascia": "fuori",
      "posto_vero": 41
+    },
+    {
+     "profilo": "P-066",
+     "voto": 72,
+     "confidenza": 74,
+     "fascia": "fuori",
+     "posto_vero": 39
     }
    ],
    "esito": "forte",
@@ -7561,71 +7561,71 @@
    "match": [
     {
      "profilo": "P-076",
-     "voto": 92,
-     "confidenza": 83,
+     "voto": 91,
+     "confidenza": 82,
      "fascia": "forte",
      "posto_vero": 1
     },
     {
      "profilo": "P-049",
-     "voto": 92,
-     "confidenza": 77,
-     "fascia": "forte",
+     "voto": 90,
+     "confidenza": 74,
+     "fascia": "valutare",
      "posto_vero": 3
     },
     {
      "profilo": "P-083",
-     "voto": 91,
-     "confidenza": 65,
+     "voto": 90,
+     "confidenza": 63,
      "fascia": "valutare",
      "posto_vero": 15
     },
     {
      "profilo": "P-007",
-     "voto": 91,
-     "confidenza": 73,
+     "voto": 90,
+     "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 11
     },
     {
      "profilo": "P-014",
-     "voto": 88,
-     "confidenza": 73,
+     "voto": 82,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 26
     },
     {
-     "profilo": "P-030",
-     "voto": 83,
+     "profilo": "P-004",
+     "voto": 82,
      "confidenza": 81,
+     "fascia": "valutare",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-030",
+     "voto": 82,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 54
     },
     {
      "profilo": "P-038",
-     "voto": 83,
-     "confidenza": 85,
+     "voto": 82,
+     "confidenza": 86,
      "fascia": "valutare",
      "posto_vero": 13
     },
     {
      "profilo": "P-086",
-     "voto": 82,
-     "confidenza": 80,
+     "voto": 81,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 4
     },
     {
-     "profilo": "P-004",
-     "voto": 80,
-     "confidenza": 80,
-     "fascia": "valutare",
-     "posto_vero": 6
-    },
-    {
      "profilo": "P-089",
-     "voto": 80,
-     "confidenza": 82,
+     "voto": 79,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 10
     }
@@ -7677,78 +7677,78 @@
    "match": [
     {
      "profilo": "P-076",
-     "voto": 92,
-     "confidenza": 87,
+     "voto": 90,
+     "confidenza": 84,
      "fascia": "forte",
      "posto_vero": 8
     },
     {
      "profilo": "P-049",
-     "voto": 92,
-     "confidenza": 81,
+     "voto": 90,
+     "confidenza": 78,
      "fascia": "forte",
      "posto_vero": 4
     },
     {
      "profilo": "P-083",
-     "voto": 91,
-     "confidenza": 68,
+     "voto": 89,
+     "confidenza": 65,
      "fascia": "valutare",
      "posto_vero": 14
     },
     {
      "profilo": "P-007",
-     "voto": 90,
-     "confidenza": 74,
+     "voto": 88,
+     "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 11
     },
     {
-     "profilo": "P-014",
-     "voto": 89,
-     "confidenza": 79,
-     "fascia": "forte",
-     "posto_vero": 30
-    },
-    {
      "profilo": "P-086",
-     "voto": 88,
-     "confidenza": 75,
-     "fascia": "forte",
+     "voto": 87,
+     "confidenza": 76,
+     "fascia": "valutare",
      "posto_vero": 3
     },
     {
-     "profilo": "P-091",
+     "profilo": "P-004",
      "voto": 84,
      "confidenza": 81,
+     "fascia": "valutare",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-091",
+     "voto": 83,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 6
     },
     {
-     "profilo": "P-090",
-     "voto": 84,
-     "confidenza": 81,
+     "profilo": "P-014",
+     "voto": 83,
+     "confidenza": 86,
      "fascia": "valutare",
-     "posto_vero": 2
+     "posto_vero": 30
     },
     {
      "profilo": "P-038",
-     "voto": 83,
-     "confidenza": 88,
+     "voto": 81,
+     "confidenza": 91,
      "fascia": "valutare",
      "posto_vero": 13
     },
     {
      "profilo": "P-089",
-     "voto": 82,
-     "confidenza": 85,
+     "voto": 81,
+     "confidenza": 87,
      "fascia": "valutare",
      "posto_vero": 10
     }
    ],
    "esito": "forte",
    "persona_piu_affine": "P-004",
-   "posto_nel_match": 11
+   "posto_nel_match": 6
   },
   {
    "n": 67,
@@ -7793,76 +7793,76 @@
    "match": [
     {
      "profilo": "P-083",
-     "voto": 89,
-     "confidenza": 64,
+     "voto": 88,
+     "confidenza": 63,
      "fascia": "valutare",
      "posto_vero": 20
     },
     {
-     "profilo": "P-014",
-     "voto": 89,
-     "confidenza": 78,
-     "fascia": "forte",
-     "posto_vero": 13
-    },
-    {
      "profilo": "P-007",
-     "voto": 87,
-     "confidenza": 72,
+     "voto": 85,
+     "confidenza": 75,
      "fascia": "valutare",
      "posto_vero": 15
     },
     {
      "profilo": "P-076",
-     "voto": 86,
-     "confidenza": 84,
+     "voto": 85,
+     "confidenza": 85,
      "fascia": "valutare",
      "posto_vero": 4
     },
     {
+     "profilo": "P-014",
+     "voto": 83,
+     "confidenza": 86,
+     "fascia": "valutare",
+     "posto_vero": 13
+    },
+    {
      "profilo": "P-086",
-     "voto": 84,
-     "confidenza": 80,
+     "voto": 83,
+     "confidenza": 82,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-074",
-     "voto": 83,
-     "confidenza": 78,
+     "voto": 81,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 10
     },
     {
      "profilo": "P-049",
-     "voto": 82,
-     "confidenza": 84,
+     "voto": 81,
+     "confidenza": 85,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
      "profilo": "P-085",
-     "voto": 81,
-     "confidenza": 72,
+     "voto": 80,
+     "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 46
     },
     {
-     "profilo": "P-090",
-     "voto": 78,
-     "confidenza": 81,
-     "fascia": "valutare",
-     "posto_vero": 3
-    },
-    {
      "profilo": "P-038",
-     "voto": 78,
-     "confidenza": 86,
+     "voto": 76,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 17
+    },
+    {
+     "profilo": "P-090",
+     "voto": 74,
+     "confidenza": 75,
+     "fascia": "valutare",
+     "posto_vero": 3
     }
    ],
-   "esito": "forte",
+   "esito": "rosa",
    "persona_piu_affine": "P-086",
    "posto_nel_match": 5
   },
@@ -7909,78 +7909,78 @@
    "match": [
     {
      "profilo": "P-049",
-     "voto": 93,
-     "confidenza": 83,
+     "voto": 91,
+     "confidenza": 80,
      "fascia": "forte",
      "posto_vero": 8
     },
     {
      "profilo": "P-083",
-     "voto": 90,
-     "confidenza": 66,
+     "voto": 89,
+     "confidenza": 65,
      "fascia": "valutare",
      "posto_vero": 3
     },
     {
      "profilo": "P-076",
-     "voto": 88,
-     "confidenza": 81,
-     "fascia": "forte",
+     "voto": 87,
+     "confidenza": 83,
+     "fascia": "valutare",
      "posto_vero": 21
     },
     {
      "profilo": "P-007",
-     "voto": 88,
-     "confidenza": 71,
+     "voto": 87,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 12
     },
     {
-     "profilo": "P-014",
-     "voto": 85,
-     "confidenza": 82,
-     "fascia": "valutare",
-     "posto_vero": 4
-    },
-    {
      "profilo": "P-074",
-     "voto": 85,
-     "confidenza": 76,
+     "voto": 83,
+     "confidenza": 79,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
-     "profilo": "P-004",
-     "voto": 82,
-     "confidenza": 83,
-     "fascia": "valutare",
-     "posto_vero": 6
-    },
-    {
      "profilo": "P-038",
-     "voto": 82,
-     "confidenza": 89,
+     "voto": 81,
+     "confidenza": 91,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
-     "profilo": "P-085",
-     "voto": 77,
-     "confidenza": 67,
+     "profilo": "P-014",
+     "voto": 79,
+     "confidenza": 86,
      "fascia": "valutare",
-     "posto_vero": 67
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-004",
+     "voto": 76,
+     "confidenza": 78,
+     "fascia": "valutare",
+     "posto_vero": 6
     },
     {
      "profilo": "P-072",
-     "voto": 77,
-     "confidenza": 69,
+     "voto": 76,
+     "confidenza": 68,
      "fascia": "valutare",
      "posto_vero": 11
+    },
+    {
+     "profilo": "P-085",
+     "voto": 76,
+     "confidenza": 65,
+     "fascia": "valutare",
+     "posto_vero": 67
     }
    ],
    "esito": "forte",
    "persona_piu_affine": "P-074",
-   "posto_nel_match": 6
+   "posto_nel_match": 5
   },
   {
    "n": 69,
@@ -8026,73 +8026,73 @@
    "match": [
     {
      "profilo": "P-049",
-     "voto": 92,
-     "confidenza": 77,
+     "voto": 91,
+     "confidenza": 76,
      "fascia": "forte",
      "posto_vero": 5
     },
     {
      "profilo": "P-083",
-     "voto": 91,
-     "confidenza": 65,
+     "voto": 89,
+     "confidenza": 62,
      "fascia": "valutare",
      "posto_vero": 6
     },
     {
      "profilo": "P-007",
-     "voto": 88,
-     "confidenza": 68,
+     "voto": 87,
+     "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
-     "profilo": "P-014",
-     "voto": 87,
-     "confidenza": 75,
-     "fascia": "valutare",
-     "posto_vero": 14
-    },
-    {
      "profilo": "P-074",
-     "voto": 87,
-     "confidenza": 70,
+     "voto": 85,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 7
     },
     {
      "profilo": "P-040",
-     "voto": 84,
-     "confidenza": 88,
+     "voto": 83,
+     "confidenza": 89,
      "fascia": "valutare",
      "posto_vero": 11
     },
     {
      "profilo": "P-038",
-     "voto": 83,
-     "confidenza": 85,
+     "voto": 82,
+     "confidenza": 86,
      "fascia": "valutare",
      "posto_vero": 8
     },
     {
+     "profilo": "P-014",
+     "voto": 81,
+     "confidenza": 85,
+     "fascia": "valutare",
+     "posto_vero": 14
+    },
+    {
      "profilo": "P-085",
-     "voto": 80,
-     "confidenza": 70,
+     "voto": 79,
+     "confidenza": 68,
      "fascia": "valutare",
      "posto_vero": 58
     },
     {
-     "profilo": "P-076",
-     "voto": 80,
-     "confidenza": 86,
-     "fascia": "valutare",
-     "posto_vero": 21
-    },
-    {
      "profilo": "P-066",
-     "voto": 80,
-     "confidenza": 77,
+     "voto": 79,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 44
+    },
+    {
+     "profilo": "P-076",
+     "voto": 79,
+     "confidenza": 85,
+     "fascia": "valutare",
+     "posto_vero": 21
     }
    ],
    "esito": "forte",
@@ -8142,17 +8142,31 @@
    "match": [
     {
      "profilo": "P-083",
-     "voto": 79,
-     "confidenza": 56,
+     "voto": 80,
+     "confidenza": 58,
      "fascia": "valutare",
      "posto_vero": 4
     },
     {
-     "profilo": "P-014",
-     "voto": 76,
-     "confidenza": 66,
+     "profilo": "P-032",
+     "voto": 78,
+     "confidenza": 64,
      "fascia": "valutare",
-     "posto_vero": 9
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-012",
+     "voto": 75,
+     "confidenza": 63,
+     "fascia": "valutare",
+     "posto_vero": 35
+    },
+    {
+     "profilo": "P-049",
+     "voto": 75,
+     "confidenza": 62,
+     "fascia": "valutare",
+     "posto_vero": 71
     },
     {
      "profilo": "P-086",
@@ -8162,23 +8176,16 @@
      "posto_vero": 80
     },
     {
-     "profilo": "P-049",
-     "voto": 74,
-     "confidenza": 61,
-     "fascia": "valutare",
-     "posto_vero": 71
-    },
-    {
-     "profilo": "P-011",
-     "voto": 73,
-     "confidenza": 72,
+     "profilo": "P-064",
+     "voto": 72,
+     "confidenza": 73,
      "fascia": "fuori",
-     "posto_vero": 14
+     "posto_vero": 8
     },
     {
      "profilo": "P-074",
-     "voto": 72,
-     "confidenza": 64,
+     "voto": 71,
+     "confidenza": 65,
      "fascia": "fuori",
      "posto_vero": 6
     },
@@ -8190,30 +8197,23 @@
      "posto_vero": 11
     },
     {
-     "profilo": "P-090",
-     "voto": 69,
-     "confidenza": 72,
+     "profilo": "P-098",
+     "voto": 68,
+     "confidenza": 77,
      "fascia": "fuori",
-     "posto_vero": 33
+     "posto_vero": 41
     },
     {
-     "profilo": "P-007",
-     "voto": 66,
-     "confidenza": 69,
+     "profilo": "P-034",
+     "voto": 67,
+     "confidenza": 89,
      "fascia": "fuori",
-     "posto_vero": 59
-    },
-    {
-     "profilo": "P-038",
-     "voto": 66,
-     "confidenza": 75,
-     "fascia": "fuori",
-     "posto_vero": 3
+     "posto_vero": 23
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-032",
-   "posto_nel_match": 19
+   "posto_nel_match": 2
   },
   {
    "n": 71,
@@ -8258,8 +8258,8 @@
    "match": [
     {
      "profilo": "P-081",
-     "voto": 88,
-     "confidenza": 76,
+     "voto": 87,
+     "confidenza": 78,
      "fascia": "valutare",
      "posto_vero": 4
     },
@@ -8286,8 +8286,8 @@
     },
     {
      "profilo": "P-036",
-     "voto": 78,
-     "confidenza": 72,
+     "voto": 77,
+     "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 12
     },
@@ -8299,13 +8299,6 @@
      "posto_vero": 22
     },
     {
-     "profilo": "P-003",
-     "voto": 77,
-     "confidenza": 68,
-     "fascia": "valutare",
-     "posto_vero": 41
-    },
-    {
      "profilo": "P-043",
      "voto": 77,
      "confidenza": 75,
@@ -8314,10 +8307,17 @@
     },
     {
      "profilo": "P-063",
-     "voto": 76,
-     "confidenza": 68,
+     "voto": 75,
+     "confidenza": 66,
      "fascia": "valutare",
      "posto_vero": 14
+    },
+    {
+     "profilo": "P-003",
+     "voto": 75,
+     "confidenza": 65,
+     "fascia": "valutare",
+     "posto_vero": 41
     },
     {
      "profilo": "P-096",
@@ -8329,7 +8329,7 @@
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-043",
-   "posto_nel_match": 8
+   "posto_nel_match": 7
   },
   {
    "n": 72,
@@ -8374,23 +8374,23 @@
    "match": [
     {
      "profilo": "P-081",
-     "voto": 93,
-     "confidenza": 94,
+     "voto": 91,
+     "confidenza": 91,
      "fascia": "forte",
      "posto_vero": 1
     },
     {
      "profilo": "P-063",
-     "voto": 92,
-     "confidenza": 81,
+     "voto": 90,
+     "confidenza": 78,
      "fascia": "forte",
      "posto_vero": 10
     },
     {
      "profilo": "P-003",
-     "voto": 89,
+     "voto": 87,
      "confidenza": 75,
-     "fascia": "forte",
+     "fascia": "valutare",
      "posto_vero": 9
     },
     {
@@ -8402,8 +8402,8 @@
     },
     {
      "profilo": "P-025",
-     "voto": 83,
-     "confidenza": 92,
+     "voto": 82,
+     "confidenza": 94,
      "fascia": "valutare",
      "posto_vero": 2
     },
@@ -8430,9 +8430,9 @@
     },
     {
      "profilo": "P-077",
-     "voto": 74,
-     "confidenza": 68,
-     "fascia": "valutare",
+     "voto": 73,
+     "confidenza": 70,
+     "fascia": "fuori",
      "posto_vero": 16
     },
     {
@@ -8511,17 +8511,10 @@
     },
     {
      "profilo": "P-008",
-     "voto": 86,
-     "confidenza": 76,
+     "voto": 85,
+     "confidenza": 78,
      "fascia": "valutare",
      "posto_vero": 1
-    },
-    {
-     "profilo": "P-050",
-     "voto": 84,
-     "confidenza": 75,
-     "fascia": "valutare",
-     "posto_vero": 22
     },
     {
      "profilo": "P-055",
@@ -8532,8 +8525,8 @@
     },
     {
      "profilo": "P-025",
-     "voto": 83,
-     "confidenza": 80,
+     "voto": 82,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 4
     },
@@ -8546,17 +8539,24 @@
     },
     {
      "profilo": "P-039",
-     "voto": 78,
-     "confidenza": 71,
+     "voto": 77,
+     "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 23
     },
     {
      "profilo": "P-043",
-     "voto": 78,
-     "confidenza": 74,
+     "voto": 77,
+     "confidenza": 72,
      "fascia": "valutare",
      "posto_vero": 5
+    },
+    {
+     "profilo": "P-036",
+     "voto": 76,
+     "confidenza": 67,
+     "fascia": "valutare",
+     "posto_vero": 39
     }
    ],
    "esito": "rosa",
@@ -8613,8 +8613,8 @@
     },
     {
      "profilo": "P-039",
-     "voto": 84,
-     "confidenza": 79,
+     "voto": 83,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 13
     },
@@ -8624,6 +8624,13 @@
      "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 1
+    },
+    {
+     "profilo": "P-014",
+     "voto": 79,
+     "confidenza": 74,
+     "fascia": "valutare",
+     "posto_vero": 48
     },
     {
      "profilo": "P-083",
@@ -8638,13 +8645,6 @@
      "confidenza": 67,
      "fascia": "valutare",
      "posto_vero": 44
-    },
-    {
-     "profilo": "P-014",
-     "voto": 75,
-     "confidenza": 67,
-     "fascia": "valutare",
-     "posto_vero": 48
     },
     {
      "profilo": "P-035",
@@ -8669,8 +8669,8 @@
     },
     {
      "profilo": "P-026",
-     "voto": 72,
-     "confidenza": 77,
+     "voto": 71,
+     "confidenza": 79,
      "fascia": "fuori",
      "posto_vero": 53
     }
@@ -8723,8 +8723,8 @@
    "match": [
     {
      "profilo": "P-044",
-     "voto": 92,
-     "confidenza": 81,
+     "voto": 91,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 1
     },
@@ -8743,13 +8743,6 @@
      "posto_vero": 13
     },
     {
-     "profilo": "P-014",
-     "voto": 80,
-     "confidenza": 78,
-     "fascia": "valutare",
-     "posto_vero": 21
-    },
-    {
      "profilo": "P-092",
      "voto": 80,
      "confidenza": 75,
@@ -8758,8 +8751,8 @@
     },
     {
      "profilo": "P-068",
-     "voto": 79,
-     "confidenza": 80,
+     "voto": 78,
+     "confidenza": 79,
      "fascia": "valutare",
      "posto_vero": 9
     },
@@ -8790,6 +8783,13 @@
      "confidenza": 72,
      "fascia": "valutare",
      "posto_vero": 24
+    },
+    {
+     "profilo": "P-012",
+     "voto": 74,
+     "confidenza": 65,
+     "fascia": "valutare",
+     "posto_vero": 39
     }
    ],
    "esito": "rosa",
@@ -8845,13 +8845,6 @@
      "posto_vero": 3
     },
     {
-     "profilo": "P-097",
-     "voto": 74,
-     "confidenza": 78,
-     "fascia": "valutare",
-     "posto_vero": 32
-    },
-    {
      "profilo": "P-088",
      "voto": 71,
      "confidenza": 76,
@@ -8867,50 +8860,57 @@
     },
     {
      "profilo": "P-017",
-     "voto": 70,
-     "confidenza": 85,
+     "voto": 71,
+     "confidenza": 87,
      "fascia": "fuori",
      "posto_vero": 31
     },
     {
-     "profilo": "P-010",
-     "voto": 68,
-     "confidenza": 80,
+     "profilo": "P-020",
+     "voto": 70,
+     "confidenza": 77,
      "fascia": "fuori",
-     "posto_vero": 42
-    },
-    {
-     "profilo": "P-067",
-     "voto": 68,
-     "confidenza": 86,
-     "fascia": "fuori",
-     "posto_vero": 21
+     "posto_vero": 1
     },
     {
      "profilo": "P-001",
-     "voto": 67,
-     "confidenza": 83,
+     "voto": 66,
+     "confidenza": 84,
      "fascia": "fuori",
      "posto_vero": 58
     },
     {
-     "profilo": "P-004",
-     "voto": 66,
-     "confidenza": 77,
+     "profilo": "P-073",
+     "voto": 64,
+     "confidenza": 94,
      "fascia": "fuori",
-     "posto_vero": 91
+     "posto_vero": 26
     },
     {
-     "profilo": "P-020",
-     "voto": 66,
-     "confidenza": 81,
+     "profilo": "P-029",
+     "voto": 63,
+     "confidenza": 90,
      "fascia": "fuori",
-     "posto_vero": 1
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-061",
+     "voto": 62,
+     "confidenza": 80,
+     "fascia": "fuori",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-079",
+     "voto": 61,
+     "confidenza": 91,
+     "fascia": "fuori",
+     "posto_vero": 12
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-020",
-   "posto_nel_match": 10
+   "posto_nel_match": 5
   },
   {
    "n": 77,
@@ -8954,79 +8954,79 @@
    ],
    "match": [
     {
-     "profilo": "P-004",
-     "voto": 82,
-     "confidenza": 86,
-     "fascia": "valutare",
-     "posto_vero": 15
-    },
-    {
-     "profilo": "P-006",
-     "voto": 79,
-     "confidenza": 81,
-     "fascia": "valutare",
-     "posto_vero": 30
-    },
-    {
      "profilo": "P-074",
-     "voto": 76,
-     "confidenza": 71,
+     "voto": 75,
+     "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 62
     },
     {
      "profilo": "P-066",
-     "voto": 75,
-     "confidenza": 73,
+     "voto": 74,
+     "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
      "profilo": "P-083",
-     "voto": 73,
-     "confidenza": 58,
+     "voto": 72,
+     "confidenza": 59,
      "fascia": "fuori",
      "posto_vero": 52
     },
     {
      "profilo": "P-010",
-     "voto": 73,
-     "confidenza": 82,
+     "voto": 71,
+     "confidenza": 86,
      "fascia": "fuori",
      "posto_vero": 4
     },
     {
-     "profilo": "P-045",
-     "voto": 71,
-     "confidenza": 76,
-     "fascia": "fuori",
-     "posto_vero": 26
-    },
-    {
      "profilo": "P-049",
-     "voto": 71,
-     "confidenza": 73,
+     "voto": 70,
+     "confidenza": 74,
      "fascia": "fuori",
      "posto_vero": 59
     },
     {
-     "profilo": "P-070",
-     "voto": 68,
-     "confidenza": 92,
-     "fascia": "fuori",
-     "posto_vero": 7
-    },
-    {
      "profilo": "P-014",
-     "voto": 67,
-     "confidenza": 81,
+     "voto": 70,
+     "confidenza": 78,
      "fascia": "fuori",
      "posto_vero": 84
+    },
+    {
+     "profilo": "P-004",
+     "voto": 67,
+     "confidenza": 89,
+     "fascia": "fuori",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-059",
+     "voto": 65,
+     "confidenza": 69,
+     "fascia": "fuori",
+     "posto_vero": 35
+    },
+    {
+     "profilo": "P-041",
+     "voto": 64,
+     "confidenza": 88,
+     "fascia": "fuori",
+     "posto_vero": 37
+    },
+    {
+     "profilo": "P-006",
+     "voto": 64,
+     "confidenza": 87,
+     "fascia": "fuori",
+     "posto_vero": 30
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-058",
-   "posto_nel_match": 27
+   "posto_nel_match": 19
   },
   {
    "n": 78,
@@ -9078,24 +9078,17 @@
     },
     {
      "profilo": "P-079",
-     "voto": 86,
-     "confidenza": 83,
+     "voto": 84,
+     "confidenza": 86,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
      "profilo": "P-001",
-     "voto": 85,
-     "confidenza": 78,
+     "voto": 84,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 7
-    },
-    {
-     "profilo": "P-067",
-     "voto": 81,
-     "confidenza": 88,
-     "fascia": "valutare",
-     "posto_vero": 16
     },
     {
      "profilo": "P-009",
@@ -9113,36 +9106,43 @@
     },
     {
      "profilo": "P-073",
-     "voto": 79,
-     "confidenza": 90,
+     "voto": 78,
+     "confidenza": 89,
      "fascia": "valutare",
      "posto_vero": 24
     },
     {
-     "profilo": "P-097",
-     "voto": 78,
-     "confidenza": 85,
-     "fascia": "valutare",
-     "posto_vero": 20
-    },
-    {
-     "profilo": "P-010",
+     "profilo": "P-067",
      "voto": 76,
-     "confidenza": 76,
+     "confidenza": 82,
      "fascia": "valutare",
-     "posto_vero": 21
+     "posto_vero": 16
     },
     {
      "profilo": "P-019",
-     "voto": 75,
-     "confidenza": 84,
+     "voto": 74,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 3
+    },
+    {
+     "profilo": "P-017",
+     "voto": 74,
+     "confidenza": 84,
+     "fascia": "valutare",
+     "posto_vero": 27
+    },
+    {
+     "profilo": "P-097",
+     "voto": 73,
+     "confidenza": 82,
+     "fascia": "fuori",
+     "posto_vero": 20
     }
    ],
    "esito": "forte",
    "persona_piu_affine": "P-055",
-   "posto_nel_match": 40
+   "posto_nel_match": 38
   },
   {
    "n": 79,
@@ -9180,85 +9180,85 @@
     "sensazione"
    ],
    "ruoli_simili": [
-    "Data Analyst",
-    "Data Scientist",
-    "Risk analyst"
+    "Solution architect",
+    "Cloud e DevOps engineer",
+    "Data Analyst"
    ],
    "match": [
     {
      "profilo": "P-034",
-     "voto": 87,
-     "confidenza": 87,
+     "voto": 85,
+     "confidenza": 90,
      "fascia": "valutare",
      "posto_vero": 3
     },
     {
-     "profilo": "P-089",
-     "voto": 86,
-     "confidenza": 75,
-     "fascia": "valutare",
-     "posto_vero": 12
-    },
-    {
-     "profilo": "P-086",
-     "voto": 85,
-     "confidenza": 76,
-     "fascia": "valutare",
-     "posto_vero": 72
-    },
-    {
-     "profilo": "P-080",
-     "voto": 85,
-     "confidenza": 88,
-     "fascia": "valutare",
-     "posto_vero": 4
-    },
-    {
-     "profilo": "P-066",
-     "voto": 84,
-     "confidenza": 77,
-     "fascia": "valutare",
-     "posto_vero": 6
-    },
-    {
      "profilo": "P-022",
-     "voto": 84,
-     "confidenza": 84,
+     "voto": 82,
+     "confidenza": 87,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
-     "profilo": "P-028",
-     "voto": 83,
-     "confidenza": 85,
+     "profilo": "P-066",
+     "voto": 81,
+     "confidenza": 81,
      "fascia": "valutare",
-     "posto_vero": 51
+     "posto_vero": 6
     },
     {
-     "profilo": "P-070",
-     "voto": 83,
-     "confidenza": 90,
+     "profilo": "P-086",
+     "voto": 79,
+     "confidenza": 79,
      "fascia": "valutare",
-     "posto_vero": 2
+     "posto_vero": 72
     },
     {
      "profilo": "P-090",
-     "voto": 79,
-     "confidenza": 79,
+     "voto": 77,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 23
     },
     {
      "profilo": "P-074",
-     "voto": 78,
-     "confidenza": 74,
+     "voto": 74,
+     "confidenza": 68,
      "fascia": "valutare",
      "posto_vero": 20
+    },
+    {
+     "profilo": "P-089",
+     "voto": 74,
+     "confidenza": 72,
+     "fascia": "valutare",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-028",
+     "voto": 72,
+     "confidenza": 81,
+     "fascia": "fuori",
+     "posto_vero": 51
+    },
+    {
+     "profilo": "P-080",
+     "voto": 71,
+     "confidenza": 88,
+     "fascia": "fuori",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-062",
+     "voto": 71,
+     "confidenza": 84,
+     "fascia": "fuori",
+     "posto_vero": 53
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-022",
-   "posto_nel_match": 6
+   "posto_nel_match": 2
   },
   {
    "n": 80,
@@ -9303,71 +9303,71 @@
    "match": [
     {
      "profilo": "P-072",
-     "voto": 94,
-     "confidenza": 74,
+     "voto": 91,
+     "confidenza": 69,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
-     "profilo": "P-034",
-     "voto": 90,
-     "confidenza": 89,
-     "fascia": "forte",
-     "posto_vero": 5
-    },
-    {
      "profilo": "P-090",
-     "voto": 88,
-     "confidenza": 75,
+     "voto": 89,
+     "confidenza": 76,
      "fascia": "forte",
      "posto_vero": 16
     },
     {
+     "profilo": "P-034",
+     "voto": 88,
+     "confidenza": 86,
+     "fascia": "forte",
+     "posto_vero": 5
+    },
+    {
      "profilo": "P-098",
-     "voto": 87,
-     "confidenza": 80,
+     "voto": 86,
+     "confidenza": 81,
      "fascia": "valutare",
      "posto_vero": 17
     },
     {
-     "profilo": "P-011",
-     "voto": 87,
-     "confidenza": 87,
-     "fascia": "valutare",
-     "posto_vero": 15
-    },
-    {
-     "profilo": "P-086",
-     "voto": 85,
-     "confidenza": 79,
-     "fascia": "valutare",
-     "posto_vero": 31
-    },
-    {
      "profilo": "P-002",
-     "voto": 83,
-     "confidenza": 89,
+     "voto": 82,
+     "confidenza": 90,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
+     "profilo": "P-086",
+     "voto": 82,
+     "confidenza": 84,
+     "fascia": "valutare",
+     "posto_vero": 31
+    },
+    {
      "profilo": "P-080",
-     "voto": 81,
-     "confidenza": 95,
+     "voto": 80,
+     "confidenza": 93,
      "fascia": "valutare",
      "posto_vero": 3
     },
     {
+     "profilo": "P-011",
+     "voto": 80,
+     "confidenza": 96,
+     "fascia": "valutare",
+     "posto_vero": 15
+    },
+    {
      "profilo": "P-068",
-     "voto": 81,
-     "confidenza": 90,
+     "voto": 80,
+     "confidenza": 88,
      "fascia": "valutare",
      "posto_vero": 35
     },
     {
      "profilo": "P-074",
-     "voto": 80,
-     "confidenza": 80,
+     "voto": 79,
+     "confidenza": 79,
      "fascia": "valutare",
      "posto_vero": 18
     }
@@ -9419,31 +9419,10 @@
    "match": [
     {
      "profilo": "P-034",
-     "voto": 93,
-     "confidenza": 93,
+     "voto": 92,
+     "confidenza": 91,
      "fascia": "forte",
      "posto_vero": 1
-    },
-    {
-     "profilo": "P-011",
-     "voto": 89,
-     "confidenza": 86,
-     "fascia": "forte",
-     "posto_vero": 9
-    },
-    {
-     "profilo": "P-086",
-     "voto": 88,
-     "confidenza": 74,
-     "fascia": "valutare",
-     "posto_vero": 15
-    },
-    {
-     "profilo": "P-072",
-     "voto": 86,
-     "confidenza": 68,
-     "fascia": "valutare",
-     "posto_vero": 2
     },
     {
      "profilo": "P-080",
@@ -9460,11 +9439,32 @@
      "posto_vero": 6
     },
     {
+     "profilo": "P-086",
+     "voto": 85,
+     "confidenza": 79,
+     "fascia": "valutare",
+     "posto_vero": 15
+    },
+    {
      "profilo": "P-090",
-     "voto": 84,
-     "confidenza": 81,
+     "voto": 85,
+     "confidenza": 79,
      "fascia": "valutare",
      "posto_vero": 8
+    },
+    {
+     "profilo": "P-011",
+     "voto": 84,
+     "confidenza": 92,
+     "fascia": "valutare",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-072",
+     "voto": 84,
+     "confidenza": 71,
+     "fascia": "valutare",
+     "posto_vero": 2
     },
     {
      "profilo": "P-062",
@@ -9482,8 +9482,8 @@
     },
     {
      "profilo": "P-100",
-     "voto": 79,
-     "confidenza": 82,
+     "voto": 77,
+     "confidenza": 79,
      "fascia": "valutare",
      "posto_vero": 37
     }
@@ -9550,17 +9550,10 @@
     },
     {
      "profilo": "P-062",
-     "voto": 81,
-     "confidenza": 90,
+     "voto": 79,
+     "confidenza": 87,
      "fascia": "valutare",
      "posto_vero": 28
-    },
-    {
-     "profilo": "P-045",
-     "voto": 78,
-     "confidenza": 75,
-     "fascia": "valutare",
-     "posto_vero": 12
     },
     {
      "profilo": "P-100",
@@ -9570,39 +9563,46 @@
      "posto_vero": 62
     },
     {
+     "profilo": "P-045",
+     "voto": 77,
+     "confidenza": 73,
+     "fascia": "valutare",
+     "posto_vero": 12
+    },
+    {
      "profilo": "P-086",
-     "voto": 76,
-     "confidenza": 72,
+     "voto": 75,
+     "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 52
     },
     {
      "profilo": "P-080",
-     "voto": 76,
-     "confidenza": 84,
+     "voto": 75,
+     "confidenza": 82,
      "fascia": "valutare",
      "posto_vero": 4
     },
     {
-     "profilo": "P-034",
-     "voto": 75,
-     "confidenza": 84,
-     "fascia": "valutare",
-     "posto_vero": 3
-    },
-    {
      "profilo": "P-022",
-     "voto": 75,
-     "confidenza": 79,
+     "voto": 74,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
-     "profilo": "P-011",
+     "profilo": "P-034",
      "voto": 73,
-     "confidenza": 78,
+     "confidenza": 84,
      "fascia": "fuori",
-     "posto_vero": 20
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-002",
+     "voto": 71,
+     "confidenza": 83,
+     "fascia": "fuori",
+     "posto_vero": 5
     }
    ],
    "esito": "forte",
@@ -9660,8 +9660,8 @@
     },
     {
      "profilo": "P-002",
-     "voto": 86,
-     "confidenza": 79,
+     "voto": 87,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 1
     },
@@ -9674,31 +9674,24 @@
     },
     {
      "profilo": "P-009",
-     "voto": 81,
-     "confidenza": 79,
+     "voto": 82,
+     "confidenza": 78,
      "fascia": "valutare",
      "posto_vero": 13
     },
     {
+     "profilo": "P-097",
+     "voto": 80,
+     "confidenza": 86,
+     "fascia": "valutare",
+     "posto_vero": 6
+    },
+    {
      "profilo": "P-070",
-     "voto": 77,
-     "confidenza": 82,
+     "voto": 78,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 2
-    },
-    {
-     "profilo": "P-034",
-     "voto": 76,
-     "confidenza": 78,
-     "fascia": "valutare",
-     "posto_vero": 7
-    },
-    {
-     "profilo": "P-011",
-     "voto": 76,
-     "confidenza": 78,
-     "fascia": "valutare",
-     "posto_vero": 28
     },
     {
      "profilo": "P-080",
@@ -9708,18 +9701,25 @@
      "posto_vero": 3
     },
     {
-     "profilo": "P-017",
+     "profilo": "P-034",
      "voto": 76,
-     "confidenza": 79,
-     "fascia": "valutare",
-     "posto_vero": 10
-    },
-    {
-     "profilo": "P-097",
-     "voto": 75,
      "confidenza": 78,
      "fascia": "valutare",
-     "posto_vero": 6
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-090",
+     "voto": 74,
+     "confidenza": 62,
+     "fascia": "valutare",
+     "posto_vero": 45
+    },
+    {
+     "profilo": "P-017",
+     "voto": 74,
+     "confidenza": 80,
+     "fascia": "valutare",
+     "posto_vero": 10
     }
    ],
    "esito": "rosa",
@@ -9770,8 +9770,8 @@
    "match": [
     {
      "profilo": "P-047",
-     "voto": 80,
-     "confidenza": 72,
+     "voto": 81,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 1
     },
@@ -9784,24 +9784,10 @@
     },
     {
      "profilo": "P-015",
-     "voto": 75,
-     "confidenza": 74,
+     "voto": 76,
+     "confidenza": 75,
      "fascia": "valutare",
      "posto_vero": 47
-    },
-    {
-     "profilo": "P-011",
-     "voto": 71,
-     "confidenza": 76,
-     "fascia": "fuori",
-     "posto_vero": 40
-    },
-    {
-     "profilo": "P-017",
-     "voto": 69,
-     "confidenza": 74,
-     "fascia": "fuori",
-     "posto_vero": 43
     },
     {
      "profilo": "P-091",
@@ -9818,25 +9804,39 @@
      "posto_vero": 7
     },
     {
-     "profilo": "P-078",
-     "voto": 68,
-     "confidenza": 75,
+     "profilo": "P-017",
+     "voto": 69,
+     "confidenza": 78,
      "fascia": "fuori",
-     "posto_vero": 77
+     "posto_vero": 43
     },
     {
      "profilo": "P-086",
-     "voto": 68,
-     "confidenza": 70,
+     "voto": 69,
+     "confidenza": 69,
      "fascia": "fuori",
      "posto_vero": 66
     },
     {
      "profilo": "P-056",
-     "voto": 68,
-     "confidenza": 86,
+     "voto": 69,
+     "confidenza": 85,
      "fascia": "fuori",
      "posto_vero": 18
+    },
+    {
+     "profilo": "P-080",
+     "voto": 68,
+     "confidenza": 80,
+     "fascia": "fuori",
+     "posto_vero": 48
+    },
+    {
+     "profilo": "P-089",
+     "voto": 67,
+     "confidenza": 76,
+     "fascia": "fuori",
+     "posto_vero": 32
     }
    ],
    "esito": "rosa",
@@ -9885,79 +9885,79 @@
    ],
    "match": [
     {
-     "profilo": "P-087",
-     "voto": 87,
-     "confidenza": 87,
-     "fascia": "valutare",
-     "posto_vero": 1
-    },
-    {
      "profilo": "P-067",
-     "voto": 82,
-     "confidenza": 87,
+     "voto": 86,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
+     "profilo": "P-087",
+     "voto": 85,
+     "confidenza": 90,
+     "fascia": "valutare",
+     "posto_vero": 1
+    },
+    {
      "profilo": "P-003",
-     "voto": 77,
-     "confidenza": 72,
+     "voto": 76,
+     "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 45
     },
     {
-     "profilo": "P-010",
-     "voto": 74,
-     "confidenza": 73,
+     "profilo": "P-065",
+     "voto": 75,
+     "confidenza": 70,
      "fascia": "valutare",
-     "posto_vero": 31
+     "posto_vero": 22
     },
     {
      "profilo": "P-001",
-     "voto": 74,
-     "confidenza": 74,
-     "fascia": "valutare",
+     "voto": 73,
+     "confidenza": 76,
+     "fascia": "fuori",
      "posto_vero": 66
     },
     {
-     "profilo": "P-021",
-     "voto": 73,
-     "confidenza": 73,
-     "fascia": "fuori",
-     "posto_vero": 13
-    },
-    {
      "profilo": "P-031",
-     "voto": 73,
-     "confidenza": 74,
+     "voto": 71,
+     "confidenza": 77,
      "fascia": "fuori",
      "posto_vero": 71
     },
     {
-     "profilo": "P-065",
-     "voto": 72,
-     "confidenza": 70,
+     "profilo": "P-029",
+     "voto": 71,
+     "confidenza": 84,
      "fascia": "fuori",
-     "posto_vero": 22
+     "posto_vero": 6
     },
     {
      "profilo": "P-061",
-     "voto": 72,
-     "confidenza": 73,
+     "voto": 70,
+     "confidenza": 76,
      "fascia": "fuori",
      "posto_vero": 8
     },
     {
-     "profilo": "P-073",
-     "voto": 72,
-     "confidenza": 86,
+     "profilo": "P-009",
+     "voto": 69,
+     "confidenza": 79,
      "fascia": "fuori",
-     "posto_vero": 15
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-005",
+     "voto": 68,
+     "confidenza": 83,
+     "fascia": "fuori",
+     "posto_vero": 5
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-087",
-   "posto_nel_match": 1
+   "posto_nel_match": 2
   },
   {
    "n": 86,
@@ -10002,24 +10002,17 @@
    "match": [
     {
      "profilo": "P-100",
-     "voto": 88,
-     "confidenza": 75,
-     "fascia": "forte",
+     "voto": 86,
+     "confidenza": 78,
+     "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-062",
-     "voto": 84,
-     "confidenza": 90,
+     "voto": 82,
+     "confidenza": 93,
      "fascia": "valutare",
      "posto_vero": 9
-    },
-    {
-     "profilo": "P-054",
-     "voto": 82,
-     "confidenza": 83,
-     "fascia": "valutare",
-     "posto_vero": 7
     },
     {
      "profilo": "P-042",
@@ -10029,39 +10022,39 @@
      "posto_vero": 10
     },
     {
-     "profilo": "P-032",
-     "voto": 80,
-     "confidenza": 84,
-     "fascia": "valutare",
-     "posto_vero": 15
-    },
-    {
      "profilo": "P-012",
-     "voto": 80,
-     "confidenza": 84,
+     "voto": 79,
+     "confidenza": 83,
      "fascia": "valutare",
      "posto_vero": 12
     },
     {
+     "profilo": "P-054",
+     "voto": 79,
+     "confidenza": 82,
+     "fascia": "valutare",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-032",
+     "voto": 78,
+     "confidenza": 81,
+     "fascia": "valutare",
+     "posto_vero": 15
+    },
+    {
      "profilo": "P-024",
-     "voto": 77,
-     "confidenza": 77,
+     "voto": 76,
+     "confidenza": 75,
      "fascia": "valutare",
      "posto_vero": 3
     },
     {
      "profilo": "P-052",
-     "voto": 76,
-     "confidenza": 89,
+     "voto": 75,
+     "confidenza": 87,
      "fascia": "valutare",
      "posto_vero": 5
-    },
-    {
-     "profilo": "P-064",
-     "voto": 75,
-     "confidenza": 88,
-     "fascia": "valutare",
-     "posto_vero": 14
     },
     {
      "profilo": "P-016",
@@ -10069,9 +10062,16 @@
      "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 2
+    },
+    {
+     "profilo": "P-064",
+     "voto": 74,
+     "confidenza": 87,
+     "fascia": "valutare",
+     "posto_vero": 14
     }
    ],
-   "esito": "forte",
+   "esito": "rosa",
    "persona_piu_affine": "P-100",
    "posto_nel_match": 1
   },
@@ -10113,23 +10113,9 @@
    "ruoli_simili": [
     "Art director",
     "Copywriter",
-    "Content strategist"
+    "Consulente di innovazione"
    ],
    "match": [
-    {
-     "profilo": "P-065",
-     "voto": 75,
-     "confidenza": 67,
-     "fascia": "valutare",
-     "posto_vero": 14
-    },
-    {
-     "profilo": "P-029",
-     "voto": 74,
-     "confidenza": 65,
-     "fascia": "valutare",
-     "posto_vero": 6
-    },
     {
      "profilo": "P-031",
      "voto": 74,
@@ -10138,58 +10124,72 @@
      "posto_vero": 42
     },
     {
-     "profilo": "P-001",
-     "voto": 73,
-     "confidenza": 61,
+     "profilo": "P-065",
+     "voto": 66,
+     "confidenza": 79,
      "fascia": "fuori",
-     "posto_vero": 67
-    },
-    {
-     "profilo": "P-061",
-     "voto": 73,
-     "confidenza": 57,
-     "fascia": "fuori",
-     "posto_vero": 4
-    },
-    {
-     "profilo": "P-019",
-     "voto": 73,
-     "confidenza": 70,
-     "fascia": "fuori",
-     "posto_vero": 9
+     "posto_vero": 14
     },
     {
      "profilo": "P-093",
-     "voto": 70,
-     "confidenza": 73,
+     "voto": 62,
+     "confidenza": 79,
      "fascia": "fuori",
      "posto_vero": 18
     },
     {
+     "profilo": "P-017",
+     "voto": 62,
+     "confidenza": 81,
+     "fascia": "fuori",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-073",
+     "voto": 62,
+     "confidenza": 81,
+     "fascia": "fuori",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-018",
+     "voto": 61,
+     "confidenza": 79,
+     "fascia": "fuori",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-088",
+     "voto": 60,
+     "confidenza": 76,
+     "fascia": "fuori",
+     "posto_vero": 39
+    },
+    {
      "profilo": "P-097",
-     "voto": 69,
-     "confidenza": 75,
+     "voto": 59,
+     "confidenza": 81,
      "fascia": "fuori",
      "posto_vero": 26
     },
     {
-     "profilo": "P-082",
-     "voto": 68,
-     "confidenza": 65,
+     "profilo": "P-061",
+     "voto": 57,
+     "confidenza": 67,
      "fascia": "fuori",
-     "posto_vero": 1
+     "posto_vero": 4
     },
     {
-     "profilo": "P-079",
-     "voto": 65,
-     "confidenza": 78,
+     "profilo": "P-029",
+     "voto": 57,
+     "confidenza": 77,
      "fascia": "fuori",
-     "posto_vero": 30
+     "posto_vero": 6
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-082",
-   "posto_nel_match": 9
+   "posto_nel_match": 15
   },
   {
    "n": 88,
@@ -10234,10 +10234,17 @@
    "match": [
     {
      "profilo": "P-090",
+     "voto": 92,
+     "confidenza": 75,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-086",
      "voto": 88,
      "confidenza": 69,
      "fascia": "valutare",
-     "posto_vero": 3
+     "posto_vero": 10
     },
     {
      "profilo": "P-028",
@@ -10247,11 +10254,18 @@
      "posto_vero": 2
     },
     {
-     "profilo": "P-086",
+     "profilo": "P-011",
      "voto": 86,
-     "confidenza": 72,
+     "confidenza": 80,
      "fascia": "valutare",
-     "posto_vero": 10
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-072",
+     "voto": 84,
+     "confidenza": 58,
+     "fascia": "valutare",
+     "posto_vero": 24
     },
     {
      "profilo": "P-049",
@@ -10275,11 +10289,11 @@
      "posto_vero": 5
     },
     {
-     "profilo": "P-011",
-     "voto": 81,
-     "confidenza": 86,
+     "profilo": "P-034",
+     "voto": 79,
+     "confidenza": 90,
      "fascia": "valutare",
-     "posto_vero": 1
+     "posto_vero": 20
     },
     {
      "profilo": "P-076",
@@ -10287,25 +10301,11 @@
      "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 16
-    },
-    {
-     "profilo": "P-072",
-     "voto": 78,
-     "confidenza": 58,
-     "fascia": "valutare",
-     "posto_vero": 24
-    },
-    {
-     "profilo": "P-034",
-     "voto": 77,
-     "confidenza": 87,
-     "fascia": "valutare",
-     "posto_vero": 20
     }
    ],
    "esito": "forte",
    "persona_piu_affine": "P-011",
-   "posto_nel_match": 7
+   "posto_nel_match": 4
   },
   {
    "n": 89,
@@ -10349,6 +10349,20 @@
    ],
    "match": [
     {
+     "profilo": "P-100",
+     "voto": 85,
+     "confidenza": 75,
+     "fascia": "valutare",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-054",
+     "voto": 83,
+     "confidenza": 80,
+     "fascia": "valutare",
+     "posto_vero": 1
+    },
+    {
      "profilo": "P-052",
      "voto": 82,
      "confidenza": 90,
@@ -10356,22 +10370,8 @@
      "posto_vero": 7
     },
     {
-     "profilo": "P-100",
-     "voto": 81,
-     "confidenza": 81,
-     "fascia": "valutare",
-     "posto_vero": 4
-    },
-    {
-     "profilo": "P-054",
-     "voto": 81,
-     "confidenza": 83,
-     "fascia": "valutare",
-     "posto_vero": 1
-    },
-    {
      "profilo": "P-018",
-     "voto": 78,
+     "voto": 77,
      "confidenza": 75,
      "fascia": "valutare",
      "posto_vero": 2
@@ -10392,24 +10392,17 @@
     },
     {
      "profilo": "P-024",
-     "voto": 73,
-     "confidenza": 65,
+     "voto": 72,
+     "confidenza": 67,
      "fascia": "fuori",
      "posto_vero": 10
     },
     {
      "profilo": "P-012",
-     "voto": 71,
-     "confidenza": 72,
+     "voto": 72,
+     "confidenza": 70,
      "fascia": "fuori",
      "posto_vero": 12
-    },
-    {
-     "profilo": "P-062",
-     "voto": 69,
-     "confidenza": 84,
-     "fascia": "fuori",
-     "posto_vero": 5
     },
     {
      "profilo": "P-016",
@@ -10417,11 +10410,18 @@
      "confidenza": 69,
      "fascia": "fuori",
      "posto_vero": 9
+    },
+    {
+     "profilo": "P-062",
+     "voto": 68,
+     "confidenza": 85,
+     "fascia": "fuori",
+     "posto_vero": 5
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-054",
-   "posto_nel_match": 3
+   "posto_nel_match": 2
   },
   {
    "n": 90,
@@ -10466,9 +10466,9 @@
    "match": [
     {
      "profilo": "P-048",
-     "voto": 80,
-     "confidenza": 79,
-     "fascia": "valutare",
+     "voto": 93,
+     "confidenza": 78,
+     "fascia": "forte",
      "posto_vero": 1
     },
     {
@@ -10479,11 +10479,25 @@
      "posto_vero": 5
     },
     {
+     "profilo": "P-054",
+     "voto": 69,
+     "confidenza": 80,
+     "fascia": "fuori",
+     "posto_vero": 6
+    },
+    {
      "profilo": "P-062",
      "voto": 61,
      "confidenza": 95,
      "fascia": "fuori",
      "posto_vero": 7
+    },
+    {
+     "profilo": "P-005",
+     "voto": 58,
+     "confidenza": 88,
+     "fascia": "fuori",
+     "posto_vero": 25
     },
     {
      "profilo": "P-034",
@@ -10507,13 +10521,6 @@
      "posto_vero": 17
     },
     {
-     "profilo": "P-018",
-     "voto": 55,
-     "confidenza": 73,
-     "fascia": "fuori",
-     "posto_vero": 3
-    },
-    {
      "profilo": "P-098",
      "voto": 54,
      "confidenza": 85,
@@ -10523,19 +10530,12 @@
     {
      "profilo": "P-011",
      "voto": 54,
-     "confidenza": 88,
+     "confidenza": 90,
      "fascia": "fuori",
      "posto_vero": 18
-    },
-    {
-     "profilo": "P-030",
-     "voto": 54,
-     "confidenza": 82,
-     "fascia": "fuori",
-     "posto_vero": 10
     }
    ],
-   "esito": "rosa",
+   "esito": "forte",
    "persona_piu_affine": "P-048",
    "posto_nel_match": 1
   },
@@ -10575,83 +10575,83 @@
     "nasconde"
    ],
    "ruoli_simili": [
+    "Travel designer",
     "Chef",
-    "Store manager",
-    "Hotel manager"
+    "Store manager"
    ],
    "match": [
     {
      "profilo": "P-069",
-     "voto": 86,
-     "confidenza": 72,
-     "fascia": "valutare",
+     "voto": 93,
+     "confidenza": 81,
+     "fascia": "forte",
      "posto_vero": 1
     },
     {
      "profilo": "P-046",
-     "voto": 74,
-     "confidenza": 74,
-     "fascia": "valutare",
+     "voto": 69,
+     "confidenza": 81,
+     "fascia": "fuori",
      "posto_vero": 5
     },
     {
-     "profilo": "P-075",
-     "voto": 73,
-     "confidenza": 83,
-     "fascia": "fuori",
-     "posto_vero": 3
-    },
-    {
-     "profilo": "P-078",
-     "voto": 70,
-     "confidenza": 76,
-     "fascia": "fuori",
-     "posto_vero": 38
-    },
-    {
-     "profilo": "P-060",
-     "voto": 69,
-     "confidenza": 80,
-     "fascia": "fuori",
-     "posto_vero": 6
-    },
-    {
-     "profilo": "P-057",
-     "voto": 67,
-     "confidenza": 91,
-     "fascia": "fuori",
-     "posto_vero": 12
-    },
-    {
      "profilo": "P-084",
-     "voto": 67,
-     "confidenza": 83,
+     "voto": 68,
+     "confidenza": 77,
      "fascia": "fuori",
      "posto_vero": 2
     },
     {
-     "profilo": "P-031",
-     "voto": 67,
+     "profilo": "P-057",
+     "voto": 68,
+     "confidenza": 90,
+     "fascia": "fuori",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-094",
+     "voto": 66,
+     "confidenza": 82,
+     "fascia": "fuori",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-095",
+     "voto": 62,
+     "confidenza": 84,
+     "fascia": "fuori",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-021",
+     "voto": 62,
      "confidenza": 74,
      "fascia": "fuori",
-     "posto_vero": 7
+     "posto_vero": 43
     },
     {
      "profilo": "P-035",
-     "voto": 66,
+     "voto": 61,
      "confidenza": 78,
      "fascia": "fuori",
      "posto_vero": 15
     },
     {
-     "profilo": "P-094",
-     "voto": 64,
-     "confidenza": 82,
+     "profilo": "P-078",
+     "voto": 61,
+     "confidenza": 83,
      "fascia": "fuori",
-     "posto_vero": 13
+     "posto_vero": 38
+    },
+    {
+     "profilo": "P-075",
+     "voto": 60,
+     "confidenza": 93,
+     "fascia": "fuori",
+     "posto_vero": 3
     }
    ],
-   "esito": "rosa",
+   "esito": "forte",
    "persona_piu_affine": "P-069",
    "posto_nel_match": 1
   },
@@ -10698,8 +10698,8 @@
    "match": [
     {
      "profilo": "P-069",
-     "voto": 77,
-     "confidenza": 74,
+     "voto": 78,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 2
     },
@@ -10709,6 +10709,13 @@
      "confidenza": 84,
      "fascia": "valutare",
      "posto_vero": 3
+    },
+    {
+     "profilo": "P-078",
+     "voto": 74,
+     "confidenza": 71,
+     "fascia": "valutare",
+     "posto_vero": 45
     },
     {
      "profilo": "P-046",
@@ -10725,13 +10732,6 @@
      "posto_vero": 5
     },
     {
-     "profilo": "P-078",
-     "voto": 71,
-     "confidenza": 75,
-     "fascia": "fuori",
-     "posto_vero": 45
-    },
-    {
      "profilo": "P-035",
      "voto": 69,
      "confidenza": 74,
@@ -10740,10 +10740,17 @@
     },
     {
      "profilo": "P-057",
-     "voto": 67,
-     "confidenza": 91,
+     "voto": 69,
+     "confidenza": 88,
      "fascia": "fuori",
      "posto_vero": 21
+    },
+    {
+     "profilo": "P-084",
+     "voto": 68,
+     "confidenza": 78,
+     "fascia": "fuori",
+     "posto_vero": 1
     },
     {
      "profilo": "P-095",
@@ -10754,22 +10761,15 @@
     },
     {
      "profilo": "P-094",
-     "voto": 65,
+     "voto": 64,
      "confidenza": 83,
      "fascia": "fuori",
      "posto_vero": 26
-    },
-    {
-     "profilo": "P-027",
-     "voto": 63,
-     "confidenza": 79,
-     "fascia": "fuori",
-     "posto_vero": 24
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-084",
-   "posto_nel_match": 11
+   "posto_nel_match": 8
   },
   {
    "n": 93,
@@ -10808,17 +10808,24 @@
     "attesa"
    ],
    "ruoli_simili": [
-    "Giornalista",
-    "Art director",
-    "Social media manager"
+    "Event manager",
+    "Consulente di innovazione",
+    "Imprenditore"
    ],
    "match": [
     {
      "profilo": "P-031",
-     "voto": 72,
-     "confidenza": 72,
-     "fascia": "fuori",
+     "voto": 81,
+     "confidenza": 80,
+     "fascia": "valutare",
      "posto_vero": 6
+    },
+    {
+     "profilo": "P-071",
+     "voto": 75,
+     "confidenza": 62,
+     "fascia": "valutare",
+     "posto_vero": 9
     },
     {
      "profilo": "P-088",
@@ -10829,62 +10836,55 @@
     },
     {
      "profilo": "P-061",
-     "voto": 70,
-     "confidenza": 63,
+     "voto": 69,
+     "confidenza": 65,
      "fascia": "fuori",
      "posto_vero": 8
     },
     {
-     "profilo": "P-029",
-     "voto": 70,
-     "confidenza": 73,
-     "fascia": "fuori",
-     "posto_vero": 11
-    },
-    {
      "profilo": "P-021",
-     "voto": 69,
-     "confidenza": 71,
+     "voto": 67,
+     "confidenza": 74,
      "fascia": "fuori",
      "posto_vero": 7
     },
     {
      "profilo": "P-082",
-     "voto": 69,
-     "confidenza": 76,
+     "voto": 64,
+     "confidenza": 81,
      "fascia": "fuori",
      "posto_vero": 1
     },
     {
+     "profilo": "P-017",
+     "voto": 60,
+     "confidenza": 85,
+     "fascia": "fuori",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-057",
+     "voto": 58,
+     "confidenza": 87,
+     "fascia": "fuori",
+     "posto_vero": 5
+    },
+    {
      "profilo": "P-065",
-     "voto": 68,
-     "confidenza": 72,
+     "voto": 58,
+     "confidenza": 76,
      "fascia": "fuori",
      "posto_vero": 21
     },
     {
-     "profilo": "P-020",
-     "voto": 67,
-     "confidenza": 74,
+     "profilo": "P-095",
+     "voto": 56,
+     "confidenza": 80,
      "fascia": "fuori",
-     "posto_vero": 25
-    },
-    {
-     "profilo": "P-079",
-     "voto": 66,
-     "confidenza": 83,
-     "fascia": "fuori",
-     "posto_vero": 47
-    },
-    {
-     "profilo": "P-001",
-     "voto": 63,
-     "confidenza": 73,
-     "fascia": "fuori",
-     "posto_vero": 88
+     "posto_vero": 22
     }
    ],
-   "esito": "nessuno",
+   "esito": "rosa",
    "persona_piu_affine": "P-082",
    "posto_nel_match": 6
   },
@@ -10925,85 +10925,85 @@
     "blocco"
    ],
    "ruoli_simili": [
-    "Psicologo",
-    "Orientatore e career coach",
-    "Formatore"
+    "Giornalista",
+    "Insegnante",
+    "Psicologo"
    ],
    "match": [
     {
-     "profilo": "P-081",
-     "voto": 89,
-     "confidenza": 80,
+     "profilo": "P-079",
+     "voto": 88,
+     "confidenza": 76,
      "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-029",
+     "voto": 88,
+     "confidenza": 74,
+     "fascia": "valutare",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-081",
+     "voto": 77,
+     "confidenza": 83,
+     "fascia": "valutare",
      "posto_vero": 45
     },
     {
+     "profilo": "P-001",
+     "voto": 77,
+     "confidenza": 73,
+     "fascia": "valutare",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-073",
+     "voto": 75,
+     "confidenza": 79,
+     "fascia": "valutare",
+     "posto_vero": 9
+    },
+    {
      "profilo": "P-003",
-     "voto": 84,
-     "confidenza": 69,
+     "voto": 75,
+     "confidenza": 65,
      "fascia": "valutare",
      "posto_vero": 11
     },
     {
-     "profilo": "P-063",
-     "voto": 84,
-     "confidenza": 69,
-     "fascia": "valutare",
-     "posto_vero": 8
-    },
-    {
-     "profilo": "P-025",
-     "voto": 82,
-     "confidenza": 83,
-     "fascia": "valutare",
-     "posto_vero": 19
-    },
-    {
      "profilo": "P-021",
-     "voto": 77,
-     "confidenza": 71,
+     "voto": 74,
+     "confidenza": 66,
      "fascia": "valutare",
      "posto_vero": 27
     },
     {
-     "profilo": "P-033",
-     "voto": 74,
-     "confidenza": 60,
-     "fascia": "valutare",
-     "posto_vero": 26
-    },
-    {
-     "profilo": "P-029",
-     "voto": 70,
-     "confidenza": 80,
+     "profilo": "P-063",
+     "voto": 73,
+     "confidenza": 64,
      "fascia": "fuori",
-     "posto_vero": 2
-    },
-    {
-     "profilo": "P-082",
-     "voto": 70,
-     "confidenza": 70,
-     "fascia": "fuori",
-     "posto_vero": 43
+     "posto_vero": 8
     },
     {
      "profilo": "P-059",
-     "voto": 69,
-     "confidenza": 55,
+     "voto": 73,
+     "confidenza": 49,
      "fascia": "fuori",
      "posto_vero": 62
     },
     {
-     "profilo": "P-057",
-     "voto": 69,
-     "confidenza": 83,
+     "profilo": "P-025",
+     "voto": 71,
+     "confidenza": 79,
      "fascia": "fuori",
-     "posto_vero": 63
+     "posto_vero": 19
     }
    ],
    "esito": "forte",
    "persona_piu_affine": "P-079",
-   "posto_nel_match": 14
+   "posto_nel_match": 1
   },
   {
    "n": 95,
@@ -11047,79 +11047,79 @@
    ],
    "match": [
     {
-     "profilo": "P-081",
-     "voto": 79,
-     "confidenza": 85,
-     "fascia": "valutare",
-     "posto_vero": 4
-    },
-    {
      "profilo": "P-063",
-     "voto": 76,
-     "confidenza": 62,
+     "voto": 85,
+     "confidenza": 64,
      "fascia": "valutare",
      "posto_vero": 14
     },
     {
-     "profilo": "P-025",
-     "voto": 74,
-     "confidenza": 72,
+     "profilo": "P-081",
+     "voto": 82,
+     "confidenza": 87,
      "fascia": "valutare",
-     "posto_vero": 1
+     "posto_vero": 4
     },
     {
-     "profilo": "P-023",
-     "voto": 74,
-     "confidenza": 63,
+     "profilo": "P-003",
+     "voto": 79,
+     "confidenza": 69,
      "fascia": "valutare",
-     "posto_vero": 3
-    },
-    {
-     "profilo": "P-021",
-     "voto": 74,
-     "confidenza": 65,
-     "fascia": "valutare",
-     "posto_vero": 5
+     "posto_vero": 15
     },
     {
      "profilo": "P-077",
-     "voto": 74,
-     "confidenza": 59,
+     "voto": 78,
+     "confidenza": 65,
      "fascia": "valutare",
      "posto_vero": 11
     },
     {
+     "profilo": "P-025",
+     "voto": 78,
+     "confidenza": 78,
+     "fascia": "valutare",
+     "posto_vero": 1
+    },
+    {
      "profilo": "P-033",
-     "voto": 74,
-     "confidenza": 57,
+     "voto": 77,
+     "confidenza": 62,
      "fascia": "valutare",
      "posto_vero": 32
     },
     {
      "profilo": "P-055",
-     "voto": 72,
+     "voto": 76,
      "confidenza": 64,
-     "fascia": "fuori",
+     "fascia": "valutare",
      "posto_vero": 19
     },
     {
-     "profilo": "P-008",
-     "voto": 71,
-     "confidenza": 75,
-     "fascia": "fuori",
-     "posto_vero": 6
+     "profilo": "P-021",
+     "voto": 76,
+     "confidenza": 68,
+     "fascia": "valutare",
+     "posto_vero": 5
     },
     {
-     "profilo": "P-003",
-     "voto": 71,
-     "confidenza": 66,
+     "profilo": "P-023",
+     "voto": 75,
+     "confidenza": 64,
+     "fascia": "valutare",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-008",
+     "voto": 70,
+     "confidenza": 76,
      "fascia": "fuori",
-     "posto_vero": 15
+     "posto_vero": 6
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-025",
-   "posto_nel_match": 3
+   "posto_nel_match": 5
   },
   {
    "n": 96,
@@ -11192,31 +11192,24 @@
     },
     {
      "profilo": "P-075",
-     "voto": 78,
-     "confidenza": 86,
+     "voto": 79,
+     "confidenza": 88,
      "fascia": "valutare",
      "posto_vero": 9
     },
     {
      "profilo": "P-037",
-     "voto": 78,
-     "confidenza": 75,
+     "voto": 79,
+     "confidenza": 76,
      "fascia": "valutare",
      "posto_vero": 7
     },
     {
      "profilo": "P-094",
-     "voto": 74,
-     "confidenza": 72,
+     "voto": 75,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 3
-    },
-    {
-     "profilo": "P-078",
-     "voto": 74,
-     "confidenza": 72,
-     "fascia": "valutare",
-     "posto_vero": 2
     },
     {
      "profilo": "P-046",
@@ -11231,11 +11224,18 @@
      "confidenza": 68,
      "fascia": "fuori",
      "posto_vero": 5
+    },
+    {
+     "profilo": "P-078",
+     "voto": 70,
+     "confidenza": 79,
+     "fascia": "fuori",
+     "posto_vero": 2
     }
    ],
    "esito": "rosa",
    "persona_piu_affine": "P-041",
-   "posto_nel_match": 19
+   "posto_nel_match": 18
   },
   {
    "n": 97,
@@ -11280,73 +11280,73 @@
    "match": [
     {
      "profilo": "P-094",
-     "voto": 85,
-     "confidenza": 76,
+     "voto": 86,
+     "confidenza": 75,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-095",
-     "voto": 78,
-     "confidenza": 73,
+     "voto": 79,
+     "confidenza": 75,
      "fascia": "valutare",
      "posto_vero": 25
     },
     {
      "profilo": "P-055",
-     "voto": 77,
-     "confidenza": 61,
+     "voto": 78,
+     "confidenza": 63,
      "fascia": "valutare",
      "posto_vero": 39
     },
     {
      "profilo": "P-078",
-     "voto": 76,
+     "voto": 75,
      "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 4
     },
     {
      "profilo": "P-037",
-     "voto": 73,
+     "voto": 75,
      "confidenza": 60,
-     "fascia": "fuori",
+     "fascia": "valutare",
      "posto_vero": 24
     },
     {
      "profilo": "P-052",
-     "voto": 72,
-     "confidenza": 75,
-     "fascia": "fuori",
+     "voto": 74,
+     "confidenza": 72,
+     "fascia": "valutare",
      "posto_vero": 2
     },
     {
      "profilo": "P-099",
-     "voto": 71,
-     "confidenza": 59,
+     "voto": 72,
+     "confidenza": 58,
      "fascia": "fuori",
      "posto_vero": 53
     },
     {
      "profilo": "P-096",
-     "voto": 69,
-     "confidenza": 76,
+     "voto": 70,
+     "confidenza": 75,
      "fascia": "fuori",
      "posto_vero": 82
     },
     {
-     "profilo": "P-036",
-     "voto": 67,
-     "confidenza": 71,
-     "fascia": "fuori",
-     "posto_vero": 3
-    },
-    {
      "profilo": "P-013",
-     "voto": 67,
-     "confidenza": 84,
+     "voto": 69,
+     "confidenza": 81,
      "fascia": "fuori",
      "posto_vero": 22
+    },
+    {
+     "profilo": "P-036",
+     "voto": 69,
+     "confidenza": 68,
+     "fascia": "fuori",
+     "posto_vero": 3
     }
    ],
    "esito": "rosa",
@@ -11404,8 +11404,8 @@
     },
     {
      "profilo": "P-026",
-     "voto": 83,
-     "confidenza": 75,
+     "voto": 84,
+     "confidenza": 74,
      "fascia": "valutare",
      "posto_vero": 2
     },
@@ -11418,29 +11418,29 @@
     },
     {
      "profilo": "P-092",
-     "voto": 75,
-     "confidenza": 67,
+     "voto": 76,
+     "confidenza": 68,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-037",
-     "voto": 74,
-     "confidenza": 68,
+     "voto": 75,
+     "confidenza": 70,
      "fascia": "valutare",
      "posto_vero": 44
     },
     {
      "profilo": "P-064",
-     "voto": 73,
-     "confidenza": 82,
-     "fascia": "fuori",
+     "voto": 74,
+     "confidenza": 81,
+     "fascia": "valutare",
      "posto_vero": 46
     },
     {
      "profilo": "P-077",
-     "voto": 72,
-     "confidenza": 72,
+     "voto": 73,
+     "confidenza": 70,
      "fascia": "fuori",
      "posto_vero": 5
     },
@@ -11513,71 +11513,71 @@
    "match": [
     {
      "profilo": "P-044",
-     "voto": 90,
-     "confidenza": 84,
+     "voto": 92,
+     "confidenza": 87,
      "fascia": "forte",
      "posto_vero": 4
     },
     {
      "profilo": "P-060",
-     "voto": 87,
+     "voto": 89,
      "confidenza": 71,
      "fascia": "valutare",
      "posto_vero": 10
     },
     {
      "profilo": "P-027",
-     "voto": 87,
+     "voto": 89,
      "confidenza": 68,
      "fascia": "valutare",
      "posto_vero": 9
     },
     {
      "profilo": "P-039",
-     "voto": 86,
-     "confidenza": 76,
+     "voto": 88,
+     "confidenza": 73,
      "fascia": "valutare",
      "posto_vero": 5
     },
     {
      "profilo": "P-008",
-     "voto": 85,
-     "confidenza": 89,
+     "voto": 87,
+     "confidenza": 86,
      "fascia": "valutare",
      "posto_vero": 40
     },
     {
      "profilo": "P-026",
-     "voto": 84,
-     "confidenza": 80,
+     "voto": 86,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 2
     },
     {
      "profilo": "P-092",
-     "voto": 82,
-     "confidenza": 78,
+     "voto": 84,
+     "confidenza": 75,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-035",
-     "voto": 78,
-     "confidenza": 72,
+     "voto": 80,
+     "confidenza": 75,
      "fascia": "valutare",
      "posto_vero": 7
     },
     {
      "profilo": "P-046",
-     "voto": 78,
-     "confidenza": 77,
+     "voto": 80,
+     "confidenza": 80,
      "fascia": "valutare",
      "posto_vero": 13
     },
     {
      "profilo": "P-037",
-     "voto": 78,
-     "confidenza": 79,
+     "voto": 80,
+     "confidenza": 82,
      "fascia": "valutare",
      "posto_vero": 3
     }
@@ -11629,71 +11629,71 @@
    "match": [
     {
      "profilo": "P-088",
-     "voto": 92,
-     "confidenza": 68,
+     "voto": 95,
+     "confidenza": 72,
      "fascia": "valutare",
      "posto_vero": 1
     },
     {
      "profilo": "P-094",
-     "voto": 87,
-     "confidenza": 74,
+     "voto": 91,
+     "confidenza": 77,
      "fascia": "valutare",
      "posto_vero": 15
     },
     {
      "profilo": "P-078",
-     "voto": 84,
-     "confidenza": 70,
+     "voto": 87,
+     "confidenza": 65,
      "fascia": "valutare",
      "posto_vero": 21
     },
     {
      "profilo": "P-082",
-     "voto": 83,
-     "confidenza": 68,
+     "voto": 86,
+     "confidenza": 64,
      "fascia": "valutare",
      "posto_vero": 10
     },
     {
      "profilo": "P-031",
-     "voto": 83,
-     "confidenza": 77,
+     "voto": 86,
+     "confidenza": 72,
      "fascia": "valutare",
      "posto_vero": 22
     },
     {
      "profilo": "P-047",
-     "voto": 81,
-     "confidenza": 71,
+     "voto": 84,
+     "confidenza": 67,
      "fascia": "valutare",
      "posto_vero": 8
     },
     {
      "profilo": "P-092",
-     "voto": 73,
-     "confidenza": 62,
-     "fascia": "fuori",
+     "voto": 76,
+     "confidenza": 64,
+     "fascia": "valutare",
      "posto_vero": 6
     },
     {
      "profilo": "P-043",
-     "voto": 73,
+     "voto": 75,
      "confidenza": 55,
-     "fascia": "fuori",
+     "fascia": "valutare",
      "posto_vero": 12
     },
     {
      "profilo": "P-096",
-     "voto": 71,
-     "confidenza": 68,
-     "fascia": "fuori",
+     "voto": 74,
+     "confidenza": 64,
+     "fascia": "valutare",
      "posto_vero": 34
     },
     {
      "profilo": "P-057",
-     "voto": 70,
-     "confidenza": 77,
+     "voto": 73,
+     "confidenza": 72,
      "fascia": "fuori",
      "posto_vero": 17
     }

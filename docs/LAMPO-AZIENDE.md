@@ -56,4 +56,4 @@ Nessuna migrazione. Il report sta in `job_requests.target_profile`, le risposte 
 
 ## Prove
 
-`node tests/azienda.test.mjs`, `node tests/fiducia.test.mjs`, `node tests/matching.test.mjs`, la sezione aziende di `node tests/api.test.mjs` e `ONLY=azienda node tests/e2e.cjs`.
+`node tests/azienda.test.mjs`, `node tests/fiducia.test.mjs`, `node tests/equita.test.mjs`, `node tests/matching.test.mjs`, la sezione aziende di `node tests/api.test.mjs` e `ONLY=azienda node tests/e2e.cjs`.

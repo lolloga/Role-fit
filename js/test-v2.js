@@ -21,6 +21,7 @@ import {
   duello, cursore, gettoni, creaStelle,
 } from './mosse.js';
 import { inAnteprima } from './sito.js';
+import { lavoriDelCampo } from './ruoli-funzioni.js';
 import {
   LAMPO_MOTORE, createLampoState, nextLampoStep, answerLampo, undoLampo, progressLampo,
   affina, puoAffinare, ecoUltimaScena, AFFINA_MOSSE, assiDaAffinare, famigliaInLizza, MOSSE_CIRCA,
@@ -817,7 +818,21 @@ function pannelloConferma(ruoli) {
       salva({ ruolo: ora().ruolo === v ? null : v, campo: null });
     });
   const campo = gruppo('v2-c-campo', 'In quale campo ti vedi, allora?', CAMPI, (v) => ora().campo === v, (v) => salva({ campo: ora().campo === v ? null : v, ruolo: null }));
+  // Il lavoro preciso, dopo il campo: serve a chi fa un mestiere che i tre ruoli non dicono.
+  // I tre già scartati con «Nessuno di questi» non si ripetono.
+  const preciso = h('div');
+  let campoMostrato = null;
+  let lavori = null;
+  const mostraLavori = (c) => {
+    if (c === campoMostrato) return;
+    campoMostrato = c;
+    lavori = c ? gruppo('v2-c-preciso', 'C\'è il tuo lavoro, o quello che vorresti? Se non c\'è, lascia pure così.', lavoriDelCampo(c).filter((x) => !ruoli.some((r) => r.id === x.id)).map((x) => ({ id: x.id, testo: x.nome })),
+      (v) => ora().ruolo === v, (v) => salva({ ruolo: ora().ruolo === v ? null : v })) : null;
+    preciso.replaceChildren(...(lavori ? [lavori.nodo] : []));
+  };
   function aggiorna() {
+    mostraLavori(ora().campo || null);
+    lavori?.aggiorna();
     dubbi.nodo.classList.toggle('hidden', !['parte', 'no'].includes(ora().profilo));
     campo.nodo.classList.toggle('hidden', !altro);
     [profilo, dubbi, lavoro, campo].forEach((g) => g.aggiorna());
@@ -827,7 +842,7 @@ function pannelloConferma(ruoli) {
   return h('section', { class: 'v2-conferma', id: 'v2-conferma', 'aria-labelledby': 'v2-c-titolo' },
     h('h3', { class: 'v2-ruoli-titolo', id: 'v2-c-titolo', text: 'Abbiamo capito bene?' }),
     h('p', { class: 'v2-ruoli-nota', text: 'Un test può sbagliare. Dicci tu dove, in due tocchi.' }),
-    profilo.nodo, dubbi.nodo, lavoro.nodo, campo.nodo, esito);
+    profilo.nodo, dubbi.nodo, lavoro.nodo, campo.nodo, preciso, esito);
 }
 
 function screenReveal() {

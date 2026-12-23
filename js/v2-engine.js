@@ -157,7 +157,8 @@ export function confermaPulita(c) {
   const profilo = ['si', 'parte', 'no'].includes(c.profilo) ? c.profilo : null;
   const dubbi = profilo && profilo !== 'si' && Array.isArray(c.dubbi) ? AXES.filter((k) => c.dubbi.includes(k)).slice(0, MAX_DUBBI) : [];
   const ruolo = ROLES.some((r) => r.id === c.ruolo) ? c.ruolo : null;
-  const campo = !ruolo && CAMPI.some((x) => x.id === c.campo) ? c.campo : null;
+  // Campo e lavoro possono stare insieme: prima il campo, poi, se vuole, quale lavoro.
+  const campo = CAMPI.some((x) => x.id === c.campo) ? c.campo : null;
   return profilo || ruolo || campo ? { profilo, dubbi, ruolo, campo } : null;
 }
 export function confermaProfilo(state, cambi) {
@@ -838,7 +839,7 @@ export function pickDilemma(state) {
 // I punteggi misurati tendono verso il centro (per costruzione: segnali
 // rumorosi + prudenza), quindi prima del confronto li "allarghiamo" un po',
 // altrimenti i ruoli con profili medi vincerebbero sempre.
-const STRETCH = 1.15;
+export const STRETCH = 1.15;
 
 export function matchScore(assi, confidenza, role) {
   const s = AXES.map((k) => clamp(50 + ((assi[k] ?? 50) - 50) * STRETCH, 0, 100));
@@ -1207,7 +1208,9 @@ export function computeResult(state) {
     ruoli: top.map((x) => roleOut(x, profile.assi)),
     bonus: bonus ? roleOut(bonus, profile.assi) : null,
     mismatch: mismatch.map((x) => roleOut(x)),
-    candidati: ranked.filter((x) => !x.role.bonus).slice(0, 10).map((x) => roleOut(x)),
+    // Tutti i ruoli del catalogo, anche quelli che al test si mostrano solo come
+    // «ruolo in più» (sommelier, guida, restauratore…): sono lavori come gli altri.
+    candidati: ranked.slice(0, 10).map((x) => roleOut(x)),
     prove: buildProve(state, profile, ev),
     tensioni: buildTensioni(ev),
     // Quanto del test è stato scritto dall'AI per questa persona.

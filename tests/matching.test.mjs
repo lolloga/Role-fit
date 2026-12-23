@@ -121,18 +121,34 @@ t('fiducia: sui semi mai usati i match forti sono giusti almeno 3 volte su 4, pi
     ['eta', 'esperienza', 'funzione'].forEach((k) => assert.equal(x.bias[k].reduce((n, g) => n + g.persone, 0), 100, k));
   }
 });
-t('divari tra gruppi: sui semi tenuti da parte si riducono, e la precisione scende al massimo di quanto dichiarato', () => {
-  const { v2 } = JSON.parse(read('tests/matching/prima.json'));
-  for (const s of ['dev', 'holdout']) {
-    const [prima, dopo] = [v2.equita[s], d.equita[s]];
+t('correzione su età ed esperienza (ferma al suo commit): sui semi tenuti da parte i divari si riducono, e la precisione scende al massimo di quanto dichiarato', () => {
+  const { v2, v3 } = JSON.parse(read('tests/matching/prima.json'));
+  for (const [s, t3] of [['dev', 'dev'], ['holdout', 'holdoutEta']]) {
+    const [prima, dopo] = [v2.equita[s], v3.equita[t3]];
     for (const k of ['eta', 'esperienza']) {
       assert.ok(Math.abs(dopo[k].divario) < prima[k].divario / 2, `${s} ${k}: ${dopo[k].divario}`);
       assert.ok(dopo[k].b > prima[k].b && dopo[k].a >= prima[k].a, 'il divario si riduce alzando chi stava sotto, non abbassando gli altri');
       dopo[k].precisione.forEach((x) => assert.ok(x >= 0.75, `${s} ${k}: precisione di un gruppo ${x}`));
     }
-    assert.ok(d.fiducia[s].precisione >= 0.8 && v2[s].precisione - d.fiducia[s].precisione <= 0.02, `${s}: ${d.fiducia[s].precisione}`);
+    assert.ok(v3[t3].precisione >= 0.8 && v2[s].precisione - v3[t3].precisione <= 0.02, `${s}: ${v3[t3].precisione}`);
+  }
+});
+t('correzione tra funzioni: rispetta il criterio scritto prima dell\'holdout, sui dev e sull\'holdout', () => {
+  const { v3 } = JSON.parse(read('tests/matching/prima.json'));
+  for (const s of ['dev', 'holdout']) {
+    const [prima, dopo] = [v3.equita[s], d.equita[s]];
+    assert.ok(d.fiducia[s].precisione >= v3[s].precisione, `${s}: precisione ${d.fiducia[s].precisione}`);
+    for (const k of ['eta', 'esperienza']) {
+      assert.ok(Math.abs(dopo[k].divario) <= Math.abs(prima[k].divario), `${s} ${k}: ${dopo[k].divario}`);
+      dopo[k].precisione.forEach((x) => assert.ok(x >= 0.75, `${s} ${k}: precisione di un gruppo ${x}`));
+    }
+    dopo.funzioni.voci.forEach((v, i) => assert.ok(v.precisione >= prima.funzioni.voci[i].precisione - 0.02 && v.precisione >= 0.75, `${s} ${v.nome}: precisione ${v.precisione}`));
+    assert.ok(dopo.funzioni.divario < prima.funzioni.divario - 0.02, `${s}: divario ${dopo.funzioni.divario}`);
+    const servizi = (e) => e.funzioni.voci.find((v) => v.nome.startsWith('Negozio')).riconosciuti;
+    assert.ok(servizi(dopo) > servizi(prima), 'negozio e ristorazione non migliorano');
     assert.ok(d.fiducia[s].copertura < 0.5, 'il motore continua ad astenersi in più di metà delle ricerche');
   }
+  assert.ok(d.equita.senzaPreciso.funzioni.divario < v3.equita.holdout.funzioni.divario, 'senza la domanda nuova il divario non migliora');
 });
 t('nessun gruppo si allontana troppo da quanto dovrebbe comparire', () => {
   d.perGruppo.forEach((g) => assert.ok(Math.abs(g.match - g.vero) < 0.25, `${g.nome}: ${g.match.toFixed(2)} contro ${g.vero.toFixed(2)}`));

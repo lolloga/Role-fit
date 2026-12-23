@@ -968,7 +968,18 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         const dopo = await leggi();
         assert(JSON.stringify(dopo.v2.contesto.conferma) === JSON.stringify({ profilo: 'parte', dubbi: ['Analisi', 'Leadership', 'Metodo'], ruolo: null, campo: 'vendite' }), JSON.stringify(dopo.v2.contesto.conferma));
         assert(JSON.stringify(dopo.v2.risultato.assi) === JSON.stringify(prima.v2.risultato.assi), 'la correzione ha cambiato i numeri');
+        const lavori = lp.locator('#v2-conferma [aria-labelledby="v2-c-preciso"] .v2-chip');
+        assert(await lavori.count() > 5 && !(await lp.locator('#v2-conferma [aria-labelledby="v2-c-preciso"] [aria-pressed="true"]').count()), 'lavori del campo: mancano o sono già scelti');
+        const mostrati = dopo.v2.risultato.ruoli.map((r) => r.nome);
+        assert(!(await lavori.allTextContents()).some((x) => mostrati.includes(x)), 'ripete un lavoro appena scartato');
         await noOverflow(lp, 'conferma del profilo');
+        const scelto = await lavori.nth(1).getAttribute('data-v');
+        await lavori.nth(1).click();
+        const conLavoro = (await leggi()).v2;
+        assert(conLavoro.contesto.conferma.campo === 'vendite' && conLavoro.contesto.conferma.ruolo === scelto, JSON.stringify(conLavoro.contesto.conferma));
+        assert(JSON.stringify(conLavoro.risultato.assi) === JSON.stringify(prima.v2.risultato.assi), 'il lavoro scelto ha cambiato i numeri');
+        await lavori.nth(1).click(); // si toglie con un altro tocco
+        assert((await leggi()).v2.contesto.conferma.ruolo === null, 'il lavoro non si toglie');
         await lp.locator('#v2-conferma').screenshot({ path: SHOTS + '/conferma-profilo.png' });
         await lp.reload(); await lp.waitForSelector('#v2-conferma');
         assert((await accesi()).split(',').length === 6, 'conferma persa dopo la ricarica: ' + await accesi());

@@ -100,7 +100,7 @@ Il test a capitoli è stato simulato per tutte le personas; 90 (quelle con pazie
 | Tempo stimato a testa, in minuti (calcolato × ipotesi) | 2.2 | 2.9 | 4.4 |
 | Ruolo vero al 1° posto (89 personas) | 42% | 47% | 60% |
 | Ruolo vero tra i primi 3 | 67% | 73% | 86% |
-| Ruolo vero tra i primi 10 | 93% | 96% | 100% |
+| Ruolo vero tra i primi 10 | 92% | 95% | 99% |
 | Almeno un ruolo della stessa area nei primi 3 | 89% | 91% | 97% |
 | Profilo ricostruito (correlazione media con i tratti veri) | 0.86 | 0.89 | 0.94 |
 
@@ -120,13 +120,13 @@ Il test a capitoli è stato simulato per tutte le personas; 90 (quelle con pazie
 | --- | --- | --- | --- |
 | Lampo: ruolo vero al 1° posto | 41.7% | 42.0% | +0.3 |
 | Lampo: tra i 3 | 66.9% | 67.1% | +0.2 |
-| Lampo: tra i 10 | 93.2% | 93.4% | +0.2 |
+| Lampo: tra i 10 | 93.2% | 92.2% | -0.9 |
 | Lampo + Più precisione: 1° posto | 46.9% | 46.7% | -0.2 |
 | Lampo + Più precisione: tra i 3 | 73.5% | 73.5% | -0.1 |
-| Lampo + Più precisione: tra i 10 | 95.5% | 95.6% | +0.1 |
+| Lampo + Più precisione: tra i 10 | 95.5% | 94.7% | -0.8 |
 | Capitoli: 1° posto | 62.0% | 60.1% | -1.9 |
 | Capitoli: tra i 3 | 86.2% | 85.7% | -0.5 |
-| Capitoli: tra i 10 | 99.7% | 99.6% | -0.1 |
+| Capitoli: tra i 10 | 99.7% | 99.0% | -0.7 |
 | Stesso 1° ruolo tra Lampo e capitoli | 35.3% | 35.3% | 0 |
 | Distanza media tra la % del 1° e del 3° ruolo (punti) | 2.9 | 2.9 | 0.0 |
 
@@ -231,16 +231,16 @@ Attenzione: per età, confidenza digitale e pazienza una parte della differenza 
 
 | Area | n | Primo posto | Tra i 3 | Tra i 10 | Tra i 3 + precisione | Tra i 3 capitoli | Stessa area tra i 3 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| dati e finanza | 14 | 29% | 57% | 97% | 65% | 76% | 91% |
+| dati e finanza | 14 | 29% | 57% | 96% | 65% | 76% | 91% |
 | tecnologia | 7 | 34% | 63% | 95% | 63% | 70% | 94% |
 | prodotto e design | 4 | 61% | 91% | 99% | 91% | 100% | 99% |
-| comunicazione e marketing | 11 | 47% | 70% | 96% | 78% | 87% | 89% |
-| vendite | 6 | 48% | 74% | 96% | 77% | 73% | 91% |
-| consulenza e organizzazione | 7 | 38% | 67% | 83% | 71% | 89% | 75% |
-| persone, educazione, salute | 19 | 48% | 72% | 94% | 78% | 93% | 91% |
-| tecnica e manuale | 11 | 37% | 60% | 94% | 72% | 83% | 94% |
+| comunicazione e marketing | 11 | 47% | 70% | 94% | 78% | 87% | 89% |
+| vendite | 6 | 48% | 74% | 95% | 77% | 73% | 91% |
+| consulenza e organizzazione | 7 | 38% | 67% | 82% | 71% | 89% | 75% |
+| persone, educazione, salute | 19 | 48% | 72% | 93% | 78% | 93% | 91% |
+| tecnica e manuale | 11 | 37% | 60% | 92% | 72% | 83% | 94% |
 | istituzioni e cultura | 6 | 48% | 62% | 84% | 68% | 96% | 77% |
-| ospitalità | 4 | 47% | 71% | 91% | 80% | 100% | 71% |
+| ospitalità | 4 | 47% | 71% | 90% | 80% | 100% | 71% |
 
 ## 4. Ruoli sovra e sottorappresentati
 
@@ -301,13 +301,13 @@ Nessuno supera la soglia.
 | Persona | Ruolo | Lampo top 3 | Lampo top 10 | + precisione top 3 | Capitoli top 3 |
 | --- | --- | --- | --- | --- | --- |
 | Matteo Greco | Sviluppatore software | 39% | 94% | 20% | 17% |
-| Beatrice Rossi | Social media manager | 32% | 100% | 45% | 67% |
+| Beatrice Rossi | Social media manager | 32% | 95% | 45% | 67% |
 | Gianluca Ferrara | Avvocato | 38% | 75% | 55% | 100% |
 | Rebecca Silvestri | Account manager | 39% | 89% | 45% | 20% |
 | Lucrezia Bianco | Risk analyst | 13% | 100% | 30% | 50% |
-| Noemi Barone | Content strategist | 31% | 81% | 30% | 75% |
+| Noemi Barone | Content strategist | 31% | 69% | 30% | 75% |
 | Valerio Donati | Consulente di sostenibilità (ESG) | 26% | 47% | 25% | 25% |
-| Marina Pace | Travel designer | 25% | 81% | 50% | 100% |
+| Marina Pace | Travel designer | 25% | 75% | 50% | 100% |
 | Piero Valenti | Attuario | 28% | 100% | 60% | 100% |
 | Sabrina Testi | Business Analyst | 28% | 78% | 30% | 67% |
 
@@ -352,9 +352,9 @@ Colonne: **Lampo ✓** = quota di ripetizioni in cui arriva al risultato (ipotes
 | 14 | Nicola De Luca | 52 | Bari | o50 bd ai desk | Impiegato amministrativo e contabile | 80% | 25% | 56% | 100% | 45% | 100% | 2.9 | 3/2 | duelli (A o B) |
 | 15 | Francesca Mancini | 41 | Modena | mgr | Brand manager | 80% | 38% | 56% | 94% | 75% | 33% | 1.9 | 3/3 | prologo (nome, momento, settori) |
 | 16 | Tommaso Riva | 27 | Trento | tec | Specialista di logistica | 85% | 35% | 47% | 88% | 65% | 100% | 2.2 | 3/3 | prologo (nome, momento, settori) |
-| 17 | Alice Serra | 22 | Cagliari | stu creat mob | Curatore museale * | 100% | 0% | 70% | 95% | 75% | 100% | 1.8 | 2/3 | — |
-| 18 | Lorenzo Pellegrini | 35 | Palermo | creat cambio | Architetto | 80% | 19% | 50% | 88% | 60% | 0% | 2.2 | 3/4 | prologo (nome, momento, settori) |
-| 19 | Beatrice Rossi | 30 | Milano | creat mob | Social media manager | 95% | 21% | 32% | 100% | 45% | 67% | 1.8 | 3/3 | scene della giornata |
+| 17 | Alice Serra | 22 | Cagliari | stu creat mob | Curatore museale * | 100% | 0% | 70% | 90% | 75% | 100% | 1.8 | 2/3 | — |
+| 18 | Lorenzo Pellegrini | 35 | Palermo | creat cambio | Architetto | 80% | 19% | 50% | 75% | 60% | 0% | 2.2 | 3/4 | prologo (nome, momento, settori) |
+| 19 | Beatrice Rossi | 30 | Milano | creat mob | Social media manager | 95% | 21% | 32% | 95% | 45% | 67% | 1.8 | 3/3 | scene della giornata |
 | 20 | Stefano Ricci | 58 | Udine | o50 mgr ai desk | Consulente di innovazione | 90% | 50% | 67% | 83% | 70% | 100% | 2.8 | 3/2 | ultime domande (studi, ruolo in mente) |
 | 21 | Paola Gatti | 47 | Torino | edu o50 mob | Formatore | 80% | 38% | 75% | 81% | 85% | 100% | 2.5 | 3/3 | duelli (A o B) |
 | 22 | Roberto Fabbri | 39 | Bologna | tec desk | Solution architect | 95% | 32% | 63% | 100% | 40% | 80% | 1.8 | 3/3 | cursori |
@@ -364,13 +364,13 @@ Colonne: **Lampo ✓** = quota di ripetizioni in cui arriva al risultato (ipotes
 | 26 | Paolo Benedetti | 42 | Milano | mgr gen | Operations manager | 90% | 67% | 94% | 94% | 95% | 100% | 1.9 | 4/4 | ultime domande (studi, ruolo in mente) |
 | 27 | Laura Vitale | 37 | Napoli | san mob | Infermiere | 75% | 13% | 67% | 100% | 80% | 100% | 2.4 | 3/3 | scene della giornata |
 | 28 | Marco Sala | 29 | Varese | neo tec desk | Data Scientist | 90% | 11% | 83% | 100% | 95% | 100% | 1.8 | 3/4 | prologo (nome, momento, settori) |
-| 29 | Eleonora Pagani | 32 | Roma | creat | Giornalista | 95% | 47% | 58% | 84% | 60% | 100% | 2.2 | 3/3 | duelli (A o B) |
-| 30 | Daniele Cattaneo | 26 | Lecco | neo tec mob | Ingegnere progettista | 80% | 19% | 50% | 100% | 50% | 100% | 2.1 | 3/4 | cursori |
+| 29 | Eleonora Pagani | 32 | Roma | creat | Giornalista | 95% | 47% | 58% | 74% | 60% | 100% | 2.2 | 3/3 | duelli (A o B) |
+| 30 | Daniele Cattaneo | 26 | Lecco | neo tec mob | Ingegnere progettista | 80% | 19% | 50% | 94% | 50% | 100% | 2.1 | 3/4 | cursori |
 | 31 | Michela Orlando | 44 | Foggia | art mob bd | Chef | 80% | 88% | 94% | 100% | 100% | 100% | 2.9 | 4/4 | scene della giornata |
 | 32 | Alessio Neri | 40 | Trieste | comm | Perito assicurativo * | 85% | 0% | 35% | 76% | 50% | 75% | 2.1 | 3/3 | prologo (nome, momento, settori) |
 | 33 | Camilla Longo | 23 | Firenze | neo mob | Europrogettista | 90% | 44% | 61% | 78% | 50% | 100% | 2.1 | 3/4 | duelli (A o B) |
 | 34 | Riccardo Colombo | 48 | Monza | tec desk | Cloud e DevOps engineer | 95% | 42% | 84% | 100% | 75% | 80% | 2.2 | 4/4 | scene della giornata |
-| 35 | Veronica Testa | 31 | Lucca | mob san | Nutrizionista | 75% | 27% | 40% | 93% | 55% | 100% | 2.5 | 3/3 | duelli (A o B) |
+| 35 | Veronica Testa | 31 | Lucca | mob san | Nutrizionista | 75% | 27% | 40% | 87% | 55% | 100% | 2.5 | 3/3 | duelli (A o B) |
 | 36 | Fabio Marchetti | 36 | Ancona | insod ai desk | Business developer | 70% | 50% | 93% | 100% | 80% | 75% | 2.4 | 4/4 | prologo (nome, momento, settori) |
 | 37 | Ilaria Bruno | 27 | Bologna | edu mob | Assistente sociale | 90% | 67% | 89% | 94% | 95% | 100% | 2.1 | 4/4 | duelli (A o B) |
 | 38 | Enrico Basile | 33 | Reggio Calabria | insod desk | Commercialista | 75% | 53% | 67% | 100% | 65% | 0% | 2.5 | 4/4 | prologo (nome, momento, settori) |
@@ -378,7 +378,7 @@ Colonne: **Lampo ✓** = quota di ripetizioni in cui arriva al risultato (ipotes
 | 40 | Gianluca Ferrara | 43 | Roma | mgr desk | Avvocato | 80% | 19% | 38% | 75% | 55% | 100% | 2.2 | 3/3 | cursori |
 | 41 | Rebecca Silvestri | 24 | Parma | neo comm mob | Account manager | 90% | 17% | 39% | 89% | 45% | 20% | 1.7 | 3/4 | prologo (nome, momento, settori) |
 | 42 | Massimo Grassi | 56 | Vicenza | o50 tec bd desk | Geometra e tecnico di cantiere | 85% | 41% | 65% | 94% | 80% | 100% | 2.9 | 3/3 | cursori |
-| 43 | Serena Pellegrino | 38 | Salerno | edu | Formatore | 90% | 44% | 56% | 89% | 70% | 100% | 2.1 | 3/3 | duelli (A o B) |
+| 43 | Serena Pellegrino | 38 | Salerno | edu | Formatore | 90% | 44% | 56% | 83% | 70% | 100% | 2.1 | 3/3 | duelli (A o B) |
 | 44 | Claudio Rizzo | 46 | Milano | mgr | Project manager | 100% | 55% | 95% | 100% | 95% | 100% | 1.9 | 4/4 | — |
 | 45 | Monica Leone | 35 | Pisa | tec san | Ricercatore scientifico | 80% | 50% | 88% | 100% | 95% | 100% | 2.2 | 4/4 | cursori |
 | 46 | Gabriele Fiore | 22 | Napoli | stu mob | Fisioterapista | 80% | 44% | 69% | 88% | 65% | 100% | 2.1 | 4/5 | prologo (nome, momento, settori) |
@@ -390,40 +390,40 @@ Colonne: **Lampo ✓** = quota di ripetizioni in cui arriva al risultato (ipotes
 | 52 | Vincenzo Amato | 49 | Catania | tec bd desk | Agronomo | 80% | 44% | 75% | 94% | 85% | 67% | 2.7 | 4/4 | ultime domande (studi, ruolo in mente) |
 | 53 | Barbara Coppola | 42 | Roma | creat mgr | Addetto stampa e PR | 95% | 47% | 84% | 100% | 100% | 100% | 2.2 | 4/4 | scene della giornata |
 | 54 | Samuele Parisi | 18 | Lecce | stu mob | Pilota di droni per rilievi * | 75% | 0% | 100% | 100% | 100% | 100% | 2.1 | 4/5 | ultime domande (studi, ruolo in mente) |
-| 55 | Noemi Barone | 34 | Milano | gen mob | Content strategist | 80% | 13% | 31% | 81% | 30% | 75% | 2.2 | 3/3 | prologo (nome, momento, settori) |
+| 55 | Noemi Barone | 34 | Milano | gen mob | Content strategist | 80% | 13% | 31% | 69% | 30% | 75% | 2.2 | 3/3 | prologo (nome, momento, settori) |
 | 56 | Michele Cirillo | 41 | Napoli | comm | Buyer e category manager | 95% | 74% | 79% | 95% | 80% | 75% | 2.2 | 4/4 | prologo (nome, momento, settori) |
 | 57 | Rita Messina | 53 | Siracusa | edu o50 bd ai mob | Educatore | 80% | 69% | 81% | 100% | 95% | 100% | 3.0 | 4/3 | duelli (A o B) |
 | 58 | Valerio Donati | 27 | Ravenna | tec | Consulente di sostenibilità (ESG) | 95% | 5% | 26% | 47% | 25% | 25% | 2.1 | 2/2 | ultime domande (studi, ruolo in mente) |
 | 59 | Teresa Giordano | 39 | Taranto | san gen mob | Medico | 70% | 21% | 50% | 71% | 35% | 100% | 2.4 | 3/4 | ultime domande (studi, ruolo in mente) |
 | 60 | Cesare Bonetti | 44 | Cremona | mgr | Hotel manager | 75% | 53% | 87% | 100% | 95% | 100% | 2.1 | 4/4 | scene della giornata |
-| 61 | Marina Pace | 37 | Pescara | mob | Travel designer | 80% | 0% | 25% | 81% | 50% | 100% | 2.1 | 2/2 | cursori |
+| 61 | Marina Pace | 37 | Pescara | mob | Travel designer | 80% | 0% | 25% | 75% | 50% | 100% | 2.1 | 2/2 | cursori |
 | 62 | Alberto Zanetti | 31 | Bolzano | tec desk | Ingegnere progettista | 90% | 39% | 61% | 78% | 70% | 100% | 2.2 | 3/3 | cursori |
-| 63 | Federica Marchi | 26 | Roma | neo mob | Psicologo | 90% | 44% | 67% | 100% | 80% | 100% | 1.8 | 3/4 | duelli (A o B) |
+| 63 | Federica Marchi | 26 | Roma | neo mob | Psicologo | 90% | 44% | 67% | 94% | 80% | 100% | 1.8 | 3/4 | duelli (A o B) |
 | 64 | Antonio Sorrentino | 35 | Napoli | tec mob | Tecnico IT | 90% | 44% | 56% | 83% | 75% | 50% | 2.2 | 3/3 | cursori |
 | 65 | Carlotta Rossetti | 29 | Torino | creat | Art director | 65% | 100% | 100% | 100% | 90% | 100% | 1.8 | 4/4 | prologo (nome, momento, settori) |
 | 66 | Dario Mele | 57 | Brindisi | o50 bd ai desk | Consulente di management | 80% | 6% | 44% | 69% | 50% | 100% | 3.0 | 3/2 | duelli (A o B) |
 | 67 | Angela Rao | 32 | Milano | creat | UX Researcher | 85% | 88% | 100% | 100% | 100% | 100% | 1.9 | 4/4 | prologo (nome, momento, settori) |
-| 68 | Mauro Fabiani | 51 | Perugia | o50 tec desk | Responsabile qualità | 85% | 71% | 88% | 100% | 85% | 100% | 2.8 | 4/4 | cursori |
+| 68 | Mauro Fabiani | 51 | Perugia | o50 tec desk | Responsabile qualità | 85% | 71% | 88% | 94% | 85% | 100% | 2.8 | 4/4 | cursori |
 | 69 | Debora Silvestri | 21 | Pavia | stu | Guida naturalistica * | 85% | 0% | 100% | 100% | 95% | 100% | 2.1 | 3/4 | scene della giornata |
 | 70 | Salvatore Costanzo | 34 | Palermo | tec desk | AI engineer | 85% | 29% | 53% | 94% | 70% | 67% | 2.2 | 3/3 | prologo (nome, momento, settori) |
 | 71 | Roberta Piazza | 40 | Milano | gen mob | Event manager | 65% | 23% | 62% | 100% | 85% | 100% | 1.9 | 3/3 | cursori |
 | 72 | Emanuele Loi | 28 | Cagliari | tec desk | Software tester (QA) | 95% | 68% | 89% | 100% | 90% | 100% | 1.9 | 4/4 | prologo (nome, momento, settori) |
-| 73 | Ginevra Mazza | 24 | Siena | neo creat mob | Curatore museale * | 80% | 0% | 75% | 100% | 70% | 100% | 2.1 | 2/3 | cursori |
-| 74 | Franco Bianchi | 62 | Alessandria | o50 bd ai desk | Revisore contabile (auditor) | 95% | 21% | 58% | 100% | 70% | 100% | 3.0 | 3/2 | ultime domande (studi, ruolo in mente) |
+| 73 | Ginevra Mazza | 24 | Siena | neo creat mob | Curatore museale * | 80% | 0% | 75% | 94% | 70% | 100% | 2.1 | 2/3 | cursori |
+| 74 | Franco Bianchi | 62 | Alessandria | o50 bd ai desk | Revisore contabile (auditor) | 95% | 21% | 58% | 95% | 70% | 100% | 3.0 | 3/2 | ultime domande (studi, ruolo in mente) |
 | 75 | Jessica Murgia | 27 | Olbia | mob | Hotel manager | 65% | 46% | 77% | 85% | 75% | 100% | 2.2 | 4/4 | cursori |
-| 76 | Leonardo Cassano | 43 | Roma | mgr gen | Controller di gestione | 80% | 25% | 50% | 100% | 60% | 67% | 1.9 | 3/4 | cursori |
+| 76 | Leonardo Cassano | 43 | Roma | mgr gen | Controller di gestione | 80% | 25% | 50% | 94% | 60% | 67% | 1.9 | 3/4 | cursori |
 | 77 | Mara Donato | 36 | Napoli | mob | Customer success manager | 70% | 36% | 71% | 100% | 80% | 100% | 2.1 | 4/4 | prologo (nome, momento, settori) |
-| 78 | Fulvio Ferri | 47 | Salerno | art bd ai mob | Store manager | 80% | 56% | 75% | 94% | 85% | 67% | 2.7 | 4/3 | ultime domande (studi, ruolo in mente) |
+| 78 | Fulvio Ferri | 47 | Salerno | art bd ai mob | Store manager | 80% | 56% | 75% | 88% | 85% | 67% | 2.7 | 4/3 | ultime domande (studi, ruolo in mente) |
 | 79 | Aurora Gallo | 20 | Roma | stu creat mob | Divulgatore scientifico * | 85% | 0% | 88% | 100% | 95% | 100% | 1.8 | 4/5 | duelli (A o B) |
 | 80 | Manuel Greco | 25 | Napoli | neo tec desk | Esperto di cybersecurity | 85% | 6% | 59% | 94% | 70% | 100% | 1.8 | 3/4 | scene della giornata |
 | 81 | Tiziana Conte | 45 | Lecce | desk | Orientatore e career coach | 85% | 35% | 47% | 100% | 55% | 50% | 2.3 | 3/3 | ultime domande (studi, ruolo in mente) |
 | 82 | Gaia Marino | 33 | Bologna | creat mob | Organizzatore di festival * | 85% | 0% | 82% | 94% | 85% | 100% | 1.9 | 2/2 | cursori |
 | 83 | Nadia Ferraro | 38 | Cosenza | insod desk | Commercialista | 100% | 60% | 70% | 100% | 70% | 100% | 2.4 | 4/4 | — |
-| 84 | Kevin Bassi | 22 | Rimini | stu mob | Sommelier * | 80% | 0% | 75% | 94% | 85% | 60% | 2.1 | 3/4 | ultime domande (studi, ruolo in mente) |
+| 84 | Kevin Bassi | 22 | Rimini | stu mob | Sommelier * | 80% | 0% | 75% | 81% | 85% | 60% | 2.1 | 3/4 | ultime domande (studi, ruolo in mente) |
 | 85 | Manola Cecchi | 59 | Livorno | o50 bd mob | Office manager | 75% | 47% | 73% | 93% | 80% | 100% | 3.1 | 4/4 | cursori |
 | 86 | Piero Valenti | 37 | Torino | desk | Attuario | 90% | 17% | 28% | 100% | 60% | 100% | 2.1 | 3/3 | carte (sì/no) |
 | 87 | Chiara D'Angelo | 30 | Pescara | tec | UX Designer | 80% | 38% | 69% | 100% | 65% | 100% | 2.1 | 3/3 | ultime domande (studi, ruolo in mente) |
-| 88 | Gennaro Esposito | 41 | Napoli | art bd mob | Imprenditore | 75% | 53% | 67% | 93% | 80% | 100% | 2.8 | 4/4 | cursori |
+| 88 | Gennaro Esposito | 41 | Napoli | art bd mob | Imprenditore | 75% | 53% | 67% | 87% | 80% | 100% | 2.8 | 4/4 | cursori |
 | 89 | Sabrina Testi | 35 | Milano | mgr | Business Analyst | 90% | 11% | 28% | 78% | 30% | 67% | 2.0 | 2/2 | prologo (nome, momento, settori) |
 | 90 | Ettore Longhi | 29 | Roma | desk | Data Analyst | 95% | 47% | 84% | 100% | 95% | 100% | 1.9 | 4/4 | prologo (nome, momento, settori) |
 | 91 | Ludovica Bernardi | 32 | Milano | ai tec | Data Scientist | 90% | 28% | 72% | 100% | 100% | 100% | 1.9 | 3/3 | scene della giornata |
@@ -641,7 +641,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Beni culturali (3° anno). Volontaria in un museo. Obiettivo: Lavorare nell'arte senza morire di fame. Digitale 5/5, pazienza 4/5, solo telefono.
 - **Ruolo vero / direzione:** Curatore museale (ruolo bonus). Tratti veri: Ana 78, Rel 52, Cre 71, Cur 91, Lea 55, Met 72, Con 38.
-- **Calcolato — Lampo (1ª ripetizione):** AI engineer 90%; Data Scientist 90%; Performance marketing specialist 87%. Ruolo vero 1°/3°/10°: 0%/70%/95% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** AI engineer 90%; Data Scientist 90%; Performance marketing specialist 87%. Ruolo vero 1°/3°/10°: 0%/70%/90% su 20 ripetizioni.
 - **Calcolato — Più precisione:** AI engineer 90%; Data Scientist 89%; Performance marketing specialist 85%. Tra i 3: 75%. **Capitoli:** Content strategist 89%; AI engineer 88%; Data Scientist 87%; tra i 3: 100%; completa 67%; 3.7 min.
 - **Simulato — impressione:** Il telefono va bene; avrei voluto vedere meglio quante mosse mancano. Il ritmo è giusto: cambia formato ogni poche mosse e non annoia.
 - **Simulato — fiducia e riconoscimento (2/5):** Mi ha proposto ruoli che non sento miei: il mio lavoro è un po' fuori dalle categorie standard.
@@ -653,7 +653,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Laurea in architettura. Architetto freelance con pochi clienti. Obiettivo: Un lavoro con stipendio fisso. Digitale 4/5, pazienza 3/5, telefono e computer.
 - **Ruolo vero / direzione:** Architetto. Tratti veri: Ana 65, Rel 48, Cre 78, Cur 65, Lea 47, Met 69, Con 76.
-- **Calcolato — Lampo (1ª ripetizione):** Architetto 87%; Sviluppatore front-end 84%; Graphic e UI designer 83% — in questa ripetizione lascia alla mossa 1 (prologo (nome, momento, settori)). Ruolo vero 1°/3°/10°: 19%/50%/88% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Architetto 87%; Sviluppatore front-end 84%; Graphic e UI designer 83% — in questa ripetizione lascia alla mossa 1 (prologo (nome, momento, settori)). Ruolo vero 1°/3°/10°: 19%/50%/75% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Architetto 88%; Graphic e UI designer 86%; Videomaker e fotografo 85%. Tra i 3: 60%. **Capitoli:** Ingegnere progettista 85%; Sviluppatore front-end 83%; Videomaker e fotografo 83%; tra i 3: 0%; completa 50%; 4.3 min.
 - **Simulato — impressione:** Interfaccia pulita, moderna: mi dà l'idea di un prodotto serio. Veloce, mi è piaciuto che le domande cambiassero forma.
 - **Simulato — fiducia e riconoscimento (3/5):** Direzione giusta. Le percentuali, però, sono tutte alte e vicine: non capisco cosa le distingua.
@@ -665,7 +665,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Laurea in scienze della comunicazione. Social media manager in agenzia. Obiettivo: Capire se fare il salto da freelance. Digitale 5/5, pazienza 4/5, solo telefono.
 - **Ruolo vero / direzione:** Social media manager. Tratti veri: Ana 50, Rel 56, Cre 83, Cur 60, Lea 35, Met 56, Con 31.
-- **Calcolato — Lampo (1ª ripetizione):** Copywriter 89%; Consulente di innovazione 85%; UX Designer 85%. Ruolo vero 1°/3°/10°: 21%/32%/100% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Copywriter 89%; Consulente di innovazione 85%; UX Designer 85%. Ruolo vero 1°/3°/10°: 21%/32%/95% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Copywriter 90%; Art director 88%; Service designer 84%. Tra i 3: 45%. **Capitoli:** Copywriter 90%; Social media manager 89%; UX Designer 87%; tra i 3: 67%; completa 50%; 3.8 min.
 - **Simulato — impressione:** Su schermo piccolo il testo è leggibile, ma la lista dei settori è lunga da scorrere con il pollice. Non mi sono annoiato, mi è sembrato più breve di quello che pensavo.
 - **Simulato — fiducia e riconoscimento (3/5):** I tre ruoli non sono sbagliati ma non sono "io": mi aspettavo di vedere il mio.
@@ -785,7 +785,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Laurea in lettere. Redattrice precaria in una testata online. Obiettivo: Stabilità e scrivere ancora. Digitale 4/5, pazienza 4/5, telefono e computer.
 - **Ruolo vero / direzione:** Giornalista. Tratti veri: Ana 51, Rel 78, Cre 71, Cur 82, Lea 44, Met 57, Con 50.
-- **Calcolato — Lampo (1ª ripetizione):** Content strategist 84%; Giornalista 84%; Travel designer 83%. Ruolo vero 1°/3°/10°: 47%/58%/84% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Content strategist 84%; Giornalista 84%; Travel designer 83%. Ruolo vero 1°/3°/10°: 47%/58%/74% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Social media manager 88%; Consulente di innovazione 86%; Travel designer 86%. Tra i 3: 60%. **Capitoli:** Giornalista 92%; Social media manager 90%; Consulente di innovazione 87%; tra i 3: 100%; completa 83%; 4.3 min.
 - **Simulato — impressione:** Grafica curata, rapida da capire. Il ritmo è giusto: cambia formato ogni poche mosse e non annoia.
 - **Simulato — fiducia e riconoscimento (3/5):** Tra i tre ci sono: i primi due mi sembrano vicini, il terzo meno.
@@ -797,7 +797,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Laurea in ingegneria meccanica. Cerca lavoro, tre colloqui falliti. Obiettivo: Capire dove sono più forte. Digitale 4/5, pazienza 3/5, solo telefono.
 - **Ruolo vero / direzione:** Ingegnere progettista. Tratti veri: Ana 82, Rel 36, Cre 64, Cur 71, Lea 34, Met 81, Con 87.
-- **Calcolato — Lampo (1ª ripetizione):** Ingegnere di produzione 90%; Cloud e DevOps engineer 87%; Tecnico di laboratorio 87%. Ruolo vero 1°/3°/10°: 19%/50%/100% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Ingegnere di produzione 90%; Cloud e DevOps engineer 87%; Tecnico di laboratorio 87%. Ruolo vero 1°/3°/10°: 19%/50%/94% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Ingegnere di produzione 89%; Tecnico delle energie rinnovabili 88%; Cloud e DevOps engineer 85%. Tra i 3: 50%. **Capitoli:** Tecnico di laboratorio 90%; Ingegnere progettista 90%; Cloud e DevOps engineer 87%; tra i 3: 100%; completa 67%; 4.2 min.
 - **Simulato — impressione:** Dal telefono si legge bene e le carte sono comode da toccare. Veloce, mi è piaciuto che le domande cambiassero forma.
 - **Simulato — fiducia e riconoscimento (3/5):** Direzione giusta. Le percentuali, però, sono tutte alte e vicine: non capisco cosa le distingua.
@@ -857,7 +857,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Laurea in scienze dell'alimentazione. Commessa in un negozio biologico. Obiettivo: Lavorare con persone e salute. Digitale 3/5, pazienza 3/5, solo telefono.
 - **Ruolo vero / direzione:** Nutrizionista. Tratti veri: Ana 63, Rel 82, Cre 37, Cur 50, Lea 42, Met 58, Con 57.
-- **Calcolato — Lampo (1ª ripetizione):** Tecnico IT 88%; Fisioterapista 88%; Infermiere 85% — in questa ripetizione lascia alla mossa 20 (duelli (A o B)). Ruolo vero 1°/3°/10°: 27%/40%/93% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Tecnico IT 88%; Fisioterapista 88%; Infermiere 85% — in questa ripetizione lascia alla mossa 20 (duelli (A o B)). Ruolo vero 1°/3°/10°: 27%/40%/87% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Tecnico IT 83%; Nutrizionista 82%; Farmacista 81%. Tra i 3: 55%. **Capitoli:** Nutrizionista 85%; Assistente sociale 84%; Buyer e category manager 81%; tra i 3: 100%; completa 67%; 4.8 min.
 - **Simulato — impressione:** Il telefono va bene; avrei voluto vedere meglio quante mosse mancano. Il ritmo è giusto: cambia formato ogni poche mosse e non annoia.
 - **Simulato — fiducia e riconoscimento (3/5):** Mi riconosco a metà: il tipo di lavoro è giusto, il ruolo preciso no.
@@ -953,7 +953,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Laurea in lettere. Insegnante di liceo. Obiettivo: Ho voglia di formazione aziendale. Digitale 4/5, pazienza 3/5, telefono e computer.
 - **Ruolo vero / direzione:** Formatore. Tratti veri: Ana 57, Rel 94, Cre 73, Cur 73, Lea 60, Met 54, Con 43.
-- **Calcolato — Lampo (1ª ripetizione):** Formatore 88%; Insegnante 87%; Service designer 85% — in questa ripetizione lascia alla mossa 13 (duelli (A o B)). Ruolo vero 1°/3°/10°: 44%/56%/89% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Formatore 88%; Insegnante 87%; Service designer 85% — in questa ripetizione lascia alla mossa 13 (duelli (A o B)). Ruolo vero 1°/3°/10°: 44%/56%/83% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Formatore 86%; Insegnante 85%; Giornalista 84%. Tra i 3: 70%. **Capitoli:** Formatore 90%; Insegnante 89%; Addetto stampa e PR 88%; tra i 3: 100%; completa 50%; 4.3 min.
 - **Simulato — impressione:** Bello l'effetto delle stelle che si accendono, ma dopo un po' è decorazione. Non mi sono annoiato, mi è sembrato più breve di quello che pensavo.
 - **Simulato — fiducia e riconoscimento (3/5):** Il mio ruolo c'è, ma non al primo posto: rimane un dubbio su quanto siano precise le percentuali.
@@ -1097,7 +1097,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Laurea in lettere. Mamma di due bimbi, lavora part-time. Obiettivo: Un ruolo flessibile, meno ore. Digitale 4/5, pazienza 1/5, solo telefono.
 - **Ruolo vero / direzione:** Content strategist. Tratti veri: Ana 53, Rel 55, Cre 68, Cur 66, Lea 40, Met 58, Con 32.
-- **Calcolato — Lampo (1ª ripetizione):** Social media manager 90%; UX Designer 89%; Copywriter 89% — in questa ripetizione lascia alla mossa 23 (ultime domande (studi, ruolo in mente)). Ruolo vero 1°/3°/10°: 13%/31%/81% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Social media manager 90%; UX Designer 89%; Copywriter 89% — in questa ripetizione lascia alla mossa 23 (ultime domande (studi, ruolo in mente)). Ruolo vero 1°/3°/10°: 13%/31%/69% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Copywriter 89%; Social media manager 89%; UX Designer 87%. Tra i 3: 30%. **Capitoli:** Content strategist 93%; Social media manager 92%; Marketing specialist 90%; tra i 3: 75%; completa 67%; 4.3 min.
 - **Simulato — impressione:** Su schermo piccolo il testo è leggibile, ma la lista dei settori è lunga da scorrere con il pollice. Il ritmo è veloce ma venti mosse, tra un figlio e una pentola sul fuoco, sono tante.
 - **Simulato — fiducia e riconoscimento (3/5):** I tre ruoli non sono sbagliati ma non sono "io": mi aspettavo di vedere il mio.
@@ -1169,7 +1169,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Laurea in lingue. Agente di viaggi in un'agenzia. Obiettivo: Un lavoro nel turismo ma creativo. Digitale 4/5, pazienza 4/5, solo telefono.
 - **Ruolo vero / direzione:** Travel designer. Tratti veri: Ana 40, Rel 65, Cre 95, Cur 79, Lea 52, Met 61, Con 44.
-- **Calcolato — Lampo (1ª ripetizione):** Architetto 87%; Art director 87%; Graphic e UI designer 87%. Ruolo vero 1°/3°/10°: 0%/25%/81% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Architetto 87%; Art director 87%; Graphic e UI designer 87%. Ruolo vero 1°/3°/10°: 0%/25%/75% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Art director 87%; Copywriter 85%; Architetto 84%. Tra i 3: 50%. **Capitoli:** Copywriter 90%; Travel designer 87%; UX Designer 86%; tra i 3: 100%; completa 50%; 4.3 min.
 - **Simulato — impressione:** Su schermo piccolo il testo è leggibile, ma la lista dei settori è lunga da scorrere con il pollice. Non mi sono annoiato, mi è sembrato più breve di quello che pensavo.
 - **Simulato — fiducia e riconoscimento (2/5):** I tre ruoli non sono sbagliati ma non sono "io": mi aspettavo di vedere il mio.
@@ -1193,7 +1193,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Laurea in psicologia. Tirocinio post laurea in un servizio sociale. Obiettivo: Psicologa clinica o HR?. Digitale 5/5, pazienza 4/5, solo telefono.
 - **Ruolo vero / direzione:** Psicologo. Tratti veri: Ana 66, Rel 80, Cre 56, Cur 69, Lea 47, Met 55, Con 32.
-- **Calcolato — Lampo (1ª ripetizione):** Consulente di management 89%; Avvocato 88%; Solution architect 87%. Ruolo vero 1°/3°/10°: 44%/67%/100% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Consulente di management 89%; Avvocato 88%; Solution architect 87%. Ruolo vero 1°/3°/10°: 44%/67%/94% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Avvocato 89%; Consulente di management 88%; Psicologo 88%. Tra i 3: 80%. **Capitoli:** Orientatore e career coach 91%; Psicologo 91%; Formatore 87%; tra i 3: 100%; completa 67%; 3.7 min.
 - **Simulato — impressione:** Dal telefono si legge bene e le carte sono comode da toccare. Veloce, mi è piaciuto che le domande cambiassero forma.
 - **Simulato — fiducia e riconoscimento (3/5):** Direzione giusta. Le percentuali, però, sono tutte alte e vicine: non capisco cosa le distingua.
@@ -1253,7 +1253,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Diploma di perito. Responsabile qualità in un'azienda alimentare. Obiettivo: Un ruolo con più strategia. Digitale 3/5, pazienza 3/5, computer.
 - **Ruolo vero / direzione:** Responsabile qualità. Tratti veri: Ana 80, Rel 38, Cre 28, Cur 42, Lea 60, Met 95, Con 62.
-- **Calcolato — Lampo (1ª ripetizione):** Responsabile qualità 88%; Specialista di logistica 87%; Software tester (QA) 85%. Ruolo vero 1°/3°/10°: 71%/88%/100% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Responsabile qualità 88%; Specialista di logistica 87%; Software tester (QA) 85%. Ruolo vero 1°/3°/10°: 71%/88%/94% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Elettricista e impiantista 87%; Geometra e tecnico di cantiere 87%; Ingegnere di produzione 87%. Tra i 3: 85%. **Capitoli:** Responsabile qualità 91%; Controller di gestione 90%; Software tester (QA) 90%; tra i 3: 100%; completa 67%; 5.3 min.
 - **Simulato — impressione:** Si capisce subito, e il "circa 20 mosse" mi tranquillizza. Il ritmo è giusto: cambia formato ogni poche mosse e non annoia.
 - **Simulato — fiducia e riconoscimento (4/5):** Mi sono riconosciuto subito nel primo risultato, e anche negli altri due.
@@ -1313,7 +1313,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Laurea in storia dell'arte. Ricercatrice precaria. Obiettivo: Lavorare in una casa d'aste. Digitale 4/5, pazienza 3/5, solo telefono.
 - **Ruolo vero / direzione:** Curatore museale (ruolo bonus). Tratti veri: Ana 61, Rel 65, Cre 71, Cur 83, Lea 48, Met 72, Con 44.
-- **Calcolato — Lampo (1ª ripetizione):** Consulente di sostenibilità (ESG) 88%; Ricercatore di mercato 87%; Esperto di cybersecurity 87%. Ruolo vero 1°/3°/10°: 0%/75%/100% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Consulente di sostenibilità (ESG) 88%; Ricercatore di mercato 87%; Esperto di cybersecurity 87%. Ruolo vero 1°/3°/10°: 0%/75%/94% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Europrogettista 85%; Consulente di sostenibilità (ESG) 85%; Ricercatore scientifico 84%. Tra i 3: 70%. **Capitoli:** Giornalista 88%; UX Researcher 85%; Consulente di sostenibilità (ESG) 84%; tra i 3: 100%; completa 50%; 4.2 min.
 - **Simulato — impressione:** Su schermo piccolo il testo è leggibile, ma la lista dei settori è lunga da scorrere con il pollice. Non mi sono annoiato, mi è sembrato più breve di quello che pensavo.
 - **Simulato — fiducia e riconoscimento (2/5):** Mi ha proposto ruoli che non sento miei: il mio lavoro è un po' fuori dalle categorie standard.
@@ -1325,7 +1325,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Diploma di ragioneria. Revisore dei conti, prepensionamento. Obiettivo: Un'attività da pensionato attivo. Digitale 2/5, pazienza 3/5, computer, scettico verso l'AI.
 - **Ruolo vero / direzione:** Revisore contabile (auditor). Tratti veri: Ana 76, Rel 39, Cre 22, Cur 38, Lea 33, Met 89, Con 21.
-- **Calcolato — Lampo (1ª ripetizione):** Controller di gestione 92%; Revisore contabile (auditor) 92%; Compliance officer 90%. Ruolo vero 1°/3°/10°: 21%/58%/100% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Controller di gestione 92%; Revisore contabile (auditor) 92%; Compliance officer 90%. Ruolo vero 1°/3°/10°: 21%/58%/95% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Controller di gestione 93%; Revisore contabile (auditor) 92%; Commercialista 92%. Tra i 3: 70%. **Capitoli:** Revisore contabile (auditor) 92%; Risk analyst 91%; Controller di gestione 90%; tra i 3: 100%; completa 50%; 5.8 min.
 - **Simulato — impressione:** Un po' di fatica a capire cosa vuol dire "trascinare" per rispondere. Il ritmo è giusto: cambia formato ogni poche mosse e non annoia.
 - **Simulato — fiducia e riconoscimento (3/5):** Tra i tre ci sono: i primi due mi sembrano vicini, il terzo meno. Le percentuali sono tutte tra l'85 e il 90: mi sembra poco credibile che sia tutto così vicino.
@@ -1349,7 +1349,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Laurea in economia. Consulente in una big four, 70 ore a settimana. Obiettivo: Uscire dalla consulenza. Digitale 5/5, pazienza 2/5, telefono e computer.
 - **Ruolo vero / direzione:** Controller di gestione. Tratti veri: Ana 94, Rel 39, Cre 25, Cur 28, Lea 44, Met 77, Con 34.
-- **Calcolato — Lampo (1ª ripetizione):** Attuario 87%; Software tester (QA) 87%; Impiegato amministrativo e contabile 85%. Ruolo vero 1°/3°/10°: 25%/50%/100% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Attuario 87%; Software tester (QA) 87%; Impiegato amministrativo e contabile 85%. Ruolo vero 1°/3°/10°: 25%/50%/94% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Responsabile qualità 88%; Controller di gestione 87%; Revisore contabile (auditor) 87%. Tra i 3: 60%. **Capitoli:** Controller di gestione 89%; Revisore contabile (auditor) 88%; Risk analyst 88%; tra i 3: 67%; completa 50%; 3.8 min.
 - **Simulato — impressione:** Bello l'effetto delle stelle che si accendono, ma dopo un po' è decorazione. Il ritmo è veloce ma venti mosse, tra un figlio e una pentola sul fuoco, sono tante.
 - **Simulato — fiducia e riconoscimento (3/5):** Il mio ruolo c'è, ma non al primo posto: rimane un dubbio su quanto siano precise le percentuali.
@@ -1373,7 +1373,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Diploma agrario. Gestisce un negozio di ferramenta. Obiettivo: Cosa succede se il negozio chiude. Digitale 2/5, pazienza 2/5, solo telefono, scettico verso l'AI.
 - **Ruolo vero / direzione:** Store manager. Tratti veri: Ana 49, Rel 75, Cre 30, Cur 41, Lea 76, Met 77, Con 86.
-- **Calcolato — Lampo (1ª ripetizione):** Geometra e tecnico di cantiere 84%; Responsabile qualità 84%; Impiegato amministrativo e contabile 82%. Ruolo vero 1°/3°/10°: 56%/75%/94% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Geometra e tecnico di cantiere 84%; Responsabile qualità 84%; Impiegato amministrativo e contabile 82%. Ruolo vero 1°/3°/10°: 56%/75%/88% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Geometra e tecnico di cantiere 86%; Office manager 85%; Elettricista e impiantista 84%. Tra i 3: 85%. **Capitoli:** Store manager 90%; Geometra e tecnico di cantiere 83%; Operations manager 83%; tra i 3: 67%; completa 50%; 5.3 min.
 - **Simulato — impressione:** Dal telefono si legge bene e le carte sono comode da toccare. Il ritmo è veloce ma venti mosse, tra un figlio e una pentola sul fuoco, sono tante.
 - **Simulato — fiducia e riconoscimento (4/5):** Ci ha preso: conosce il mio lavoro meglio di quanto me lo aspettassi.
@@ -1445,7 +1445,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Diploma alberghiero. Fa la stagione in un resort. Obiettivo: Capire cosa fare dopo la stagione. Digitale 4/5, pazienza 3/5, solo telefono.
 - **Ruolo vero / direzione:** Sommelier (ruolo bonus). Tratti veri: Ana 60, Rel 72, Cre 59, Cur 75, Lea 50, Met 51, Con 85.
-- **Calcolato — Lampo (1ª ripetizione):** Agronomo 81%; Elettricista e impiantista 78%; Fisioterapista 73%. Ruolo vero 1°/3°/10°: 0%/75%/94% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Agronomo 81%; Elettricista e impiantista 78%; Fisioterapista 73%. Ruolo vero 1°/3°/10°: 0%/75%/81% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Educatore 78%; Fisioterapista 78%; Agronomo 76%. Tra i 3: 85%. **Capitoli:** Fisioterapista 83%; Tecnico IT 81%; Educatore 81%; tra i 3: 60%; completa 83%; 4.2 min.
 - **Simulato — impressione:** Dal telefono si legge bene e le carte sono comode da toccare. Veloce, mi è piaciuto che le domande cambiassero forma.
 - **Simulato — fiducia e riconoscimento (3/5):** Mi ha proposto ruoli che non sento miei: il mio lavoro è un po' fuori dalle categorie standard.
@@ -1493,7 +1493,7 @@ Ogni scheda unisce **evidenza calcolata** (ruoli e percentuali veri di una ripet
 
 - **Chi è:** Diploma di perito. Titolare di un'officina. Obiettivo: Ampliare e metterla davvero in proprio. Digitale 2/5, pazienza 2/5, solo telefono.
 - **Ruolo vero / direzione:** Imprenditore. Tratti veri: Ana 50, Rel 72, Cre 88, Cur 95, Lea 93, Met 42, Con 38.
-- **Calcolato — Lampo (1ª ripetizione):** Brand manager 85%; Art director 84%; Business developer 81%. Ruolo vero 1°/3°/10°: 53%/67%/93% su 20 ripetizioni.
+- **Calcolato — Lampo (1ª ripetizione):** Brand manager 85%; Art director 84%; Business developer 81%. Ruolo vero 1°/3°/10°: 53%/67%/87% su 20 ripetizioni.
 - **Calcolato — Più precisione:** Art director 85%; Brand manager 85%; Service designer 83%. Tra i 3: 80%. **Capitoli:** Business developer 87%; Imprenditore 87%; Consulente di innovazione 85%; tra i 3: 100%; completa 33%; 5.3 min.
 - **Simulato — impressione:** Su schermo piccolo il testo è leggibile, ma la lista dei settori è lunga da scorrere con il pollice. Il ritmo è veloce ma venti mosse, tra un figlio e una pentola sul fuoco, sono tante.
 - **Simulato — fiducia e riconoscimento (4/5):** Il primo ruolo è esattamente quello a cui pensavo: mi fido.

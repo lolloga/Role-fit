@@ -5,7 +5,8 @@
 // Metrica principale, la stessa di audit.mjs: tra le coppie persona-ricerca
 // davvero giuste (la persona è tra le 10 più affini nella verità simulata), quante
 // ricevono «match forte». Metrica di contorno: i forti su TUTTE le coppie.
-import { GIUSTO } from './audit.mjs';
+import { GIUSTO, GRUPPI } from './audit.mjs';
+import { ROLES } from '../../js/v2-roles.js';
 
 export const PARTI = ['dimensioni', 'mestiere', 'livello', 'fermi', 'confidenza'];
 export const DUE = {
@@ -16,13 +17,21 @@ const LIV = ['junior', 'esperto', 'senior', 'guida'];
 const quota = (l, f) => (l.length ? l.filter(f).length / l.length : null);
 const forte = (x) => x.fascia === 'forte';
 const giusto = (x) => x.rango <= GIUSTO;
+const AREA = Object.fromEntries(ROLES.map((r) => [r.id, r.area]));
 
 // Una riga per ogni coppia persona-ricerca.
 export function coppie(prove) {
   const out = [];
   prove.forEach(({ prova, ricerche, gente }) => {
     const chi = Object.fromEntries(gente.map((P) => [P.codice, P]));
-    ricerche.forEach((x) => x.esito.ordine.forEach((o) => out.push({ ...o, prova, A: x.A, P: chi[o.codice], rango: x.rangoVero[o.codice] })));
+    ricerche.forEach((x) => {
+      const a = Object.fromEntries(x.vere.map((v) => [v.codice, v.a]));
+      x.esito.ordine.forEach((o) => {
+        const P = chi[o.codice];
+        const lavoro = x.A.veri.includes(P.ruolo) ? 'stesso' : x.A.veri.some((id) => AREA[id] === AREA[P.ruolo]) ? 'area' : 'altro';
+        out.push({ ...o, prova, A: x.A, P, rango: x.rangoVero[o.codice], a: a[o.codice], lavoro });
+      });
+    });
   });
   return out;
 }
@@ -93,6 +102,39 @@ export function scomponi(righe, [[, A], [, B]], { PESI, SOGLIE }) {
   return { totale, parti, resto: totale - Object.values(parti).reduce((x, y) => x + y, 0) };
 }
 
+// ─── FUNZIONE PER FUNZIONE ─────────────────────────────────────
+// Un gruppo può ricevere meno «forte» per due ragioni diverse:
+//   forza            nella verità simulata i suoi match giusti sono più deboli
+//                    (altro mestiere, meno somiglianza): lì è giusto essere prudenti
+//   riconoscimento   a parità di forza il motore lo riconosce meno
+// «Attesi a pari forza» = quanti ne riceverebbe se ogni sua coppia giusta fosse
+// riconosciuta quanto la media di tutte le coppie giuste con lo stesso tipo di
+// lavoro (stesso, stessa area, altro) e la stessa affinità, a fasce di 5 punti.
+export function perFunzione(righe, motore) {
+  const g = righe.filter(giusto);
+  const cella = (x) => `${x.lavoro}|${Math.floor(x.a / 5)}`;
+  const medie = Object.fromEntries(Object.entries(Object.groupBy(g, cella)).map(([k, l]) => [k, quota(l, forte)]));
+  const media = (l, h) => l.reduce((t, x) => t + h(x), 0) / l.length;
+  const voci = GRUPPI.funzione.map(([nome, f]) => {
+    const l = g.filter((x) => f(x.P));
+    const stesso = l.filter((x) => x.lavoro === 'stesso');
+    const alti = righe.filter((x) => f(x.P) && x.voto >= motore.SOGLIE.forte);
+    const s = scomponi(righe, [['resto', (P) => !f(P)], [nome, f]], motore);
+    return {
+      nome, n: l.length, riconosciuti: quota(l, forte), attesi: media(l, (x) => medie[cella(x)]),
+      tipi: ['stesso', 'area', 'altro'].map((k) => quota(l, (x) => x.lavoro === k)), affinita: media(l, (x) => x.a),
+      stesso: quota(stesso, forte), stessoNonVisto: quota(stesso, (x) => x.blocchi.some((b) => b.startsWith('mestiere'))),
+      blocchi: Object.fromEntries(['mestiere', 'indispensabile', 'livello', 'allarme', 'voto', 'confidenza'].map((id) => [id, quota(l, (x) => x.blocchi.some((b) => b.startsWith(id)))])),
+      veri88: quota(alti, giusto), precisione: quota(righe.filter((x) => f(x.P) && forte(x)), giusto),
+      scomposizione: s,
+    };
+  });
+  const alto = voci.reduce((x, y) => (y.riconosciuti > x.riconosciuti ? y : x));
+  const basso = voci.reduce((x, y) => (y.riconosciuti < x.riconosciuti ? y : x));
+  const per = (nome) => GRUPPI.funzione.find((x) => x[0] === nome);
+  return { voci, alto: alto.nome, basso: basso.nome, divario: alto.riconosciuti - basso.riconosciuti, forza: alto.attesi - basso.attesi, stesso: Math.max(...voci.map((v) => v.stesso)) - Math.min(...voci.map((v) => v.stesso)), tra: scomponi(righe, [per(alto.nome), per(basso.nome)], motore) };
+}
+
 // Prove controfattuali: una condizione resa uguale per tutte le persone.
 export const CONTROFATTUALI = {
   rumore: ['Tutti rispondono al test con la stessa incertezza', (I) => { Object.assign(I, { sigma: () => 13.1, pForse: () => 0.06, centraCursore: () => 0.93, pPerFinire: () => 0.07, sigmaScenaManuale: 1.2, usaPrecisione: () => 0.35 }); }],
@@ -125,4 +167,5 @@ export const equita = (righe, motore) => ({
   catena: Object.fromEntries(Object.entries(DUE).map(([k, l]) => [k, l.map(([, f]) => catena(righe, f))])),
   scomposizione: Object.fromEntries(Object.entries(DUE).map(([k, l]) => [k, scomponi(righe, l, motore)])),
   perScarto: perScarto(righe),
+  funzioni: perFunzione(righe, motore),
 });

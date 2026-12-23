@@ -8,16 +8,16 @@ Documento generato da `node tests/matching/simulazione.mjs`. Non modificarlo a m
 
 ## In breve
 
-- Quando dice «match forte», nella simulazione il motore ha ragione **81%** delle volte (semi holdout).
+- Quando dice «match forte», nella simulazione il motore ha ragione **86%** delle volte (semi holdout).
 - Trova almeno un match forte in **40%** delle ricerche. Nelle altre dice «da valutare» o non propone nessuno.
-- Una parte del risultato dipende dalle risposte in più che chiediamo. Se nessuno dichiara il livello e nessuno conferma il profilo, la precisione è 70% e la copertura scende a 13%.
-- Da 40 anni in su le persone giuste ricevevano «match forte» 0,48 volte quanto le altre. Dopo la correzione 0,88. Il divario è più piccolo, **non è chiuso**, e la correzione ha un prezzo: è scritto sotto.
+- Una parte del risultato dipende dalle risposte in più che chiediamo. Se nessuno dichiara il livello e nessuno conferma il profilo, la precisione è 70% e la copertura scende a 10%.
+- **I divari tra gruppi sono più piccoli, non chiusi.** Tra la funzione più riconosciuta e la meno riconosciuta c'erano 15,2 punti, ora 12,3. Per età 0,7, ora 0,2. Negozio e ristorazione restano i meno riconosciuti.
 
 ## Le regole
 
 ### Due numeri separati
 
-**Compatibilità** (0-100): quanto le risposte dell'azienda somigliano al test di una persona. Pesa dimensioni 50%, mestiere 30%, livello 10%, indispensabili e allarmi 10%. I pesi sono quelli di prima.
+**Compatibilità** (0-100): quanto le risposte dell'azienda somigliano al test di una persona. Pesa dimensioni 50%, mestiere 30%, livello 10%, indispensabili e allarmi 10%. I pesi sono quelli di prima. Le sette dimensioni si misurano **con lo stesso metro per ogni ricerca**: si calcola quanto prenderebbe, su quel profilo, chi dista 20 punti su ogni dimensione, e si riporta alla media del catalogo.
 
 **Confidenza** (0-100): quanto ci fidiamo di quel numero. Non lo cambia mai.
 
@@ -51,6 +51,7 @@ Solo se tutte queste cose sono vere:
 
 - **Test delle persone:** «Nel lavoro di oggi, dove ti ritrovi?». Si chiede solo a chi lavora già. Le risposte descrivono fatti, non titoli, e si può non rispondere.
 - **Test aziende:** «In quale settore lavorate?». Aiuta a capire il lavoro quando il titolo non basta. Non cambia il voto.
+- **Lavoro preciso:** chi non si ritrova nei tre ruoli sceglie il campo e poi, se vuole, il suo lavoro tra tutti quelli del catalogo in quel campo.
 - Nessuna risposta è già scelta.
 
 ### Il mestiere e i titoli
@@ -75,23 +76,148 @@ Per ogni profilo mostrato: compatibilità, confidenza e il suo perché, prove co
 
 Prima di guardare i risultati abbiamo fissato due obiettivi: almeno 8 match forti su 10 giusti, almeno 5 proposte su 10 giuste. «Giusto» vuol dire che la persona è davvero tra le 10 più affini su 100, secondo la verità simulata. Le soglie sono state scelte sui semi 0-11 e 100-103 e poi non sono più state toccate, nemmeno con la correzione dei divari.
 
-## Prima e dopo la correzione dei divari
+## Prima e dopo
 
-30 prove da 100 persone per 100 ricerche, per ogni colonna. «Prima» è il motore del commit 7a2095d. I semi **dev** (0-29) sono serviti per la diagnosi e per scegliere. I semi **holdout** (3000-3029) sono stati guardati a regole già ferme, e dopo non è cambiato niente.
+30 prove da 100 persone per 100 ricerche, per ogni colonna. «Prima» è il motore del commit 4ca35e2, cioè dopo la correzione su età ed esperienza. I semi **dev** (0-29) sono serviti per la diagnosi e per scegliere. I semi **holdout** (4000-4029) non erano mai stati usati: li abbiamo aperti a regole già ferme, e dopo le regole non sono cambiate.
 
 | Misura | Prima, dev | Dopo, dev | Prima, holdout | Dopo, holdout |
 |---|---|---|---|---|
-| La più affine è prima (top1) | 33,3% | 34,0% | 35,9% | 36,3% |
-| È tra i primi 3 (top3) | 58,6% | 60,9% | 59,6% | 61,6% |
-| È tra i primi 10 (top10) | 83,4% | 86,0% | 85,5% | 87,4% |
-| **Precisione dei match forti** | 82,8% | 81,5% | 82,7% | 81,4% |
-| **Copertura**: ricerche con un match forte | 35,0% | 39,5% | 35,0% | 40,4% |
-| **Astensione**: ricerche senza match forte | 65,0% | 60,5% | 65,0% | 59,6% |
-| di cui solo profili da valutare | 62,1% | 58,8% | 62,8% | 58,5% |
-| di cui nessun profilo sopra la soglia | 2,9% | 1,7% | 2,3% | 1,1% |
-| Match forti per ricerca | 0,61 | 0,75 | 0,61 | 0,76 |
+| La più affine è prima (top1) | 34,0% | 39,5% | 33,9% | 40,3% |
+| È tra i primi 3 (top3) | 60,9% | 67,7% | 61,0% | 68,8% |
+| È tra i primi 10 (top10) | 86,0% | 90,3% | 87,2% | 89,9% |
+| **Precisione dei match forti** | 81,5% | 85,9% | 81,7% | 86,2% |
+| **Copertura**: ricerche con un match forte | 39,5% | 38,7% | 40,7% | 39,7% |
+| **Astensione**: ricerche senza match forte | 60,5% | 61,3% | 59,3% | 60,3% |
+| di cui solo profili da valutare | 58,8% | 60,1% | 57,9% | 59,0% |
+| di cui nessun profilo sopra la soglia | 1,7% | 1,3% | 1,4% | 1,3% |
+| Match forti per ricerca | 0,75 | 0,64 | 0,80 | 0,69 |
+| **Divario tra funzioni** (punti) | 13,8 | 10,6 | 15,2 | 12,3 |
+| **Divario per età** (punti) | 1,3 ± 0,3 | 0,6 ± 0,3 | 0,7 ± 0,3 | 0,2 ± 0,3 |
+| **Divario per esperienza** (punti) | 1,4 ± 0,3 | 0,7 ± 0,3 | 0,7 ± 0,3 | 0,3 ± 0,3 |
+| Precisione, sotto i 40 anni / da 40 | 83% / 76% | 87% / 82% | 83% / 79% | 87% / 84% |
 
-## Il divario tra gruppi
+## Il divario tra funzioni
+
+**Metrica:** la stessa di sempre. Tra le coppie davvero giuste di un gruppo, quante ricevono «match forte». Il divario è la distanza tra la funzione più riconosciuta e la meno riconosciuta.
+
+| Lavoro della persona | Persone | Dev, prima → dopo | Holdout, prima → dopo | Stesso mestiere, holdout | Precisione dei forti, holdout |
+|---|---|---|---|---|---|
+| Vendite e clienti | 7 | 3,3% → 3,5% | 3,3% → 3,8% | 14,2% → 17,3% | 93% → 94% |
+| Produzione, logistica, cantiere | 20 | 4,0% → 3,9% | 5,0% → 4,7% | 16,0% → 17,1% | 80% → 84% |
+| Tecnologia e dati | 14 | 10,3% → 8,3% | 10,8% → 8,2% | 31,7% → 26,9% | 84% → 90% |
+| Amministrazione, finanza, legale | 14 | 15,3% → 12,5% | 16,2% → 13,8% | 39,0% → 37,9% | 74% → 78% |
+| Marketing, comunicazione, prodotto | 21 | 4,6% → 4,0% | 4,9% → 4,5% | 13,7% → 15,6% | 87% → 90% |
+| Risorse umane, formazione, cura | 17 | 4,6% → 4,8% | 4,5% → 4,7% | 19,4% → 22,0% | 88% → 92% |
+| Negozio, ristorazione, accoglienza | 7 | 1,5% → 1,9% | 1,0% → 1,6% | 6,3% → 10,4% | 95% → 97% |
+
+«Stesso mestiere»: solo le coppie in cui l'azienda cerca proprio il lavoro di quella persona.
+
+### Quanto è colpa nostra e quanto della simulazione
+
+Non tutte le coppie «giuste» sono ugualmente forti. Giusto vuol dire tra le 10 persone più affini su 100: se in una ricerca nessuno fa quel mestiere, entrano anche persone di un altro lavoro. Per ogni funzione abbiamo calcolato quanti forti avrebbe **a parità di forza**, cioè se le sue coppie fossero riconosciute quanto la media di quelle con lo stesso tipo di lavoro e la stessa affinità.
+
+| Lavoro della persona | Coppie giuste per un altro mestiere | Affinità media | Attesi a pari forza | Riconosciuti prima | Differenza prima | Differenza dopo |
+|---|---|---|---|---|---|---|
+| Vendite e clienti | 31% | 60,8 | 6,1% | 3,3% | -2,9 | -2,1 |
+| Produzione, logistica, cantiere | 19% | 62,6 | 6,2% | 4,0% | -2,3 | -1,8 |
+| Tecnologia e dati | 28% | 61,0 | 6,6% | 10,3% | 3,7 | 2,6 |
+| Amministrazione, finanza, legale | 31% | 61,6 | 7,2% | 15,3% | 8,1 | 6,0 |
+| Marketing, comunicazione, prodotto | 37% | 58,5 | 5,2% | 4,6% | -0,5 | -0,5 |
+| Risorse umane, formazione, cura | 35% | 60,7 | 7,0% | 4,6% | -2,4 | -1,4 |
+| Negozio, ristorazione, accoglienza | 46% | 55,8 | 4,1% | 1,5% | -2,5 | -1,8 |
+
+Semi dev. Differenza sotto zero: riconosciuti meno di quanto meritano. Sopra zero: più di quanto meritano.
+
+- **Limite della simulazione: circa 3,1 punti su 13,8.** Per negozio e ristorazione il 46% delle coppie «giuste» riguarda un altro mestiere. Sono match deboli davvero, e lì non dire «forte» è corretto. Pesa anche la composizione: ci sono 7 persone e 9 ricerche per negozio e ristorazione, 14 e 11 per amministrazione.
+- **Il resto, circa 10,7 punti, è del motore.** Prima riconosceva l'amministrazione più del doppio di quanto meritava, e negozio e ristorazione meno della metà.
+- **Non dipende dal rumore che abbiamo inventato.** Abbiamo supposto che chi fa un lavoro manuale o di cura risponda con più incertezza alle scene d'ufficio, e tutte e 7 le persone di negozio e ristorazione sono in questo gruppo. Pensavamo che contasse. Senza quell'ipotesi il divario di prima è 14,1 punti, e con la stessa incertezza per tutti 15,0: non scende.
+- **La prova più chiara è il voto.** A compatibilità da 88, per negozio e ristorazione era giusto il 95% dei profili, per l'amministrazione il 73%. Lo stesso numero voleva dire cose diverse.
+
+### Dove si perdono
+
+Motore di prima, semi dev, coppie giuste. Una coppia può fermarsi a più controlli.
+
+| Lavoro della persona | Compatibilità sotto 88 | Lavoro non riconosciuto | Lavoro non riconosciuto anche se è lo stesso | Indispensabile non provato | Livello | Allarme | Confidenza sotto 75 |
+|---|---|---|---|---|---|---|---|
+| Vendite e clienti | 95% | 58% | 13% | 55% | 11% | 7% | 33% |
+| Produzione, logistica, cantiere | 93% | 55% | 29% | 47% | 9% | 4% | 36% |
+| Tecnologia e dati | 86% | 46% | 12% | 34% | 8% | 5% | 24% |
+| Amministrazione, finanza, legale | 80% | 46% | 10% | 28% | 8% | 2% | 24% |
+| Marketing, comunicazione, prodotto | 93% | 54% | 27% | 48% | 10% | 5% | 31% |
+| Risorse umane, formazione, cura | 92% | 66% | 20% | 54% | 6% | 4% | 30% |
+| Negozio, ristorazione, accoglienza | 97% | 73% | 37% | 51% | 10% | 6% | 35% |
+
+Quanto spiega ogni parte del punteggio, tra Amministrazione, finanza, legale e Negozio, ristorazione, accoglienza (valori di Shapley, punti, semi dev):
+
+| Parte | Prima | Dopo |
+|---|---|---|
+| Le sette dimensioni | 3,1 (22%) | 2,0 (19%) |
+| Riconoscimento del mestiere | 3,5 (26%) | 3,3 (31%) |
+| Livello della persona e livello richiesto | 0,2 (1%) | 0,1 (1%) |
+| Indispensabili e allarmi | 1,1 (8%) | 1,0 (9%) |
+| Confidenza, completezza compresa | 1,2 (9%) | 1,0 (9%) |
+| Resto: come le parti si combinano | 4,7 (34%) | 3,2 (30%) |
+| **Totale** | 13,8 | 10,6 |
+
+Questa tabella comprende anche la parte dovuta alla simulazione: una coppia più debole ha dimensioni e mestiere più lontani.
+
+### Le cause che abbiamo trovato
+
+1. **Il metro cambiava con il profilo.** La formula guarda la forma del profilo. Con picchi netti, come Analisi e Metodo in amministrazione, la forma si riconosce anche da lontano. Con profili più equilibrati bastano poche risposte incerte per perderla.
+2. **I titoli reali non venivano letti.** Su 143 titoli da annuncio, in tutte le funzioni, il motore ne riconosceva 46. Per negozio, ristorazione e accoglienza 7 su 31. Due errori curiosi: «Commessa abbigliamento» era letta come gestione di una commessa, «Governante ai piani» come intelligenza artificiale.
+3. **Dodici lavori del catalogo non potevano uscire.** Sommelier, guida, restauratore e altri si mostrano solo come «ruolo in più», e il match non li vedeva. Per negozio e ristorazione erano 2 persone su 7, per amministrazione e vendite nessuna.
+4. **Chi non trovava il suo lavoro poteva dire solo il campo.** Il mestiere vero esce tra i primi tre per metà delle persone di negozio e ristorazione, per tre su quattro nelle vendite.
+5. **La correzione precedente ha peggiorato il divario** da 10,8 a 13,8 punti (dev). Provando una modifica alla volta: solo il livello 13,6, solo il campo 10,9, solo i titoli di coordinamento 10,8. Quindi quasi tutto viene dal livello. Sui semi holdout di allora da 9,9 a 12,9. Dava più forti a tutti, e ne guadagnava di più chi era già vicino alla soglia.
+
+**Che cosa non è una causa.** Il livello, tra le funzioni, conta pochissimo. La confidenza pesa poco e segue le altre parti. Gli indispensabili fermano spesso vendite e produzione, ma chiedono proprio le dimensioni che l'azienda ha messo per prime: allentarli vorrebbe dire ignorare quello che ha chiesto. Non li abbiamo toccati.
+
+### Che cosa abbiamo corretto, e perché vale per tutti
+
+| Correzione | Regola generale |
+|---|---|
+| Stesso metro per ogni profilo cercato | Dipende solo dai sette numeri chiesti. Non conosce funzione, titolo o settore. Alza alcuni voti e ne abbassa altri: la media del catalogo resta ferma |
+| Vocabolario dei titoli | Femminili, plurali e nomi da annuncio per tutte e sette le funzioni. Ogni ruolo del catalogo ora riconosce almeno il proprio nome: prima 12 non ci riuscivano |
+| Tutti i ruoli del catalogo possono essere candidati | Un sommelier e una curatrice museale fanno un lavoro come gli altri |
+| La persona può indicare il suo lavoro | Vale per ogni campo, è facoltativo, niente è già scelto. Resta un interesse, non un'esperienza controllata |
+| Scene scritte per tutti | Il test delle persone parlava di posta, riunioni e file: ora le stesse situazioni esistono anche in negozio, in cucina, in reparto e in cantiere. Nel test aziende ogni scena deve reggere per tutti i mestieri della sua funzione. Le dimensioni misurate sono le stesse |
+
+Nessuna quota, nessun punto in più e nessuna soglia diversa per funzione. **Soglie, pesi e indispensabili non sono cambiati**, e non sono cambiate la verità simulata e la definizione di «giusto».
+
+**Le scene nuove non hanno effetto su questi numeri.** La simulazione suppone che chi fa un lavoro manuale risponda con più incertezza alle scene d'ufficio. Anche togliendola il divario non scende, quindi non diciamo che le scene nuove lo riducano. Le abbiamo cambiate perché chi fa quei lavori deve potersi riconoscere: se ci riusciamo lo diranno persone vere.
+
+### Come abbiamo scelto, e il prezzo
+
+Il criterio, scritto dopo i semi dev e prima di aprire l'holdout: precisione non sotto quella di prima, divari per età ed esperienza non sopra quelli di prima, nessuna funzione che perda più di 2 punti di precisione. Poi il divario tra funzioni più piccolo.
+
+| Regole provate sui semi dev | Divario tra funzioni | Precisione | Copertura | Negozio e ristorazione |
+|---|---|---|---|---|
+| Prima | 13,8 | 81,5% | 39,5% | 1,5% |
+| Solo i titoli | 13,8 | 82,2% | 39,1% | 1,5% |
+| Solo lo stesso metro | 11,0 | 82,8% | 37,9% | 1,5% |
+| Solo tutti i ruoli candidati | 13,5 | 81,4% | 39,5% | 1,9% |
+| Solo la domanda sul lavoro preciso | 13,3 | 83,0% | 40,8% | 1,7% |
+| Tutte, ma nessuno risponde alla domanda nuova | 10,7 | 83,7% | 37,2% | 1,7% |
+| **Tutte (scelta)** | 10,6 | 85,9% | 38,7% | 1,9% |
+| Tutte, più una correzione per i campi con pochi ruoli in catalogo | 11,0 | 85,7% | 41,8% | 2,1% |
+
+- L'ultima riga è stata scartata per il criterio: più copertura, ma divario un po' più grande. È una scelta discutibile, perché a negozio e ristorazione darebbe qualcosa in più.
+- Il metro è di 20 punti. Con 25 o 30 i risultati sui dev sono quasi uguali: non è un numero cercato apposta.
+- Le righe intermedie vengono da prove fatte durante la scelta e non si rigenerano con questo documento.
+- **Il divario si riduce soprattutto dall'alto.** Sui semi holdout l'amministrazione passa da 16,2% a 13,8%, la tecnologia da 10,8% a 8,2%: erano le due riconosciute più di quanto meritavano. Negozio e ristorazione da 1,0% a 1,6%.
+- **Il motore dice «forte» meno spesso:** 0,80 volte per ricerca, ora 0,69. Quando lo dice sbaglia meno. I giusti riconosciuti passano da 6,7% a 6,0% sotto i 40 anni e da 6,1% a 5,7% da 40 in su (holdout): il divario per età si riduce, ma nessuno dei due gruppi ne riceve di più.
+- **Una parte del guadagno è un'ipotesi.** Supponiamo che 6 persone su 10, tra chi indica il campo giusto, dicano anche il lavoro preciso. Se non lo fa nessuno, sui semi holdout: precisione 84,5%, copertura 38,2%, divario tra funzioni 12,1, per età 0,5.
+
+### Che cosa resta
+
+- **Il divario non è chiuso.** Restano 12,3 punti sui semi holdout, di cui circa 3,0 dipendono dalla forza dei match simulati.
+- A compatibilità da 88 i profili giusti vanno dal 76% al 95% secondo la funzione, prima dal 72% al 90%. L'amministrazione resta la meno precisa.
+- **Il catalogo ha pochi lavori di negozio e ristorazione:** sei, e nessuno è cameriere, barista o addetto alle vendite. Ora quei titoli si leggono, ma si collegano al lavoro più vicino. Aggiungere quei ruoli cambia i risultati del test delle persone: è una decisione da prendere a parte.
+- **Il vocabolario non sarà mai completo.** Completato sulla prima lista di titoli, sulla seconda passava solo da 25 a 31 su 72. Poi abbiamo aggiunto anche quelli, quindi il 143 su 143 di oggi non è una verifica indipendente. Le liste le abbiamo scritte noi.
+- Con 7 persone e 9 ricerche, i numeri di negozio e ristorazione oscillano molto.
+
+## Il divario per età ed esperienza
+
+Correzione del passo precedente, dal commit 7a2095d al commit 4ca35e2. I numeri di questa parte sono fermi a quel momento: holdout 3000-3029, «dopo» vuol dire prima della correzione tra funzioni. **I valori di oggi sono nella tabella in alto.**
 
 ### Quale numero guardiamo
 
@@ -126,10 +252,10 @@ Motore di prima, semi dev, solo coppie giuste. Una coppia può fermarsi a più d
 | Compatibilità sotto 88 | 91,4% | 95,4% | 91,3% | 95,5% |
 | Il lavoro sembra un altro | 56,3% | 61,6% | 56,2% | 61,7% |
 | Un indispensabile non è provato | 44,1% | 48,3% | 44,4% | 47,6% |
-| Confidenza sotto 75 | 29,0% | 29,8% | 29,3% | 29,2% |
+| Confidenza sotto 75 | 29,1% | 29,8% | 29,3% | 29,2% |
 | Livello lontano | 8,2% | 19,2% | 7,5% | 20,5% |
-| Scatta un allarme | 4,5% | 4,8% | 4,5% | 4,6% |
-| Arrivano almeno a «da valutare» | 43,0% | 35,7% | 43,2% | 35,5% |
+| Scatta un allarme | 4,4% | 4,8% | 4,5% | 4,6% |
+| Arrivano almeno a «da valutare» | 43,0% | 35,7% | 43,2% | 35,6% |
 | Arrivano a «match forte» | 6,0% | 2,8% | 6,1% | 2,7% |
 | Hanno più esperienza del richiesto | 13,3% | 62,7% | 12,4% | 63,5% |
 | Hanno meno esperienza del richiesto | 31,6% | 8,0% | 32,0% | 7,8% |
@@ -194,7 +320,7 @@ Le stesse regole valgono per una persona di 28 anni con livello senior e per una
 
 La terza riga ha un divario un po' più piccolo, ma dà un «forte» a chi ha molta più esperienza senza sapere se il lavoro le interessa. La prima è più prudente: chi preferisce la precisione al divario può scegliere quella. Le righe non scelte vengono da prove fatte durante la scelta e non si rigenerano con questo documento.
 
-- **La verità simulata è contro questa scelta.** L'abbiamo scritta noi, e toglie gli stessi punti a chi ha più esperienza e a chi ne ha meno. A parità di voto, infatti, ora chi ha più esperienza risulta giusto meno spesso (tabella qui sotto). Non l'abbiamo cambiata per migliorare i numeri. Se un gradino in più costasse la metà anche lì, sui semi dev la precisione sarebbe 82,9% prima e 82,2% dopo, il divario 4,0 e 2,3 punti. Quale delle due sia più vera lo dicono solo le persone vere.
+- **La verità simulata è contro questa scelta.** L'abbiamo scritta noi, e toglie gli stessi punti a chi ha più esperienza e a chi ne ha meno. A parità di voto, infatti, ora chi ha più esperienza risulta giusto meno spesso (tabella qui sotto). Non l'abbiamo cambiata per migliorare i numeri. Se un gradino in più costasse la metà anche lì, sui semi dev la precisione sarebbe 82,9% prima e 82,2% dopo, il divario 3,9 e 2,3 punti. Quale delle due sia più vera lo dicono solo le persone vere.
 
 Coppie davvero giuste a parità di voto, semi dev, prima → dopo:
 
@@ -204,9 +330,9 @@ Coppie davvero giuste a parità di voto, semi dev, prima → dopo:
 | da 81 a 87 | 60% → 59% | 60% → 59% | 58% → 50% | 60% → 43% |
 | da 74 a 80 | 37% → 36% | 42% → 41% | 42% → 34% | 34% → 24% |
 
-### Che cosa resta
+### Che cosa restava
 
-Sui semi holdout il divario per età è 0,8 punti, prima 3,0. Sui semi dev quello che resta si divide tra più cause, nessuna dominante: dimensioni, mestiere, il mezzo peso del livello. Il resto è negativo: a parità di ogni singola parte, da 40 anni in su le parti si combinano un po' meglio nella stessa persona. La parte che nasce dall'incertezza delle risposte non si corregge nel punteggio senza indovinare: serve chiedere di più a chi ha risposto con incertezza, a qualunque età.
+Sui semi holdout il divario per età è 0,8 punti, prima 3,0. Sui semi dev quello che restava si divide tra più cause, nessuna dominante: dimensioni, mestiere, il mezzo peso del livello. Il resto è negativo: a parità di ogni singola parte, da 40 anni in su le parti si combinano un po' meglio nella stessa persona. La parte che nasce dall'incertezza delle risposte non si corregge nel punteggio senza indovinare: serve chiedere di più a chi ha risposto con incertezza, a qualunque età.
 
 ## Calibrazione
 
@@ -216,22 +342,22 @@ Un numero alto deve voler dire «più spesso giusto». Semi holdout.
 
 | Fascia | Profili per ricerca | Davvero giusti, prima | Davvero giusti, dopo |
 |---|---|---|---|
-| da 88 | 1,13 | 81% | 79% |
-| da 81 a 87 | 3,12 | 61% | 57% |
-| da 74 a 80 | 4,95 | 41% | 37% |
-| da 60 a 73 | 18,56 | 21% | 19% |
-| fino a 59 | 72,25 | 3% | 3% |
+| da 88 | 1,02 | 79% | 83% |
+| da 81 a 87 | 2,81 | 57% | 61% |
+| da 74 a 80 | 4,71 | 37% | 39% |
+| da 60 a 73 | 17,81 | 19% | 20% |
+| fino a 59 | 73,64 | 3% | 3% |
 
 **Per confidenza**, tra i profili con compatibilità da 74:
 
 | Fascia | Profili per ricerca | Davvero giusti, prima | Davvero giusti, dopo |
 |---|---|---|---|
-| da 85 | 1,80 | 60% | 55% |
-| da 75 a 84 | 4,30 | 53% | 49% |
-| da 65 a 74 | 2,64 | 48% | 45% |
-| fino a 64 | 0,45 | 45% | 44% |
+| da 85 | 1,79 | 56% | 59% |
+| da 75 a 84 | 3,97 | 49% | 51% |
+| da 65 a 74 | 2,39 | 45% | 48% |
+| fino a 64 | 0,39 | 41% | 43% |
 
-La compatibilità è ordinata bene. La confidenza **distingue poco**: tra la fascia più alta e quella da 65 a 74 ci sono 10 punti. Una causa probabile: le persone simulate si contraddicono poco, quindi quello che la confidenza dovrebbe notare qui succede di rado. Non l'abbiamo verificato. Va tarata con persone vere.
+La compatibilità è ordinata bene. La confidenza **distingue poco**: tra la fascia più alta e quella da 65 a 74 ci sono 11 punti. Una causa probabile: le persone simulate si contraddicono poco, quindi quello che la confidenza dovrebbe notare qui succede di rado. Non l'abbiamo verificato. Va tarata con persone vere.
 
 Nessuno dei due numeri è una probabilità di successo.
 
@@ -243,83 +369,83 @@ Prima → dopo. «Tra i primi 3», semi holdout: 1,00 è la media, tra parentesi
 
 | Gruppo | Persone | Tra i primi 3 (atteso) | Giusti riconosciuti, dev | Giusti riconosciuti, holdout | Precisione dei forti, holdout |
 |---|---|---|---|---|---|
-| Meno di 27 anni | 22 | 0,92 → 0,77 (0,92) | 6,4% → 6,4% | 6,0% → 6,0% | 87% → 87% |
-| 27-39 anni | 45 | 1,19 → 1,13 (1,18) | 5,9% → 6,6% | 5,9% → 6,6% | 81% → 81% |
-| 40-49 anni | 21 | 0,80 → 0,99 (0,78) | 2,9% → 5,1% | 3,0% → 5,6% | 86% → 81% |
-| 50 anni e oltre | 12 | 0,78 → 0,95 (0,86) | 2,6% → 5,3% | 2,7% → 5,6% | 76% → 76% |
+| Meno di 27 anni | 22 | 0,80 → 0,82 (0,92) | 6,4% → 5,7% | 6,4% → 6,0% | 91% → 96% |
+| 27-39 anni | 45 | 1,11 → 1,11 (1,18) | 6,6% → 5,7% | 6,9% → 6,0% | 80% → 84% |
+| 40-49 anni | 21 | 0,98 → 0,96 (0,78) | 5,1% → 5,3% | 5,9% → 5,6% | 84% → 88% |
+| 50 anni e oltre | 12 | 0,99 → 0,99 (0,86) | 5,3% → 4,7% | 6,4% → 6,1% | 73% → 79% |
 
 **Esperienza:**
 
 | Gruppo | Persone | Tra i primi 3 (atteso) | Giusti riconosciuti, dev | Giusti riconosciuti, holdout | Precisione dei forti, holdout |
 |---|---|---|---|---|---|
-| Alle prime esperienze | 23 | 0,94 → 0,78 (0,91) | 6,5% → 6,5% | 6,0% → 6,0% | 87% → 87% |
-| Con qualche anno di esperienza | 43 | 1,21 → 1,15 (1,21) | 6,0% → 6,6% | 6,0% → 6,6% | 81% → 81% |
-| Senior, con molta autonomia | 22 | 0,86 → 0,97 (0,83) | 2,6% → 4,9% | 2,5% → 4,9% | 74% → 73% |
-| Guida altre persone | 12 | 0,63 → 0,93 (0,72) | 2,8% → 5,8% | 3,5% → 7,3% | 97% → 91% |
+| Alle prime esperienze | 23 | 0,80 → 0,82 (0,91) | 6,5% → 5,7% | 6,4% → 6,1% | 91% → 96% |
+| Con qualche anno di esperienza | 43 | 1,13 → 1,13 (1,21) | 6,6% → 5,7% | 6,9% → 6,0% | 80% → 84% |
+| Senior, con molta autonomia | 22 | 0,99 → 0,98 (0,83) | 4,9% → 4,5% | 5,7% → 5,1% | 77% → 83% |
+| Guida altre persone | 12 | 0,94 → 0,92 (0,72) | 5,8% → 6,2% | 6,9% → 7,0% | 84% → 87% |
 
 **Funzione del lavoro della persona:**
 
 | Gruppo | Persone | Tra i primi 3 (atteso) | Giusti riconosciuti, dev | Giusti riconosciuti, holdout | Precisione dei forti, holdout |
 |---|---|---|---|---|---|
-| Vendite e clienti | 7 | 1,23 → 1,10 (1,29) | 3,2% → 3,3% | 2,9% → 3,4% | 90% → 91% |
-| Produzione, logistica, cantiere | 20 | 0,88 → 1,00 (1,07) | 2,5% → 4,0% | 2,9% → 4,6% | 88% → 85% |
-| Tecnologia e dati | 14 | 1,05 → 1,03 (1,05) | 9,0% → 10,3% | 8,6% → 9,8% | 81% → 79% |
-| Amministrazione, finanza, legale | 14 | 0,97 → 0,96 (0,81) | 12,3% → 15,3% | 11,8% → 14,8% | 76% → 76% |
-| Marketing, comunicazione, prodotto | 21 | 1,02 → 0,99 (1,03) | 4,1% → 4,6% | 4,0% → 4,4% | 82% → 83% |
-| Risorse umane, formazione, cura | 17 | 1,02 → 1,00 (0,94) | 4,0% → 4,6% | 3,9% → 4,7% | 92% → 87% |
-| Negozio, ristorazione, accoglienza | 7 | 0,97 → 0,94 (0,86) | 1,6% → 1,5% | 1,9% → 1,9% | 95% → 87% |
+| Vendite e clienti | 7 | 1,04 → 1,07 (1,29) | 3,3% → 3,5% | 3,3% → 3,8% | 93% → 94% |
+| Produzione, logistica, cantiere | 20 | 1,03 → 1,03 (1,07) | 4,0% → 3,9% | 5,0% → 4,7% | 80% → 84% |
+| Tecnologia e dati | 14 | 1,05 → 1,03 (1,05) | 10,3% → 8,3% | 10,8% → 8,2% | 84% → 90% |
+| Amministrazione, finanza, legale | 14 | 0,97 → 0,97 (0,81) | 15,3% → 12,5% | 16,2% → 13,8% | 74% → 78% |
+| Marketing, comunicazione, prodotto | 21 | 1,01 → 1,05 (1,03) | 4,6% → 4,0% | 4,9% → 4,5% | 87% → 90% |
+| Risorse umane, formazione, cura | 17 | 0,98 → 0,92 (0,94) | 4,6% → 4,8% | 4,5% → 4,7% | 88% → 92% |
+| Negozio, ristorazione, accoglienza | 7 | 0,87 → 0,88 (0,86) | 1,5% → 1,9% | 1,0% → 1,6% | 95% → 97% |
 
 - I gruppi piccoli (12 persone o meno) oscillano molto.
-- Tra le funzioni il divario **è aumentato**, e non è stato corretto. Tra la funzione più riconosciuta e la meno riconosciuta c'erano 9,9 punti, ora 12,9 (holdout). Le correzioni aiutano soprattutto amministrazione, tecnologia e produzione. Negozio e ristorazione restano quasi fermi.
+- Il divario tra funzioni ha una parte tutta sua, sopra.
 - Genere, origine e disabilità non sono misurati: non possiamo dire che non ci siano effetti.
 
 Per funzione cercata dall'azienda, semi holdout:
 
 | Funzione | Ricerche | Precisione | Copertura | top3 |
 |---|---|---|---|---|
-| Vendite e clienti | 9 | 99% → 99% | 26% → 31% | 60% → 66% |
-| Produzione, logistica, operazioni | 14 | 90% → 87% | 36% → 52% | 62% → 63% |
-| Tecnologia e dati | 15 | 84% → 82% | 50% → 54% | 65% → 67% |
-| Amministrazione, finanza, legale | 11 | 73% → 73% | 72% → 80% | 53% → 57% |
-| Marketing, comunicazione, prodotto | 16 | 83% → 83% | 29% → 31% | 58% → 60% |
-| Risorse umane, formazione, cura | 14 | 92% → 88% | 35% → 40% | 59% → 60% |
-| Negozio, ristorazione, accoglienza | 9 | 100% → 100% | 10% → 13% | 70% → 71% |
-| Un'altra funzione | 12 | 82% → 82% | 14% → 14% | 51% → 52% |
+| Vendite e clienti | 9 | 97% → 94% | 29% → 33% | 67% → 69% |
+| Produzione, logistica, operazioni | 14 | 84% → 87% | 56% → 52% | 65% → 69% |
+| Tecnologia e dati | 15 | 84% → 90% | 55% → 45% | 66% → 75% |
+| Amministrazione, finanza, legale | 11 | 72% → 77% | 79% → 75% | 53% → 62% |
+| Marketing, comunicazione, prodotto | 16 | 90% → 91% | 35% → 34% | 58% → 66% |
+| Risorse umane, formazione, cura | 14 | 87% → 91% | 40% → 41% | 55% → 65% |
+| Negozio, ristorazione, accoglienza | 9 | 100% → 100% | 9% → 16% | 70% → 78% |
+| Un'altra funzione | 12 | 89% → 95% | 12% → 16% | 57% → 70% |
 
 Per livello cercato, semi holdout:
 
 | Livello | Ricerche | Precisione | Copertura | top3 |
 |---|---|---|---|---|
-| Alle prime esperienze | 20 | 84% → 81% | 37% → 50% | 48% → 53% |
-| Con qualche anno di esperienza | 53 | 82% → 80% | 41% → 44% | 63% → 64% |
-| Senior, con molta autonomia | 20 | 81% → 82% | 23% → 24% | 61% → 63% |
-| Guida altre persone | 7 | 97% → 98% | 21% → 31% | 59% → 67% |
+| Alle prime esperienze | 20 | 85% → 90% | 51% → 50% | 52% → 63% |
+| Con qualche anno di esperienza | 53 | 79% → 84% | 45% → 44% | 63% → 70% |
+| Senior, con molta autonomia | 20 | 82% → 88% | 25% → 22% | 61% → 71% |
+| Guida altre persone | 7 | 96% → 95% | 29% → 30% | 69% → 70% |
 
 ## La storia del motore
 
-Gli stessi semi (2000-2029) per tre versioni: prima del modello fiducia (64cba2b), con il modello fiducia (7a2095d), adesso.
+Gli stessi semi (2000-2029) per quattro versioni: prima del modello fiducia (64cba2b), con il modello fiducia (7a2095d), dopo la correzione su età ed esperienza (4ca35e2), adesso.
 
-| Misura | Senza fiducia | Con fiducia | Adesso |
-|---|---|---|---|
-| top1 | 24% | 35% | 35% |
-| top3 | 48% | 60% | 61% |
-| top10 | 80% | 85% | 87% |
-| Precisione dei match forti | 63% | 83% | 82% |
-| Copertura | 62% | 35% | 40% |
+| Misura | Senza fiducia | Con fiducia | Età ed esperienza | Adesso |
+|---|---|---|---|---|
+| top1 | 24% | 35% | 35% | 40% |
+| top3 | 48% | 60% | 61% | 68% |
+| top10 | 80% | 85% | 87% | 91% |
+| Precisione dei match forti | 63% | 83% | 82% | 87% |
+| Copertura | 62% | 35% | 40% | 39% |
 
-Se nessuno risponde alla domanda sul livello e alla conferma (10 prove, stessi semi): top3 48%, precisione 70%, copertura 13%. Con meno informazioni il motore si astiene di più.
+Se nessuno risponde alla domanda sul livello e alla conferma (10 prove, stessi semi): top3 51%, precisione 70%, copertura 10%. Con meno informazioni il motore si astiene di più.
 
 ## Limiti
 
 - **Il giro è chiuso.** Persone, bisogni e «verità» nascono dallo stesso modello a sette dimensioni che il match usa. Con persone vere i numeri saranno quasi certamente più bassi.
-- **La conferma è un'ipotesi favorevole.** Supponiamo che 7 persone su 10 rispondano e che riconoscano quasi sempre il proprio lavoro. Il mestiere pesa anche nella verità simulata, quindi il vantaggio è in parte costruito da noi.
+- **La conferma è un'ipotesi favorevole.** Supponiamo che 7 persone su 10 rispondano, che riconoscano quasi sempre il proprio lavoro e che, se non c'è, spesso lo cerchino nel campo. Il mestiere pesa anche nella verità simulata, quindi il vantaggio è in parte costruito da noi.
 - **Il livello dichiarato può essere sbagliato.** Nella simulazione il 12% si mette un gradino sopra. Nella realtà non lo sappiamo.
-- **Le 100 aziende sono le stesse in tutti i semi.** I semi holdout cambiano le risposte, non i titoli. La regola sui titoli di coordinamento è nata guardando questi titoli: un test la prova su altri, ma sono pochi.
+- **Le 100 aziende sono le stesse in tutti i semi.** I semi holdout cambiano le risposte, non i titoli. Le regole sui titoli sono nate anche guardando questi: otto su 100 ora si collegano al lavoro giusto, prima no. Un test le prova su altri titoli, scritti però da noi.
 - **L'interesse per un lavoro non è un sì al livello più basso.** Per questo il dubbio e la domanda restano nel report.
 - **Le contraddizioni sono poche** nella simulazione: quanto debbano pesare è una scelta ragionata, non misurata.
 - **Il settore** non è stato validato: per questo non entra nel voto.
 - Competenze, titoli, abilitazioni, stipendio, sede e disponibilità non sono nel modello.
-- Le soglie sono uguali per tutti i lavori. Per funzione la precisione cambia molto.
+- Le soglie sono uguali per tutti i lavori. Per funzione la precisione cambia ancora.
 
 ## Validazione reale ancora necessaria
 
@@ -328,7 +454,7 @@ Prima di usare «match forte» con persone vere servono, con il loro consenso:
 1. **Giudizio alla cieca.** Responsabili veri leggono profili anonimi senza voto e dicono chi inviterebbero. Si confronta con il motore. Indicativamente almeno 30 ricerche e 200 giudizi, per avere un primo ordine di grandezza.
 2. **Conferma delle persone.** Quante rispondono, quante si ritrovano, quante correggono e su che cosa.
 3. **Taratura.** Per ogni fascia di compatibilità e confidenza, quanti profili sono stati giudicati adatti. Se «forte» non arriva a 8 su 10, la soglia si alza o la parola si toglie.
-4. **Bias con dati veri**, raccolti a parte, facoltativi e mai mostrati alle aziende. In particolare: chi ha più esperienza del richiesto viene invitato, accetta e resta?
+4. **Bias con dati veri**, raccolti a parte, facoltativi e mai mostrati alle aziende. In particolare: chi ha più esperienza del richiesto viene invitato, accetta e resta? E chi lavora in negozio, in cucina o in reparto si riconosce nelle scene del test?
 5. **Esito nel tempo.** Che cosa è successo dopo il colloquio e dopo sei mesi.
 
 Fino ad allora il match resta una dimostrazione con profili simulati.
@@ -337,5 +463,5 @@ Fino ad allora il match resta una dimostrazione con profili simulati.
 
 - `node tests/matching/simulazione.mjs` riscrive documenti, dati e profili dimostrativi.
 - `node tests/fiducia.test.mjs` controlla le regole, `node tests/matching.test.mjs` che i documenti siano aggiornati.
-- `tests/matching/equita.mjs` misura e scompone i divari tra gruppi.
+- `tests/matching/equita.mjs` misura e scompone i divari tra gruppi. `tests/matching/titoli-reali.mjs` contiene i titoli di prova.
 - `tests/matching/confronto.mjs` misura i motori di prima e scrive `tests/matching/prima.json`.

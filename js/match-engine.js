@@ -9,12 +9,12 @@
 // un profilo (nome, email, CV) non arriva mai all'azienda. Età, genere, nome,
 // città e foto non entrano nel calcolo perché non sono nemmeno previsti qui.
 import { AXES, MOMENTI, MOMENTI_LAVORO } from './v2-items.js';
-import { matchScore, confermaPulita } from './v2-engine.js';
+import { matchScore, confermaPulita, STRETCH } from './v2-engine.js';
 import { ROLES } from './v2-roles.js';
 import { creaCoerenza, campoCoerente, campiDi, ruoliDalTitolo } from './ruoli-funzioni.js';
 import { LIVELLI, SETTORI, INDISPENSABILI, ALLARMI, DOMANDE, DOMANDA_AFFIDABILITA, DOMANDA_PIU_ESPERIENZA } from './azienda-items.js';
 
-export const VERSIONE_MATCH = 3; // 3: chi ha più esperienza del richiesto non pesa come chi ne ha meno
+export const VERSIONE_MATCH = 4; // 4: la somiglianza si misura con lo stesso metro per ogni profilo cercato
 export const VERSIONE_CONSENSO = 1;
 
 // ─── PROFILO ───────────────────────────────────────────────────
@@ -45,6 +45,8 @@ export function profiloDaRisultato({ codice, risultato, contesto = {}, origine =
   const momento = MOMENTI.some((m) => m.id === contesto.momento) ? contesto.momento : null;
   const { livello, livelloDichiarato, stona } = leggiLivello(momento, contesto.livello);
   const conferma = confermaPulita(contesto.conferma);
+  // Campo e lavoro insieme valgono solo se il lavoro sta in quel campo: altrimenti conta il lavoro.
+  if (conferma?.ruolo && conferma.campo && !campiDi(conferma.ruolo).includes(conferma.campo)) conferma.campo = null;
   const ruoli = (risultato.candidati || risultato.ruoli || []).slice(0, 10).map(({ id, nome }) => ({ id, nome }));
   // Il campo scelto a mano non c'entra con nessuno dei tre ruoli usciti dal test.
   const altroCampo = !!conferma?.campo && !ruoli.slice(0, 3).some((x) => campiDi(x.id).includes(conferma.campo));
@@ -157,16 +159,39 @@ function votoMestiere(r, p, coerenza) {
   return { mestiere: 100 * (peso === null ? dalTest : 0.6 * peso + 0.4 * dalTest), migliore, detto };
 }
 
+// ─── LO STESSO METRO PER OGNI RICERCA ──────────────────────────
+// matchScore guarda anche la FORMA del profilo. Su un profilo con picchi netti
+// (molto Metodo, poca Creatività) la forma resta riconoscibile anche quando la
+// persona è lontana; su un profilo più equilibrato bastano pochi punti di
+// incertezza per confonderla. Così la stessa distanza prendeva voti diversi a
+// seconda di che cosa si cercava. Qui si calcola quanto prenderebbe, su QUESTO
+// profilo, chi dista METRO punti su ogni dimensione, e si riporta alla media di
+// tutto il catalogo. Dipende solo dai sette numeri chiesti: niente funzione,
+// titolo o settore. Vale in tutte e due le direzioni.
+export const METRO = 20;
+const SEGNI = Array.from({ length: 16 }, (_, i) => {
+  const [a, b, c] = [1, 2, 4].map((n) => (i & n ? 1 : -1));
+  return [a, b, c, a * b, a * c, b * c, a * b * c].map((x) => (i & 8 ? -x : x)); // ogni dimensione metà in più, metà in meno
+});
+const TUTTE_SICURE = Object.fromEntries(AXES.map((k) => [k, 'alta']));
+const aDistanza = (assi) => media(SEGNI.map((segni) => matchScore(
+  Object.fromEntries(AXES.map((k, i) => [k, tra(50 + (assi[i] - 50) / STRETCH + segni[i] * METRO, 0, 100)])), TUTTE_SICURE, { assi })));
+let medioCatalogo = null;
+export function correzioneMetro(assi) {
+  medioCatalogo ??= media(ROLES.map((r) => aDistanza(r.assi)));
+  return medioCatalogo / aDistanza(assi);
+}
+
 // scarto > 0: la persona ha meno esperienza di quella richiesta; < 0: ne ha di più.
 const costoLivello = (scarto) => Math.max(0, 100 - (scarto > 0 ? LIVELLO.sotto * scarto : -LIVELLO.sopra * scarto));
 
-function punteggi(r, p, coerenza) {
+function punteggi(r, p, coerenza, metro) {
   const conf = Object.fromEntries(r.dimensioni.map((d) => [d.asse, d.sicurezza]));
   // La stessa formula persona-ruolo del test, con il profilo chiesto dall'azienda
   // al posto di un ruolo del catalogo. Conta meno dove una delle due misure è incerta.
   const ordine = ['bassa', 'media', 'alta'];
   const sicura = Object.fromEntries(AXES.map((k) => [k, ordine[Math.min(ordine.indexOf(conf[k]), ordine.indexOf(p.confidenza[k]) + 1)] || 'bassa']));
-  const dimensioni = matchScore(p.assi, sicura, { assi: AXES.map((k) => r.assi[k]) });
+  const dimensioni = tra(metro * matchScore(p.assi, sicura, { assi: AXES.map((k) => r.assi[k]) }), 0, 100);
   const { mestiere, migliore, detto } = votoMestiere(r, p, coerenza);
 
   const [a, b] = p.livello;
@@ -379,9 +404,10 @@ function nonAltri(fuori) {
 // `ordine` = tutta la classifica in codici e numeri: serve alle verifiche, non alla pagina.
 export function cercaMatch(ricerca, profili, { aziendaVerificata = false, quanti = 5, ordine: conOrdine = false } = {}) {
   const coerenza = creaCoerenza(ricerca);
+  const metro = correzioneMetro(AXES.map((k) => ricerca.assi[k]));
   const dentro = profili.filter((p) => ammesso(p, { aziendaVerificata }));
   const lista = dentro.map((p) => {
-    const s = punteggi(ricerca, p, coerenza);
+    const s = punteggi(ricerca, p, coerenza, metro);
     const confidenza = confidenzaMatch(ricerca, p, s);
     const fermi = blocchi(ricerca, p, s, confidenza);
     return { p, s, confidenza, blocchi: fermi, fascia: fasciaDi(s, fermi) };
