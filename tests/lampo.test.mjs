@@ -38,6 +38,7 @@ function gioca(pesi, { seed = 1, sigma = 0, nomeNoto = null, fino = null, affina
       case 'momento': ans({ v: 'incerto' }); break;
       case 'mondi': ans({ v: ['Tecnologia e digitale'] }); break;
       case 'background': ans({ v: BACKGROUND[2] }); break;
+      case 'livello': ans({ v: 'junior' }); break;
       case 'aspirazione': ans({ v: '' }); break;
       case 'card': {
         const c = CARDS.find((x) => x.id === s.id);
@@ -66,7 +67,7 @@ const PRATICO = { Analisi: 50, Relazione: 35, Creatività: 30, Curiosità: 45, L
 const ANALITICO = { Analisi: 95, Relazione: 30, Creatività: 35, Curiosità: 60, Leadership: 30, Metodo: 75, Concretezza: 20 };
 
 console.log('\nLunghezza e formati');
-await t('18-22 interazioni in tutto (3 del prologo, nucleo 14 + 0-3 extra, studi, ruolo in mente), 17-21 per chi ha già un nome', () => {
+await t('19-23 interazioni per chi lavora (3 del prologo, nucleo 14 + 0-3 extra, studi, livello, ruolo in mente), una in meno per chi ha già un nome', () => {
   const lunghezze = [];
   for (let seed = 1; seed <= 40; seed++) {
     const pesi = Object.fromEntries(AXES.map((k) => [k, 20 + ((seed * (AXES.indexOf(k) + 3)) % 70)]));
@@ -75,9 +76,9 @@ await t('18-22 interazioni in tutto (3 del prologo, nucleo 14 + 0-3 extra, studi
     const nucleo = L.nucleoFatti(st);
     assert.ok(nucleo >= 14 && nucleo <= 17, `nucleo ${nucleo}`);
   }
-  assert.ok(Math.min(...lunghezze) >= 19 && Math.max(...lunghezze) <= 22, lunghezze.join(','));
+  assert.ok(Math.min(...lunghezze) >= 20 && Math.max(...lunghezze) <= 23, lunghezze.join(','));
   const conNome = gioca(RELAZIONALE, { nomeNoto: 'Marta' }).st;
-  assert.ok(conNome.trail.length >= 18 && conNome.trail.length <= 21, 'con nome noto: ' + conNome.trail.length);
+  assert.ok(conNome.trail.length >= 19 && conNome.trail.length <= 22, 'con nome noto: ' + conNome.trail.length);
 });
 await t('formati vari: carte, duelli, cursori e scene in ogni test; mai più di due carte di fila', () => {
   for (const seed of [1, 2, 3, 4, 5]) {

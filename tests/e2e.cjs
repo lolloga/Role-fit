@@ -368,6 +368,13 @@ async function actV2(page, { drag = false } = {}) {
     await page.locator('.v2-opt').first().click();
     return 'scena: ' + q.slice(0, 30);
   }
+  if (title === 'Nel lavoro di oggi, dove ti ritrovi?') {
+    const s = await page.evaluate(() => ({ accese: document.querySelectorAll('#v2-stage .is-on, #v2-stage [aria-pressed="true"]').length, voci: document.querySelectorAll('#v2-stage .v2-opt').length }));
+    assert(s.accese === 0 && s.voci === 4, 'livello: niente già scelto, quattro risposte: ' + JSON.stringify(s));
+    assert(await visible(page, 'text=Preferisco non dirlo'), 'livello: si può non rispondere');
+    await page.screenshot({ path: SHOTS + '/livello.png' });
+    await page.locator('.v2-opt').nth(1).click(); return 'livello';
+  }
   if (title === 'Da dove parti?') { await page.locator('.v2-opt').first().click(); return 'studi'; }
   if (await visible(page, 'input[aria-label="Il ruolo che hai in mente"]')) { await page.fill('input[aria-label="Il ruolo che hai in mente"]', 'Product Manager'); await page.click('text=Continua'); return 'aspirazione'; }
   if (await visible(page, 'textarea.v2-textarea')) { await page.fill('textarea.v2-textarea', 'Quando ho organizzato il festival del mio paese.'); await page.click('text=Vedi il risultato'); return 'racconto'; }
@@ -916,7 +923,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(await lp.evaluate(() => { const s = JSON.parse(localStorage.getItem('rf_lampo_state')); const r = s.answers['sld:' + s.slider.at(-1)]; return r.v === 50 && r.mosso === true; }), '"Metà e metà" deve valere 50, scelto apposta');
         assert(await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).slider.length) === n0 + 1, '"Metà e metà" non avanza al primo tocco');
       });
-      await t('percorso completo: 18-22 mosse (più prologo e ultime), formati vari, risultato con ruolo e percentuale', async () => {
+      await t('percorso completo: 19-23 mosse (più prologo e ultime), formati vari, risultato con ruolo e percentuale', async () => {
         await runV2Until(lp, () => visible(lp, '.v2-role-card'), {}, 120);
         await lp.waitForTimeout(1600);
         const st = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')));
@@ -925,7 +932,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         const nucleo = conta('card:') + conta('dil:') + conta('sld:') + conta('scene:');
         const totale = chiavi.length;
         console.log(`      mosse: ${totale} (nucleo ${nucleo}: ${conta('card:')} carte, ${conta('dil:')} duelli, ${conta('sld:')} cursori, ${conta('scene:')} scene), ${((Date.now() - t0) / 1000).toFixed(0)}s di test automatico`);
-        assert(totale >= 18 && totale <= 22, 'mosse totali: ' + totale);
+        assert(totale >= 19 && totale <= 23, 'mosse totali: ' + totale);
         assert(conta('card:') >= 2 && conta('dil:') >= 3 && conta('sld:') >= 2 && conta('scene:') >= 3, 'formati poco vari');
         assert(await visible(lp, '.v2-role-card'), 'risultato mancante');
         assert((await lp.locator('.v2-role-card').count()) === 3, 'la prima schermata del risultato deve mostrare i tre ruoli, ora: ' + await lp.locator('.v2-role-card').count());
@@ -944,6 +951,27 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(act._v2.risultato.fonti && typeof act._v2.risultato.assi.Concretezza === 'number');
         await noOverflow(lp, 'risultato lampo');
         await lp.screenshot({ path: SHOTS + '/lampo-05-risultato.png', fullPage: true });
+      });
+      await t('"Abbiamo capito bene?": niente già scelto, si corregge in due tocchi, i numeri restano fermi, resta dopo la ricarica', async () => {
+        const leggi = () => lp.evaluate(() => ({ st: JSON.parse(localStorage.getItem('rf_lampo_state')), v2: JSON.parse(localStorage.getItem('rf_activities'))._v2 }));
+        const accesi = () => lp.locator('#v2-conferma [aria-pressed="true"]').evaluateAll((l) => l.map((b) => b.dataset.v).join());
+        const prima = await leggi();
+        assert(prima.v2.contesto.livello === 'esperto' && prima.v2.contesto.conferma === null, 'contesto: ' + JSON.stringify(prima.v2.contesto));
+        assert(await accesi() === '', 'conferma già scelta: ' + await accesi());
+        assert(!(await visible(lp, '#v2-c-dubbi')) && !(await visible(lp, '#v2-c-campo')), 'domande in più mostrate subito');
+        await lp.click('#v2-conferma [data-v="parte"]');
+        for (const k of ['Metodo', 'Analisi', 'Leadership', 'Relazione']) await lp.click(`#v2-conferma [data-v="${k}"]`);
+        assert((await accesi()).split(',').length === 4, 'al massimo tre dubbi: ' + await accesi());
+        await lp.click('#v2-conferma [data-v="altro"]');
+        assert(await visible(lp, '#v2-c-campo'), 'manca la scelta del campo');
+        await lp.click('#v2-conferma [data-v="vendite"]');
+        const dopo = await leggi();
+        assert(JSON.stringify(dopo.v2.contesto.conferma) === JSON.stringify({ profilo: 'parte', dubbi: ['Analisi', 'Leadership', 'Metodo'], ruolo: null, campo: 'vendite' }), JSON.stringify(dopo.v2.contesto.conferma));
+        assert(JSON.stringify(dopo.v2.risultato.assi) === JSON.stringify(prima.v2.risultato.assi), 'la correzione ha cambiato i numeri');
+        await noOverflow(lp, 'conferma del profilo');
+        await lp.locator('#v2-conferma').screenshot({ path: SHOTS + '/conferma-profilo.png' });
+        await lp.reload(); await lp.waitForSelector('#v2-conferma');
+        assert((await accesi()).split(',').length === 6, 'conferma persa dopo la ricarica: ' + await accesi());
       });
       await t('"Più precisione": altre 6 mosse, poi di nuovo il risultato', async () => {
         const prima = await lp.evaluate(() => JSON.parse(localStorage.getItem('rf_lampo_state')).trail.length);
@@ -1702,6 +1730,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
           else if (p.tipo === 'momento') a({ v: 'incerto' });
           else if (p.tipo === 'mondi') a({ v: ['Tecnologia e digitale'] });
           else if (p.tipo === 'background') a({ v: 'Nessun percorso formale specifico' });
+          else if (p.tipo === 'livello') a({ v: 'junior' });
           else if (p.tipo === 'aspirazione') a({ v: '' });
           else if (p.tipo === 'card') a({ v: CARDS.find(c => c.id === p.id).asse === 'Analisi' ? 'si' : 'no' });
           else if (p.tipo === 'dilemma') a({ pick: DILEMMAS.find(d => d.id === p.id).a.asse === 'Analisi' ? 'a' : 'b' });
@@ -1912,7 +1941,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
           scelti: document.querySelectorAll('#v2-stage .is-on, #v2-stage [aria-pressed="true"], #v2-stage :checked').length,
           acceso: [...document.querySelectorAll('#v2-stage .v2-main-btn')].some((b) => !b.disabled),
           tipo: document.querySelector('#az-ruolo') ? 'ruolo' : document.querySelector('#az-anteprima') ? 'anteprima' : document.querySelector('.v2-budget') ? 'gettoni' : document.querySelector('.v2-conta') ? 'multi'
-            : document.querySelector('.v2-dil-opt') ? 'duello' : document.querySelector('.v2-range') ? 'cursore' : document.querySelector('.v2-opt') ? 'scelta' : document.querySelector('#az-fine') ? 'fine' : 'intro',
+            : document.querySelector('.v2-dil-opt') ? 'duello' : document.querySelector('.v2-range') ? 'cursore' : document.querySelector('#az-settori') ? 'settore' : document.querySelector('.v2-opt') ? 'scelta' : document.querySelector('#az-fine') ? 'fine' : 'intro',
           testo: document.querySelector('#v2-stage').innerText,
         }));
         if (stato.tipo === 'fine') return stato;
@@ -1923,6 +1952,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         else if (stato.tipo === 'multi') { await page.locator('.v2-opt').nth(1).click(); await btn.click(); }
         else if (stato.tipo === 'duello') await page.locator('.v2-dil-opt').first().click();
         else if (stato.tipo === 'cursore') await page.locator('.v2-slider-estremo').first().click();
+        else if (stato.tipo === 'settore') await page.locator('#az-settori .v2-chip', { hasText: 'Finanza' }).click();
         else if (stato.tipo === 'scelta') await page.locator('.v2-opt').first().click();
         else await btn.click();
         const t0 = Date.now();
@@ -1940,15 +1970,15 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         throw new Error('percorso senza fine');
       }
 
-      await t('anteprima, telefono: 21 mosse senza niente di già scelto e senza attese anche se l\'AI non risponde mai; report completo, niente salvato', async () => {
+      await t('anteprima, telefono: 22 mosse senza niente di già scelto e senza attese anche se l\'AI non risponde mai; report completo, niente salvato', async () => {
         const A = await newPage(browser);
         await A.page.route('**/api/claude', (r) => { A.apiLog.push({ url: r.request().url(), body: JSON.parse(r.request().postData()) }); /* mai una risposta */ });
         await A.page.goto(BASE + '/test-azienda.html');
         assert(await visible(A.page, '#az-prova'), 'manca l\'avviso di versione di prova');
         const viste = await finoA(A.page, 'fine');
         const mosse = viste.filter((v) => /^Mossa/.test(v.prima || ''));
-        assert(mosse.length === 21, 'mosse: ' + mosse.length);
-        mosse.forEach((m, i) => assert(m.prima === `Mossa ${i + 1} di circa 21`, m.prima));
+        assert(mosse.length === 22, 'mosse: ' + mosse.length);
+        mosse.forEach((m, i) => assert(m.prima === `Mossa ${i + 1} di circa 22`, m.prima));
         viste.forEach((v) => assert(v.scelti === 0, `già scelto in ${v.prima || v.tipo}`));
         mosse.filter((v) => ['ruolo', 'gettoni', 'multi', 'cursore'].includes(v.tipo)).forEach((v) => assert(!v.acceso, 'pulsante già acceso: ' + v.prima));
         const lenta = Math.max(...mosse.map((m) => m.attesa));
@@ -1973,9 +2003,18 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         await noOverflow(A.page, 'report azienda');
         await A.page.screenshot({ path: SHOTS + '/az-report-telefono.png', fullPage: true });
         assert(!A.apiLog.some((x) => x.url.endsWith('/api/azienda')), 'l\'anteprima ha chiamato il salvataggio');
-        assert(await A.page.locator('.az-match > li').count() === 3 && await A.page.locator('.az-altri li').count() === 2, 'numero di match');
+        const esito = await A.page.getAttribute('#az-esito', 'data-esito');
+        const schede = await A.page.locator('.az-match > li').count();
+        assert(esito === 'nessuno' ? schede === 0 : ['forte', 'rosa'].includes(esito) && schede >= 1 && schede <= 3, `esito ${esito}, schede ${schede}`);
+        assert(/Compatibilità/.test(await A.page.locator('.az-legenda').innerText()) && /Confidenza/.test(await A.page.locator('.az-legenda').innerText()), 'i due numeri non sono spiegati');
+        assert(/Perché non gli altri|Che cosa li ferma/i.test(await A.page.locator('#az-non-altri').innerText()) && await A.page.locator('#az-non-altri li').count() >= 1, 'manca il perché degli esclusi');
+        for (const s of await A.page.locator('.az-match > li').all()) {
+          const x = await s.evaluate((e) => ({ voto: parseInt(e.querySelector('.is-voto strong').textContent, 10), conf: parseInt(e.querySelector('.is-confidenza strong').textContent, 10), fascia: e.querySelector('.az-fascia').textContent, fermo: !!e.querySelector('.az-non-forte') }));
+          const forte = /match forte/i.test(x.fascia);
+          assert(forte ? x.voto >= 88 && x.conf >= 75 && !x.fermo : x.fermo, 'forte senza requisiti, o non forte senza motivo: ' + JSON.stringify(x));
+        }
         assert((await A.page.locator('#az-demo').innerText()).includes('queste persone non esistono'), 'profili simulati non dichiarati');
-        for (const s of await A.page.locator('.az-match > li').allInnerTexts()) assert(/Profilo simulato/.test(s) && /Punti di forza/.test(s) && /Dubbi/.test(s) && /Da chiedere al colloquio/.test(s), 'scheda incompleta: ' + s.slice(0, 80));
+        for (const s of await A.page.locator('.az-match > li').allInnerTexts()) assert(['Profilo simulato', 'Prove', 'Dubbi', 'Cosa manca', 'colloquio'].every((x) => s.toLowerCase().includes(x.toLowerCase())), 'scheda incompleta: ' + s.slice(0, 80));
         const aiCorpi = JSON.stringify(A.apiLog.filter((x) => x.body.fase === 'azienda_scene'));
         assert(aiCorpi.includes('Account manager') && !/Officina|example\.com/.test(aiCorpi), 'dati di troppo mandati all\'AI');
         assert(A.errors.length === 0, A.errors.join(' | '));
@@ -2038,9 +2077,9 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert((await D.page.locator('#v2-stage').innerText()) === scena, 'la scena è cambiata ricaricando');
         assert((await D.page.locator('#v2-toast').textContent()).includes('riprendiamo'), 'avviso di ripresa');
         await rispondi(D.page);
-        assert((await mossa(D.page)) === 'Mossa 13 di circa 21', await mossa(D.page));
+        assert((await mossa(D.page)) === 'Mossa 14 di circa 22', await mossa(D.page));
         await D.page.click('#v2-back'); await D.page.waitForTimeout(200);
-        assert((await mossa(D.page)) === 'Mossa 12 di circa 21', 'indietro');
+        assert((await mossa(D.page)) === 'Mossa 13 di circa 22', 'indietro');
         assert(await D.page.locator('#v2-stage .is-on, #v2-stage [aria-pressed="true"]').count() === 0, 'risposta di prima ancora accesa');
         await D.ctx.close();
       });
@@ -2065,7 +2104,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert((await E.page.locator('#az-effetto').innerText()) !== effetto, 'la sintesi non cambia');
         await E.page.click('#az-barra-azioni .v2-main-btn');
         await E.page.waitForTimeout(200);
-        assert((await mossa(E.page)) === 'Mossa 17 di circa 21', await mossa(E.page));
+        assert((await mossa(E.page)) === 'Mossa 18 di circa 22', await mossa(E.page));
         const a = await E.page.evaluate(() => JSON.parse(localStorage.getItem('rf_azienda_lampo')).answers.anteprima);
         assert(a.v === 'no' && a.sposta[su] === 'molto', JSON.stringify(a));
         await E.ctx.close();
@@ -2096,8 +2135,8 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
           await rispondi(H.page, { ruolo: titolo });
         }
         await H.page.click('#v2-back');
-        await H.page.waitForFunction(() => document.querySelector('#v2-ora').textContent.startsWith('Mossa 21 '));
-        assert(await H.page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('rf_azienda_lampo')).answers).length) >= 21, 'Indietro ha perso risposte');
+        await H.page.waitForFunction(() => document.querySelector('#v2-ora').textContent.startsWith('Mossa 22 '));
+        assert(await H.page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('rf_azienda_lampo')).answers).length) >= 22, 'Indietro ha perso risposte');
         await H.page.locator('.v2-opt').first().click();
         await H.page.waitForFunction(() => document.body.dataset.passo === 'fine');
         await H.page.waitForTimeout(400);
@@ -2132,7 +2171,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
           const dove = await mossa(K.page);
           if (dove === 'Fatto') break;
           await K.page.waitForTimeout(900); // finisce la dissolvenza
-          if (!dove.startsWith('Mossa 21')) { const d = await scarto(); assert(d < 6, `alone in ${dove}: ${d.toFixed(1)}`); }
+          if (!dove.startsWith('Mossa 22')) { const d = await scarto(); assert(d < 6, `alone in ${dove}: ${d.toFixed(1)}`); }
           assert(await K.page.evaluate(() => [...document.querySelectorAll('.v2-layer')].filter((l) => getComputedStyle(l).visibility === 'visible').length) === 1, 'strato di prima ancora visibile: ' + dove);
           await rispondi(K.page);
         }
@@ -2168,11 +2207,11 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         await tab('#az-ruolo'); await G.page.keyboard.type('Magazziniere');
         await tab('.v2-chip'); await G.page.keyboard.press('Space');
         await tab('.v2-main-btn'); await G.page.keyboard.press('Enter');
-        for (let i = 0; i < 3; i++) { await G.page.waitForFunction((n) => document.querySelector('#v2-ora').textContent.startsWith(`Mossa ${n} `), i + 2); await tab('.v2-opt'); const c = await G.page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle); assert(c !== 'none', 'focus non visibile'); await G.page.keyboard.press('Enter'); }
+        for (let i = 0; i < 4; i++) { await G.page.waitForFunction((n) => document.querySelector('#v2-ora').textContent.startsWith(`Mossa ${n} `), i + 2); await tab(i === 1 ? '.v2-chip' : '.v2-opt'); const c = await G.page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle); assert(c !== 'none', 'focus non visibile'); await G.page.keyboard.press('Enter'); }
         await G.page.waitForSelector('.v2-dil-opt'); await G.page.keyboard.press('ArrowUp');
         await G.page.waitForSelector('.v2-range');
         await tab('.v2-range'); await G.page.keyboard.press('ArrowRight'); await G.page.keyboard.press('Enter');
-        await G.page.waitForFunction(() => document.querySelector('#v2-ora').textContent.startsWith('Mossa 7 '));
+        await G.page.waitForFunction(() => document.querySelector('#v2-ora').textContent.startsWith('Mossa 8 '));
         const senzaNome = await G.page.evaluate(() => [...document.querySelectorAll('button, a, input')].filter((e) => e.offsetParent && !(e.textContent.trim() || e.getAttribute('aria-label') || e.labels?.length)).length);
         assert(senzaNome === 0, 'controlli senza nome');
         assert(G.errors.length === 0, G.errors.join(' | '));

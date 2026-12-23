@@ -11,10 +11,10 @@ import {
   cardContent, sceneContent, sceneOpening, dilemmaContent, lockCard, lockScene, lockDilemma,
   richiestaCarte, accettaCarte, richiestaGiornata, accettaGiornata, richiestaDilemmi, accettaDilemmi,
   orderFor, computeProfile, buildPayload, buildAnswers, syntheticHistory,
-  testoFascia, testoSpinte, notaRuoli,
+  testoFascia, testoSpinte, notaRuoli, confermaProfilo, MAX_DUBBI,
 } from './v2-engine.js';
 import {
-  CARD_QUESTION, MOMENTI, MONDI, MONDO_NON_SO, BACKGROUND, SCENES,
+  CARD_QUESTION, MOMENTI, LIVELLI_PERSONA, CAMPI, MONDI, MONDO_NON_SO, BACKGROUND, SCENES,
 } from './v2-items.js';
 import {
   LETTERS, h, clamp, wait, withTimeout, vibrate, showToast, askAi, segna, mossaNuova, mainButton, continuaCon, optionList,
@@ -187,6 +187,7 @@ function clockFor(step) {
     case 'scene': return SCENE_BY_ID[step.id].ora;
     case 'dilemma': return fmt(20 * 60 + 45 + step.indice * 10);
     case 'background': return '22:15';
+    case 'livello': return '22:20';
     case 'aspirazione': return '22:25';
     case 'racconto': return '22:35';
     default: return '23:00';
@@ -701,6 +702,18 @@ function screenBackground(step) {
   );
 }
 
+// Solo a chi lavora già. Le frasi dicono cosa succede oggi al lavoro: niente titoli
+// da scegliere, e nessuna risposta già segnata.
+function screenLivello(step) {
+  return h('div', {},
+    h('p', { class: 'v2-eyebrow', text: 'Ultime cose' }),
+    h('h2', { class: 'v2-title', text: 'Nel lavoro di oggi, dove ti ritrovi?' }),
+    h('p', { class: 'v2-text', text: 'Scegli quello che è già vero adesso, non quello a cui punti.' }),
+    optionList(LIVELLI_PERSONA, (o) => respond(step.key, { v: o.id })),
+    h('div', { class: 'v2-actions' }, h('button', { type: 'button', class: 'v2-link', onclick: () => respond(step.key, { v: '' }) }, 'Preferisco non dirlo')),
+  );
+}
+
 function screenAspirazione(step) {
   const input = h('input', { class: 'v2-input', type: 'text', maxlength: '80', placeholder: 'Scrivilo qui, se ce l\'hai', autocomplete: 'off', 'aria-label': 'Il ruolo che hai in mente' });
   const go = () => { const v = input.value.trim(); if (v) respond(step.key, { v }); };
@@ -769,6 +782,54 @@ function handoff(payload) {
   localStorage.removeItem('rf_report_saved');
 }
 
+// «Abbiamo capito bene?»: la persona conferma o corregge. Facoltativo, niente è già
+// scelto. I numeri misurati non si ritoccano: cambia quanto ci fidiamo di loro.
+function pannelloConferma(ruoli) {
+  const ora = () => state.conferma || {};
+  let altro = !!ora().campo; // ha detto "un altro campo"
+  const esito = h('p', { class: 'v2-note', id: 'v2-conferma-esito', 'aria-live': 'polite' });
+  const salva = (cambi) => {
+    confermaProfilo(state, cambi);
+    save();
+    try { handoff(buildPayload(state)); } catch (e) { console.error('Passaggio al report non riuscito:', e); }
+    vibrate();
+    aggiorna();
+  };
+  const gruppo = (id, titolo, voci, acceso, scegli) => {
+    const chips = h('div', { class: 'v2-chips', role: 'group', 'aria-labelledby': id }, voci.map((o) => h('button', {
+      type: 'button', class: 'v2-chip', 'data-v': o.id, 'aria-pressed': 'false', text: o.testo, onclick: () => scegli(o.id),
+    })));
+    const nodo = h('div', { class: 'v2-conferma-gruppo' }, h('p', { class: 'v2-conferma-domanda', id, text: titolo }), chips);
+    return { nodo, aggiorna: () => chips.querySelectorAll('.v2-chip').forEach((b) => segna(b, acceso(b.dataset.v))) };
+  };
+  const profilo = gruppo('v2-c-profilo', 'Ti ritrovi in questo profilo?', [{ id: 'si', testo: 'Sì' }, { id: 'parte', testo: 'In parte' }, { id: 'no', testo: 'No' }],
+    (v) => ora().profilo === v, (v) => salva({ profilo: ora().profilo === v ? null : v }));
+  const dubbi = gruppo('v2-c-dubbi', `Che cosa non torna? Fino a ${MAX_DUBBI}`, AXES.map((k) => ({ id: k, testo: k })),
+    (v) => !!ora().dubbi?.includes(v), (v) => {
+      const d = ora().dubbi || [];
+      if (!d.includes(v) && d.length >= MAX_DUBBI) return;
+      salva({ dubbi: d.includes(v) ? d.filter((k) => k !== v) : [...d, v] });
+    });
+  const lavoro = gruppo('v2-c-ruolo', 'In quale di questi lavori ti vedi di più?', [...ruoli.map((x) => ({ id: x.id, testo: x.nome })), { id: 'altro', testo: 'Nessuno di questi' }],
+    (v) => (v === 'altro' ? altro : ora().ruolo === v), (v) => {
+      if (v === 'altro') { altro = !altro; salva({ ruolo: null, campo: null }); return; }
+      altro = false;
+      salva({ ruolo: ora().ruolo === v ? null : v, campo: null });
+    });
+  const campo = gruppo('v2-c-campo', 'In quale campo ti vedi, allora?', CAMPI, (v) => ora().campo === v, (v) => salva({ campo: ora().campo === v ? null : v, ruolo: null }));
+  function aggiorna() {
+    dubbi.nodo.classList.toggle('hidden', !['parte', 'no'].includes(ora().profilo));
+    campo.nodo.classList.toggle('hidden', !altro);
+    [profilo, dubbi, lavoro, campo].forEach((g) => g.aggiorna());
+    esito.textContent = state.conferma ? 'Segnato. I numeri restano quelli delle tue risposte: cambia quanto possiamo fidarcene.' : 'Se non rispondi va bene lo stesso.';
+  }
+  aggiorna();
+  return h('section', { class: 'v2-conferma', id: 'v2-conferma', 'aria-labelledby': 'v2-c-titolo' },
+    h('h3', { class: 'v2-ruoli-titolo', id: 'v2-c-titolo', text: 'Abbiamo capito bene?' }),
+    h('p', { class: 'v2-ruoli-nota', text: 'Un test può sbagliare. Dicci tu dove, in due tocchi.' }),
+    profilo.nodo, dubbi.nodo, lavoro.nodo, campo.nodo, esito);
+}
+
 function screenReveal() {
   const payload = buildPayload(state);
   const r = payload.risultato;
@@ -795,6 +856,7 @@ function screenReveal() {
       h('p', { class: 'v2-role-desc', text: rl.desc }),
       h('p', { class: 'v2-role-spinte' }, testoSpinte(rl), h('span', { class: 'v2-role-pct', text: `circa ${rl.match}%` }))));
   });
+  wrap.append(pannelloConferma(r.ruoli));
   wrap.append(
     h('p', { class: 'v2-teaser', text: 'Questo è il risultato. Il report lo scriviamo per te e lo mandiamo a un indirizzo che ci dici. Dentro trovi il perché di ogni ruolo, spiegato con le tue risposte, e i passi per arrivarci.' }),
     ...(inAnteprima(location.origin) ? [h('p', { class: 'v2-note', id: 'v2-nota-anteprima', text: 'Stai usando una versione di prova del sito. Per ricevere il report ti chiediamo l\'email, poi il link ti porta al sito vero e lì ritrovi questo test.' })] : []),
@@ -832,6 +894,7 @@ const SCREENS = {
   scene: screenScene,
   dilemma: screenDilemma,
   background: screenBackground,
+  livello: screenLivello,
   slider: screenSlider,
   aspirazione: screenAspirazione,
   racconto: screenRacconto,

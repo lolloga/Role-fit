@@ -6,6 +6,8 @@
 // scelta dall'azienda e le parole del titolo che ha scritto. Regole fisse, in
 // chiaro, usate dal controllo di realtà e dal match (match-engine.js).
 import { ROLES } from './v2-roles.js';
+import { AREE_PER_MONDO } from './v2-engine.js';
+import { SETTORI } from './azienda-items.js';
 
 // Funzioni di azienda-items.js. La prima è quella principale, le altre pesano meno.
 const PER_AREA = {
@@ -130,17 +132,37 @@ export function ruoliDalTitolo(titolo) {
   return new Set(TEMI.filter(([re]) => re.test(t)).flatMap(([, ids]) => ids));
 }
 
+// Parole che nel titolo dicono il livello. "manager" da solo non basta: un account
+// manager non guida per forza qualcuno.
+const LIVELLI_NEL_TITOLO = [
+  [/\b(stage|stagista|tirocinante|apprendista|junior|jr)\b/, 0],
+  [/\b(senior|sr)\b/, 2],
+  [/\b(responsabile|capo(?! partita)|capocantiere|coordinat\w*|direttor\w*|direttrice|head|team leader)\b/, 3],
+];
+export function livelloDalTitolo(titolo) {
+  return LIVELLI_NEL_TITOLO.find(([re]) => re.test(semplice(titolo)))?.[1] ?? null;
+}
+
+// La persona ha un campo dichiarato (CAMPI) invece di un ruolo: quanto è lo stesso?
+export const campoCoerente = (campo, funzione) => (funzione && funzione !== 'altro' ? (campo === funzione ? 1 : 0) : null);
+export const campiDi = (id) => funzioniDi(id);
+
 // Quanto un ruolo del catalogo parla dello stesso lavoro: da 0 a 1.
-// Restituisce null se di quel lavoro non sappiamo niente (funzione "altro" e
-// titolo che non riconosciamo): meglio dirlo che inventare una vicinanza.
-export function creaCoerenza({ titolo, funzione }) {
+// Il titolo pesa più della funzione. Il settore serve solo quando il titolo non
+// dice niente: distingue i ruoli possibili, ma da solo non basta mai per dire
+// che il lavoro è lo stesso (massimo 0,6, sotto COERENTE di azienda-engine.js).
+// Restituisce null se di quel lavoro non sappiamo niente (funzione "altro",
+// settore non detto e titolo che non riconosciamo): meglio dirlo che inventare.
+export function creaCoerenza({ titolo, funzione, settore = null }) {
   const temi = ruoliDalTitolo(titolo);
   const nota = funzione && funzione !== 'altro';
-  if (!temi.size && !nota) return null;
+  const aree = AREE_PER_MONDO[SETTORI.find((s) => s.id === settore)?.testo] || null;
+  if (!temi.size && !nota && !aree) return null;
   return (id) => {
     const i = nota ? funzioniDi(id).indexOf(funzione) : -1;
     const f = i === 0 ? 1 : i > 0 ? 0.7 : 0;
-    if (!temi.size) return f;
+    const s = aree?.includes(AREA[id]) || false;
+    if (!temi.size) return nota ? f * (aree && !s ? 0.85 : 1) : s ? 0.6 : 0;
     return temi.has(id) ? (f || !nota ? 1 : 0.85) : f * 0.55;
   };
 }

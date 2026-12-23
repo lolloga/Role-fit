@@ -263,6 +263,7 @@ export function nextLampoStep(st) {
   }
 
   if (!a.background) return { key: 'background', capitolo: 'epilogo', tipo: 'background' };
+  if (E.chiedeLivello(st)) return { key: 'livello', capitolo: 'epilogo', tipo: 'livello' };
   if (!a.aspirazione) return { key: 'aspirazione', capitolo: 'epilogo', tipo: 'aspirazione' };
   return { key: 'reveal', capitolo: 'risultato', tipo: 'reveal' };
 }
@@ -271,6 +272,7 @@ export function nextLampoStep(st) {
 export function affina(st) {
   if (st.affinaDa == null) st.affinaDa = nucleoFatti(st);
   st.corrente = null;
+  st.conferma = null; // parlava del risultato di prima
   return st;
 }
 export function puoAffinare(st) { return st.affinaDa == null; }
@@ -294,6 +296,7 @@ export function undoLampo(st) {
   const key = st.trail.pop();
   if (!key) return null;
   delete st.answers[key];
+  st.conferma = null;
   if (key.startsWith('card:')) st.ordineCarte = st.ordineCarte.filter((id) => id !== key.slice(5));
   else if (key.startsWith('dil:')) st.dilemmi = st.dilemmi.filter((id) => id !== key.slice(4));
   else if (key.startsWith('sld:')) st.slider = st.slider.filter((id) => id !== key.slice(4));
@@ -303,11 +306,11 @@ export function undoLampo(st) {
 }
 
 // Avanzamento per la barra e per l'etichetta. Non c'è un totale che cresce:
-// il test dura "circa 20 mosse" (19-22), la barra si riempie in rapporto a 21
+// il test dura "circa 20 mosse" (19-23), la barra si riempie in rapporto a 22
 // e non supera il 96% finché non arriva il risultato. Con "più precisione" la
 // barra riparte e conta le 6 mosse in più.
 export const MOSSE_CIRCA = 20;
-const MOSSE_RIFERIMENTO = 21;
+const MOSSE_RIFERIMENTO = 22;
 export function progressLampo(st) {
   const fatte = st.trail.length;
   if (st.affinaDa != null) {
@@ -339,7 +342,7 @@ export function ecoUltimaScena(st) {
 export const SECONDI_STIMATI = {
   intro: 5, nome: 6, momento: 5, mondi: 8, card: 3, dilemma: 6, slider: 7,
   'scene:rank': 14, 'scene:pick': 9, 'scene:twostep': 14, 'scene:budget': 35, 'scene:energia': 18,
-  background: 5, aspirazione: 3, racconto: 3,
+  background: 5, livello: 6, aspirazione: 3, racconto: 3,
 };
 export function secondiStimati(chiavi) {
   let t = 0;

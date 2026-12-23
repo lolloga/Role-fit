@@ -1,6 +1,6 @@
 # Lampo aziende
 
-Una persona dell'azienda descrive un ruolo in circa 21 mosse (`test-azienda.html`) e riceve un report (`risultati-azienda.html`): profilo sulle sette dimensioni, match spiegati, indispensabili, rischi, domande da colloquio, ruoli del catalogo più simili.
+Una persona dell'azienda descrive un ruolo in circa 22 mosse (`test-azienda.html`) e riceve un report (`risultati-azienda.html`): profilo sulle sette dimensioni, match spiegati, indispensabili, rischi, domande da colloquio, ruoli del catalogo più simili.
 
 ## Dove sta cosa
 
@@ -10,8 +10,8 @@ Una persona dell'azienda descrive un ruolo in circa 21 mosse (`test-azienda.html
 | `js/azienda-engine.js` | percorso, controllo delle risposte, punteggi, rischi, domande, report. Senza rete e senza DOM: lo usano browser e server |
 | `js/mosse.js` | pezzi comuni con il test delle persone: duello, cursore, gettoni, costellazione, richiesta all'AI |
 | `js/test-azienda.js`, `js/azienda-vista.js`, `js/risultati-azienda.js` | test, profilo e report a schermo e in stampa |
-| `js/match-engine.js` | il match: chi entra, cosa esce, voto, perché, forza, dubbi, domande. Senza rete e senza DOM |
-| `js/ruoli-funzioni.js` | quali ruoli del catalogo c'entrano con un titolo e una funzione |
+| `js/match-engine.js` | il match: chi entra, cosa esce, compatibilità, confidenza, astensione, prove, dubbi, cosa manca, domande. Senza rete e senza DOM |
+| `js/ruoli-funzioni.js` | quali ruoli del catalogo c'entrano con un titolo, una funzione e un settore |
 | `js/profili-simulati.js` | 100 profili inventati per la dimostrazione, generati da `tests/matching/simulazione.mjs` |
 | `api/azienda.js` | `salva_ruolo` e `leggi_ruolo` |
 | `api/claude.js` | fase `azienda_scene` |
@@ -28,17 +28,18 @@ Adatta le quattro scene al ruolo, in sottofondo, mentre si risponde a duelli e c
 
 ## Il match
 
-- Voto: dimensioni 50%, mestiere 30%, livello 10%, punti fermi e allarmi 10%. Quello che non si può misurare non conta.
-- Il mestiere viene da titolo e funzione, confrontati con i ruoli usciti dal test della persona. Anche i ruoli simili del report partono da lì.
+- Regole, soglie, misure e limiti: `docs/MODELLO-FIDUCIA.md`. Compatibilità e confidenza sono due numeri separati, e sotto soglia il motore si astiene.
+- Compatibilità: dimensioni 50%, mestiere 30%, livello 10%, punti fermi e allarmi 10%. Quello che non si può misurare non conta.
+- Il mestiere viene da titolo e funzione, e dal settore quando il titolo non basta. Si confrontano con i ruoli usciti dal test della persona. Anche i ruoli simili del report partono da lì.
 - Oggi si calcola nel browser, solo sui profili simulati, e la pagina lo scrive. Risultati e limiti: `docs/MATCHING-100.md`.
 
 Per le persone vere la logica c'è già, ma non è collegata a nessun dato:
 
 - `profiloDaRisultato` porta `origine`, `consenso` (sì a questo uso, con versione e data) e `verificato`.
 - `ammesso` lascia entrare una persona vera solo con consenso valido, account verificato e azienda verificata.
-- `anonimo` fa uscire solo codice, livello, dimensioni e tre ruoli. `contattiSvelabili` chiede il sì di tutti e due.
+- `anonimo` fa uscire solo codice, livello dichiarato, dimensioni e tre ruoli. `contattiSvelabili` chiede il sì di tutti e due.
 
-Per accenderlo servono, da decidere e non applicati: una tabella dei consensi (persona, versione, data, revoca), un accesso verificato per le aziende, il proprietario di ogni ricerca, una tabella degli interessi reciproci. Il calcolo sulle persone vere va fatto sul server, mai nel browser. Conviene anche chiedere il livello nel test delle persone.
+Per accenderlo servono, da decidere e non applicati: una tabella dei consensi (persona, versione, data, revoca), un accesso verificato per le aziende, il proprietario di ogni ricerca, una tabella degli interessi reciproci. Il calcolo sulle persone vere va fatto sul server, mai nel browser.
 
 ## Candidati veri: spento
 
@@ -54,4 +55,4 @@ Nessuna migrazione. Il report sta in `job_requests.target_profile`, le risposte 
 
 ## Prove
 
-`node tests/azienda.test.mjs`, `node tests/matching.test.mjs`, la sezione aziende di `node tests/api.test.mjs` e `ONLY=azienda node tests/e2e.cjs`.
+`node tests/azienda.test.mjs`, `node tests/fiducia.test.mjs`, `node tests/matching.test.mjs`, la sezione aziende di `node tests/api.test.mjs` e `ONLY=azienda node tests/e2e.cjs`.

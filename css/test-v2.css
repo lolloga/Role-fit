@@ -324,6 +324,10 @@ body.v2::before { z-index: 1; }
 .v2-role-desc { font-size: 0.9rem; color: var(--text-secondary); margin-top: 8px; line-height: 1.5; }
 .v2-role-spinte { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; font-size: 0.85rem; color: var(--text-primary); margin-top: 10px; line-height: 1.4; }
 .v2-role-pct { color: var(--text-muted); }
+.v2-conferma { margin: 22px 0 16px; padding: 18px; border: 1px solid var(--card-border); border-radius: var(--radius-md); }
+.v2-conferma-gruppo { margin-top: 16px; }
+.v2-conferma-domanda { font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+.v2-conferma .v2-note { margin-top: 16px; }
 .v2-teaser { font-size: 0.9rem; color: var(--text-muted); line-height: 1.55; margin: 6px 0 4px; }
 .v2-quality { font-size: 0.82rem; color: #FFD060; line-height: 1.5; margin-bottom: 12px; }
 

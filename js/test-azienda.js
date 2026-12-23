@@ -9,7 +9,7 @@ import {
   richiestaScene, accettaScene, bloccaScena, contenutoScena, profilo, sintesi, realta, creaReport, convalidaStato, IMPORTANZA, MAX_MOLTO, elenco,
 } from './azienda-engine.js';
 import {
-  LIVELLI, FUNZIONI, COMPILA, MOTIVI, DUELLI, CURSORI, GETTONI, TEAM, INDISPENSABILI, ALLARMI, ESPERIENZE,
+  LIVELLI, FUNZIONI, SETTORI, COMPILA, MOTIVI, DUELLI, CURSORI, GETTONI, TEAM, INDISPENSABILI, ALLARMI, ESPERIENZE,
   MAX_INDISPENSABILI, MAX_ALLARMI, MAX_TEAM, PER_IL_RUOLO,
 } from './azienda-items.js';
 import {
@@ -177,12 +177,20 @@ function ruolo(step) {
 
 const TESTI_SCELTA = {
   funzione: ['Il ruolo', 'In quale parte dell\'azienda lavorerà?', null, FUNZIONI],
+  settore: ['Il ruolo', 'In quale settore lavorate?', null, SETTORI],
   compila: ['Il ruolo', 'Chi siete, rispetto a questo ruolo?', 'Chi ci lavora ogni giorno vede cose diverse da chi seleziona.', COMPILA],
   motivo: ['Il ruolo', 'Perché la posizione è aperta?', null, MOTIVI],
   esperienza: ['L\'esperienza vera', 'L\'ultima volta che qualcuno non ha funzionato in un ruolo simile, perché?', 'È l\'ultima mossa. Scegliete il motivo che ha pesato di più, senza scrivere nomi.', ESPERIENZE],
 };
 function scelta(step) {
   const [o, t, nota, opzioni] = TESTI_SCELTA[step.key];
+  // I settori sono tanti e corti: si leggono meglio come etichette che in colonna.
+  if (step.key === 'settore') {
+    return h('div', {}, occhiello(o), titolo(t), h('div', { class: 'v2-chips', id: 'az-settori', role: 'group', 'aria-label': t }, opzioni.map((x) => h('button', {
+      type: 'button', class: 'v2-chip', 'data-id': x.id, 'aria-pressed': 'false', text: x.testo,
+      onclick: (e) => { segna(e.currentTarget, true); vibrate(); avanti(step.key, { v: x.id }); },
+    }))));
+  }
   return h('div', {}, occhiello(o), titolo(t), nota ? testo(nota) : null, optionList(opzioni, (x) => avanti(step.key, { v: x.id })));
 }
 

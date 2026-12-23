@@ -5,6 +5,8 @@
 // risposta che misura è legata a una di loro: il legame sta scritto qui, quindi
 // non lo decide mai l'AI.
 
+import { MONDI } from './v2-items.js';
+
 // ─── CONTESTO ──────────────────────────────────────────────────
 export const LIVELLI = [
   { id: 'junior', testo: 'Alle prime esperienze' },
@@ -22,6 +24,9 @@ export const FUNZIONI = [
   { id: 'servizi', testo: 'Negozio, ristorazione, accoglienza' },
   { id: 'altro', testo: 'Un\'altra funzione' },
 ];
+// Gli stessi settori che le persone scelgono nel loro test (MONDI in v2-items.js).
+const ID_SETTORI = ['tecnologia', 'finanza', 'sanita', 'industria', 'moda', 'commercio', 'media', 'arte', 'turismo', 'istruzione', 'pubblico', 'edilizia', 'difesa'];
+export const SETTORI = [...MONDI.map((testo, i) => ({ id: ID_SETTORI[i], testo })), { id: 'altro', testo: 'Un altro settore' }];
 export const COMPILA = [
   { id: 'responsabile', testo: 'Chi lavorerà ogni giorno con questa persona', breve: 'chi ci lavorerà insieme ogni giorno' },
   { id: 'titolare', testo: 'Titolare o direzione', breve: 'titolare o direzione' },

@@ -50,7 +50,7 @@ export function vistaReport(report, { azienda = null, creato = null, ruolo = nul
   const testa = h('header', { class: 'az-testa' },
     h('p', { class: 'label', text: 'Il profilo del ruolo' }),
     h('h1', { text: c?.ruolo || ruolo || 'Il ruolo' }),
-    p([azienda, c?.livello, c?.funzione, data].filter(Boolean).join(' · '), 'az-sotto'));
+    p([azienda, c?.livello, c?.funzione, c?.settore, data].filter(Boolean).join(' · '), 'az-sotto'));
   if (report.tipo !== 'lampo_azienda') return [testa, ...vistaVecchia(report)];
   return [
     testa,
@@ -91,31 +91,64 @@ export function vistaReport(report, { azienda = null, creato = null, ruolo = nul
 
 // ─── I MATCH ───────────────────────────────────────────────────
 // `match` = risultato di cercaMatch (match-engine.js): solo profili anonimi.
+// Compatibilità e confidenza restano due numeri separati, sempre con i loro perché.
+const TITOLO_MATCH = {
+  forte: (m) => (m.proposti.forti === 1 ? 'Un match forte' : `${m.proposti.forti} match forti`),
+  rosa: () => 'Nessun match forte: una rosa da valutare',
+  nessuno: () => 'Nessun match da proporre',
+};
 function sezioneMatch(m, report) {
   const schede = m.match.slice(0, 3);
   const altri = m.match.slice(3);
   const demo = m.simulati === m.confrontati;
-  const forti = schede.some((x) => x.fascia.id === 'forte');
-  return sezione('match', 'I match', forti ? 'Chi somiglia di più a quello che cercate' : 'Nessun match forte, per ora',
+  return sezione('match', 'I match', TITOLO_MATCH[m.esito](m),
     demo ? h('p', { class: 'az-demo', id: 'az-demo' }, h('strong', { text: 'Dimostrazione: queste persone non esistono. ' }), `Sono ${m.confrontati} profili simulati, che hanno fatto il test con lo stesso motore delle persone vere.`) : null,
-    p('Abbiamo messo a confronto le vostre risposte e il loro test: le sette dimensioni, i vostri punti fermi, il mestiere e il livello. Nome, età, genere e città non entrano nel calcolo.'),
-    forti ? null : p('I profili qui sotto sono i più vicini che abbiamo, ma su qualcosa di importante si allontanano. Leggete prima i dubbi.'),
+    h('div', { 'data-esito': m.esito, id: 'az-esito' },
+      m.esito === 'forte' ? p('Diciamo «match forte» solo quando più prove vanno nella stessa direzione. Resta un\'ipotesi da verificare di persona.')
+        : m.esito === 'rosa' ? p('Nessun profilo supera la nostra soglia, quindi non vi diciamo che uno di questi è quello giusto. Sono i più vicini: partite dai dubbi.')
+          : p(`Nessuno dei ${m.confrontati} profili è abbastanza vicino a quello che cercate. Preferiamo dirvelo, invece di mostrarvi il meno lontano.`)),
+    h('dl', { class: 'az-legenda' },
+      h('div', {}, h('dt', { text: 'Compatibilità' }), h('dd', { text: 'Quanto le vostre risposte somigliano al test di una persona.' })),
+      h('div', {}, h('dt', { text: 'Confidenza' }), h('dd', { text: 'Quanto ci fidiamo di quel numero, con quello che sappiamo oggi.' }))),
     m.abilitazione ? h('p', { class: 'az-nota-qualita', id: 'az-abilitazione', text: 'Per questo lavoro può servire un titolo o un\'abilitazione. RoleFit non li controlla: chiedeteli prima di tutto il resto.' }) : null,
-    h('ol', { class: 'az-match' }, schede.map((x) => schedaMatch(x, report))),
+    schede.length ? h('ol', { class: 'az-match' }, schede.map((x) => schedaMatch(x, report))) : null,
     altri.length ? h('h3', { text: 'Subito dopo' }) : null,
-    altri.length ? h('ul', { class: 'az-altri' }, altri.map((x) => h('li', {}, h('strong', { text: `Profilo ${x.profilo.codice}` }), ` · ${x.fascia.testo}, ${x.voto} su 100. ${x.dubbi[0]}`))) : null,
-    p('Il voto dice quanto si somigliano le vostre risposte e quelle di una persona. Non è la probabilità che l\'assunzione vada bene.'),
+    altri.length ? h('ul', { class: 'az-altri' }, altri.map((x) => h('li', {}, h('strong', { text: `Profilo ${x.profilo.codice}` }), ` · ${x.fascia.testo}, compatibilità ${x.voto}, confidenza ${x.confidenza.testo}. ${x.dubbi[0]}`))) : null,
+    percheNonAltri(m),
+    h('h3', { text: 'Decidete voi' }),
+    p(`«Match forte» vuol dire compatibilità di almeno ${m.soglie.forte} su 100, confidenza di almeno ${m.soglie.confidenza} e un segnale a favore per ogni indispensabile che il test misura. Sotto ${m.soglie.valutare} non proponiamo nessuno. Nome, età, genere e città non entrano nel calcolo.`),
+    p('Nessuno di questi numeri è la probabilità che l\'assunzione vada bene. RoleFit non sceglie e non scarta nessuno al posto vostro: vi dice da dove partire e che cosa chiedere.'),
     p('Con le persone vere funzionerà come un incontro: vedrete un profilo senza nome, e nome e contatti solo se vi scegliete a vicenda. Servono il consenso di chi ha fatto il test e un\'azienda verificata, quindi per ora non è attivo.'));
 }
+function percheNonAltri(m) {
+  const n = m.nonAltri;
+  if (!n?.totale) return null;
+  return h('div', { id: 'az-non-altri' },
+    h('h3', { text: m.match.length ? `Perché non gli altri ${n.totale}` : 'Che cosa li ferma' }),
+    h('ul', { class: 'az-altri' }, n.motivi.map((x) => h('li', {}, h('strong', { text: String(x.n) }), ` ${x.n === 1 ? SINGOLARE[x.id] : x.testo}`))),
+    n.vicini.length ? p(`I più vicini rimasti fuori: ${n.vicini.map((x) => `${x.codice} (${x.voto}), ${x.motivo}`).join('; ')}.`, 'az-testo az-vicini-fuori') : null);
+}
+const SINGOLARE = {
+  mestiere: 'sembra più adatto a un altro lavoro', livello: 'ha un livello di esperienza lontano da quello che chiedete',
+  indispensabile: 'non mostra uno dei vostri indispensabili', allarme: 'fa scattare un vostro allarme',
+  voto: 'somiglia meno al profilo che avete descritto', dopo: 'si può valutare, ma viene dopo quelli mostrati',
+};
+const FONTE = { test: 'Dal test', dichiarato: 'Lo dice la persona' };
 function schedaMatch(x, report) {
-  const lista = (titolo, voci, cls) => h('div', {}, h('h4', { text: titolo }), h('ul', { class: cls }, voci.map((t) => h('li', { text: t }))));
+  const lista = (titolo, voci, cls) => h('div', {}, h('h4', { text: titolo }), h('ul', { class: cls }, voci.map((t) => h('li', {}, t))));
+  const numero = (nome, v, cls, nota) => h('div', { class: `az-numero ${cls}` }, h('span', { class: 'az-numero-nome', text: nome }), h('span', { class: 'az-match-voto' }, h('strong', { text: String(v) }), ` su 100${nota ? `, ${nota}` : ''}`), barra(v));
   return h('li', { 'data-fascia': x.fascia.id },
-    h('div', { class: 'az-match-testa' }, h('h3', { text: `Profilo ${x.profilo.codice}` }), h('span', { class: 'az-fascia', text: x.fascia.testo }), h('span', { class: 'az-match-voto' }, h('strong', { text: String(x.voto) }), ' su 100')),
+    h('div', { class: 'az-match-testa' }, h('h3', { text: `Profilo ${x.profilo.codice}` }), h('span', { class: 'az-fascia', text: x.fascia.testo })),
+    h('div', { class: 'az-numeri' }, numero('Compatibilità', x.voto, 'is-voto'), numero('Confidenza', x.confidenza.valore, 'is-confidenza', x.confidenza.testo)),
     p(`${x.profilo.simulato ? 'Profilo simulato · ' : ''}${x.profilo.livello} · Ruoli più adatti: ${x.profilo.ruoli.join(', ')}`, 'az-match-sotto'),
     p(x.perche),
-    h('div', { class: 'az-match-due' }, lista('Punti di forza', x.forza.length ? x.forza : ['Nessuno spicca rispetto a quello che chiedete.'], 'az-forza'), lista('Dubbi', x.dubbi, 'az-dubbi')),
-    h('h4', { text: 'Da chiedere al colloquio' }),
-    h('ul', { class: 'az-verifica' }, x.domande.map((d) => h('li', {}, h('strong', { text: d.domanda }), ` Per ${d.su}.`))),
+    x.nonForte.length ? p(`Non è un match forte perché ${x.nonForte.slice(0, 2).join(' e ')}.`, 'az-testo az-non-forte') : null,
+    h('div', { class: 'az-match-due' },
+      lista('Prove', x.prove.length ? x.prove.map((q) => [h('strong', { text: `${FONTE[q.fonte]}: ` }), q.testo]) : ['Nessuna spicca rispetto a quello che chiedete.'], 'az-forza'),
+      lista('Dubbi', x.dubbi, 'az-dubbi'),
+      lista('Che cosa manca', x.manca, 'az-manca'),
+      lista('Da chiedere al colloquio', x.domande.map((d) => [h('strong', { text: d.domanda }), ` Per ${d.su}.`]), 'az-verifica')),
+    x.confidenza.motivi.length ? h('details', { class: 'az-perche-conf' }, h('summary', { text: `Perché la confidenza è ${x.confidenza.testo}` }), h('ul', {}, x.confidenza.motivi.map((q) => h('li', { 'data-segno': q.segno, text: q.testo })))) : null,
     h('details', {}, h('summary', { text: 'Il confronto sulle sette dimensioni' }),
       h('table', { class: 'az-tabella' },
         h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'Dimensione' }), h('th', { scope: 'col', text: 'Chiedete' }), h('th', { scope: 'col', text: 'Questa persona' }))),

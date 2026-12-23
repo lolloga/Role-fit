@@ -52,6 +52,27 @@ export const MOMENTI = [
 // Chi lavora già: il report gli propone di confrontare il ruolo attuale.
 export const MOMENTI_LAVORO = ['incerto', 'anni', 'conferma', 'cambio'];
 
+// Il livello di oggi, chiesto solo a chi lavora già. Gli id sono quelli che usano
+// le aziende (LIVELLI in azienda-items.js). Le frasi descrivono cosa succede già
+// al lavoro, non un titolo: così è più difficile darsi un livello che non c'è.
+export const LIVELLI_PERSONA = [
+  { id: 'junior', testo: 'Sto imparando: qualcuno mi segue da vicino' },
+  { id: 'esperto', testo: 'Porto avanti il mio lavoro da qualche anno, in autonomia' },
+  { id: 'senior', testo: 'Sulle cose difficili gli altri chiedono a me' },
+  { id: 'guida', testo: 'Guido altre persone e rispondo del loro lavoro' },
+];
+// I campi di lavoro per chi non si ritrova nei tre ruoli: stessi id delle
+// funzioni aziendali (FUNZIONI in azienda-items.js), così il confronto è diretto.
+export const CAMPI = [
+  { id: 'vendite', testo: 'Vendite e clienti' },
+  { id: 'operazioni', testo: 'Produzione, logistica, cantiere' },
+  { id: 'tecnologia', testo: 'Tecnologia e dati' },
+  { id: 'amministrazione', testo: 'Amministrazione, finanza, legale' },
+  { id: 'comunicazione', testo: 'Marketing, comunicazione, prodotto' },
+  { id: 'persone', testo: 'Risorse umane, formazione, cura' },
+  { id: 'servizi', testo: 'Negozio, ristorazione, accoglienza' },
+];
+
 export const MONDI = [
   'Tecnologia e digitale',
   'Finanza, banche e assicurazioni',

@@ -5,7 +5,7 @@ import { SCENE_AZIENDA } from '../../js/azienda-items.js';
 export const RISPOSTE = {
   intro: { v: true },
   ruolo: { testo: 'Account manager', livello: 'esperto' },
-  funzione: { v: 'vendite' }, compila: { v: 'responsabile' }, motivo: { v: 'crescita' },
+  funzione: { v: 'vendite' }, settore: { v: 'commercio' }, compila: { v: 'responsabile' }, motivo: { v: 'crescita' },
   'dil:consegna': { pick: 'b' }, 'dil:riunione': { pick: 'a' }, 'dil:ora': { pick: 'b' }, 'dil:disaccordo': { pick: 'b' },
   'sld:problema': { v: 80 }, 'sld:proposta': { v: 30 }, 'sld:routine': { v: 85 },
   'scene:regola': { pick: 'Relazione' }, 'scene:silenzio': { pick: 'Relazione' }, 'scene:inizio': { pick: 'Relazione' }, 'scene:strada': { pick: 'Concretezza' },

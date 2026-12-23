@@ -148,7 +148,18 @@ html:has(body.az) { scroll-padding: 80px 0 110px; }
 .az-match > li[data-fascia="forte"] { border-color: rgba(93,202,165,0.7); }
 .az-match-testa { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .az-match-testa h3 { font-size: 1.3rem; }
-.az-match-voto { margin-left: auto; font-size: 0.9rem; color: var(--text-secondary); }
+.az-match-voto { font-size: 0.9rem; color: var(--text-secondary); }
+.az-numeri { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; margin: 14px 0 6px; }
+.az-numero { min-width: 0; }
+.az-numero-nome { display: block; font-size: 0.85rem; color: var(--text-secondary); }
+.az-numero.is-confidenza strong { color: #85C9EB; }
+.az-numero.is-confidenza .az-barra span { background: #85C9EB; }
+.az-legenda { display: grid; gap: 8px; margin: 16px 0; font-size: 0.93rem; line-height: 1.5; color: var(--text-secondary); }
+.az-legenda dt { display: inline; font-weight: 700; color: var(--text-primary); }
+.az-legenda dt::after { content: ': '; }
+.az-legenda dd { display: inline; margin: 0; }
+.az-non-forte { padding: 10px 14px; border-left: 3px solid #FFD060; background: rgba(255,208,96,0.07); color: var(--text-primary); }
+.az-vicini-fuori { font-size: 0.93rem; }
 .az-match-voto strong { font-family: var(--font-display); font-size: 1.7rem; color: var(--emerald-light); }
 .az-match-sotto { margin: 6px 0 12px; font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary); }
 .az-match h4 { margin: 16px 0 6px; font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
@@ -156,6 +167,10 @@ html:has(body.az) { scroll-padding: 80px 0 110px; }
 .az-match ul { padding-left: 20px; display: grid; gap: 6px; font-size: 0.95rem; line-height: 1.55; color: var(--text-secondary); }
 .az-match ul strong { font-weight: 600; color: var(--text-primary); }
 .az-forza li::marker { content: '+  '; color: var(--emerald-light); font-weight: 700; }
+.az-manca li::marker { content: '○  '; color: var(--text-secondary); }
+.az-verifica li::marker { content: '→  '; color: #85C9EB; }
+.az-perche-conf li[data-segno="+"]::marker { content: '+  '; color: var(--emerald-light); }
+.az-perche-conf li[data-segno="-"]::marker { content: '−  '; color: #FFD060; }
 .az-dubbi li::marker { content: '?  '; color: #FFD060; font-weight: 700; }
 .az-match summary { margin-top: 14px; min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: var(--text-primary); }
 .az-tabella { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
@@ -195,6 +210,9 @@ html:has(body.az) { scroll-padding: 80px 0 110px; }
   .az-gruppo, .az-rischi li, .az-domande li, .az-vicini li, .az-match > li { background: #fff; break-inside: avoid; }
   .az-match summary { display: none; }
   .az-demo strong { color: #7A5200; }
+  .az-numero.is-confidenza strong, .az-verifica li::marker { color: #1B5E86; }
+  .az-numero.is-confidenza .az-barra span { background: #1B5E86; }
+  .az-non-forte { background: #fff; }
   .az-sezione .label, .az-sezione h2, .az-sezione h3 { break-after: avoid; }
   .az-barra { background: #ddd; }
   .az-barra span, .az-gruppo[data-importanza="poco"] .az-barra span { background: #14694E; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

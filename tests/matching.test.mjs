@@ -11,7 +11,7 @@ import { ROLES } from '../js/v2-roles.js';
 import { statoCompleto } from './fixtures/azienda-stato.mjs';
 import { leggiAziende, MODI } from './matching/aziende-100.mjs';
 import { tutto, fileProfili, persone } from './matching/simulazione.mjs';
-import { documento, dati } from './matching/documento.mjs';
+import { documento, dati, modello } from './matching/documento.mjs';
 
 let pass = 0;
 let fail = 0;
@@ -25,6 +25,8 @@ const cerca = (cambi, profili = PROFILI_SIMULATI, o) => M.cercaMatch(M.ricercaDa
 
 console.log('\nMatch: privacy');
 const base = PROFILI_SIMULATI[0];
+// Il profilo dimostrativo più vicino alla ricerca dei test: supera la soglia, quindi si vede.
+const vicino = PROFILI_SIMULATI.find((p) => p.codice === cerca().match[0].profilo.codice);
 const vera = (x = {}) => ({ ...base, origine: 'utente', verificato: true, consenso: { match: true, versione: M.VERSIONE_CONSENSO, il: '2026-12-23' }, ...x });
 t('una persona vera entra solo con consenso valido, account verificato e azienda verificata', () => {
   assert.equal(M.ammesso(vera(), { aziendaVerificata: true }), true);
@@ -36,7 +38,7 @@ t('una persona vera entra solo con consenso valido, account verificato e azienda
   assert.equal(cerca({}, [vera(), vera({ consenso: null })]).confrontati, 0);
 });
 t('il profilo che esce è anonimo: nome, email e CV aggiunti per errore non passano', () => {
-  const sporco = vera({ nome: 'Persona Inventata', email: 'x@example.com', cv: 'testo', eta: 40 });
+  const sporco = vera({ assi: vicino.assi, livello: vicino.livello, ruoli: vicino.ruoli, confidenza: vicino.confidenza, mondi: vicino.mondi, nome: 'Persona Inventata', email: 'x@example.com', cv: 'testo', eta: 40 });
   const r = cerca({}, [sporco], { aziendaVerificata: true });
   assert.equal(r.match.length, 1);
   assert.ok(!/Inventata|example\.com|"cv"|"eta"|"email"|"consenso"/.test(JSON.stringify(r)));
@@ -68,8 +70,12 @@ t('ogni match ha un perché, dubbi e domande con cosa ascoltare; stessi dati, st
   assert.ok(!/undefined|null|NaN/.test(JSON.stringify(r.match)));
 });
 t('un voto alto con un indispensabile scoperto non è un match forte', () => {
-  const p = { ...base, assi: { ...report().assi, Relazione: 40 } };
-  assert.notEqual(cerca({}, [p]).match[0].fascia.id, 'forte');
+  const alto = { ...vicino, assi: { ...report().assi, Relazione: 85, Metodo: 75 } };
+  const scoperto = { ...alto, assi: { ...alto.assi, Metodo: M.SOGLIE.indispensabile - 1 } };
+  const di = (p) => cerca({}, [p], { ordine: true }).ordine[0];
+  assert.ok(!di(alto).blocchi.includes('indispensabile'));
+  assert.ok(di(scoperto).voto >= M.SOGLIE.valutare && di(scoperto).blocchi.includes('indispensabile'));
+  assert.notEqual(di(scoperto).fascia, 'forte');
 });
 t('il report di prima, senza i dati della ricerca, non rompe niente', () => {
   assert.equal(M.ricercaDaReport({ sintesi: 'x' }), null);
@@ -95,13 +101,26 @@ t('100 aziende, 100 titoli e 100 nomi diversi, campi validi', () => {
 const d = tutto();
 t('documento, dati e profili nel repo sono quelli che il motore produce oggi', () => {
   assert.ok(read('docs/MATCHING-100.md') === documento(d), 'docs/MATCHING-100.md da rigenerare: node tests/matching/simulazione.mjs');
+  assert.ok(read('docs/MODELLO-FIDUCIA.md') === modello(d), 'docs/MODELLO-FIDUCIA.md da rigenerare');
   assert.ok(read('docs/matching-100-dati.json') === dati(d), 'docs/matching-100-dati.json da rigenerare');
   assert.ok(read('js/profili-simulati.js') === fileProfili(d), 'js/profili-simulati.js da rigenerare');
 });
 t('il match è meglio del caso e di ogni pezzo da solo, e le fasce sono in ordine', () => {
   assert.ok(d.media.top1 > 0.15 && d.media.top3 > 0.4 && d.media.top10 > 0.7, JSON.stringify(d.media));
   assert.ok(d.media.top3 > d.solo.dimensioni.top3 && d.media.top3 > d.solo.mestiere.top3);
-  assert.ok(d.perFascia.forte.affinita > d.perFascia.buono.affinita && d.perFascia.buono.affinita > d.perFascia.debole.affinita);
+  assert.ok(d.perFascia.forte.affinita > d.perFascia.valutare.affinita && d.perFascia.valutare.affinita > d.perFascia.fuori.affinita);
+});
+t('fiducia: sui semi mai usati i match forti sono giusti almeno 3 volte su 4, più di prima, e la copertura persa è dichiarata', () => {
+  const prima = JSON.parse(read('tests/matching/prima.json'));
+  for (const s of ['stessi', 'nuovi']) {
+    const x = d.fiducia[s];
+    assert.ok(x.precisione >= 0.75 && x.precisione > prima[s].precisione, `${s}: ${x.precisione}`);
+    assert.ok(x.copertura < prima[s].copertura);
+    assert.ok(Math.abs(x.copertura + x.soloRosa + x.nessuno - 1) < 1e-9, 'gli esiti non coprono tutte le ricerche');
+    x.voto.forEach((b, i) => { if (i) assert.ok(b.giusti < x.voto[i - 1].giusti, 'calibrazione non in ordine'); });
+    ['eta', 'esperienza', 'funzione'].forEach((k) => assert.equal(x.bias[k].reduce((n, g) => n + g.persone, 0), 100, k));
+  }
+  assert.ok(read('docs/MODELLO-FIDUCIA.md').includes(`**${Math.round(d.fiducia.nuovi.copertura * 100)}%** delle ricerche. Prima ${Math.round(prima.nuovi.copertura * 100)}%`));
 });
 t('nessun gruppo si allontana troppo da quanto dovrebbe comparire', () => {
   d.perGruppo.forEach((g) => assert.ok(Math.abs(g.match - g.vero) < 0.25, `${g.nome}: ${g.match.toFixed(2)} contro ${g.vero.toFixed(2)}`));

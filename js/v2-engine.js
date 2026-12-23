@@ -13,7 +13,7 @@
 
 import {
   AXES, AXIS_INFO, CARDS, SCENES, DILEMMAS, DILEMMI_MIN, DILEMMI_MAX,
-  MOMENTI, MOMENTI_LAVORO, CARD_QUESTION, CARTE_PER_ASSE, GIORNATA,
+  MOMENTI, MOMENTI_LAVORO, LIVELLI_PERSONA, CAMPI, CARD_QUESTION, CARTE_PER_ASSE, GIORNATA,
   NOMI_CAST, RUOLI_CAST, SPUNTI, MONDO_NON_SO, FAMIGLIE,
 } from './v2-items.js';
 import { ROLES, RUOLI_SPIEGARE } from './v2-roles.js';
@@ -135,9 +135,34 @@ export function nextStep(state) {
   }
 
   if (!a.background) return { key: 'background', capitolo: 'epilogo', tipo: 'background' };
+  if (chiedeLivello(state)) return { key: 'livello', capitolo: 'epilogo', tipo: 'livello' };
   if (!a.aspirazione) return { key: 'aspirazione', capitolo: 'epilogo', tipo: 'aspirazione' };
   if (!a.racconto) return { key: 'racconto', capitolo: 'epilogo', tipo: 'racconto' };
   return { key: 'reveal', capitolo: 'risultato', tipo: 'reveal' };
+}
+
+// Il livello si chiede solo a chi lavora già: a chi studia non direbbe niente.
+export function chiedeLivello(state) {
+  return MOMENTI_LAVORO.includes(state.answers.momento?.v) && !state.answers.livello;
+}
+
+// ─── CONFERMA DEL PROFILO ──────────────────────────────────────
+// Dopo il risultato la persona può dire se si ritrova e quale lavoro sente
+// vicino. I numeri misurati non cambiano: cambia quanto ci fidiamo (match-engine.js).
+//   profilo: 'si' | 'parte' | 'no'      dubbi: dimensioni che non tornano (max 3)
+//   ruolo: id di un ruolo del catalogo  campo: id di CAMPI, se nessun ruolo va bene
+export const MAX_DUBBI = 3;
+export function confermaPulita(c) {
+  if (!c || typeof c !== 'object') return null;
+  const profilo = ['si', 'parte', 'no'].includes(c.profilo) ? c.profilo : null;
+  const dubbi = profilo && profilo !== 'si' && Array.isArray(c.dubbi) ? AXES.filter((k) => c.dubbi.includes(k)).slice(0, MAX_DUBBI) : [];
+  const ruolo = ROLES.some((r) => r.id === c.ruolo) ? c.ruolo : null;
+  const campo = !ruolo && CAMPI.some((x) => x.id === c.campo) ? c.campo : null;
+  return profilo || ruolo || campo ? { profilo, dubbi, ruolo, campo } : null;
+}
+export function confermaProfilo(state, cambi) {
+  state.conferma = confermaPulita({ ...state.conferma, ...cambi });
+  return state.conferma;
 }
 
 // Registra una risposta. I passi "visti" (introduzioni) non entrano nel
@@ -159,6 +184,7 @@ export function undo(state) {
   const key = state.trail.pop();
   if (!key) return null;
   delete state.answers[key];
+  state.conferma = null; // parlava del risultato di prima
   if (key.startsWith('dil:')) {
     const id = key.slice(4);
     state.dilemmi = state.dilemmi.filter((d) => d !== id);
@@ -169,7 +195,7 @@ export function undo(state) {
 
 // Stima di avanzamento 0-1 (i dilemmi sono 4-6: contiamo 5).
 export function progress(state) {
-  const totale = 3 + state.ordineCarte.length + SCENES.filter((x) => !x.soloLampo).length + 5 + 3;
+  const totale = 3 + state.ordineCarte.length + SCENES.filter((x) => !x.soloLampo).length + 5 + 3 + (MOMENTI_LAVORO.includes(state.answers.momento?.v) ? 1 : 0);
   const fatti = state.trail.length;
   return clamp(fatti / totale, 0, 1);
 }
@@ -190,6 +216,9 @@ export function contextOf(state) {
     lavora: MOMENTI_LAVORO.includes(momentoId),
     mondi: Array.isArray(a.mondi?.v) ? a.mondi.v : [],
     background: a.background?.v || null,
+    // Dichiarato dalla persona, mai dedotto e mai alzato da noi.
+    livello: LIVELLI_PERSONA.some((l) => l.id === a.livello?.v) ? a.livello.v : null,
+    conferma: confermaPulita(state.conferma),
     aspirazione: (a.aspirazione?.v || '').trim() || null,
     racconto: (a.racconto?.v || '').trim() || null,
     spiegare: segnaleSpiegare(state),
@@ -847,7 +876,7 @@ export function matchScore(assi, confidenza, role) {
 // scelto (+2) e la sua formazione (+1, non per chi vuole cambiare strada).
 // Il vantaggio è piccolo apposta: non può scavalcare un ruolo davvero più
 // compatibile.
-const AREE_PER_MONDO = {
+export const AREE_PER_MONDO = {
   'Tecnologia e digitale': ['tecnologia', 'prodotto', 'dati'],
   'Finanza, banche e assicurazioni': ['finanza', 'dati'],
   'Sanità e farmaceutico': ['salute'],
@@ -1246,6 +1275,8 @@ export function buildAnswers(state) {
   });
 
   if (ctx.background) out.push({ id: 'background', question: 'Qual è il tuo background formativo?', answer: ctx.background, indiretta: false });
+  const livello = LIVELLI_PERSONA.find((l) => l.id === ctx.livello);
+  if (livello) out.push({ id: 'livello', question: 'Nel lavoro di oggi, dove ti ritrovi?', answer: livello.testo, indiretta: true });
   if (ctx.racconto) out.push({ id: 'racconto', question: 'Un momento in cui il tempo è volato', answer: ctx.racconto, indiretta: true });
   return out;
 }
@@ -1317,6 +1348,7 @@ export function buildReportRequest(payload, { storico = null, cvText = null, nom
     altroNome ? `Nel test ha scritto il nome "${altroNome}": è la stessa persona. Chiamala sempre ${nome} e non commentare la differenza.` : null,
     c.momentoTesto ? `Momento professionale: ${c.momentoTesto}` : null,
     c.background ? `Formazione: ${c.background}` : null,
+    c.livello ? `Livello di oggi, dichiarato: ${LIVELLI_PERSONA.find((l) => l.id === c.livello)?.testo}. Non attribuirle un livello più alto di questo.` : null,
     c.mondi.length ? `Mondi che la incuriosiscono: ${c.mondi.join(', ')}` : 'Mondi: non ancora chiari',
     c.spiegare?.n >= 2 && Math.abs(c.spiegare.m) >= 0.4
       ? `Spiegare e scrivere: ${c.spiegare.m > 0 ? 'le piace molto (carte e scelte dedicate)' : 'non le piace (carte e scelte dedicate)'}`

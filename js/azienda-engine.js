@@ -1,6 +1,6 @@
 // RoleFit, il motore del test per le aziende (Lampo aziende).
 //
-// Un responsabile descrive un ruolo in circa 21 mosse. Da lì escono un profilo
+// Un responsabile descrive un ruolo in circa 22 mosse. Da lì escono un profilo
 // sulle stesse sette dimensioni del test delle persone, i rischi, le domande da
 // colloquio e i ruoli del catalogo più vicini. Tutto con regole fisse: stesse
 // risposte, stesso report. L'AI può solo riscrivere la situazione delle quattro
@@ -15,15 +15,15 @@ import {
   WEIGHTS, AI_FACTOR, statisticheDaProve, orderFor, validAiScene, rankRoles, fasciaDi,
 } from './v2-engine.js';
 import { pulisciDati } from './pulizia-testo.js';
-import { creaCoerenza, semplice } from './ruoli-funzioni.js';
+import { creaCoerenza, livelloDalTitolo, semplice } from './ruoli-funzioni.js';
 import {
-  LIVELLI, FUNZIONI, COMPILA, MOTIVI, DUELLI, CURSORI, SCENE_ORDINE, SCENE_AZIENDA, GETTONI, TEAM,
+  LIVELLI, FUNZIONI, SETTORI, COMPILA, MOTIVI, DUELLI, CURSORI, SCENE_ORDINE, SCENE_AZIENDA, GETTONI, TEAM,
   INDISPENSABILI, ALLARMI, ESPERIENZE, MAX_INDISPENSABILI, MAX_ALLARMI, MAX_TEAM,
   CHI, DOMANDE, DOMANDA_AFFIDABILITA, DOMANDE_MOTIVO,
 } from './azienda-items.js';
 
 export { AXES, orderFor };
-export const VERSIONE = 2;
+export const VERSIONE = 3; // 3: chiede anche il settore
 export const RUOLO_MAX = 80;
 
 // ─── PERCORSO ──────────────────────────────────────────────────
@@ -34,6 +34,7 @@ export const PERCORSO = [
   P('intro', 'intro', 'Si parte', { mossa: false }),
   P('ruolo', 'ruolo', 'Il ruolo'),
   P('funzione', 'scelta', 'Il ruolo'),
+  P('settore', 'scelta', 'Il ruolo'),
   P('compila', 'scelta', 'Il ruolo'),
   P('motivo', 'scelta', 'Il ruolo'),
   ...alterna(
@@ -55,7 +56,7 @@ const FINE = { key: 'fine', tipo: 'fine', capitolo: 'Il profilo', mossa: false }
 const byId = (list) => Object.fromEntries(list.map((x) => [x.id, x]));
 const DUELLO = byId(DUELLI);
 const CURSORE = byId(CURSORI);
-const SCELTE = { funzione: byId(FUNZIONI), compila: byId(COMPILA), motivo: byId(MOTIVI), esperienza: byId(ESPERIENZE) };
+const SCELTE = { funzione: byId(FUNZIONI), settore: byId(SETTORI), compila: byId(COMPILA), motivo: byId(MOTIVI), esperienza: byId(ESPERIENZE) };
 const MULTI = { indispensabili: [byId(INDISPENSABILI), MAX_INDISPENSABILI], allarmi: [byId(ALLARMI), MAX_ALLARMI] };
 const LIVELLO = byId(LIVELLI);
 
@@ -294,6 +295,10 @@ export function sintesi(ruolo, p) {
 // Ognuno nasce da un confronto preciso tra le risposte. In ordine di peso: ne
 // mostriamo al massimo quattro.
 export const MAX_RISCHI = 4;
+// I rischi che sono contraddizioni vere: due risposte che non stanno insieme.
+// Abbassano la confidenza dei match (match-engine.js), anche quando nel report
+// non c'è posto per scriverli tutti.
+export const CONTRADDIZIONI = ['titolo-livello', 'indispensabile-indifferente', 'esperienza-ignorata', 'corretto', 'piatto', 'manca-ignorato', 'junior-decide', 'guida-senza-guida', 'catalogo-lontano', 'incerto'];
 function rischi(state, p, tuo) {
   const a = state.answers;
   const out = [];
@@ -303,6 +308,11 @@ function rischi(state, p, tuo) {
   const stimeIncerte = p.dimensioni.filter((d) => d.importanza !== 'poco' && d.sicurezza === 'bassa').map((d) => d.asse);
   const esp = SCELTE.esperienza[a.esperienza.v];
 
+  const nelTitolo = livelloDalTitolo(a.ruolo.testo);
+  if (nelTitolo !== null && Math.abs(nelTitolo - LIVELLI.findIndex((l) => l.id === a.ruolo.livello)) >= 2) {
+    add('titolo-livello', 'Il titolo dice un livello, la vostra scelta un altro',
+      `Avete scritto «${a.ruolo.testo}» e scelto «${LIVELLO[a.ruolo.livello].testo.toLowerCase()}». Per i match vale la vostra scelta. Chi legge l'annuncio guarda però il titolo: fateli coincidere.`);
+  }
   const stonati = a.indispensabili.v.map((id) => MULTI.indispensabili[0][id]).filter((x) => x.asse && poco.includes(x.asse));
   if (stonati.length) {
     add('indispensabile-indifferente', 'Un indispensabile che nelle scelte conta poco',
@@ -364,7 +374,7 @@ function rischi(state, p, tuo) {
     add('chi-compila', 'Manca la voce di chi ci lavorerà insieme',
       'Il profilo riflette un solo punto di vista. Fatelo leggere a chi lavorerà ogni giorno con questa persona e segnate cosa cambierebbe.');
   }
-  return out.slice(0, MAX_RISCHI);
+  return out;
 }
 
 // ─── DOMANDE DA COLLOQUIO ──────────────────────────────────────
@@ -418,7 +428,7 @@ export const COERENTE = 0.65;
 export function realta(state, p) {
   const { ruolo, funzione } = state.answers;
   const conf = Object.fromEntries(p.dimensioni.map((d) => [d.asse, d.sicurezza]));
-  const coerenza = creaCoerenza({ titolo: ruolo.testo, funzione: funzione.v });
+  const coerenza = creaCoerenza({ titolo: ruolo.testo, funzione: funzione.v, settore: state.answers.settore?.v });
   const classifica = rankRoles(p.assi, conf);
   const voce = ({ role, match }) => ({ id: role.id, nome: role.nome, desc: role.desc, fascia: match < SOGLIA_LONTANO ? 'diverso' : fasciaDi(match).testo, match });
   const normali = classifica.filter((x) => !x.role.bonus);
@@ -443,6 +453,7 @@ export function creaReport(state) {
   const a = state.answers;
   const p = profilo(state);
   const r = realta(state, p);
+  const tuttiRischi = rischi(state, p, r.tuo);
   const tempi = PERCORSO.filter((x) => x.mossa && /^(dil|sld|scene):/.test(x.key)).map((x) => a[x.key].ms).filter(Number.isFinite);
   const veloci = tempi.length >= 6 && tempi.filter((ms) => ms < 1200).length >= tempi.length * 0.6;
   return {
@@ -454,6 +465,7 @@ export function creaReport(state) {
       ruolo: a.ruolo.testo,
       livello: LIVELLO[a.ruolo.livello].testo,
       funzione: SCELTE.funzione[a.funzione.v].testo,
+      settore: a.settore.v === 'altro' ? null : SCELTE.settore[a.settore.v].testo,
       compila: SCELTE.compila[a.compila.v].breve,
       motivo: SCELTE.motivo[a.motivo.v].breve,
       junior: a.ruolo.livello === 'junior',
@@ -463,11 +475,16 @@ export function creaReport(state) {
     allarmi: a.allarmi.v.map((id) => MULTI.allarmi[0][id].testo),
     team: { abbonda: a.abbonda.v.map((k) => TEAM[k]), manca: a.manca.v.map((k) => TEAM[k]) },
     esperienza: SCELTE.esperienza[a.esperienza.v].breve,
-    rischi: rischi(state, p, r.tuo),
+    rischi: tuttiRischi.slice(0, MAX_RISCHI),
     domande: domande(state, p),
     realta: r,
     // Quello che serve al match (match-engine.js): solo codici, nessun dato dell'azienda.
-    ricerca: { funzione: a.funzione.v, livello: a.ruolo.livello, indispensabili: [...a.indispensabili.v], allarmi: [...a.allarmi.v] },
+    ricerca: {
+      funzione: a.funzione.v, settore: a.settore.v, livello: a.ruolo.livello, compila: a.compila.v,
+      indispensabili: [...a.indispensabili.v], allarmi: [...a.allarmi.v],
+      confermato: a.anteprima.v === 'ok', veloci,
+      contraddizioni: tuttiRischi.map((x) => x.id).filter((id) => CONTRADDIZIONI.includes(id)),
+    },
     scene_ai: SCENE_ORDINE.filter((id) => state.scene[id]?.fonte === 'ai').length,
     nota: veloci ? 'Le risposte sono state molto veloci: prendete questo profilo come una prima bozza e rileggetelo con calma.' : null,
   };

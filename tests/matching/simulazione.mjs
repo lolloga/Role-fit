@@ -15,17 +15,21 @@
 //
 // Uso: node tests/matching/simulazione.mjs             scrive docs e profili demo
 //      node tests/matching/simulazione.mjs --stampa    solo numeri
+// Il confronto con il motore di prima sta in confronto.mjs.
 // Deterministico: stessi semi, stesso risultato.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { creaPersonas, esegui, IPOTESI } from '../personas/personas-100.mjs';
+import { creaPersonas, esegui, livelloVero, IPOTESI } from '../personas/personas-100.mjs';
 import * as E from '../../js/v2-engine.js';
 import * as AZ from '../../js/azienda-engine.js';
 import * as I from '../../js/azienda-items.js';
 import * as M from '../../js/match-engine.js';
+import { CAMPI } from '../../js/v2-items.js';
 import { ROLES } from '../../js/v2-roles.js';
-import { leggiAziende, MODI } from './aziende-100.mjs';
+import { campiDi } from '../../js/ruoli-funzioni.js';
+import { audit } from './audit.mjs';
+import { leggiAziende, settoreRisposto, MODI } from './aziende-100.mjs';
 
 const { AXES } = AZ;
 const RUOLO = Object.fromEntries(ROLES.map((r) => [r.id, r]));
@@ -37,7 +41,8 @@ const diAsse = (lista, k) => lista.find((x) => x.asse === k).id;
 const gauss = (r) => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); };
 
 export const PROVE = 30;          // ripetizioni con semi diversi, per numeri stabili
-export const PRIMA_PROVA = 1000;  // semi mai usati mentre si sistemava il motore (lì: 0-29 e 100-107)
+export const PRIMA_PROVA = 1000;  // gli stessi semi pubblicati per il motore di prima
+export const NUOVA_PROVA = 2000;  // semi mai usati prima, né per scegliere le soglie (lì: 0-11 e 100-103) né altrove
 export const RUMORE = { responsabile: 9, titolare: 12, hr: 14, altro: 14 }; // IPOTESI: chi è più lontano dal lavoro risponde con più incertezza
 
 // ─── PERSONE ───────────────────────────────────────────────────
@@ -48,15 +53,29 @@ export function persone() {
   for (let i = tutte.length - 1; i > 0 && via.size < tutte.length - 100; i--) if (tutte.slice(0, i).some((x) => x.ruolo === tutte[i].ruolo)) via.add(i);
   return tutte.filter((_, i) => !via.has(i)).map((P, i) => ({ ...P, codice: `P-${String(i + 1).padStart(3, '0')}`, livelloVero: livelloVero(P) }));
 }
-// Il livello vero nasce dall'età e dal momento: il match vede solo il momento.
-function livelloVero(P) {
-  if (['studio', 'neolaureato'].includes(P.momento)) return 0;
-  if (P.etichette.includes('mgr')) return 3;
-  return P.eta >= 40 ? 2 : P.eta >= 27 ? 1 : 0;
+// IPOTESI: dopo il risultato 7 persone su 10 rispondono a «Abbiamo capito bene?».
+// Chi risponde riconosce il proprio mestiere, se è tra i tre, quasi sempre. Se non
+// c'è, a volte sceglie un ruolo della stessa area, altrimenti indica un campo.
+// È un'ipotesi FAVOREVOLE: il confronto la prova anche a zero (nessuno conferma).
+export const CONFERMA = { risponde: 0.7, riconosce: 0.85, stessaArea: 0.4, campoGiusto: 0.8, notaErrore: 0.5 };
+function conferma(P, st, risultato, prova) {
+  const r = rng(P.id * 6131 + prova * 3301 + 7); // sorte a parte: non sposta le altre risposte
+  if (r() >= CONFERMA.risponde) return;
+  const errore = AXES.map((k) => [k, Math.abs(risultato.assi[k] - P.tratti[k])]);
+  const medio = media(errore.map(([, e]) => e)) + gauss(r) * 3;
+  const profilo = medio < 10 ? 'si' : medio < 17 ? 'parte' : 'no';
+  const dubbi = errore.filter(([, e]) => e > 20 && r() < CONFERMA.notaErrore).map(([k]) => k);
+  const mostrati = risultato.ruoli.map((x) => x.id);
+  const vicino = mostrati.find((id) => RUOLO[id].area === RUOLO[P.ruolo].area);
+  const [a, b, c, d] = [r(), r(), r(), r()];
+  const scelto = mostrati.includes(P.ruolo) ? (a < CONFERMA.riconosce ? P.ruolo : null) : vicino && b < CONFERMA.stessaArea ? vicino : null;
+  const campo = scelto ? null : c < CONFERMA.campoGiusto ? campiDi(P.ruolo)[0] : CAMPI[Math.floor(d * CAMPI.length)].id;
+  E.confermaProfilo(st, { profilo, dubbi, ruolo: scelto, campo });
 }
 export function profiloPersona(P, prova) {
   const affina = rng(P.id * 131 + prova * 977)() < IPOTESI.usaPrecisione(P, 85);
   const { finale, st } = esegui(P, 'lampo', prova, { affina });
+  conferma(P, st, finale, prova);
   return M.profiloDaRisultato({ codice: P.codice, risultato: finale, contesto: E.contextOf(st), origine: 'simulato' });
 }
 
@@ -87,6 +106,7 @@ export function reportResponsabile(A, prova) {
     if (p.tipo === 'fine') break;
     if (p.tipo === 'intro') metti(p.key, { v: true });
     else if (p.tipo === 'ruolo') metti(p.key, { testo: A.titolo, livello: A.livello });
+    else if (p.key === 'settore') metti(p.key, { v: settoreRisposto(A.settore) });
     else if (p.key === 'funzione' || p.key === 'compila' || p.key === 'motivo') metti(p.key, { v: A[p.key] });
     else if (p.tipo === 'duello') { const d = I.DUELLI.find((x) => x.id === p.id); metti(p.key, { pick: u(d.a.asse) >= u(d.b.asse) ? 'a' : 'b' }); }
     else if (p.tipo === 'cursore') { const d = I.CURSORI.find((x) => x.id === p.id); metti(p.key, { v: Math.round(clamp(50 - (u(d.a.asse) - u(d.b.asse)) * 1.3, 0, 100) / 5) * 5 }); }
@@ -137,10 +157,10 @@ export function unaProva(prova, gente = persone(), aziende = leggiAziende()) {
   const ricerche = aziende.map((A) => {
     const T = bisogno(A);
     const { report, corretta } = reportResponsabile(A, prova);
-    const esito = M.cercaMatch(M.ricercaDaReport(report), profili, { quanti: 100 });
+    const esito = M.cercaMatch(M.ricercaDaReport(report), profili, { ordine: true });
     const vere = gente.map((P) => ({ codice: P.codice, a: affinita(A, T, P) })).sort((x, y) => y.a - x.a || (x.codice < y.codice ? -1 : 1));
     const rangoVero = Object.fromEntries(vere.map((x, i) => [x.codice, i + 1]));
-    const lista = esito.match.map((m) => m.profilo.codice);
+    const lista = esito.ordine.map((m) => m.codice);
     const mestiere = gente.filter((P) => A.veri.includes(P.ruolo)).map((P) => lista.indexOf(P.codice) + 1);
     return {
       A, T, report, corretta, esito, lista, vere, rangoVero, perCodice,
@@ -173,6 +193,12 @@ function conPesi(pesi, f) {
   Object.assign(M.PESI, pesi);
   try { return f(); } finally { Object.assign(M.PESI, prima); }
 }
+function conIpotesi({ conferma: risponde, tace }, f) {
+  const prima = [CONFERMA.risponde, IPOTESI.livello.tace];
+  CONFERMA.risponde = risponde;
+  IPOTESI.livello.tace = tace;
+  try { return f(); } finally { [CONFERMA.risponde, IPOTESI.livello.tace] = prima; }
+}
 // Senza rumore: i tratti veri al posto dei risultati del test e responsabili che
 // rispondono sempre secondo il bisogno vero. Quello che manca qui lo sbaglia la formula.
 function senzaRumore(gente, aziende) {
@@ -186,9 +212,9 @@ function senzaRumore(gente, aziende) {
     }));
     const ricerche = aziende.map((A) => {
       const T = bisogno(A);
-      const esito = M.cercaMatch(M.ricercaDaReport(reportResponsabile(A, PRIMA_PROVA).report), profili, { quanti: 100 });
+      const esito = M.cercaMatch(M.ricercaDaReport(reportResponsabile(A, PRIMA_PROVA).report), profili, { ordine: true });
       const vere = gente.map((P) => ({ codice: P.codice, a: affinita(A, T, P) })).sort((x, y) => y.a - x.a);
-      return esito.match.findIndex((m) => m.profilo.codice === vere[0].codice) + 1;
+      return esito.ordine.findIndex((m) => m.codice === vere[0].codice) + 1;
     });
     return { top1: entro(ricerche, 1), top3: entro(ricerche, 3), top10: entro(ricerche, 10) };
   } finally { Object.assign(RUMORE, prima); }
@@ -219,7 +245,7 @@ export function tutto(prove = PROVE) {
   });
   const taglio = (chiave, etichetta) => Object.entries(Object.groupBy(righe, (x) => x.A[chiave])).map(([k, l]) => ({ nome: etichetta(k), n: l.length / prove, top3: entro(l.map((x) => x.posMigliore), 3), top10: entro(l.map((x) => x.posMigliore), 10), errore: media(l.map((x) => x.errore)) })).sort((a, b) => b.top3 - a.top3);
   const perFascia = Object.fromEntries(M.FASCE_MATCH.map((f) => [f.id, { n: 0, a: [] }]));
-  lista.slice(0, 5).forEach((x) => x.ricerche.forEach((r) => { const a = Object.fromEntries(r.vere.map((v) => [v.codice, v.a])); r.esito.match.forEach((m) => { perFascia[m.fascia.id].a.push(a[m.profilo.codice]); }); }));
+  lista.slice(0, 5).forEach((x) => x.ricerche.forEach((r) => { const a = Object.fromEntries(r.vere.map((v) => [v.codice, v.a])); r.esito.ordine.forEach((m) => { perFascia[m.fascia].a.push(a[m.codice]); }); }));
   Object.values(perFascia).forEach((f) => { f.n = f.a.length / 500; f.affinita = media(f.a); delete f.a; });
   // Il ruolo vero compare tra i tre del catalogo? Prima (solo modi di lavorare) e ora (anche funzione e titolo).
   const conf = (r) => Object.fromEntries(r.dimensioni.map((d) => [d.asse, d.sicurezza]));
@@ -229,8 +255,13 @@ export function tutto(prove = PROVE) {
     prima: media(inCatalogo.map((x) => (E.rankRoles(x.report.assi, conf(x.report)).filter((y) => !y.role.bonus).slice(0, 3).some((y) => x.A.veri.includes(y.role.id)) ? 1 : 0))),
     ora: media(inCatalogo.map((x) => (x.report.realta.vicini.some((y) => x.A.veri.includes(y.id)) ? 1 : 0))),
   };
+  const nuove = Array.from({ length: prove }, (_, i) => unaProva(NUOVA_PROVA + i, gente, aziende));
+  // Quanto dipende dalle nostre ipotesi: nessuno conferma il profilo, nessuno dice il livello.
+  const muti = conIpotesi({ conferma: 0, tace: 1 }, () => Array.from({ length: 10 }, (_, i) => unaProva(NUOVA_PROVA + i, gente, aziende)));
+  const inFila = (l) => audit(l.flatMap((x) => x.ricerche).map((x) => ({ A: x.A, vere: x.vere, ordine: x.esito.ordine })), gente);
   const solo = (k) => mediaMetriche(lista.slice(0, 10).map((_, i) => conPesi({ dimensioni: 0, mestiere: 0, livello: 0, fermi: 0, [k]: 1 }, () => metriche(unaProva(PRIMA_PROVA + i, gente, aziende)))));
   return {
+    fiducia: { stessi: inFila(lista), nuovi: inFila(nuove), muti: inFila(muti) },
     gente, aziende, ufficiale, prove, costanti: { PESI_VERITA, RUMORE, PRIMA_PROVA },
     uno: metriche(ufficiale), media: mediaMetriche(M30),
     campo: Object.fromEntries(['top1', 'top3', 'top10'].map((k) => { const v = M30.map((m) => m[k]).sort((a, b) => a - b); return [k, [v[0], v[v.length - 1]]]; })),
@@ -255,13 +286,14 @@ ${d.ufficiale.profili.map((p) => '  ' + JSON.stringify(p)).join(',\n')},
 
 const direttamente = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (direttamente) {
-  const { documento, dati } = await import('./documento.mjs');
+  const { documento, dati, modello } = await import('./documento.mjs');
   const t0 = Date.now();
   const d = tutto();
   if (process.argv.includes('--stampa')) console.log(JSON.stringify({ uno: d.uno, media: d.media, campo: d.campo, solo: d.solo, senzaRumore: d.senzaRumore, perGruppo: d.perGruppo, perFunzione: d.perFunzione, perLivello: d.perLivello, perCompila: d.perCompila, perFascia: d.perFascia, catalogo: d.catalogo, corrette: d.corrette, errore: d.errore, erroreCorrette: d.erroreCorrette }, (k, v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v), 1));
   else {
     const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
     writeFileSync(path.join(ROOT, 'docs/MATCHING-100.md'), documento(d));
+    writeFileSync(path.join(ROOT, 'docs/MODELLO-FIDUCIA.md'), modello(d));
     writeFileSync(path.join(ROOT, 'docs/matching-100-dati.json'), dati(d));
     writeFileSync(path.join(ROOT, 'js/profili-simulati.js'), fileProfili(d));
   }

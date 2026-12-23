@@ -18,12 +18,12 @@ const report = (cambi) => AZ.creaReport(statoCompleto(cambi));
 const rischio = (r, id) => r.rischi.find((x) => x.id === id);
 
 console.log('\nAziende: percorso');
-t('21 mosse nell\'ordine approvato: contesto, duelli e cursori, scene, gettoni, anteprima, team, punti fermi, esperienza', () => {
-  assert.equal(AZ.MOSSE, 21);
+t('22 mosse nell\'ordine approvato: contesto, duelli e cursori, scene, gettoni, anteprima, team, punti fermi, esperienza', () => {
+  assert.equal(AZ.MOSSE, 22);
   const tipi = AZ.PERCORSO.map((p) => p.tipo);
   const n = (x) => tipi.filter((y) => y === x).length;
   assert.deepEqual([n('duello'), n('cursore'), n('scena'), n('gettoni'), n('team'), n('multi')], [4, 3, 4, 1, 2, 2]);
-  assert.deepEqual(AZ.PERCORSO.slice(1, 5).map((p) => p.key), ['ruolo', 'funzione', 'compila', 'motivo']);
+  assert.deepEqual(AZ.PERCORSO.slice(1, 6).map((p) => p.key), ['ruolo', 'funzione', 'settore', 'compila', 'motivo']);
   const i = (k) => AZ.PERCORSO.findIndex((p) => p.key === k);
   assert.ok(i('gettoni') < i('anteprima') && i('anteprima') < i('abbonda') && i('manca') < i('indispensabili') && i('allarmi') < i('esperienza'));
   assert.equal(i('esperienza'), AZ.PERCORSO.length - 1);
@@ -117,7 +117,7 @@ t('al massimo 3 dimensioni in "conta molto", 3 indispensabili, 4 rischi; 6 o 7 d
   let seme = 1; const caso = (n) => { seme = (seme * 16807) % 2147483647; return seme % n; };
   const alcuni = (l, min, max) => { const c = [...l]; const out = []; let n = min + caso(max - min + 1); while (n-- > 0) out.push(c.splice(caso(c.length), 1)[0]); return out; };
   for (let i = 0; i < 3000; i++) {
-    const c = { ruolo: { testo: 'Prova', livello: I.LIVELLI[caso(4)].id }, funzione: { v: I.FUNZIONI[caso(8)].id }, compila: { v: I.COMPILA[caso(4)].id }, motivo: { v: I.MOTIVI[caso(3)].id }, esperienza: { v: I.ESPERIENZE[caso(9)].id } };
+    const c = { ruolo: { testo: 'Prova', livello: I.LIVELLI[caso(4)].id }, funzione: { v: I.FUNZIONI[caso(8)].id }, settore: { v: I.SETTORI[caso(13)].id }, compila: { v: I.COMPILA[caso(4)].id }, motivo: { v: I.MOTIVI[caso(3)].id }, esperienza: { v: I.ESPERIENZE[caso(9)].id } };
     I.DUELLI.forEach((d) => { c['dil:' + d.id] = { pick: 'ab'[caso(2)] }; });
     I.CURSORI.forEach((d) => { c['sld:' + d.id] = { v: caso(101) }; });
     Object.entries(I.SCENE_ASSI).forEach(([id, a]) => { c['scene:' + id] = { pick: a[caso(4)] }; });

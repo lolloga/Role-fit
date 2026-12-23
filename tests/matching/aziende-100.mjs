@@ -116,6 +116,24 @@ export const leggiAziende = () => RIGHE.trim().split('\n').map((riga, i) => {
 });
 
 // Come il modo di operare sposta quello che serve davvero, rispetto al ruolo medio.
+// Cosa risponde ogni azienda alla domanda sul settore (SETTORI in azienda-items.js).
+const SETTORE = {
+  tecnologia: 'dati|design digitale|innovazione|intelligenza artificiale|servizi cloud|servizi digitali|sicurezza informatica|software|tecnologia|telecomunicazioni|videogiochi',
+  finanza: 'assicurazioni|banca|finanza|pagamenti',
+  sanita: 'farmaceutico|salute|sanità|biotecnologie',
+  industria: 'ambiente|carta|ceramica|chimica|elettrodomestici|energia|imballaggi|meccanica|metallurgia|arredamento|tessile|agricoltura|alimentare',
+  moda: 'lusso',
+  commercio: 'commercio online|grande distribuzione|largo consumo|retail',
+  media: 'audiovisivo|comunicazione|editoria|editoria digitale|grafica|pubblicità|ricerche di mercato',
+  arte: 'cultura|musica|restauro|eventi',
+  turismo: 'ospitalità|ristorazione|ristorazione collettiva|turismo',
+  istruzione: 'divulgazione|formazione|istruzione|orientamento|ricerca',
+  pubblico: 'ente pubblico|non profit|progetti europei|sociale|territorio',
+  edilizia: 'architettura|edilizia|rilievi',
+  altro: 'consulenza|mobilità|noleggio|revisione|risorse umane|servizi alle imprese|servizi contabili|servizi legali|trasporti',
+};
+export const settoreRisposto = (settore) => Object.keys(SETTORE).find((k) => SETTORE[k].split('|').includes(settore));
+
 export const MODI = {
   procedure: { testo: 'procedure e controlli', Metodo: 8, Analisi: 3, Creatività: -7, Leadership: -3 },
   famiglia: { testo: 'impresa familiare, si fa un po\' di tutto', Relazione: 5, Concretezza: 8, Analisi: -5 },

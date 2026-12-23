@@ -1,0 +1,598 @@
+{
+ "commit": "64cba2b",
+ "prove": 30,
+ "stessi": {
+  "ricerche": 3000,
+  "top1": 0.2433,
+  "top3": 0.4803,
+  "top10": 0.7973,
+  "precisione": 0.6255,
+  "precisione5": 0.4298,
+  "affinitaForti": 59.0119,
+  "primoGiusto": 0.7285,
+  "copertura": 0.62,
+  "fortiPerRicerca": 2.0693,
+  "soloRosa": 0.342,
+  "nessuno": 0.038,
+  "primoGiustoAstenuti": 0.6544,
+  "bias": {
+   "eta": [
+    {
+     "nome": "Meno di 27 anni",
+     "persone": 22,
+     "mostrati": 0.9515,
+     "attesi": 0.9242,
+     "riconosciuti": 0.1622,
+     "precisione": 0.6609,
+     "forti": 0.459
+    },
+    {
+     "nome": "27-39 anni",
+     "persone": 45,
+     "mostrati": 1.0859,
+     "attesi": 1.1778,
+     "riconosciuti": 0.1349,
+     "precisione": 0.639,
+     "forti": 1.1107
+    },
+    {
+     "nome": "40-49 anni",
+     "persone": 21,
+     "mostrati": 0.9407,
+     "attesi": 0.7778,
+     "riconosciuti": 0.1002,
+     "precisione": 0.5741,
+     "forti": 0.3193
+    },
+    {
+     "nome": "50 anni e oltre",
+     "persone": 12,
+     "mostrati": 0.8704,
+     "attesi": 0.8611,
+     "riconosciuti": 0.0942,
+     "precisione": 0.5434,
+     "forti": 0.1803
+    }
+   ],
+   "esperienza": [
+    {
+     "nome": "Alle prime esperienze",
+     "persone": 23,
+     "mostrati": 0.9609,
+     "attesi": 0.913,
+     "riconosciuti": 0.1628,
+     "precisione": 0.6612,
+     "forti": 0.485
+    },
+    {
+     "nome": "Con qualche anno di esperienza",
+     "persone": 43,
+     "mostrati": 1.0915,
+     "attesi": 1.2093,
+     "riconosciuti": 0.1352,
+     "precisione": 0.6419,
+     "forti": 1.0677
+    },
+    {
+     "nome": "Senior, con molta autonomia",
+     "persone": 22,
+     "mostrati": 0.9015,
+     "attesi": 0.8333,
+     "riconosciuti": 0.0939,
+     "precisione": 0.5755,
+     "forti": 0.3377
+    },
+    {
+     "nome": "Guida altre persone",
+     "persone": 12,
+     "mostrati": 0.9278,
+     "attesi": 0.7222,
+     "riconosciuti": 0.1056,
+     "precisione": 0.5251,
+     "forti": 0.179
+    }
+   ],
+   "funzione": [
+    {
+     "nome": "Vendite e clienti",
+     "persone": 7,
+     "mostrati": 1.0429,
+     "attesi": 1.2857,
+     "riconosciuti": 0.0694,
+     "precisione": 0.6434,
+     "forti": 0.0907
+    },
+    {
+     "nome": "Produzione, logistica, cantiere",
+     "persone": 20,
+     "mostrati": 0.9239,
+     "attesi": 1.0667,
+     "riconosciuti": 0.0993,
+     "precisione": 0.6751,
+     "forti": 0.3293
+    },
+    {
+     "nome": "Tecnologia e dati",
+     "persone": 14,
+     "mostrati": 1.0627,
+     "attesi": 1.0476,
+     "riconosciuti": 0.1932,
+     "precisione": 0.5921,
+     "forti": 0.483
+    },
+    {
+     "nome": "Amministrazione, finanza, legale",
+     "persone": 14,
+     "mostrati": 0.9635,
+     "attesi": 0.8095,
+     "riconosciuti": 0.2955,
+     "precisione": 0.6206,
+     "forti": 0.5237
+    },
+    {
+     "nome": "Marketing, comunicazione, prodotto",
+     "persone": 21,
+     "mostrati": 0.9884,
+     "attesi": 1.0317,
+     "riconosciuti": 0.1099,
+     "precisione": 0.6153,
+     "forti": 0.3483
+    },
+    {
+     "nome": "Risorse umane, formazione, cura",
+     "persone": 17,
+     "mostrati": 1.0098,
+     "attesi": 0.9412,
+     "riconosciuti": 0.082,
+     "precisione": 0.6401,
+     "forti": 0.2177
+    },
+    {
+     "nome": "Negozio, ristorazione, accoglienza",
+     "persone": 7,
+     "mostrati": 1.1333,
+     "attesi": 0.8571,
+     "riconosciuti": 0.071,
+     "precisione": 0.6391,
+     "forti": 0.0767
+    }
+   ]
+  },
+  "perFunzione": [
+   {
+    "nome": "Vendite e clienti",
+    "n": 270,
+    "forti": 1.1259,
+    "top3": 0.4333,
+    "copertura": 0.5481,
+    "precisione": 0.6151
+   },
+   {
+    "nome": "Produzione, logistica, operazioni",
+    "n": 420,
+    "forti": 1.9476,
+    "top3": 0.55,
+    "copertura": 0.7857,
+    "precisione": 0.7152
+   },
+   {
+    "nome": "Tecnologia e dati",
+    "n": 450,
+    "forti": 3.0022,
+    "top3": 0.5444,
+    "copertura": 0.7356,
+    "precisione": 0.5996
+   },
+   {
+    "nome": "Amministrazione, finanza, legale",
+    "n": 330,
+    "forti": 5.8576,
+    "top3": 0.4667,
+    "copertura": 0.9,
+    "precisione": 0.5468
+   },
+   {
+    "nome": "Marketing, comunicazione, prodotto",
+    "n": 480,
+    "forti": 1.8021,
+    "top3": 0.4292,
+    "copertura": 0.5958,
+    "precisione": 0.7133
+   },
+   {
+    "nome": "Risorse umane, formazione, cura",
+    "n": 420,
+    "forti": 1.5429,
+    "top3": 0.4262,
+    "copertura": 0.6905,
+    "precisione": 0.6698
+   },
+   {
+    "nome": "Negozio, ristorazione, accoglienza",
+    "n": 270,
+    "forti": 0.1963,
+    "top3": 0.5556,
+    "copertura": 0.1815,
+    "precisione": 0.7736
+   },
+   {
+    "nome": "Un'altra funzione",
+    "n": 360,
+    "forti": 0.6556,
+    "top3": 0.4417,
+    "copertura": 0.3583,
+    "precisione": 0.6441
+   }
+  ],
+  "perLivello": [
+   {
+    "nome": "Alle prime esperienze",
+    "n": 600,
+    "forti": 2.6217,
+    "top3": 0.3167,
+    "copertura": 0.7667,
+    "precisione": 0.6599
+   },
+   {
+    "nome": "Con qualche anno di esperienza",
+    "n": 1590,
+    "forti": 2.3748,
+    "top3": 0.5176,
+    "copertura": 0.6409,
+    "precisione": 0.603
+   },
+   {
+    "nome": "Senior, con molta autonomia",
+    "n": 600,
+    "forti": 1.1883,
+    "top3": 0.5467,
+    "copertura": 0.485,
+    "precisione": 0.6466
+   },
+   {
+    "nome": "Guida altre persone",
+    "n": 210,
+    "forti": 0.6952,
+    "top3": 0.4762,
+    "copertura": 0.4286,
+    "precisione": 0.7329
+   }
+  ],
+  "voto": [
+   {
+    "da": 88,
+    "a": 100,
+    "n": 0.9273,
+    "giusti": 0.6747,
+    "affinita": 61.2403
+   },
+   {
+    "da": 81,
+    "a": 87,
+    "n": 3.6053,
+    "giusti": 0.5253,
+    "affinita": 54.4557
+   },
+   {
+    "da": 74,
+    "a": 80,
+    "n": 6.1157,
+    "giusti": 0.3397,
+    "affinita": 47.6528
+   },
+   {
+    "da": 60,
+    "a": 73,
+    "n": 19.124,
+    "giusti": 0.1653,
+    "affinita": 40.888
+   },
+   {
+    "da": 0,
+    "a": 59,
+    "n": 70.2277,
+    "giusti": 0.0319,
+    "affinita": 29.8399
+   }
+  ],
+  "confidenza": null,
+  "votoAltoPerConfidenza": null
+ },
+ "nuovi": {
+  "ricerche": 3000,
+  "top1": 0.235,
+  "top3": 0.4837,
+  "top10": 0.8023,
+  "precisione": 0.6287,
+  "precisione5": 0.4306,
+  "affinitaForti": 59.078,
+  "primoGiusto": 0.7484,
+  "copertura": 0.616,
+  "fortiPerRicerca": 2.0403,
+  "soloRosa": 0.3413,
+  "nessuno": 0.0427,
+  "primoGiustoAstenuti": 0.6181,
+  "bias": {
+   "eta": [
+    {
+     "nome": "Meno di 27 anni",
+     "persone": 22,
+     "mostrati": 0.9652,
+     "attesi": 0.9242,
+     "riconosciuti": 0.167,
+     "precisione": 0.6511,
+     "forti": 0.4797
+    },
+    {
+     "nome": "27-39 anni",
+     "persone": 45,
+     "mostrati": 1.0889,
+     "attesi": 1.1778,
+     "riconosciuti": 0.1316,
+     "precisione": 0.64,
+     "forti": 1.0813
+    },
+    {
+     "nome": "40-49 anni",
+     "persone": 21,
+     "mostrati": 0.9058,
+     "attesi": 0.7778,
+     "riconosciuti": 0.0964,
+     "precisione": 0.5944,
+     "forti": 0.2967
+    },
+    {
+     "nome": "50 anni e oltre",
+     "persone": 12,
+     "mostrati": 0.8954,
+     "attesi": 0.8611,
+     "riconosciuti": 0.0981,
+     "precisione": 0.5584,
+     "forti": 0.1827
+    }
+   ],
+   "esperienza": [
+    {
+     "nome": "Alle prime esperienze",
+     "persone": 23,
+     "mostrati": 0.971,
+     "attesi": 0.913,
+     "riconosciuti": 0.1663,
+     "precisione": 0.6527,
+     "forti": 0.502
+    },
+    {
+     "nome": "Con qualche anno di esperienza",
+     "persone": 43,
+     "mostrati": 1.0946,
+     "attesi": 1.2093,
+     "riconosciuti": 0.1311,
+     "precisione": 0.6399,
+     "forti": 1.0387
+    },
+    {
+     "nome": "Senior, con molta autonomia",
+     "persone": 22,
+     "mostrati": 0.903,
+     "attesi": 0.8333,
+     "riconosciuti": 0.0968,
+     "precisione": 0.6234,
+     "forti": 0.3213
+    },
+    {
+     "nome": "Guida altre persone",
+     "persone": 12,
+     "mostrati": 0.8944,
+     "attesi": 0.7222,
+     "riconosciuti": 0.1011,
+     "precisione": 0.5047,
+     "forti": 0.1783
+    }
+   ],
+   "funzione": [
+    {
+     "nome": "Vendite e clienti",
+     "persone": 7,
+     "mostrati": 1.0476,
+     "attesi": 1.2857,
+     "riconosciuti": 0.0623,
+     "precisione": 0.6331,
+     "forti": 0.0827
+    },
+    {
+     "nome": "Produzione, logistica, cantiere",
+     "persone": 20,
+     "mostrati": 0.9333,
+     "attesi": 1.0667,
+     "riconosciuti": 0.103,
+     "precisione": 0.6906,
+     "forti": 0.334
+    },
+    {
+     "nome": "Tecnologia e dati",
+     "persone": 14,
+     "mostrati": 1.0746,
+     "attesi": 1.0476,
+     "riconosciuti": 0.1989,
+     "precisione": 0.6153,
+     "forti": 0.4783
+    },
+    {
+     "nome": "Amministrazione, finanza, legale",
+     "persone": 14,
+     "mostrati": 0.973,
+     "attesi": 0.8095,
+     "riconosciuti": 0.2864,
+     "precisione": 0.625,
+     "forti": 0.504
+    },
+    {
+     "nome": "Marketing, comunicazione, prodotto",
+     "persone": 21,
+     "mostrati": 0.9937,
+     "attesi": 1.0317,
+     "riconosciuti": 0.1094,
+     "precisione": 0.5802,
+     "forti": 0.3677
+    },
+    {
+     "nome": "Risorse umane, formazione, cura",
+     "persone": 17,
+     "mostrati": 1.0131,
+     "attesi": 0.9412,
+     "riconosciuti": 0.08,
+     "precisione": 0.6445,
+     "forti": 0.211
+    },
+    {
+     "nome": "Negozio, ristorazione, accoglienza",
+     "persone": 7,
+     "mostrati": 1.0349,
+     "attesi": 0.8571,
+     "riconosciuti": 0.0594,
+     "precisione": 0.6543,
+     "forti": 0.0627
+    }
+   ]
+  },
+  "perFunzione": [
+   {
+    "nome": "Vendite e clienti",
+    "n": 270,
+    "forti": 0.9519,
+    "top3": 0.4481,
+    "copertura": 0.5185,
+    "precisione": 0.5409
+   },
+   {
+    "nome": "Produzione, logistica, operazioni",
+    "n": 420,
+    "forti": 2.0929,
+    "top3": 0.5619,
+    "copertura": 0.8214,
+    "precisione": 0.7144
+   },
+   {
+    "nome": "Tecnologia e dati",
+    "n": 450,
+    "forti": 2.9778,
+    "top3": 0.4978,
+    "copertura": 0.7333,
+    "precisione": 0.6045
+   },
+   {
+    "nome": "Amministrazione, finanza, legale",
+    "n": 330,
+    "forti": 5.603,
+    "top3": 0.4545,
+    "copertura": 0.8909,
+    "precisione": 0.5619
+   },
+   {
+    "nome": "Marketing, comunicazione, prodotto",
+    "n": 480,
+    "forti": 1.7771,
+    "top3": 0.4813,
+    "copertura": 0.5667,
+    "precisione": 0.7057
+   },
+   {
+    "nome": "Risorse umane, formazione, cura",
+    "n": 420,
+    "forti": 1.5167,
+    "top3": 0.4286,
+    "copertura": 0.6643,
+    "precisione": 0.6562
+   },
+   {
+    "nome": "Negozio, ristorazione, accoglienza",
+    "n": 270,
+    "forti": 0.237,
+    "top3": 0.5148,
+    "copertura": 0.2,
+    "precisione": 0.7656
+   },
+   {
+    "nome": "Un'altra funzione",
+    "n": 360,
+    "forti": 0.6722,
+    "top3": 0.4722,
+    "copertura": 0.3722,
+    "precisione": 0.6736
+   }
+  ],
+  "perLivello": [
+   {
+    "nome": "Alle prime esperienze",
+    "n": 600,
+    "forti": 2.6183,
+    "top3": 0.3083,
+    "copertura": 0.7733,
+    "precisione": 0.6735
+   },
+   {
+    "nome": "Con qualche anno di esperienza",
+    "n": 1590,
+    "forti": 2.3912,
+    "top3": 0.5226,
+    "copertura": 0.6459,
+    "precisione": 0.5994
+   },
+   {
+    "nome": "Senior, con molta autonomia",
+    "n": 600,
+    "forti": 1.0433,
+    "top3": 0.5633,
+    "copertura": 0.4683,
+    "precisione": 0.6773
+   },
+   {
+    "nome": "Guida altre persone",
+    "n": 210,
+    "forti": 0.581,
+    "top3": 0.4619,
+    "copertura": 0.3619,
+    "precisione": 0.7131
+   }
+  ],
+  "voto": [
+   {
+    "da": 88,
+    "a": 100,
+    "n": 0.8967,
+    "giusti": 0.6892,
+    "affinita": 61.4104
+   },
+   {
+    "da": 81,
+    "a": 87,
+    "n": 3.6207,
+    "giusti": 0.5245,
+    "affinita": 54.5208
+   },
+   {
+    "da": 74,
+    "a": 80,
+    "n": 6.1067,
+    "giusti": 0.3462,
+    "affinita": 47.9885
+   },
+   {
+    "da": 60,
+    "a": 73,
+    "n": 18.9417,
+    "giusti": 0.166,
+    "affinita": 40.9468
+   },
+   {
+    "da": 0,
+    "a": 59,
+    "n": 70.4343,
+    "giusti": 0.0316,
+    "affinita": 29.8287
+   }
+  ],
+  "confidenza": null,
+  "votoAltoPerConfidenza": null
+ }
+}
