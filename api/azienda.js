@@ -99,7 +99,8 @@ async function leggiRuolo(body, res) {
     ruolo: riga.role_title,
     azienda: riga.company_profiles?.company_name || null,
     creato: riga.created_at || null,
-    report: pulisciDati(riga.target_profile || null),
+    // Il report nuovo è già pulito e tiene il titolo come l'ha scritto l'azienda.
+    report: riga.target_profile?.tipo === 'lampo_azienda' ? riga.target_profile : pulisciDati(riga.target_profile || null),
   });
 }
 

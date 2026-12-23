@@ -111,7 +111,7 @@ export function creaPersonas() {
 }
 
 // ─── una sessione: risposte della persona ───────────────────────────────
-function esegui(P, flusso, rep, { affina = false } = {}) {
+export function esegui(P, flusso, rep, { affina = false } = {}) {
   const r = mulberry32(seedDi(P.id, rep, flusso));
   const lampo = flusso === 'lampo';
   const st = lampo ? L.createLampoState({ rand: r }) : E.createState({ rand: r });

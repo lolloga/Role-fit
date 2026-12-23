@@ -15,6 +15,7 @@ import {
   WEIGHTS, AI_FACTOR, statisticheDaProve, orderFor, validAiScene, rankRoles, fasciaDi,
 } from './v2-engine.js';
 import { pulisciDati } from './pulizia-testo.js';
+import { creaCoerenza, semplice } from './ruoli-funzioni.js';
 import {
   LIVELLI, FUNZIONI, COMPILA, MOTIVI, DUELLI, CURSORI, SCENE_ORDINE, SCENE_AZIENDA, GETTONI, TEAM,
   INDISPENSABILI, ALLARMI, ESPERIENZE, MAX_INDISPENSABILI, MAX_ALLARMI, MAX_TEAM,
@@ -22,7 +23,7 @@ import {
 } from './azienda-items.js';
 
 export { AXES, orderFor };
-export const VERSIONE = 1;
+export const VERSIONE = 2;
 export const RUOLO_MAX = 80;
 
 // ─── PERCORSO ──────────────────────────────────────────────────
@@ -146,7 +147,8 @@ function rispostaPulita(p, a, state) {
   if (p.tipo === 'intro') return { v: true };
   if (p.tipo === 'ruolo') {
     if (!testoOk(a.testo, RUOLO_MAX) || !Object.hasOwn(LIVELLO, a.livello)) return null;
-    return { testo: pulisciDati(a.testo.trim().replace(/\s+/g, ' ')), livello: a.livello };
+    // Il titolo resta come l'avete scritto, trattini compresi.
+    return { testo: a.testo.trim().replace(/\s+/g, ' '), livello: a.livello };
   }
   if (p.tipo === 'scelta') return typeof a.v === 'string' && Object.hasOwn(SCELTE[p.key], a.v) ? { v: a.v } : null;
   if (p.tipo === 'duello') return a.pick === 'a' || a.pick === 'b' ? { pick: a.pick } : null;
@@ -159,7 +161,14 @@ function rispostaPulita(p, a, state) {
   }
   if (p.tipo === 'anteprima') {
     if (a.v === 'ok') return { v: 'ok' };
-    return a.v === 'no' && AXES.includes(a.asse) ? { v: 'no', asse: a.asse } : null;
+    if (a.v !== 'no' || !a.sposta || typeof a.sposta !== 'object') return null;
+    const sposta = {};
+    for (const [k, v] of Object.entries(a.sposta)) {
+      if (!AXES.includes(k) || !Object.hasOwn(IMPORTANZA, v)) return null;
+      sposta[k] = v;
+    }
+    const molto = profilo(state, sposta).dimensioni.filter((d) => d.importanza === 'molto').length;
+    return Object.keys(sposta).length && molto <= MAX_MOLTO ? { v: 'no', sposta } : null;
   }
   const v = a.v;
   if (!unici(v)) return null;
@@ -227,8 +236,6 @@ export function prove(state) {
       ev.push({ asse: o.id, e: Math.max(-1, Math.min(1, (t - media) / 2.5)), w: WEIGHTS.budget, testo: t ? `«${o.testo}»: ${t} gettoni su ${GETTONI.gettoni} per i primi sei mesi` : `Nessun gettone a «${o.testo}»` });
     }
   }
-  // Chi non si ritrova nell'anteprima dice cosa deve contare di più: vale come una risposta in più.
-  if (a.anteprima?.v === 'no') ev.push({ asse: a.anteprima.asse, e: 1, w: 1.2, testo: 'Nell\'anteprima avete chiesto che contasse di più' });
   return ev;
 }
 
@@ -237,14 +244,27 @@ export const MAX_MOLTO = 3;
 export const IMPORTANZA = { molto: 'Conta molto', conta: 'Conta', poco: 'Indifferente' };
 export const SICUREZZA = { alta: 'chiaro', media: 'abbastanza chiaro', bassa: 'da verificare' };
 
-export function profilo(state) {
+// Correzione dall'anteprima: chi risponde sposta una dimensione nel gruppo giusto
+// e il valore la segue. Vale più delle risposte, perché è una scelta esplicita;
+// quanto se ne allontana resta scritto nel report.
+const LIVELLO_CORRETTO = { molto: (x) => Math.max(x, 66), conta: (x) => clamp(x, 47, 55), poco: (x) => Math.min(x, 36) };
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const RANGO = Object.keys(IMPORTANZA);
+
+export function profilo(state, sposta = state.answers.anteprima?.sposta || {}) {
   const ev = prove(state);
   const stats = statisticheDaProve(ev);
   const assi = Object.fromEntries(AXES.map((k) => [k, stats[k].score]));
   const ordinati = [...AXES].sort((x, y) => assi[y] - assi[x] || AXES.indexOf(x) - AXES.indexOf(y));
   const alte = ordinati.filter((k) => assi[k] >= SOGLIE.molto);
   const dimensioni = ordinati.map((asse) => {
-    const importanza = alte.slice(0, MAX_MOLTO).includes(asse) ? 'molto' : assi[asse] <= SOGLIE.poco ? 'poco' : 'conta';
+    const base = alte.slice(0, MAX_MOLTO).includes(asse) ? 'molto' : assi[asse] <= SOGLIE.poco ? 'poco' : 'conta';
+    const importanza = sposta[asse] || base;
+    if (importanza !== base) {
+      const prima = assi[asse];
+      assi[asse] = LIVELLO_CORRETTO[importanza](prima);
+      return { asse, livello: assi[asse], importanza, sicurezza: 'alta', corretto: true, prima, segnali: ['Nell\'anteprima avete deciso voi quanto deve contare'] };
+    }
     // Le risposte tirano tutte dalla stessa parte (chiaro) o in due direzioni (da verificare)?
     const { se } = stats[asse];
     const sicurezza = se <= 0.22 ? 'alta' : se <= 0.34 ? 'media' : 'bassa';
@@ -252,19 +272,19 @@ export function profilo(state) {
     const segnali = ev.filter((x) => x.asse === asse && x.e * verso >= 0.3)
       .sort((x, y) => y.e * y.w * verso - x.e * x.w * verso).slice(0, 2).map((x) => x.testo);
     return { asse, livello: assi[asse], importanza, sicurezza, segnali };
-  });
+  }).sort((x, y) => RANGO.indexOf(x.importanza) - RANGO.indexOf(y.importanza) || y.livello - x.livello);
   return { assi, dimensioni, alte, stats, ev };
 }
 export const gruppo = (p, importanza) => p.dimensioni.filter((d) => d.importanza === importanza).map((d) => d.asse);
 
 export const elenco = (list, cong = 'e') => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} ${cong} ${list[list.length - 1]}`);
 
-function sintesi(ruolo, p) {
+export function sintesi(ruolo, p) {
   const molto = gruppo(p, 'molto');
   const poco = gruppo(p, 'poco');
   const prima = molto.length
-    ? `Per il ruolo di ${ruolo} cercate soprattutto una persona che ${molto.slice(0, 2).map((k) => CHI[k]).join(', e che ')}.`
-    : `Per il ruolo di ${ruolo} nessuna dimensione spicca davvero: le vostre risposte chiedono un po' di tutto.`;
+    ? `Per «${ruolo}» cercate soprattutto una persona che ${molto.slice(0, 2).map((k) => CHI[k]).join(', e che ')}.`
+    : `Per «${ruolo}» nessuna dimensione spicca davvero: le vostre risposte chiedono un po' di tutto.`;
   const terza = molto[2] ? ` Subito dopo viene ${molto[2]}.` : '';
   const ultima = poco.length ? ` Su ${elenco(poco.slice(0, 3))} potete essere più flessibili.` : '';
   return prima + terza + ultima;
@@ -296,7 +316,12 @@ function rischi(state, p, tuo) {
     add('ruolo-raccontato', 'Il ruolo va raccontato meglio',
       'L\'ultima volta il ruolo era diverso da come lo avevate raccontato. Prima di cercare scrivete tre cose che questa persona farà davvero nelle prime settimane, e leggetele al colloquio.');
   }
-  if (p.alte.length > MAX_MOLTO) {
+  const corretti = p.dimensioni.filter((d) => d.corretto && Math.abs(d.livello - d.prima) >= 15);
+  if (corretti.length) {
+    add('corretto', 'Una cosa la dite, un\'altra la scegliete',
+      `Nell'anteprima avete spostato ${elenco(corretti.map((d) => `${d.asse} (nelle scelte era ${d.prima})`))}. Abbiamo seguito la correzione. Chiedetevi però perché davanti ai casi concreti avete scelto altro.`);
+  }
+  if (p.alte.length > MAX_MOLTO && !p.dimensioni.some((d) => d.corretto)) {
     add('troppo-pieno', 'Chiedete molto a una persona sola',
       `${elenco(p.alte)} sono tutte alte. È difficile trovarle insieme: scegliete le due a cui non rinuncereste e valutate se il resto può farlo il team.`);
   }
@@ -373,21 +398,34 @@ function domande(state, p) {
 const minuscola = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 
 // ─── CONTROLLO DI REALTÀ ───────────────────────────────────────
-const parole = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter((x) => x.length > 1);
+// Parole che nel titolo dicono il livello, non il mestiere.
+const DI_LIVELLO = new Set(['junior', 'senior', 'jr', 'sr', 'stage', 'stagista', 'lead', 'head', 'addetto', 'addetta']);
+const parole = (t) => semplice(t).split(' ').filter((x) => x.length > 1 && !['di', 'del', 'della', 'delle', 'dei', 'per', 'un', 'una'].includes(x));
 // Il ruolo del catalogo con lo stesso nome scritto dall'azienda, se c'è: tutte
 // le parole del nome in catalogo devono comparire nel titolo. Vince il più lungo.
+// Un nome di una parola sola vale solo se apre il titolo: "Commerciale estero" è
+// un commerciale, "Specialista pianificazione commerciale" no.
 export function ruoloDaTitolo(titolo) {
-  const t = new Set(parole(titolo));
-  return ROLES.filter((r) => { const n = parole(r.nome.replace(/\(.*\)/, '')); return n.length && n.every((x) => t.has(x)); })
+  const lista = parole(titolo).filter((x) => !DI_LIVELLO.has(x));
+  const t = new Set(lista);
+  return ROLES.filter((r) => { const n = parole(r.nome.replace(/\(.*\)/, '')).filter((x) => !DI_LIVELLO.has(x)); return n.length && n.every((x) => t.has(x)) && (n.length > 1 || lista[0] === n[0]); })
     .sort((x, y) => parole(y.nome).length - parole(x.nome).length)[0] || null;
 }
 const SOGLIA_LONTANO = 65;
-function realta(state, p) {
+export const COERENTE = 0.65;
+// Prima i ruoli dello stesso lavoro (funzione e titolo), ordinati per modo di
+// lavorare. I mestieri di altri campi stanno a parte, con il loro perché.
+export function realta(state, p) {
+  const { ruolo, funzione } = state.answers;
   const conf = Object.fromEntries(p.dimensioni.map((d) => [d.asse, d.sicurezza]));
+  const coerenza = creaCoerenza({ titolo: ruolo.testo, funzione: funzione.v });
   const classifica = rankRoles(p.assi, conf);
-  const voce = ({ role, match }) => ({ id: role.id, nome: role.nome, desc: role.desc, fascia: fasciaDi(match).testo, match });
-  const vicini = classifica.filter((x) => !x.role.bonus).slice(0, 3).map(voce);
-  const trovato = ruoloDaTitolo(state.answers.ruolo.testo);
+  const voce = ({ role, match }) => ({ id: role.id, nome: role.nome, desc: role.desc, fascia: match < SOGLIA_LONTANO ? 'diverso' : fasciaDi(match).testo, match });
+  const normali = classifica.filter((x) => !x.role.bonus);
+  const stesso = coerenza ? normali.filter((x) => coerenza(x.role.id) >= COERENTE) : [];
+  const vicini = [...stesso.slice(0, 3), ...normali.filter((x) => !stesso.includes(x)).sort((x, y) => (coerenza ? coerenza(y.role.id) - coerenza(x.role.id) : 0) || y.raw - x.raw)].slice(0, 3);
+  const altrove = coerenza ? normali.slice(0, 5).filter((x) => x.match >= 83 && coerenza(x.role.id) < COERENTE && !vicini.includes(x)).slice(0, 2) : [];
+  const trovato = ruoloDaTitolo(ruolo.testo);
   let tuo = null;
   if (trovato) {
     const x = classifica.find((y) => y.role === trovato);
@@ -396,7 +434,7 @@ function realta(state, p) {
       .sort((y, z) => z.d - y.d).slice(0, 2).map((y) => y.k);
     tuo = { ...voce(x), lontano: x.match < SOGLIA_LONTANO, differenze };
   }
-  return { vicini, tuo };
+  return { mestiereNoto: !!coerenza, vicini: vicini.map(voce), altrove: altrove.map(voce), tuo };
 }
 
 // ─── REPORT ────────────────────────────────────────────────────
@@ -428,6 +466,8 @@ export function creaReport(state) {
     rischi: rischi(state, p, r.tuo),
     domande: domande(state, p),
     realta: r,
+    // Quello che serve al match (match-engine.js): solo codici, nessun dato dell'azienda.
+    ricerca: { funzione: a.funzione.v, livello: a.ruolo.livello, indispensabili: [...a.indispensabili.v], allarmi: [...a.allarmi.v] },
     scene_ai: SCENE_ORDINE.filter((id) => state.scene[id]?.fonte === 'ai').length,
     nota: veloci ? 'Le risposte sono state molto veloci: prendete questo profilo come una prima bozza e rileggetelo con calma.' : null,
   };

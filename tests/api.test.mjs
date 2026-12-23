@@ -291,6 +291,10 @@ await t('rilegge il report dal link: niente email, niente risposte; link sbaglia
   assert.ok(!/contact_email|test_history/.test(url), url);
   r = res(); await azienda(req({ action: 'leggi_ruolo', id: 'x' }), r); assert.equal(r.statusCode, 400);
   r = res(); await azienda(req({ action: 'leggi_ruolo', id: U1 }), r); assert.equal(r.statusCode, 404);
+  // Il titolo scritto dall'azienda torna com'era, trattino compreso.
+  const titolo = 'Pianificazione commerciale \u2013 rete agenzie';
+  r = res(); await azienda(req(salva({ stato: JSON.parse(JSON.stringify(statoCompleto({ ruolo: { testo: titolo, livello: 'junior' } }))) })), r); assert.equal(r.statusCode, 200);
+  r = res(); await azienda(req({ action: 'leggi_ruolo', id: JOB }), r); assert.equal(r.body.report.contesto.ruolo, titolo);
   salvato = null;
   r = res(); await azienda(req({ action: 'leggi_ruolo', id: JOB }), r); assert.equal(r.body.report.sintesi, 's');
 });

@@ -2,6 +2,7 @@
 // (?id=…) oppure, nelle prove, con il report tenuto in questo browser (?locale=1).
 import { h } from './mosse.js';
 import { vistaReport } from './azienda-vista.js';
+import { cercaMatch, ricercaDaReport } from './match-engine.js';
 
 const box = document.getElementById('az-report');
 const q = new URLSearchParams(location.search);
@@ -26,6 +27,21 @@ async function carica() {
   return dati;
 }
 
+// I match si calcolano qui, sui profili SIMULATI della dimostrazione. Quelli delle
+// persone vere arriveranno dal server, già anonimi (docs/LAMPO-AZIENDE.md). Se
+// qualcosa va storto il resto del report si legge lo stesso.
+async function trovaMatch(report) {
+  const ricerca = ricercaDaReport(report);
+  if (!ricerca) return null;
+  try {
+    const { PROFILI_SIMULATI } = await import('./profili-simulati.js');
+    return cercaMatch(ricerca, PROFILI_SIMULATI);
+  } catch (e) {
+    console.warn('Match non disponibili:', e?.message || e);
+    return null;
+  }
+}
+
 async function copiaLink(e) {
   const btn = e.currentTarget;
   let ok = true;
@@ -47,8 +63,10 @@ function azioni(locale) {
 
 try {
   const dati = await carica();
-  const [testa, ...resto] = vistaReport(dati.report, dati);
+  const [testa, ...resto] = vistaReport(dati.report, { ...dati, match: await trovaMatch(dati.report) });
   box.replaceChildren(testa, azioni(!!dati.locale), ...resto);
+  // In stampa si vede tutto, anche i confronti chiusi.
+  window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
   document.title = `${dati.ruolo || dati.report.contesto?.ruolo || 'Il ruolo'} | RoleFit per le aziende`;
 } catch (e) {
   console.warn('Report azienda non disponibile:', e?.message || e);

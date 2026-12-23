@@ -1,0 +1,10521 @@
+{
+ "avviso": "Persone, aziende e ricerche inventate. La verità è simulata: vedi docs/MATCHING-100.md.",
+ "metriche": {
+  "tabella": {
+   "top1": 0.23,
+   "top3": 0.5,
+   "top10": 0.78,
+   "mestiere1": 0.242,
+   "mestiere3": 0.537,
+   "mestiere10": 0.821,
+   "nMestiere": 95,
+   "nei10": 0.65,
+   "affinitaTop3": 58.049,
+   "affinitaCaso": 34.221,
+   "affinitaMax": 73.578
+  },
+  "media_prove": {
+   "top1": 0.243,
+   "top3": 0.48,
+   "top10": 0.797,
+   "mestiere1": 0.261,
+   "mestiere3": 0.514,
+   "mestiere10": 0.829,
+   "nMestiere": 95,
+   "nei10": 0.616,
+   "affinitaTop3": 57.57,
+   "affinitaCaso": 34.221,
+   "affinitaMax": 73.578
+  },
+  "minimo_massimo": {
+   "top1": [
+    0.17,
+    0.34
+   ],
+   "top3": [
+    0.37,
+    0.61
+   ],
+   "top10": [
+    0.72,
+    0.86
+   ]
+  },
+  "prove": 30,
+  "solo_dimensioni": {
+   "top1": 0.148,
+   "top3": 0.321,
+   "top10": 0.668,
+   "mestiere1": 0.176,
+   "mestiere3": 0.367,
+   "mestiere10": 0.711,
+   "nMestiere": 95,
+   "nei10": 0.487,
+   "affinitaTop3": 52.724,
+   "affinitaCaso": 34.221,
+   "affinitaMax": 73.578
+  },
+  "solo_mestiere": {
+   "top1": 0.174,
+   "top3": 0.4,
+   "top10": 0.705,
+   "mestiere1": 0.197,
+   "mestiere3": 0.434,
+   "mestiere10": 0.74,
+   "nMestiere": 95,
+   "nei10": 0.514,
+   "affinitaTop3": 53.341,
+   "affinitaCaso": 34.221,
+   "affinitaMax": 73.578
+  },
+  "senza_rumore": {
+   "top1": 0.39,
+   "top3": 0.7,
+   "top10": 0.91
+  }
+ },
+ "ricerche": [
+  {
+   "n": 1,
+   "azienda": "Assicurazioni Valdorana",
+   "settore": "assicurazioni",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Specialista junior pianificazione commerciale – rete agenzie",
+   "livello": "junior",
+   "funzione": "vendite",
+   "bisogno_vero": {
+    "Analisi": 63,
+    "Relazione": 69,
+    "Creatività": 28,
+    "Curiosità": 60,
+    "Leadership": 48,
+    "Metodo": 64,
+    "Concretezza": 42
+   },
+   "profilo_ricavato": {
+    "Analisi": 46,
+    "Relazione": 85,
+    "Creatività": 31,
+    "Curiosità": 65,
+    "Leadership": 32,
+    "Metodo": 56,
+    "Concretezza": 39
+   },
+   "indispensabili": [
+    "fiducia",
+    "dati"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Account manager",
+    "Customer success manager",
+    "Commerciale"
+   ],
+   "match": [
+    {
+     "profilo": "P-099",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 28
+    },
+    {
+     "profilo": "P-023",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-041",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-077",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-033",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-055",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 42
+    },
+    {
+     "profilo": "P-063",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-037",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 39
+    },
+    {
+     "profilo": "P-095",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 33
+    },
+    {
+     "profilo": "P-094",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 2
+    }
+   ],
+   "persona_piu_affine": "P-089",
+   "posto_nel_match": 14
+  },
+  {
+   "n": 2,
+   "azienda": "Tessitura Brunalba",
+   "settore": "tessile",
+   "modo": "famiglia",
+   "compila": "titolare",
+   "titolo": "Responsabile produzione filati",
+   "livello": "guida",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 62,
+    "Relazione": 66,
+    "Creatività": 35,
+    "Curiosità": 35,
+    "Leadership": 80,
+    "Metodo": 95,
+    "Concretezza": 72
+   },
+   "profilo_ricavato": {
+    "Analisi": 54,
+    "Relazione": 56,
+    "Creatività": 29,
+    "Curiosità": 29,
+    "Leadership": 66,
+    "Metodo": 87,
+    "Concretezza": 62
+   },
+   "indispensabili": [
+    "scadenze",
+    "decide"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Operations manager",
+    "Ingegnere di produzione",
+    "Tecnico manutentore"
+   ],
+   "match": [
+    {
+     "profilo": "P-044",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-026",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-032",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-012",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-042",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-024",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-092",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-052",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-062",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 61
+    },
+    {
+     "profilo": "P-016",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 22
+    }
+   ],
+   "persona_piu_affine": "P-092",
+   "posto_nel_match": 7
+  },
+  {
+   "n": 3,
+   "azienda": "Caseificio Prato Lieto",
+   "settore": "alimentare",
+   "modo": "famiglia",
+   "compila": "titolare",
+   "titolo": "Addetto qualità latte e formaggi",
+   "livello": "esperto",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 67,
+    "Relazione": 48,
+    "Creatività": 31,
+    "Curiosità": 38,
+    "Leadership": 60,
+    "Metodo": 88,
+    "Concretezza": 74
+   },
+   "profilo_ricavato": {
+    "Analisi": 71,
+    "Relazione": 29,
+    "Creatività": 30,
+    "Curiosità": 29,
+    "Leadership": 49,
+    "Metodo": 85,
+    "Concretezza": 66
+   },
+   "indispensabili": [
+    "scadenze",
+    "fatti",
+    "avvisa"
+   ],
+   "allarmi": [
+    "parole"
+   ],
+   "ruoli_simili": [
+    "Responsabile qualità",
+    "Software tester (QA)",
+    "Tecnico di laboratorio"
+   ],
+   "match": [
+    {
+     "profilo": "P-032",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 22
+    },
+    {
+     "profilo": "P-016",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-030",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-072",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-012",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-068",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-100",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-098",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-062",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-064",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 14
+    }
+   ],
+   "persona_piu_affine": "P-068",
+   "posto_nel_match": 6
+  },
+  {
+   "n": 4,
+   "azienda": "Nuvolaria Software",
+   "settore": "software",
+   "modo": "startup",
+   "compila": "responsabile",
+   "titolo": "Sviluppatore backend per piattaforma prenotazioni",
+   "livello": "esperto",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 76,
+    "Relazione": 29,
+    "Creatività": 51,
+    "Curiosità": 81,
+    "Leadership": 43,
+    "Metodo": 66,
+    "Concretezza": 44
+   },
+   "profilo_ricavato": {
+    "Analisi": 81,
+    "Relazione": 29,
+    "Creatività": 44,
+    "Curiosità": 71,
+    "Leadership": 49,
+    "Metodo": 57,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "impara",
+    "dati"
+   ],
+   "allarmi": [
+    "blocco"
+   ],
+   "ruoli_simili": [
+    "Sviluppatore software",
+    "Solution architect",
+    "Cloud e DevOps engineer"
+   ],
+   "match": [
+    {
+     "profilo": "P-017",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-070",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-011",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-080",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-034",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-045",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-090",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-086",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 43
+    },
+    {
+     "profilo": "P-002",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-051",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 18
+    }
+   ],
+   "persona_piu_affine": "P-002",
+   "posto_nel_match": 9
+  },
+  {
+   "n": 5,
+   "azienda": "Banca Terre di Mezzo Adriatico",
+   "settore": "banca",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Analista rischio di credito",
+   "livello": "esperto",
+   "funzione": "amministrazione",
+   "bisogno_vero": {
+    "Analisi": 95,
+    "Relazione": 37,
+    "Creatività": 21,
+    "Curiosità": 48,
+    "Leadership": 26,
+    "Metodo": 95,
+    "Concretezza": 17
+   },
+   "profilo_ricavato": {
+    "Analisi": 78,
+    "Relazione": 43,
+    "Creatività": 29,
+    "Curiosità": 56,
+    "Leadership": 29,
+    "Metodo": 89,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "scadenze",
+    "dati"
+   ],
+   "allarmi": [
+    "sensazione"
+   ],
+   "ruoli_simili": [
+    "Controller di gestione",
+    "Compliance officer",
+    "Risk analyst"
+   ],
+   "match": [
+    {
+     "profilo": "P-083",
+     "voto": 93,
+     "fascia": "forte",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-091",
+     "voto": 93,
+     "fascia": "forte",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-049",
+     "voto": 93,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-076",
+     "voto": 92,
+     "fascia": "forte",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-007",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-090",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-086",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-080",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-014",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-040",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 60
+    }
+   ],
+   "persona_piu_affine": "P-049",
+   "posto_nel_match": 3
+  },
+  {
+   "n": 6,
+   "azienda": "Clinica Poggio Sereno",
+   "settore": "sanità",
+   "modo": "cura",
+   "compila": "hr",
+   "titolo": "Infermiere di reparto notturno",
+   "livello": "esperto",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 41,
+    "Relazione": 94,
+    "Creatività": 18,
+    "Curiosità": 40,
+    "Leadership": 41,
+    "Metodo": 86,
+    "Concretezza": 90
+   },
+   "profilo_ricavato": {
+    "Analisi": 41,
+    "Relazione": 70,
+    "Creatività": 29,
+    "Curiosità": 33,
+    "Leadership": 31,
+    "Metodo": 72,
+    "Concretezza": 80
+   },
+   "indispensabili": [
+    "fiducia",
+    "scadenze"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Infermiere",
+    "Store manager",
+    "Commerciale"
+   ],
+   "match": [
+    {
+     "profilo": "P-027",
+     "voto": 91,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-035",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-046",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-060",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-039",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-064",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-075",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-026",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 63
+    },
+    {
+     "profilo": "P-095",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-042",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 19
+    }
+   ],
+   "persona_piu_affine": "P-027",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 7,
+   "azienda": "Officine Tornabuia",
+   "settore": "meccanica",
+   "modo": "cantiere",
+   "compila": "responsabile",
+   "titolo": "Manutentore meccanico di linea",
+   "livello": "esperto",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 59,
+    "Relazione": 40,
+    "Creatività": 30,
+    "Curiosità": 41,
+    "Leadership": 28,
+    "Metodo": 69,
+    "Concretezza": 95
+   },
+   "profilo_ricavato": {
+    "Analisi": 59,
+    "Relazione": 29,
+    "Creatività": 31,
+    "Curiosità": 34,
+    "Leadership": 42,
+    "Metodo": 76,
+    "Concretezza": 87
+   },
+   "indispensabili": [
+    "fatti",
+    "scadenze"
+   ],
+   "allarmi": [
+    "parole"
+   ],
+   "ruoli_simili": [
+    "Elettricista e impiantista",
+    "Tecnico manutentore",
+    "Ingegnere di produzione"
+   ],
+   "match": [
+    {
+     "profilo": "P-100",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-032",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-012",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-042",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-016",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-054",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-030",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-062",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-052",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-026",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 56
+    }
+   ],
+   "persona_piu_affine": "P-100",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 8,
+   "azienda": "Studio Legale Ferrabruna",
+   "settore": "servizi legali",
+   "modo": "procedure",
+   "compila": "titolare",
+   "titolo": "Avvocato contratti d'impresa",
+   "livello": "senior",
+   "funzione": "amministrazione",
+   "bisogno_vero": {
+    "Analisi": 87,
+    "Relazione": 71,
+    "Creatività": 38,
+    "Curiosità": 47,
+    "Leadership": 62,
+    "Metodo": 79,
+    "Concretezza": 10
+   },
+   "profilo_ricavato": {
+    "Analisi": 64,
+    "Relazione": 56,
+    "Creatività": 29,
+    "Curiosità": 49,
+    "Leadership": 54,
+    "Metodo": 73,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "scadenze",
+    "dati",
+    "avvisa"
+   ],
+   "allarmi": [
+    "sensazione"
+   ],
+   "ruoli_simili": [
+    "Compliance officer",
+    "Avvocato",
+    "Funzionario pubblico"
+   ],
+   "match": [
+    {
+     "profilo": "P-040",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-089",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-066",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-007",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-056",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-036",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 42
+    },
+    {
+     "profilo": "P-014",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 33
+    },
+    {
+     "profilo": "P-083",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-085",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 37
+    },
+    {
+     "profilo": "P-074",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 10
+    }
+   ],
+   "persona_piu_affine": "P-040",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 9,
+   "azienda": "Hotel Belriposo Alto",
+   "settore": "ospitalità",
+   "modo": "cura",
+   "compila": "titolare",
+   "titolo": "Responsabile ricevimento",
+   "livello": "guida",
+   "funzione": "servizi",
+   "bisogno_vero": {
+    "Analisi": 39,
+    "Relazione": 95,
+    "Creatività": 38,
+    "Curiosità": 48,
+    "Leadership": 92,
+    "Metodo": 83,
+    "Concretezza": 66
+   },
+   "profilo_ricavato": {
+    "Analisi": 34,
+    "Relazione": 71,
+    "Creatività": 35,
+    "Curiosità": 42,
+    "Leadership": 82,
+    "Metodo": 56,
+    "Concretezza": 35
+   },
+   "indispensabili": [
+    "fiducia",
+    "decide"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Hotel manager",
+    "Office manager",
+    "Store manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-078",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-071",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-044",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-092",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-075",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-026",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-013",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 20
+    },
+    {
+     "profilo": "P-039",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-060",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-053",
+     "voto": 66,
+     "fascia": "debole",
+     "posto_vero": 13
+    }
+   ],
+   "persona_piu_affine": "P-060",
+   "posto_nel_match": 9
+  },
+  {
+   "n": 10,
+   "azienda": "Trattoria Quattro Pentole",
+   "settore": "ristorazione",
+   "modo": "famiglia",
+   "compila": "titolare",
+   "titolo": "Cuoco capo partita",
+   "livello": "esperto",
+   "funzione": "servizi",
+   "bisogno_vero": {
+    "Analisi": 31,
+    "Relazione": 58,
+    "Creatività": 79,
+    "Curiosità": 50,
+    "Leadership": 73,
+    "Metodo": 60,
+    "Concretezza": 95
+   },
+   "profilo_ricavato": {
+    "Analisi": 30,
+    "Relazione": 54,
+    "Creatività": 66,
+    "Curiosità": 31,
+    "Leadership": 66,
+    "Metodo": 40,
+    "Concretezza": 87
+   },
+   "indispensabili": [
+    "alternative",
+    "fatti"
+   ],
+   "allarmi": [
+    "parole"
+   ],
+   "ruoli_simili": [
+    "Chef",
+    "Store manager",
+    "Hotel manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-057",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-065",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-031",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-093",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-042",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-069",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-092",
+     "voto": 63,
+     "fascia": "debole",
+     "posto_vero": 54
+    },
+    {
+     "profilo": "P-026",
+     "voto": 62,
+     "fascia": "debole",
+     "posto_vero": 63
+    },
+    {
+     "profilo": "P-005",
+     "voto": 61,
+     "fascia": "debole",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-078",
+     "voto": 59,
+     "fascia": "debole",
+     "posto_vero": 18
+    }
+   ],
+   "persona_piu_affine": "P-031",
+   "posto_nel_match": 3
+  },
+  {
+   "n": 11,
+   "azienda": "Agenzia Lampadina Blu",
+   "settore": "comunicazione",
+   "modo": "creativa",
+   "compila": "responsabile",
+   "titolo": "Copywriter per campagne digitali",
+   "livello": "esperto",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 41,
+    "Relazione": 40,
+    "Creatività": 95,
+    "Curiosità": 74,
+    "Leadership": 29,
+    "Metodo": 41,
+    "Concretezza": 23
+   },
+   "profilo_ricavato": {
+    "Analisi": 43,
+    "Relazione": 57,
+    "Creatività": 87,
+    "Curiosità": 71,
+    "Leadership": 30,
+    "Metodo": 40,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "alternative",
+    "impara"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Copywriter",
+    "Content strategist",
+    "Giornalista"
+   ],
+   "match": [
+    {
+     "profilo": "P-001",
+     "voto": 92,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-061",
+     "voto": 91,
+     "fascia": "forte",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-087",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-079",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-019",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-009",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-073",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-029",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-097",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-067",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 17
+    }
+   ],
+   "persona_piu_affine": "P-001",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 12,
+   "azienda": "Mobilificio Corte Rovere",
+   "settore": "arredamento",
+   "modo": "famiglia",
+   "compila": "titolare",
+   "titolo": "Progettista di cucine su misura",
+   "livello": "esperto",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 60,
+    "Relazione": 49,
+    "Creatività": 78,
+    "Curiosità": 59,
+    "Leadership": 38,
+    "Metodo": 72,
+    "Concretezza": 78
+   },
+   "profilo_ricavato": {
+    "Analisi": 41,
+    "Relazione": 55,
+    "Creatività": 49,
+    "Curiosità": 33,
+    "Leadership": 37,
+    "Metodo": 66,
+    "Concretezza": 80
+   },
+   "indispensabili": [
+    "fatti",
+    "dati",
+    "avvisa"
+   ],
+   "allarmi": [
+    "pezzi"
+   ],
+   "ruoli_simili": [
+    "Ingegnere di produzione",
+    "Ingegnere progettista",
+    "Elettricista e impiantista"
+   ],
+   "match": [
+    {
+     "profilo": "P-032",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 40
+    },
+    {
+     "profilo": "P-100",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-012",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-048",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-030",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-062",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-054",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-016",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-042",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-024",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 12
+    }
+   ],
+   "persona_piu_affine": "P-018",
+   "posto_nel_match": 19
+  },
+  {
+   "n": 13,
+   "azienda": "Logistica Tre Valichi",
+   "settore": "trasporti",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Pianificatore flotta e consegne",
+   "livello": "esperto",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 75,
+    "Relazione": 50,
+    "Creatività": 20,
+    "Curiosità": 41,
+    "Leadership": 53,
+    "Metodo": 95,
+    "Concretezza": 61
+   },
+   "profilo_ricavato": {
+    "Analisi": 64,
+    "Relazione": 29,
+    "Creatività": 29,
+    "Curiosità": 29,
+    "Leadership": 49,
+    "Metodo": 89,
+    "Concretezza": 69
+   },
+   "indispensabili": [
+    "scadenze",
+    "dati",
+    "avvisa"
+   ],
+   "allarmi": [
+    "pezzi"
+   ],
+   "ruoli_simili": [
+    "Specialista di logistica",
+    "Operations manager",
+    "Responsabile qualità"
+   ],
+   "match": [
+    {
+     "profilo": "P-016",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-032",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-012",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-068",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-072",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-024",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-030",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-044",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 54
+    },
+    {
+     "profilo": "P-062",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-026",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 40
+    }
+   ],
+   "persona_piu_affine": "P-016",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 14,
+   "azienda": "Energia Colle Ventoso",
+   "settore": "energia",
+   "modo": "cantiere",
+   "compila": "responsabile",
+   "titolo": "Tecnico installatore impianti fotovoltaici",
+   "livello": "junior",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 61,
+    "Relazione": 37,
+    "Creatività": 22,
+    "Curiosità": 36,
+    "Leadership": 32,
+    "Metodo": 81,
+    "Concretezza": 95
+   },
+   "profilo_ricavato": {
+    "Analisi": 60,
+    "Relazione": 29,
+    "Creatività": 30,
+    "Curiosità": 29,
+    "Leadership": 42,
+    "Metodo": 81,
+    "Concretezza": 87
+   },
+   "indispensabili": [
+    "fatti",
+    "scadenze"
+   ],
+   "allarmi": [
+    "parole"
+   ],
+   "ruoli_simili": [
+    "Elettricista e impiantista",
+    "Tecnico manutentore",
+    "Tecnico delle energie rinnovabili"
+   ],
+   "match": [
+    {
+     "profilo": "P-054",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-100",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-030",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-042",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-012",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-062",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-032",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-052",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-016",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-035",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 26
+    }
+   ],
+   "persona_piu_affine": "P-024",
+   "posto_nel_match": 13
+  },
+  {
+   "n": 15,
+   "azienda": "Cooperativa Mani Vicine",
+   "settore": "sociale",
+   "modo": "cura",
+   "compila": "responsabile",
+   "titolo": "Educatore per centro pomeridiano",
+   "livello": "junior",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 26,
+    "Relazione": 95,
+    "Creatività": 68,
+    "Curiosità": 41,
+    "Leadership": 52,
+    "Metodo": 51,
+    "Concretezza": 69
+   },
+   "profilo_ricavato": {
+    "Analisi": 29,
+    "Relazione": 89,
+    "Creatività": 57,
+    "Curiosità": 32,
+    "Leadership": 39,
+    "Metodo": 41,
+    "Concretezza": 66
+   },
+   "indispensabili": [
+    "fiducia",
+    "alternative",
+    "avvisa"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Educatore",
+    "Insegnante",
+    "Assistente sociale"
+   ],
+   "match": [
+    {
+     "profilo": "P-046",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-069",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-013",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-043",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-021",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 28
+    },
+    {
+     "profilo": "P-025",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-096",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 59
+    },
+    {
+     "profilo": "P-095",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-057",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-033",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 20
+    }
+   ],
+   "persona_piu_affine": "P-013",
+   "posto_nel_match": 3
+  },
+  {
+   "n": 16,
+   "azienda": "Farmacia Olmo Grande",
+   "settore": "salute",
+   "modo": "cura",
+   "compila": "titolare",
+   "titolo": "Farmacista al banco",
+   "livello": "esperto",
+   "funzione": "servizi",
+   "bisogno_vero": {
+    "Analisi": 55,
+    "Relazione": 88,
+    "Creatività": 30,
+    "Curiosità": 55,
+    "Leadership": 45,
+    "Metodo": 90,
+    "Concretezza": 57
+   },
+   "profilo_ricavato": {
+    "Analisi": 47,
+    "Relazione": 88,
+    "Creatività": 30,
+    "Curiosità": 46,
+    "Leadership": 33,
+    "Metodo": 64,
+    "Concretezza": 46
+   },
+   "indispensabili": [
+    "scadenze",
+    "fiducia",
+    "avvisa"
+   ],
+   "allarmi": [
+    "pezzi"
+   ],
+   "ruoli_simili": [
+    "Farmacista",
+    "Hotel manager",
+    "Store manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-039",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-064",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-075",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-060",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-008",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-027",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-038",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-023",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-035",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-077",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 9
+    }
+   ],
+   "persona_piu_affine": "P-039",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 17,
+   "azienda": "Profumeria Vetrochiaro",
+   "settore": "retail",
+   "modo": "vendita",
+   "compila": "hr",
+   "titolo": "Store manager punto vendita centro",
+   "livello": "guida",
+   "funzione": "servizi",
+   "bisogno_vero": {
+    "Analisi": 44,
+    "Relazione": 77,
+    "Creatività": 26,
+    "Curiosità": 37,
+    "Leadership": 89,
+    "Metodo": 73,
+    "Concretezza": 82
+   },
+   "profilo_ricavato": {
+    "Analisi": 37,
+    "Relazione": 56,
+    "Creatività": 32,
+    "Curiosità": 31,
+    "Leadership": 68,
+    "Metodo": 63,
+    "Concretezza": 69
+   },
+   "indispensabili": [
+    "fiducia",
+    "decide"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Store manager",
+    "Commerciale",
+    "Account manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-078",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-026",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-092",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-042",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-044",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-075",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-013",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 28
+    },
+    {
+     "profilo": "P-060",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-035",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 31
+    },
+    {
+     "profilo": "P-027",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 25
+    }
+   ],
+   "persona_piu_affine": "P-078",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 18,
+   "azienda": "Vini Collina Storta",
+   "settore": "agricoltura",
+   "modo": "famiglia",
+   "compila": "titolare",
+   "titolo": "Agronomo per vigneto",
+   "livello": "esperto",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 59,
+    "Relazione": 51,
+    "Creatività": 37,
+    "Curiosità": 70,
+    "Leadership": 37,
+    "Metodo": 56,
+    "Concretezza": 93
+   },
+   "profilo_ricavato": {
+    "Analisi": 63,
+    "Relazione": 32,
+    "Creatività": 30,
+    "Curiosità": 59,
+    "Leadership": 54,
+    "Metodo": 48,
+    "Concretezza": 78
+   },
+   "indispensabili": [
+    "impara",
+    "fatti"
+   ],
+   "allarmi": [
+    "parole"
+   ],
+   "ruoli_simili": [
+    "Agronomo",
+    "Tecnico delle energie rinnovabili",
+    "Ingegnere di produzione"
+   ],
+   "match": [
+    {
+     "profilo": "P-054",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-052",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-100",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-084",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-024",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-032",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-012",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-018",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-064",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-016",
+     "voto": 67,
+     "fascia": "debole",
+     "posto_vero": 5
+    }
+   ],
+   "persona_piu_affine": "P-052",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 19,
+   "azienda": "Gioielli Oradimare",
+   "settore": "lusso",
+   "modo": "creativa",
+   "compila": "titolare",
+   "titolo": "Brand manager linea sposa",
+   "livello": "senior",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 50,
+    "Relazione": 66,
+    "Creatività": 80,
+    "Curiosità": 66,
+    "Leadership": 63,
+    "Metodo": 45,
+    "Concretezza": 35
+   },
+   "profilo_ricavato": {
+    "Analisi": 33,
+    "Relazione": 54,
+    "Creatività": 87,
+    "Curiosità": 58,
+    "Leadership": 49,
+    "Metodo": 46,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "alternative",
+    "fiducia",
+    "avvisa"
+   ],
+   "allarmi": [
+    "attesa"
+   ],
+   "ruoli_simili": [
+    "Brand manager",
+    "Marketing specialist",
+    "Performance marketing specialist"
+   ],
+   "match": [
+    {
+     "profilo": "P-015",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-087",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 20
+    },
+    {
+     "profilo": "P-019",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-061",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-082",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-079",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-001",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 72
+    },
+    {
+     "profilo": "P-009",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-021",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-043",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 11
+    }
+   ],
+   "persona_piu_affine": "P-015",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 20,
+   "azienda": "Mercati Fontechiara",
+   "settore": "grande distribuzione",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Buyer ortofrutta",
+   "livello": "esperto",
+   "funzione": "vendite",
+   "bisogno_vero": {
+    "Analisi": 92,
+    "Relazione": 57,
+    "Creatività": 36,
+    "Curiosità": 53,
+    "Leadership": 60,
+    "Metodo": 70,
+    "Concretezza": 42
+   },
+   "profilo_ricavato": {
+    "Analisi": 87,
+    "Relazione": 39,
+    "Creatività": 30,
+    "Curiosità": 45,
+    "Leadership": 48,
+    "Metodo": 67,
+    "Concretezza": 42
+   },
+   "indispensabili": [
+    "dati",
+    "scadenze"
+   ],
+   "allarmi": [
+    "sensazione"
+   ],
+   "ruoli_simili": [
+    "Buyer e category manager",
+    "Specialista di logistica",
+    "Consulente finanziario"
+   ],
+   "match": [
+    {
+     "profilo": "P-016",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-024",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 68
+    },
+    {
+     "profilo": "P-012",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 47
+    },
+    {
+     "profilo": "P-056",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-032",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 43
+    },
+    {
+     "profilo": "P-089",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-068",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 27
+    },
+    {
+     "profilo": "P-007",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-072",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-066",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 14
+    }
+   ],
+   "persona_piu_affine": "P-056",
+   "posto_nel_match": 4
+  },
+  {
+   "n": 21,
+   "azienda": "Consulenza Bussola Nord",
+   "settore": "consulenza",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Consulente organizzazione aziendale",
+   "livello": "senior",
+   "funzione": "altro",
+   "bisogno_vero": {
+    "Analisi": 86,
+    "Relazione": 73,
+    "Creatività": 51,
+    "Curiosità": 71,
+    "Leadership": 73,
+    "Metodo": 70,
+    "Concretezza": 32
+   },
+   "profilo_ricavato": {
+    "Analisi": 71,
+    "Relazione": 66,
+    "Creatività": 36,
+    "Curiosità": 57,
+    "Leadership": 66,
+    "Metodo": 52,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "decide",
+    "dati",
+    "avvisa"
+   ],
+   "allarmi": [
+    "sensazione"
+   ],
+   "ruoli_simili": [
+    "Consulente di management",
+    "Avvocato",
+    "Buyer e category manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-066",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-036",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-089",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-040",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-004",
+     "voto": 63,
+     "fascia": "debole",
+     "posto_vero": 65
+    },
+    {
+     "profilo": "P-056",
+     "voto": 59,
+     "fascia": "debole",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-047",
+     "voto": 58,
+     "fascia": "debole",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-058",
+     "voto": 58,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-099",
+     "voto": 56,
+     "fascia": "debole",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-050",
+     "voto": 54,
+     "fascia": "debole",
+     "posto_vero": 13
+    }
+   ],
+   "persona_piu_affine": "P-066",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 22,
+   "azienda": "Assist Tredici",
+   "settore": "servizi digitali",
+   "modo": "vendita",
+   "compila": "responsabile",
+   "titolo": "Customer success per clienti business",
+   "livello": "esperto",
+   "funzione": "vendite",
+   "bisogno_vero": {
+    "Analisi": 53,
+    "Relazione": 92,
+    "Creatività": 41,
+    "Curiosità": 44,
+    "Leadership": 56,
+    "Metodo": 59,
+    "Concretezza": 27
+   },
+   "profilo_ricavato": {
+    "Analisi": 43,
+    "Relazione": 89,
+    "Creatività": 33,
+    "Curiosità": 46,
+    "Leadership": 49,
+    "Metodo": 58,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "fiducia",
+    "scadenze"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Account manager",
+    "Customer success manager",
+    "Commerciale"
+   ],
+   "match": [
+    {
+     "profilo": "P-099",
+     "voto": 92,
+     "fascia": "forte",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-023",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-077",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-037",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-055",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-095",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-033",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-075",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-008",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-036",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 4
+    }
+   ],
+   "persona_piu_affine": "P-077",
+   "posto_nel_match": 3
+  },
+  {
+   "n": 23,
+   "azienda": "Edizioni Carta Lunga",
+   "settore": "editoria",
+   "modo": "creativa",
+   "compila": "responsabile",
+   "titolo": "Redattore di cronaca locale",
+   "livello": "junior",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 60,
+    "Relazione": 70,
+    "Creatività": 89,
+    "Curiosità": 93,
+    "Leadership": 29,
+    "Metodo": 43,
+    "Concretezza": 40
+   },
+   "profilo_ricavato": {
+    "Analisi": 33,
+    "Relazione": 64,
+    "Creatività": 78,
+    "Curiosità": 87,
+    "Leadership": 33,
+    "Metodo": 33,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "impara",
+    "fiducia",
+    "avvisa"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Giornalista",
+    "Copywriter",
+    "Content strategist"
+   ],
+   "match": [
+    {
+     "profilo": "P-001",
+     "voto": 92,
+     "fascia": "forte",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-029",
+     "voto": 91,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-079",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-061",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-073",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-087",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-067",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-097",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-019",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-009",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 22
+    }
+   ],
+   "persona_piu_affine": "P-029",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 24,
+   "azienda": "Musei Riuniti Valscura",
+   "settore": "cultura",
+   "modo": "procedure",
+   "compila": "titolare",
+   "titolo": "Curatore mostre temporanee",
+   "livello": "senior",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 68,
+    "Relazione": 54,
+    "Creatività": 78,
+    "Curiosità": 95,
+    "Leadership": 39,
+    "Metodo": 69,
+    "Concretezza": 41
+   },
+   "profilo_ricavato": {
+    "Analisi": 55,
+    "Relazione": 49,
+    "Creatività": 66,
+    "Curiosità": 86,
+    "Leadership": 33,
+    "Metodo": 48,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "impara",
+    "alternative",
+    "avvisa"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Giornalista",
+    "UX Researcher",
+    "Content strategist"
+   ],
+   "match": [
+    {
+     "profilo": "P-079",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-087",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-073",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-067",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-010",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-061",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-019",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-001",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 91
+    },
+    {
+     "profilo": "P-029",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-009",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 13
+    }
+   ],
+   "persona_piu_affine": "P-017",
+   "posto_nel_match": 15
+  },
+  {
+   "n": 25,
+   "azienda": "Scuola Arcobaleno Fermo",
+   "settore": "istruzione",
+   "modo": "cura",
+   "compila": "titolare",
+   "titolo": "Docente di lettere",
+   "livello": "esperto",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 46,
+    "Relazione": 95,
+    "Creatività": 57,
+    "Curiosità": 66,
+    "Leadership": 72,
+    "Metodo": 60,
+    "Concretezza": 48
+   },
+   "profilo_ricavato": {
+    "Analisi": 35,
+    "Relazione": 82,
+    "Creatività": 34,
+    "Curiosità": 64,
+    "Leadership": 62,
+    "Metodo": 47,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "fiducia",
+    "scadenze",
+    "avvisa"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Orientatore e career coach",
+    "Formatore",
+    "Insegnante"
+   ],
+   "match": [
+    {
+     "profilo": "P-050",
+     "voto": 91,
+     "fascia": "forte",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-081",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 22
+    },
+    {
+     "profilo": "P-043",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-036",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-025",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-021",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-095",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-041",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-063",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-033",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 25
+    }
+   ],
+   "persona_piu_affine": "P-095",
+   "posto_nel_match": 7
+  },
+  {
+   "n": 26,
+   "azienda": "Laboratori Quarzovivo",
+   "settore": "chimica",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Tecnico di laboratorio analisi",
+   "livello": "junior",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 74,
+    "Relazione": 40,
+    "Creatività": 21,
+    "Curiosità": 47,
+    "Leadership": 12,
+    "Metodo": 95,
+    "Concretezza": 83
+   },
+   "profilo_ricavato": {
+    "Analisi": 59,
+    "Relazione": 40,
+    "Creatività": 30,
+    "Curiosità": 33,
+    "Leadership": 29,
+    "Metodo": 89,
+    "Concretezza": 76
+   },
+   "indispensabili": [
+    "fatti",
+    "scadenze"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Tecnico di laboratorio",
+    "Responsabile qualità",
+    "Controller di gestione"
+   ],
+   "match": [
+    {
+     "profilo": "P-030",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-016",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-064",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-032",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-012",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-054",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-072",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-007",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 38
+    },
+    {
+     "profilo": "P-068",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-100",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 5
+    }
+   ],
+   "persona_piu_affine": "P-098",
+   "posto_nel_match": 11
+  },
+  {
+   "n": 27,
+   "azienda": "Biofrontiera Lab",
+   "settore": "biotecnologie",
+   "modo": "startup",
+   "compila": "responsabile",
+   "titolo": "Ricercatore biologia molecolare",
+   "livello": "senior",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 85,
+    "Relazione": 25,
+    "Creatività": 69,
+    "Curiosità": 95,
+    "Leadership": 50,
+    "Metodo": 63,
+    "Concretezza": 61
+   },
+   "profilo_ricavato": {
+    "Analisi": 87,
+    "Relazione": 29,
+    "Creatività": 45,
+    "Curiosità": 75,
+    "Leadership": 46,
+    "Metodo": 50,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "impara",
+    "dati"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Ricercatore scientifico",
+    "Ingegnere progettista",
+    "Data Scientist"
+   ],
+   "match": [
+    {
+     "profilo": "P-070",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-028",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-017",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-045",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-002",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 31
+    },
+    {
+     "profilo": "P-018",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-034",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-062",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-086",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 87
+    },
+    {
+     "profilo": "P-080",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 47
+    }
+   ],
+   "persona_piu_affine": "P-045",
+   "posto_nel_match": 4
+  },
+  {
+   "n": 28,
+   "azienda": "Costruzioni Pietradura Bassa",
+   "settore": "edilizia",
+   "modo": "cantiere",
+   "compila": "titolare",
+   "titolo": "Capocantiere opere civili",
+   "livello": "guida",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 50,
+    "Relazione": 54,
+    "Creatività": 27,
+    "Curiosità": 30,
+    "Leadership": 75,
+    "Metodo": 81,
+    "Concretezza": 95
+   },
+   "profilo_ricavato": {
+    "Analisi": 48,
+    "Relazione": 32,
+    "Creatività": 33,
+    "Curiosità": 29,
+    "Leadership": 66,
+    "Metodo": 71,
+    "Concretezza": 80
+   },
+   "indispensabili": [
+    "scadenze",
+    "fatti"
+   ],
+   "allarmi": [
+    "attesa"
+   ],
+   "ruoli_simili": [
+    "Geometra e tecnico di cantiere",
+    "Architetto",
+    "Elettricista e impiantista"
+   ],
+   "match": [
+    {
+     "profilo": "P-042",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-026",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-052",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-092",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-024",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-012",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-035",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 35
+    },
+    {
+     "profilo": "P-032",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-044",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-048",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 11
+    }
+   ],
+   "persona_piu_affine": "P-042",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 29,
+   "azienda": "Studio Architetti Lineaquieta",
+   "settore": "architettura",
+   "modo": "creativa",
+   "compila": "titolare",
+   "titolo": "Architetto d'interni",
+   "livello": "esperto",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 56,
+    "Relazione": 62,
+    "Creatività": 95,
+    "Curiosità": 76,
+    "Leadership": 56,
+    "Metodo": 65,
+    "Concretezza": 66
+   },
+   "profilo_ricavato": {
+    "Analisi": 43,
+    "Relazione": 54,
+    "Creatività": 75,
+    "Curiosità": 66,
+    "Leadership": 32,
+    "Metodo": 44,
+    "Concretezza": 46
+   },
+   "indispensabili": [
+    "impara",
+    "alternative",
+    "avvisa"
+   ],
+   "allarmi": [
+    "fotocopia"
+   ],
+   "ruoli_simili": [
+    "Graphic e UI designer",
+    "Architetto",
+    "UX Designer"
+   ],
+   "match": [
+    {
+     "profilo": "P-019",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-005",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 32
+    },
+    {
+     "profilo": "P-093",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 38
+    },
+    {
+     "profilo": "P-061",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-001",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 84
+    },
+    {
+     "profilo": "P-087",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-029",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-009",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-073",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 20
+    },
+    {
+     "profilo": "P-065",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 24
+    }
+   ],
+   "persona_piu_affine": "P-018",
+   "posto_nel_match": 12
+  },
+  {
+   "n": 30,
+   "azienda": "Personalmente Selezione",
+   "settore": "risorse umane",
+   "modo": "vendita",
+   "compila": "responsabile",
+   "titolo": "Recruiter profili tecnici",
+   "livello": "esperto",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 38,
+    "Relazione": 95,
+    "Creatività": 39,
+    "Curiosità": 49,
+    "Leadership": 55,
+    "Metodo": 57,
+    "Concretezza": 37
+   },
+   "profilo_ricavato": {
+    "Analisi": 36,
+    "Relazione": 89,
+    "Creatività": 37,
+    "Curiosità": 37,
+    "Leadership": 55,
+    "Metodo": 52,
+    "Concretezza": 44
+   },
+   "indispensabili": [
+    "fiducia",
+    "scadenze"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Recruiter",
+    "HR generalist",
+    "Assistente sociale"
+   ],
+   "match": [
+    {
+     "profilo": "P-095",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-033",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 25
+    },
+    {
+     "profilo": "P-050",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-037",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-023",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-025",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-071",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 47
+    },
+    {
+     "profilo": "P-055",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-063",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 22
+    },
+    {
+     "profilo": "P-008",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 2
+    }
+   ],
+   "persona_piu_affine": "P-023",
+   "posto_nel_match": 5
+  },
+  {
+   "n": 31,
+   "azienda": "Ceramiche Terracava",
+   "settore": "ceramica",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Impiegato contabilità fornitori",
+   "livello": "junior",
+   "funzione": "amministrazione",
+   "bisogno_vero": {
+    "Analisi": 68,
+    "Relazione": 34,
+    "Creatività": 10,
+    "Curiosità": 23,
+    "Leadership": 12,
+    "Metodo": 95,
+    "Concretezza": 26
+   },
+   "profilo_ricavato": {
+    "Analisi": 78,
+    "Relazione": 46,
+    "Creatività": 29,
+    "Curiosità": 29,
+    "Leadership": 29,
+    "Metodo": 89,
+    "Concretezza": 55
+   },
+   "indispensabili": [
+    "scadenze",
+    "dati"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Impiegato amministrativo e contabile",
+    "Revisore contabile (auditor)",
+    "Commercialista"
+   ],
+   "match": [
+    {
+     "profilo": "P-038",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-083",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-049",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-007",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-014",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-076",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-074",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-030",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 37
+    },
+    {
+     "profilo": "P-016",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-068",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 29
+    }
+   ],
+   "persona_piu_affine": "P-014",
+   "posto_nel_match": 5
+  },
+  {
+   "n": 32,
+   "azienda": "Studio Contabile Millerighe",
+   "settore": "servizi contabili",
+   "modo": "procedure",
+   "compila": "titolare",
+   "titolo": "Consulente fiscale per piccole imprese",
+   "livello": "esperto",
+   "funzione": "amministrazione",
+   "bisogno_vero": {
+    "Analisi": 89,
+    "Relazione": 70,
+    "Creatività": 22,
+    "Curiosità": 41,
+    "Leadership": 48,
+    "Metodo": 95,
+    "Concretezza": 17
+   },
+   "profilo_ricavato": {
+    "Analisi": 86,
+    "Relazione": 35,
+    "Creatività": 29,
+    "Curiosità": 56,
+    "Leadership": 43,
+    "Metodo": 79,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "dati",
+    "scadenze"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Commercialista",
+    "Impiegato amministrativo e contabile",
+    "Consulente di management"
+   ],
+   "match": [
+    {
+     "profilo": "P-083",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-038",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-076",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 28
+    },
+    {
+     "profilo": "P-049",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-066",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 38
+    },
+    {
+     "profilo": "P-007",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-074",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-014",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-068",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 31
+    },
+    {
+     "profilo": "P-091",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 34
+    }
+   ],
+   "persona_piu_affine": "P-083",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 33,
+   "azienda": "Pagafacile Tre",
+   "settore": "pagamenti",
+   "modo": "startup",
+   "compila": "titolare",
+   "titolo": "Product manager app pagamenti",
+   "livello": "senior",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 62,
+    "Relazione": 62,
+    "Creatività": 62,
+    "Curiosità": 66,
+    "Leadership": 91,
+    "Metodo": 60,
+    "Concretezza": 25
+   },
+   "profilo_ricavato": {
+    "Analisi": 66,
+    "Relazione": 29,
+    "Creatività": 54,
+    "Curiosità": 67,
+    "Leadership": 76,
+    "Metodo": 41,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "decide",
+    "scadenze",
+    "avvisa"
+   ],
+   "allarmi": [
+    "fotocopia"
+   ],
+   "ruoli_simili": [
+    "Product Manager",
+    "Solution architect",
+    "Brand manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-022",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-017",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 43
+    },
+    {
+     "profilo": "P-015",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-051",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 66
+    },
+    {
+     "profilo": "P-088",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-097",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-053",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-002",
+     "voto": 67,
+     "fascia": "debole",
+     "posto_vero": 95
+    },
+    {
+     "profilo": "P-070",
+     "voto": 67,
+     "fascia": "debole",
+     "posto_vero": 55
+    },
+    {
+     "profilo": "P-058",
+     "voto": 66,
+     "fascia": "debole",
+     "posto_vero": 16
+    }
+   ],
+   "persona_piu_affine": "P-047",
+   "posto_nel_match": 20
+  },
+  {
+   "n": 34,
+   "azienda": "Fiera Altopiano",
+   "settore": "eventi",
+   "modo": "vendita",
+   "compila": "responsabile",
+   "titolo": "Event manager congressi",
+   "livello": "esperto",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 40,
+    "Relazione": 81,
+    "Creatività": 64,
+    "Curiosità": 49,
+    "Leadership": 76,
+    "Metodo": 76,
+    "Concretezza": 67
+   },
+   "profilo_ricavato": {
+    "Analisi": 32,
+    "Relazione": 68,
+    "Creatività": 41,
+    "Curiosità": 33,
+    "Leadership": 80,
+    "Metodo": 66,
+    "Concretezza": 51
+   },
+   "indispensabili": [
+    "fiducia",
+    "decide"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Event manager",
+    "Product Owner",
+    "Addetto stampa e PR"
+   ],
+   "match": [
+    {
+     "profilo": "P-071",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-026",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 65
+    },
+    {
+     "profilo": "P-078",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-013",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-053",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 51
+    },
+    {
+     "profilo": "P-092",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 53
+    },
+    {
+     "profilo": "P-027",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 32
+    },
+    {
+     "profilo": "P-044",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 46
+    },
+    {
+     "profilo": "P-042",
+     "voto": 67,
+     "fascia": "debole",
+     "posto_vero": 20
+    },
+    {
+     "profilo": "P-082",
+     "voto": 67,
+     "fascia": "debole",
+     "posto_vero": 5
+    }
+   ],
+   "persona_piu_affine": "P-071",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 35,
+   "azienda": "Compagnia Turistica Ventomite",
+   "settore": "turismo",
+   "modo": "cura",
+   "compila": "titolare",
+   "titolo": "Creatore di itinerari di viaggio",
+   "livello": "esperto",
+   "funzione": "servizi",
+   "bisogno_vero": {
+    "Analisi": 39,
+    "Relazione": 81,
+    "Creatività": 81,
+    "Curiosità": 79,
+    "Leadership": 55,
+    "Metodo": 59,
+    "Concretezza": 38
+   },
+   "profilo_ricavato": {
+    "Analisi": 29,
+    "Relazione": 62,
+    "Creatività": 69,
+    "Curiosità": 68,
+    "Leadership": 44,
+    "Metodo": 48,
+    "Concretezza": 39
+   },
+   "indispensabili": [
+    "alternative",
+    "fiducia"
+   ],
+   "allarmi": [
+    "blocco"
+   ],
+   "ruoli_simili": [
+    "Travel designer",
+    "Chef",
+    "Hotel manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-029",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-061",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-021",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-084",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-087",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-081",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-001",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 55
+    },
+    {
+     "profilo": "P-067",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-073",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-020",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 45
+    }
+   ],
+   "persona_piu_affine": "P-061",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 36,
+   "azienda": "Onda Piena Social",
+   "settore": "comunicazione",
+   "modo": "creativa",
+   "compila": "responsabile",
+   "titolo": "Social media manager settore cibo",
+   "livello": "junior",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 49,
+    "Relazione": 70,
+    "Creatività": 95,
+    "Curiosità": 71,
+    "Leadership": 38,
+    "Metodo": 49,
+    "Concretezza": 31
+   },
+   "profilo_ricavato": {
+    "Analisi": 33,
+    "Relazione": 76,
+    "Creatività": 87,
+    "Curiosità": 63,
+    "Leadership": 32,
+    "Metodo": 36,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "alternative",
+    "fiducia"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Social media manager",
+    "Content strategist",
+    "Copywriter"
+   ],
+   "match": [
+    {
+     "profilo": "P-001",
+     "voto": 91,
+     "fascia": "forte",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-061",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-029",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-087",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-073",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-079",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-019",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-009",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-067",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-097",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 13
+    }
+   ],
+   "persona_piu_affine": "P-019",
+   "posto_nel_match": 7
+  },
+  {
+   "n": 37,
+   "azienda": "Dati e Rotte",
+   "settore": "dati",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Data analyst mobilità urbana",
+   "livello": "esperto",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 95,
+    "Relazione": 31,
+    "Creatività": 30,
+    "Curiosità": 65,
+    "Leadership": 36,
+    "Metodo": 79,
+    "Concretezza": 30
+   },
+   "profilo_ricavato": {
+    "Analisi": 87,
+    "Relazione": 29,
+    "Creatività": 29,
+    "Curiosità": 62,
+    "Leadership": 42,
+    "Metodo": 78,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "dati",
+    "scadenze"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Data Analyst",
+    "Controller di gestione",
+    "Data Scientist"
+   ],
+   "match": [
+    {
+     "profilo": "P-080",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-091",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-090",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-086",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-049",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-076",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-083",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-011",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-017",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 39
+    },
+    {
+     "profilo": "P-034",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 17
+    }
+   ],
+   "persona_piu_affine": "P-090",
+   "posto_nel_match": 3
+  },
+  {
+   "n": 38,
+   "azienda": "Meteo Orizzonte",
+   "settore": "tecnologia",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Data scientist previsioni",
+   "livello": "senior",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 95,
+    "Relazione": 26,
+    "Creatività": 60,
+    "Curiosità": 79,
+    "Leadership": 24,
+    "Metodo": 53,
+    "Concretezza": 19
+   },
+   "profilo_ricavato": {
+    "Analisi": 86,
+    "Relazione": 29,
+    "Creatività": 38,
+    "Curiosità": 86,
+    "Leadership": 44,
+    "Metodo": 49,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "dati",
+    "impara",
+    "avvisa"
+   ],
+   "allarmi": [
+    "blocco"
+   ],
+   "ruoli_simili": [
+    "Data Scientist",
+    "Data Analyst",
+    "Ricercatore di mercato"
+   ],
+   "match": [
+    {
+     "profilo": "P-091",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-080",
+     "voto": 85,
+     "fascia": "buono",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-086",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-017",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 29
+    },
+    {
+     "profilo": "P-059",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 57
+    },
+    {
+     "profilo": "P-070",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-028",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-010",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-066",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-022",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 14
+    }
+   ],
+   "persona_piu_affine": "P-091",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 39,
+   "azienda": "Scudo Digitale Est",
+   "settore": "sicurezza informatica",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Specialista sicurezza informatica",
+   "livello": "esperto",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 86,
+    "Relazione": 26,
+    "Creatività": 35,
+    "Curiosità": 68,
+    "Leadership": 23,
+    "Metodo": 82,
+    "Concretezza": 33
+   },
+   "profilo_ricavato": {
+    "Analisi": 86,
+    "Relazione": 40,
+    "Creatività": 29,
+    "Curiosità": 67,
+    "Leadership": 29,
+    "Metodo": 76,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "scadenze",
+    "impara",
+    "avvisa"
+   ],
+   "allarmi": [
+    "sensazione"
+   ],
+   "ruoli_simili": [
+    "Esperto di cybersecurity",
+    "Cloud e DevOps engineer",
+    "Data Analyst"
+   ],
+   "match": [
+    {
+     "profilo": "P-034",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-080",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-090",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-091",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-086",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-098",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 29
+    },
+    {
+     "profilo": "P-011",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-028",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-002",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-070",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 2
+    }
+   ],
+   "persona_piu_affine": "P-080",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 40,
+   "azienda": "Reti Montegrigio",
+   "settore": "telecomunicazioni",
+   "modo": "cantiere",
+   "compila": "responsabile",
+   "titolo": "Tecnico IT assistenza sedi",
+   "livello": "junior",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 49,
+    "Relazione": 64,
+    "Creatività": 26,
+    "Curiosità": 45,
+    "Leadership": 22,
+    "Metodo": 58,
+    "Concretezza": 90
+   },
+   "profilo_ricavato": {
+    "Analisi": 43,
+    "Relazione": 67,
+    "Creatività": 30,
+    "Curiosità": 40,
+    "Leadership": 31,
+    "Metodo": 56,
+    "Concretezza": 87
+   },
+   "indispensabili": [
+    "fatti",
+    "fiducia",
+    "avvisa"
+   ],
+   "allarmi": [
+    "parole"
+   ],
+   "ruoli_simili": [
+    "Tecnico IT",
+    "Cloud e DevOps engineer",
+    "Esperto di cybersecurity"
+   ],
+   "match": [
+    {
+     "profilo": "P-064",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-084",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-046",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-035",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-027",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-052",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 22
+    },
+    {
+     "profilo": "P-028",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 42
+    },
+    {
+     "profilo": "P-060",
+     "voto": 67,
+     "fascia": "debole",
+     "posto_vero": 66
+    },
+    {
+     "profilo": "P-034",
+     "voto": 66,
+     "fascia": "debole",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-098",
+     "voto": 65,
+     "fascia": "debole",
+     "posto_vero": 28
+    }
+   ],
+   "persona_piu_affine": "P-064",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 41,
+   "azienda": "Cartiera Fiumelento",
+   "settore": "carta",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Ingegnere di processo",
+   "livello": "esperto",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 86,
+    "Relazione": 25,
+    "Creatività": 41,
+    "Curiosità": 50,
+    "Leadership": 42,
+    "Metodo": 85,
+    "Concretezza": 82
+   },
+   "profilo_ricavato": {
+    "Analisi": 78,
+    "Relazione": 29,
+    "Creatività": 29,
+    "Curiosità": 33,
+    "Leadership": 42,
+    "Metodo": 75,
+    "Concretezza": 76
+   },
+   "indispensabili": [
+    "dati",
+    "scadenze"
+   ],
+   "allarmi": [
+    "parole"
+   ],
+   "ruoli_simili": [
+    "Ingegnere di produzione",
+    "Ingegnere progettista",
+    "Tecnico di laboratorio"
+   ],
+   "match": [
+    {
+     "profilo": "P-100",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-032",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-012",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-016",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-062",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-030",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-024",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-054",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-072",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-068",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 5
+    }
+   ],
+   "persona_piu_affine": "P-012",
+   "posto_nel_match": 3
+  },
+  {
+   "n": 42,
+   "azienda": "Pompe Idrauliche Saldini Nove",
+   "settore": "meccanica",
+   "modo": "cantiere",
+   "compila": "responsabile",
+   "titolo": "Progettista meccanico CAD",
+   "livello": "junior",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 86,
+    "Relazione": 42,
+    "Creatività": 72,
+    "Curiosità": 63,
+    "Leadership": 26,
+    "Metodo": 84,
+    "Concretezza": 87
+   },
+   "profilo_ricavato": {
+    "Analisi": 61,
+    "Relazione": 40,
+    "Creatività": 35,
+    "Curiosità": 35,
+    "Leadership": 29,
+    "Metodo": 72,
+    "Concretezza": 87
+   },
+   "indispensabili": [
+    "alternative",
+    "impara",
+    "avvisa"
+   ],
+   "allarmi": [
+    "parole"
+   ],
+   "ruoli_simili": [
+    "Tecnico manutentore",
+    "Elettricista e impiantista",
+    "Tecnico delle energie rinnovabili"
+   ],
+   "match": [
+    {
+     "profilo": "P-054",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-100",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-030",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-012",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-062",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-032",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 27
+    },
+    {
+     "profilo": "P-016",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-052",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-018",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-084",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 17
+    }
+   ],
+   "persona_piu_affine": "P-030",
+   "posto_nel_match": 3
+  },
+  {
+   "n": 43,
+   "azienda": "Fondazione Seme Buono",
+   "settore": "non profit",
+   "modo": "cura",
+   "compila": "titolare",
+   "titolo": "Responsabile raccolta fondi",
+   "livello": "senior",
+   "funzione": "altro",
+   "bisogno_vero": {
+    "Analisi": 48,
+    "Relazione": 95,
+    "Creatività": 66,
+    "Curiosità": 59,
+    "Leadership": 65,
+    "Metodo": 61,
+    "Concretezza": 42
+   },
+   "profilo_ricavato": {
+    "Analisi": 32,
+    "Relazione": 89,
+    "Creatività": 58,
+    "Curiosità": 49,
+    "Leadership": 43,
+    "Metodo": 48,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "fiducia",
+    "impara"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Fundraiser",
+    "Addetto stampa e PR",
+    "Orientatore e career coach"
+   ],
+   "match": [
+    {
+     "profilo": "P-043",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-021",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-096",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-071",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-055",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 32
+    },
+    {
+     "profilo": "P-013",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-050",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-095",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-036",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 20
+    },
+    {
+     "profilo": "P-033",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 35
+    }
+   ],
+   "persona_piu_affine": "P-096",
+   "posto_nel_match": 3
+  },
+  {
+   "n": 44,
+   "azienda": "Comune di Roccafinta Marina",
+   "settore": "ente pubblico",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Istruttore ufficio gare e bandi",
+   "livello": "esperto",
+   "funzione": "amministrazione",
+   "bisogno_vero": {
+    "Analisi": 76,
+    "Relazione": 59,
+    "Creatività": 30,
+    "Curiosità": 52,
+    "Leadership": 33,
+    "Metodo": 88,
+    "Concretezza": 22
+   },
+   "profilo_ricavato": {
+    "Analisi": 78,
+    "Relazione": 46,
+    "Creatività": 30,
+    "Curiosità": 58,
+    "Leadership": 29,
+    "Metodo": 85,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "scadenze",
+    "fiducia"
+   ],
+   "allarmi": [
+    "pezzi"
+   ],
+   "ruoli_simili": [
+    "Funzionario pubblico",
+    "Impiegato amministrativo e contabile",
+    "Europrogettista"
+   ],
+   "match": [
+    {
+     "profilo": "P-038",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-049",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-074",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-083",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-085",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 65
+    },
+    {
+     "profilo": "P-056",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 27
+    },
+    {
+     "profilo": "P-058",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-008",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 31
+    },
+    {
+     "profilo": "P-040",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-039",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 34
+    }
+   ],
+   "persona_piu_affine": "P-006",
+   "posto_nel_match": 32
+  },
+  {
+   "n": 45,
+   "azienda": "Europonte Progetti",
+   "settore": "progetti europei",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Europrogettista cultura e giovani",
+   "livello": "esperto",
+   "funzione": "altro",
+   "bisogno_vero": {
+    "Analisi": 55,
+    "Relazione": 72,
+    "Creatività": 63,
+    "Curiosità": 76,
+    "Leadership": 39,
+    "Metodo": 91,
+    "Concretezza": 33
+   },
+   "profilo_ricavato": {
+    "Analisi": 34,
+    "Relazione": 76,
+    "Creatività": 38,
+    "Curiosità": 66,
+    "Leadership": 29,
+    "Metodo": 74,
+    "Concretezza": 35
+   },
+   "indispensabili": [
+    "scadenze",
+    "impara"
+   ],
+   "allarmi": [
+    "pezzi"
+   ],
+   "ruoli_simili": [
+    "Europrogettista",
+    "Funzionario pubblico",
+    "Customer success manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-058",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-085",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 69
+    },
+    {
+     "profilo": "P-067",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-008",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 41
+    },
+    {
+     "profilo": "P-020",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 64
+    },
+    {
+     "profilo": "P-053",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 67
+    },
+    {
+     "profilo": "P-077",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-056",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 63
+    },
+    {
+     "profilo": "P-073",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-049",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 65
+    }
+   ],
+   "persona_piu_affine": "P-050",
+   "posto_nel_match": 20
+  },
+  {
+   "n": 46,
+   "azienda": "Centro Movimento Leggero",
+   "settore": "sanità",
+   "modo": "cura",
+   "compila": "titolare",
+   "titolo": "Fisioterapista sportivo",
+   "livello": "esperto",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 41,
+    "Relazione": 88,
+    "Creatività": 34,
+    "Curiosità": 55,
+    "Leadership": 33,
+    "Metodo": 62,
+    "Concretezza": 95
+   },
+   "profilo_ricavato": {
+    "Analisi": 37,
+    "Relazione": 79,
+    "Creatività": 32,
+    "Curiosità": 30,
+    "Leadership": 30,
+    "Metodo": 66,
+    "Concretezza": 80
+   },
+   "indispensabili": [
+    "fatti",
+    "fiducia",
+    "avvisa"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Fisioterapista",
+    "Infermiere",
+    "Assistente sociale"
+   ],
+   "match": [
+    {
+     "profilo": "P-027",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-046",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-035",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-060",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 34
+    },
+    {
+     "profilo": "P-064",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-069",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-039",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-084",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-075",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-095",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 22
+    }
+   ],
+   "persona_piu_affine": "P-046",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 47,
+   "azienda": "Ambulatori San Trifoglio",
+   "settore": "sanità",
+   "modo": "cura",
+   "compila": "titolare",
+   "titolo": "Medico di medicina generale",
+   "livello": "senior",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 69,
+    "Relazione": 95,
+    "Creatività": 29,
+    "Curiosità": 65,
+    "Leadership": 72,
+    "Metodo": 79,
+    "Concretezza": 71
+   },
+   "profilo_ricavato": {
+    "Analisi": 44,
+    "Relazione": 89,
+    "Creatività": 30,
+    "Curiosità": 68,
+    "Leadership": 45,
+    "Metodo": 43,
+    "Concretezza": 35
+   },
+   "indispensabili": [
+    "fiducia",
+    "fatti",
+    "avvisa"
+   ],
+   "allarmi": [
+    "pezzi"
+   ],
+   "ruoli_simili": [
+    "Medico",
+    "Infermiere",
+    "Orientatore e career coach"
+   ],
+   "match": [
+    {
+     "profilo": "P-060",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-027",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-039",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-081",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 36
+    },
+    {
+     "profilo": "P-046",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-063",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-050",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 25
+    },
+    {
+     "profilo": "P-055",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 66
+    },
+    {
+     "profilo": "P-035",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-095",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 21
+    }
+   ],
+   "persona_piu_affine": "P-059",
+   "posto_nel_match": 55
+  },
+  {
+   "n": 48,
+   "azienda": "Centro Ascolto Riva Calma",
+   "settore": "sanità",
+   "modo": "cura",
+   "compila": "titolare",
+   "titolo": "Psicologo per adolescenti",
+   "livello": "esperto",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 55,
+    "Relazione": 95,
+    "Creatività": 41,
+    "Curiosità": 67,
+    "Leadership": 28,
+    "Metodo": 41,
+    "Concretezza": 21
+   },
+   "profilo_ricavato": {
+    "Analisi": 43,
+    "Relazione": 89,
+    "Creatività": 37,
+    "Curiosità": 70,
+    "Leadership": 30,
+    "Metodo": 51,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "fiducia",
+    "impara",
+    "avvisa"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Psicologo",
+    "Orientatore e career coach",
+    "Recruiter"
+   ],
+   "match": [
+    {
+     "profilo": "P-063",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-081",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-003",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-041",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-050",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-077",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-025",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-033",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 33
+    },
+    {
+     "profilo": "P-036",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 27
+    },
+    {
+     "profilo": "P-095",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 11
+    }
+   ],
+   "persona_piu_affine": "P-003",
+   "posto_nel_match": 3
+  },
+  {
+   "n": 49,
+   "azienda": "Mense Saporpieno",
+   "settore": "ristorazione collettiva",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Nutrizionista per mense scolastiche",
+   "livello": "esperto",
+   "funzione": "servizi",
+   "bisogno_vero": {
+    "Analisi": 79,
+    "Relazione": 80,
+    "Creatività": 41,
+    "Curiosità": 59,
+    "Leadership": 30,
+    "Metodo": 68,
+    "Concretezza": 42
+   },
+   "profilo_ricavato": {
+    "Analisi": 58,
+    "Relazione": 79,
+    "Creatività": 36,
+    "Curiosità": 58,
+    "Leadership": 30,
+    "Metodo": 62,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "fiducia",
+    "scadenze",
+    "avvisa"
+   ],
+   "allarmi": [
+    "sensazione"
+   ],
+   "ruoli_simili": [
+    "Nutrizionista",
+    "Hotel manager",
+    "Travel designer"
+   ],
+   "match": [
+    {
+     "profilo": "P-077",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-063",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-039",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-023",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-041",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 25
+    },
+    {
+     "profilo": "P-008",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 37
+    },
+    {
+     "profilo": "P-089",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-064",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-099",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-075",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 49
+    }
+   ],
+   "persona_piu_affine": "P-035",
+   "posto_nel_match": 28
+  },
+  {
+   "n": 50,
+   "azienda": "Servizi Sociali Alta Conca",
+   "settore": "sociale",
+   "modo": "cura",
+   "compila": "responsabile",
+   "titolo": "Assistente sociale area famiglie",
+   "livello": "esperto",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 31,
+    "Relazione": 95,
+    "Creatività": 45,
+    "Curiosità": 38,
+    "Leadership": 64,
+    "Metodo": 58,
+    "Concretezza": 56
+   },
+   "profilo_ricavato": {
+    "Analisi": 34,
+    "Relazione": 89,
+    "Creatività": 38,
+    "Curiosità": 30,
+    "Leadership": 54,
+    "Metodo": 54,
+    "Concretezza": 51
+   },
+   "indispensabili": [
+    "fiducia",
+    "decide",
+    "avvisa"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Assistente sociale",
+    "Educatore",
+    "Recruiter"
+   ],
+   "match": [
+    {
+     "profilo": "P-095",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-027",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-013",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-075",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-060",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-046",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-043",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-037",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-096",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 38
+    },
+    {
+     "profilo": "P-039",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 7
+    }
+   ],
+   "persona_piu_affine": "P-037",
+   "posto_nel_match": 8
+  },
+  {
+   "n": 51,
+   "azienda": "Giochi Dadostorto",
+   "settore": "videogiochi",
+   "modo": "creativa",
+   "compila": "titolare",
+   "titolo": "Game designer per giochi da tavolo e app",
+   "livello": "esperto",
+   "funzione": "altro",
+   "bisogno_vero": {
+    "Analisi": 60,
+    "Relazione": 50,
+    "Creatività": 91,
+    "Curiosità": 88,
+    "Leadership": 38,
+    "Metodo": 56,
+    "Concretezza": 22
+   },
+   "profilo_ricavato": {
+    "Analisi": 47,
+    "Relazione": 51,
+    "Creatività": 74,
+    "Curiosità": 74,
+    "Leadership": 34,
+    "Metodo": 47,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "impara",
+    "alternative"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "UX Designer",
+    "Sviluppatore front-end",
+    "Graphic e UI designer"
+   ],
+   "match": [
+    {
+     "profilo": "P-087",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-009",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-045",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-019",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-097",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-001",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 31
+    },
+    {
+     "profilo": "P-061",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-017",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-011",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 29
+    },
+    {
+     "profilo": "P-070",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 17
+    }
+   ],
+   "persona_piu_affine": "P-097",
+   "posto_nel_match": 5
+  },
+  {
+   "n": 52,
+   "azienda": "Interfaccia Limpida",
+   "settore": "design digitale",
+   "modo": "creativa",
+   "compila": "responsabile",
+   "titolo": "UX designer servizi pubblici",
+   "livello": "esperto",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 60,
+    "Relazione": 67,
+    "Creatività": 94,
+    "Curiosità": 78,
+    "Leadership": 28,
+    "Metodo": 39,
+    "Concretezza": 37
+   },
+   "profilo_ricavato": {
+    "Analisi": 39,
+    "Relazione": 60,
+    "Creatività": 86,
+    "Curiosità": 77,
+    "Leadership": 32,
+    "Metodo": 35,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "alternative",
+    "impara"
+   ],
+   "allarmi": [
+    "blocco"
+   ],
+   "ruoli_simili": [
+    "UX Designer",
+    "Service designer",
+    "Art director"
+   ],
+   "match": [
+    {
+     "profilo": "P-087",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-061",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-001",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 27
+    },
+    {
+     "profilo": "P-019",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-067",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-029",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-079",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-009",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-073",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-065",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 15
+    }
+   ],
+   "persona_piu_affine": "P-087",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 53,
+   "azienda": "Ascolto Utenti Lab",
+   "settore": "ricerca",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Ricercatore esperienza utente",
+   "livello": "esperto",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 77,
+    "Relazione": 60,
+    "Creatività": 49,
+    "Curiosità": 79,
+    "Leadership": 25,
+    "Metodo": 54,
+    "Concretezza": 32
+   },
+   "profilo_ricavato": {
+    "Analisi": 83,
+    "Relazione": 46,
+    "Creatività": 50,
+    "Curiosità": 83,
+    "Leadership": 29,
+    "Metodo": 39,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "impara",
+    "alternative"
+   ],
+   "allarmi": [
+    "blocco"
+   ],
+   "ruoli_simili": [
+    "UX Researcher",
+    "Ricercatore scientifico",
+    "Service designer"
+   ],
+   "match": [
+    {
+     "profilo": "P-045",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-070",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-010",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-017",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 30
+    },
+    {
+     "profilo": "P-087",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-067",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-028",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 25
+    },
+    {
+     "profilo": "P-002",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-059",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 39
+    },
+    {
+     "profilo": "P-003",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 15
+    }
+   ],
+   "persona_piu_affine": "P-067",
+   "posto_nel_match": 6
+  },
+  {
+   "n": 54,
+   "azienda": "Segno Vivo Grafica",
+   "settore": "grafica",
+   "modo": "creativa",
+   "compila": "titolare",
+   "titolo": "Graphic designer per imballaggi",
+   "livello": "junior",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 22,
+    "Relazione": 40,
+    "Creatività": 95,
+    "Curiosità": 60,
+    "Leadership": 8,
+    "Metodo": 45,
+    "Concretezza": 50
+   },
+   "profilo_ricavato": {
+    "Analisi": 42,
+    "Relazione": 53,
+    "Creatività": 87,
+    "Curiosità": 60,
+    "Leadership": 30,
+    "Metodo": 42,
+    "Concretezza": 46
+   },
+   "indispensabili": [
+    "alternative",
+    "fatti"
+   ],
+   "allarmi": [
+    "fotocopia"
+   ],
+   "ruoli_simili": [
+    "Graphic e UI designer",
+    "UX Designer",
+    "Art director"
+   ],
+   "match": [
+    {
+     "profilo": "P-005",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-093",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-001",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-087",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-065",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-019",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-061",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-009",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-073",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-048",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 44
+    }
+   ],
+   "persona_piu_affine": "P-005",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 55,
+   "azienda": "Pubblicità Pesce Volante",
+   "settore": "pubblicità",
+   "modo": "creativa",
+   "compila": "titolare",
+   "titolo": "Art director",
+   "livello": "guida",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 25,
+    "Relazione": 56,
+    "Creatività": 95,
+    "Curiosità": 62,
+    "Leadership": 81,
+    "Metodo": 36,
+    "Concretezza": 45
+   },
+   "profilo_ricavato": {
+    "Analisi": 29,
+    "Relazione": 56,
+    "Creatività": 86,
+    "Curiosità": 57,
+    "Leadership": 78,
+    "Metodo": 27,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "impara",
+    "alternative"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Art director",
+    "UX Designer",
+    "Graphic e UI designer"
+   ],
+   "match": [
+    {
+     "profilo": "P-031",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-015",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-082",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-088",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-065",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-019",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-087",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 33
+    },
+    {
+     "profilo": "P-061",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-001",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-093",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 7
+    }
+   ],
+   "persona_piu_affine": "P-065",
+   "posto_nel_match": 5
+  },
+  {
+   "n": 56,
+   "azienda": "Luce Bassa Produzioni",
+   "settore": "audiovisivo",
+   "modo": "creativa",
+   "compila": "titolare",
+   "titolo": "Videomaker per documentari brevi",
+   "livello": "esperto",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 27,
+    "Relazione": 48,
+    "Creatività": 93,
+    "Curiosità": 66,
+    "Leadership": 44,
+    "Metodo": 38,
+    "Concretezza": 89
+   },
+   "profilo_ricavato": {
+    "Analisi": 29,
+    "Relazione": 43,
+    "Creatività": 87,
+    "Curiosità": 43,
+    "Leadership": 55,
+    "Metodo": 29,
+    "Concretezza": 69
+   },
+   "indispensabili": [
+    "alternative",
+    "fatti"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Art director",
+    "Videomaker e fotografo",
+    "Graphic e UI designer"
+   ],
+   "match": [
+    {
+     "profilo": "P-065",
+     "voto": 91,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-093",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-005",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-031",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-057",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-082",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-018",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-069",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-015",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 69
+    },
+    {
+     "profilo": "P-001",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 7
+    }
+   ],
+   "persona_piu_affine": "P-093",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 57,
+   "azienda": "Relazioni e Righe",
+   "settore": "comunicazione",
+   "modo": "vendita",
+   "compila": "responsabile",
+   "titolo": "Addetto ufficio stampa",
+   "livello": "junior",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 25,
+    "Relazione": 90,
+    "Creatività": 72,
+    "Curiosità": 51,
+    "Leadership": 56,
+    "Metodo": 57,
+    "Concretezza": 27
+   },
+   "profilo_ricavato": {
+    "Analisi": 29,
+    "Relazione": 89,
+    "Creatività": 75,
+    "Curiosità": 46,
+    "Leadership": 39,
+    "Metodo": 43,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "fiducia",
+    "alternative"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Addetto stampa e PR",
+    "Giornalista",
+    "Office manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-029",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-061",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 20
+    },
+    {
+     "profilo": "P-021",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-025",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-079",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-067",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 45
+    },
+    {
+     "profilo": "P-001",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-043",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-073",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-033",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 10
+    }
+   ],
+   "persona_piu_affine": "P-053",
+   "posto_nel_match": 33
+  },
+  {
+   "n": 58,
+   "azienda": "Click e Bottega",
+   "settore": "commercio online",
+   "modo": "numeri",
+   "compila": "titolare",
+   "titolo": "Specialista campagne a pagamento",
+   "livello": "esperto",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 87,
+    "Relazione": 27,
+    "Creatività": 40,
+    "Curiosità": 59,
+    "Leadership": 27,
+    "Metodo": 83,
+    "Concretezza": 13
+   },
+   "profilo_ricavato": {
+    "Analisi": 87,
+    "Relazione": 29,
+    "Creatività": 33,
+    "Curiosità": 59,
+    "Leadership": 42,
+    "Metodo": 76,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "dati",
+    "scadenze"
+   ],
+   "allarmi": [
+    "sensazione"
+   ],
+   "ruoli_simili": [
+    "Performance marketing specialist",
+    "Marketing specialist",
+    "Brand manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-051",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-076",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 33
+    },
+    {
+     "profilo": "P-080",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-091",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-090",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-009",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-086",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-011",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-010",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-079",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 58
+    }
+   ],
+   "persona_piu_affine": "P-051",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 59,
+   "azienda": "Detersivi Acquanetta Sud",
+   "settore": "largo consumo",
+   "modo": "numeri",
+   "compila": "hr",
+   "titolo": "Marketing specialist prodotti casa",
+   "livello": "junior",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 70,
+    "Relazione": 58,
+    "Creatività": 76,
+    "Curiosità": 54,
+    "Leadership": 36,
+    "Metodo": 73,
+    "Concretezza": 28
+   },
+   "profilo_ricavato": {
+    "Analisi": 40,
+    "Relazione": 53,
+    "Creatività": 66,
+    "Curiosità": 40,
+    "Leadership": 45,
+    "Metodo": 83,
+    "Concretezza": 44
+   },
+   "indispensabili": [
+    "alternative",
+    "scadenze",
+    "avvisa"
+   ],
+   "allarmi": [
+    "pezzi"
+   ],
+   "ruoli_simili": [
+    "Marketing specialist",
+    "Brand manager",
+    "Performance marketing specialist"
+   ],
+   "match": [
+    {
+     "profilo": "P-073",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-087",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-015",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-009",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-051",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-079",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-005",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 31
+    },
+    {
+     "profilo": "P-020",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 67
+    },
+    {
+     "profilo": "P-019",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-048",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 77
+    }
+   ],
+   "persona_piu_affine": "P-009",
+   "posto_nel_match": 4
+  },
+  {
+   "n": 60,
+   "azienda": "Ricerche Piazza Mercato",
+   "settore": "ricerche di mercato",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Ricercatore sondaggi e consumi",
+   "livello": "esperto",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 88,
+    "Relazione": 58,
+    "Creatività": 37,
+    "Curiosità": 74,
+    "Leadership": 40,
+    "Metodo": 62,
+    "Concretezza": 36
+   },
+   "profilo_ricavato": {
+    "Analisi": 77,
+    "Relazione": 53,
+    "Creatività": 34,
+    "Curiosità": 77,
+    "Leadership": 35,
+    "Metodo": 52,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "dati",
+    "impara",
+    "avvisa"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Ricercatore scientifico",
+    "Ingegnere progettista",
+    "Ricercatore di mercato"
+   ],
+   "match": [
+    {
+     "profilo": "P-070",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-010",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-028",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-004",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-045",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-002",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 35
+    },
+    {
+     "profilo": "P-079",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 53
+    },
+    {
+     "profilo": "P-006",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-017",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 36
+    },
+    {
+     "profilo": "P-067",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 16
+    }
+   ],
+   "persona_piu_affine": "P-010",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 61,
+   "azienda": "Macchine Utensili Garbagnoli Est",
+   "settore": "meccanica",
+   "modo": "vendita",
+   "compila": "responsabile",
+   "titolo": "Commerciale estero macchinari",
+   "livello": "senior",
+   "funzione": "vendite",
+   "bisogno_vero": {
+    "Analisi": 47,
+    "Relazione": 94,
+    "Creatività": 30,
+    "Curiosità": 37,
+    "Leadership": 76,
+    "Metodo": 42,
+    "Concretezza": 55
+   },
+   "profilo_ricavato": {
+    "Analisi": 36,
+    "Relazione": 80,
+    "Creatività": 40,
+    "Curiosità": 33,
+    "Leadership": 75,
+    "Metodo": 45,
+    "Concretezza": 48
+   },
+   "indispensabili": [
+    "fiducia",
+    "decide"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Commerciale",
+    "Account manager",
+    "Business developer"
+   ],
+   "match": [
+    {
+     "profilo": "P-013",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-078",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-096",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-094",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-099",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 30
+    },
+    {
+     "profilo": "P-047",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 36
+    },
+    {
+     "profilo": "P-055",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 49
+    },
+    {
+     "profilo": "P-095",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-071",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-075",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 9
+    }
+   ],
+   "persona_piu_affine": "P-094",
+   "posto_nel_match": 4
+  },
+  {
+   "n": 62,
+   "azienda": "Packaging Scatolaviva",
+   "settore": "imballaggi",
+   "modo": "vendita",
+   "compila": "responsabile",
+   "titolo": "Account manager grandi clienti",
+   "livello": "esperto",
+   "funzione": "vendite",
+   "bisogno_vero": {
+    "Analisi": 49,
+    "Relazione": 95,
+    "Creatività": 42,
+    "Curiosità": 44,
+    "Leadership": 65,
+    "Metodo": 52,
+    "Concretezza": 40
+   },
+   "profilo_ricavato": {
+    "Analisi": 41,
+    "Relazione": 89,
+    "Creatività": 32,
+    "Curiosità": 34,
+    "Leadership": 55,
+    "Metodo": 52,
+    "Concretezza": 48
+   },
+   "indispensabili": [
+    "fiducia",
+    "decide",
+    "avvisa"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Commerciale",
+    "Account manager",
+    "Customer success manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-099",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-095",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-037",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-075",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-055",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-023",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-096",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-094",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-013",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-047",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 24
+    }
+   ],
+   "persona_piu_affine": "P-041",
+   "posto_nel_match": 15
+  },
+  {
+   "n": 63,
+   "azienda": "Mobilità Ruotaverde",
+   "settore": "mobilità",
+   "modo": "startup",
+   "compila": "titolare",
+   "titolo": "Responsabile sviluppo nuovi mercati",
+   "livello": "senior",
+   "funzione": "vendite",
+   "bisogno_vero": {
+    "Analisi": 56,
+    "Relazione": 81,
+    "Creatività": 59,
+    "Curiosità": 91,
+    "Leadership": 81,
+    "Metodo": 27,
+    "Concretezza": 35
+   },
+   "profilo_ricavato": {
+    "Analisi": 43,
+    "Relazione": 59,
+    "Creatività": 56,
+    "Curiosità": 82,
+    "Leadership": 64,
+    "Metodo": 27,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "decide",
+    "fiducia"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Business developer",
+    "Commerciale",
+    "Fundraiser"
+   ],
+   "match": [
+    {
+     "profilo": "P-094",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-047",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-088",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-082",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-096",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 20
+    },
+    {
+     "profilo": "P-078",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-013",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 35
+    },
+    {
+     "profilo": "P-043",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-031",
+     "voto": 66,
+     "fascia": "debole",
+     "posto_vero": 55
+    },
+    {
+     "profilo": "P-036",
+     "voto": 62,
+     "fascia": "debole",
+     "posto_vero": 1
+    }
+   ],
+   "persona_piu_affine": "P-036",
+   "posto_nel_match": 10
+  },
+  {
+   "n": 64,
+   "azienda": "Risparmio Quercia Alta",
+   "settore": "finanza",
+   "modo": "vendita",
+   "compila": "responsabile",
+   "titolo": "Consulente per il risparmio delle famiglie",
+   "livello": "esperto",
+   "funzione": "vendite",
+   "bisogno_vero": {
+    "Analisi": 59,
+    "Relazione": 91,
+    "Creatività": 26,
+    "Curiosità": 36,
+    "Leadership": 68,
+    "Metodo": 61,
+    "Concretezza": 21
+   },
+   "profilo_ricavato": {
+    "Analisi": 44,
+    "Relazione": 89,
+    "Creatività": 32,
+    "Curiosità": 43,
+    "Leadership": 56,
+    "Metodo": 55,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "fiducia",
+    "decide",
+    "avvisa"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Consulente finanziario",
+    "Consulente di management",
+    "Controller di gestione"
+   ],
+   "match": [
+    {
+     "profilo": "P-099",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-037",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-036",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-089",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 41
+    },
+    {
+     "profilo": "P-047",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-055",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 32
+    },
+    {
+     "profilo": "P-095",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-040",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 38
+    },
+    {
+     "profilo": "P-075",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-023",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 7
+    }
+   ],
+   "persona_piu_affine": "P-099",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 65,
+   "azienda": "Gruppo Alimentare Tavolabella",
+   "settore": "alimentare",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Controller di stabilimento",
+   "livello": "esperto",
+   "funzione": "amministrazione",
+   "bisogno_vero": {
+    "Analisi": 92,
+    "Relazione": 35,
+    "Creatività": 28,
+    "Curiosità": 49,
+    "Leadership": 43,
+    "Metodo": 95,
+    "Concretezza": 30
+   },
+   "profilo_ricavato": {
+    "Analisi": 87,
+    "Relazione": 29,
+    "Creatività": 29,
+    "Curiosità": 56,
+    "Leadership": 45,
+    "Metodo": 81,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "dati",
+    "scadenze",
+    "avvisa"
+   ],
+   "allarmi": [
+    "pezzi"
+   ],
+   "ruoli_simili": [
+    "Analista finanziario",
+    "Controller di gestione",
+    "Business Analyst"
+   ],
+   "match": [
+    {
+     "profilo": "P-083",
+     "voto": 91,
+     "fascia": "forte",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-076",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-049",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-091",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-007",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-014",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-090",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-051",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-016",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-086",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 4
+    }
+   ],
+   "persona_piu_affine": "P-076",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 66,
+   "azienda": "Holding Pontelargo Finta",
+   "settore": "finanza",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Analista investimenti",
+   "livello": "esperto",
+   "funzione": "amministrazione",
+   "bisogno_vero": {
+    "Analisi": 92,
+    "Relazione": 39,
+    "Creatività": 24,
+    "Curiosità": 55,
+    "Leadership": 45,
+    "Metodo": 88,
+    "Concretezza": 26
+   },
+   "profilo_ricavato": {
+    "Analisi": 78,
+    "Relazione": 32,
+    "Creatività": 29,
+    "Curiosità": 56,
+    "Leadership": 45,
+    "Metodo": 86,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "scadenze",
+    "dati"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Controller di gestione",
+    "Analista finanziario",
+    "Data Analyst"
+   ],
+   "match": [
+    {
+     "profilo": "P-091",
+     "voto": 92,
+     "fascia": "forte",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-083",
+     "voto": 92,
+     "fascia": "forte",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-049",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-076",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-007",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-014",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 30
+    },
+    {
+     "profilo": "P-090",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-080",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-086",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-004",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 1
+    }
+   ],
+   "persona_piu_affine": "P-004",
+   "posto_nel_match": 10
+  },
+  {
+   "n": 67,
+   "azienda": "Previdenza Lungo Viale",
+   "settore": "assicurazioni",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Attuario fondi pensione",
+   "livello": "senior",
+   "funzione": "amministrazione",
+   "bisogno_vero": {
+    "Analisi": 95,
+    "Relazione": 25,
+    "Creatività": 18,
+    "Curiosità": 51,
+    "Leadership": 19,
+    "Metodo": 95,
+    "Concretezza": 23
+   },
+   "profilo_ricavato": {
+    "Analisi": 78,
+    "Relazione": 40,
+    "Creatività": 33,
+    "Curiosità": 56,
+    "Leadership": 29,
+    "Metodo": 89,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "scadenze",
+    "dati",
+    "avvisa"
+   ],
+   "allarmi": [
+    "sensazione"
+   ],
+   "ruoli_simili": [
+    "Risk analyst",
+    "Attuario",
+    "Compliance officer"
+   ],
+   "match": [
+    {
+     "profilo": "P-076",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-083",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 20
+    },
+    {
+     "profilo": "P-086",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-049",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-007",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-091",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-014",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-074",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-090",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-034",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 12
+    }
+   ],
+   "persona_piu_affine": "P-086",
+   "posto_nel_match": 3
+  },
+  {
+   "n": 68,
+   "azienda": "Revisione Occhiofermo",
+   "settore": "revisione",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Revisore junior",
+   "livello": "junior",
+   "funzione": "amministrazione",
+   "bisogno_vero": {
+    "Analisi": 86,
+    "Relazione": 40,
+    "Creatività": 10,
+    "Curiosità": 43,
+    "Leadership": 25,
+    "Metodo": 95,
+    "Concretezza": 30
+   },
+   "profilo_ricavato": {
+    "Analisi": 87,
+    "Relazione": 43,
+    "Creatività": 29,
+    "Curiosità": 56,
+    "Leadership": 29,
+    "Metodo": 81,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "scadenze",
+    "dati"
+   ],
+   "allarmi": [
+    "sensazione"
+   ],
+   "ruoli_simili": [
+    "Controller di gestione",
+    "Revisore contabile (auditor)",
+    "Compliance officer"
+   ],
+   "match": [
+    {
+     "profilo": "P-083",
+     "voto": 93,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-049",
+     "voto": 92,
+     "fascia": "forte",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-076",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-007",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-014",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-074",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-091",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-016",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-004",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-038",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 2
+    }
+   ],
+   "persona_piu_affine": "P-074",
+   "posto_nel_match": 6
+  },
+  {
+   "n": 69,
+   "azienda": "Farmaceutica Altarocca Lieve",
+   "settore": "farmaceutico",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Compliance specialist",
+   "livello": "esperto",
+   "funzione": "amministrazione",
+   "bisogno_vero": {
+    "Analisi": 85,
+    "Relazione": 36,
+    "Creatività": 8,
+    "Curiosità": 48,
+    "Leadership": 37,
+    "Metodo": 95,
+    "Concretezza": 10
+   },
+   "profilo_ricavato": {
+    "Analisi": 78,
+    "Relazione": 32,
+    "Creatività": 29,
+    "Curiosità": 45,
+    "Leadership": 52,
+    "Metodo": 89,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "scadenze",
+    "dati"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Revisore contabile (auditor)",
+    "Compliance officer",
+    "Avvocato"
+   ],
+   "match": [
+    {
+     "profilo": "P-083",
+     "voto": 91,
+     "fascia": "forte",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-007",
+     "voto": 90,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-014",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-049",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-076",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-074",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-040",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-056",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-068",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 29
+    },
+    {
+     "profilo": "P-089",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 41
+    }
+   ],
+   "persona_piu_affine": "P-007",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 70,
+   "azienda": "Perizie Cardo Secco",
+   "settore": "assicurazioni",
+   "modo": "cantiere",
+   "compila": "titolare",
+   "titolo": "Perito sinistri abitazioni",
+   "livello": "esperto",
+   "funzione": "altro",
+   "bisogno_vero": {
+    "Analisi": 78,
+    "Relazione": 70,
+    "Creatività": 36,
+    "Curiosità": 68,
+    "Leadership": 36,
+    "Metodo": 74,
+    "Concretezza": 71
+   },
+   "profilo_ricavato": {
+    "Analisi": 86,
+    "Relazione": 43,
+    "Creatività": 31,
+    "Curiosità": 63,
+    "Leadership": 29,
+    "Metodo": 58,
+    "Concretezza": 49
+   },
+   "indispensabili": [
+    "impara",
+    "dati"
+   ],
+   "allarmi": [
+    "blocco"
+   ],
+   "ruoli_simili": [
+    "Risk analyst",
+    "Data Analyst",
+    "Data Scientist"
+   ],
+   "match": [
+    {
+     "profilo": "P-083",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-091",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 44
+    },
+    {
+     "profilo": "P-086",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 80
+    },
+    {
+     "profilo": "P-049",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 71
+    },
+    {
+     "profilo": "P-090",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 33
+    },
+    {
+     "profilo": "P-076",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 88
+    },
+    {
+     "profilo": "P-080",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 61
+    },
+    {
+     "profilo": "P-034",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-074",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-062",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 25
+    }
+   ],
+   "persona_piu_affine": "P-032",
+   "posto_nel_match": 31
+  },
+  {
+   "n": 71,
+   "azienda": "Formazione Passo Dopo Passo",
+   "settore": "formazione",
+   "modo": "cura",
+   "compila": "responsabile",
+   "titolo": "Formatore competenze digitali",
+   "livello": "esperto",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 50,
+    "Relazione": 90,
+    "Creatività": 61,
+    "Curiosità": 62,
+    "Leadership": 59,
+    "Metodo": 55,
+    "Concretezza": 35
+   },
+   "profilo_ricavato": {
+    "Analisi": 35,
+    "Relazione": 79,
+    "Creatività": 54,
+    "Curiosità": 64,
+    "Leadership": 47,
+    "Metodo": 44,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "decide",
+    "fiducia"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Formatore",
+    "Orientatore e career coach",
+    "Insegnante"
+   ],
+   "match": [
+    {
+     "profilo": "P-050",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-043",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-081",
+     "voto": 86,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-021",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-096",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-041",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-025",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-036",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-063",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-095",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 8
+    }
+   ],
+   "persona_piu_affine": "P-043",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 72,
+   "azienda": "Bussola Giovani",
+   "settore": "orientamento",
+   "modo": "cura",
+   "compila": "responsabile",
+   "titolo": "Orientatore per studenti",
+   "livello": "junior",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 48,
+    "Relazione": 95,
+    "Creatività": 53,
+    "Curiosità": 58,
+    "Leadership": 31,
+    "Metodo": 43,
+    "Concretezza": 33
+   },
+   "profilo_ricavato": {
+    "Analisi": 33,
+    "Relazione": 89,
+    "Creatività": 62,
+    "Curiosità": 60,
+    "Leadership": 31,
+    "Metodo": 45,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "fiducia",
+    "impara"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Orientatore e career coach",
+    "Formatore",
+    "Psicologo"
+   ],
+   "match": [
+    {
+     "profilo": "P-063",
+     "voto": 91,
+     "fascia": "forte",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-081",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-003",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-041",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-050",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 30
+    },
+    {
+     "profilo": "P-025",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-021",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-033",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-043",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-029",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 17
+    }
+   ],
+   "persona_piu_affine": "P-081",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 73,
+   "azienda": "Metalli Lunabruna",
+   "settore": "metallurgia",
+   "modo": "procedure",
+   "compila": "hr",
+   "titolo": "HR generalist di stabilimento",
+   "livello": "esperto",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 47,
+    "Relazione": 80,
+    "Creatività": 18,
+    "Curiosità": 40,
+    "Leadership": 52,
+    "Metodo": 77,
+    "Concretezza": 25
+   },
+   "profilo_ricavato": {
+    "Analisi": 43,
+    "Relazione": 70,
+    "Creatività": 30,
+    "Curiosità": 52,
+    "Leadership": 41,
+    "Metodo": 86,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "fiducia",
+    "decide"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "HR generalist",
+    "Recruiter",
+    "Operations manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-050",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 22
+    },
+    {
+     "profilo": "P-033",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 27
+    },
+    {
+     "profilo": "P-037",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-008",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-039",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-095",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-071",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 73
+    },
+    {
+     "profilo": "P-044",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 48
+    },
+    {
+     "profilo": "P-025",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-099",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 7
+    }
+   ],
+   "persona_piu_affine": "P-008",
+   "posto_nel_match": 4
+  },
+  {
+   "n": 74,
+   "azienda": "Studio Dentistico Sorriso Piano",
+   "settore": "sanità",
+   "modo": "famiglia",
+   "compila": "titolare",
+   "titolo": "Segreteria e organizzazione studio",
+   "livello": "esperto",
+   "funzione": "amministrazione",
+   "bisogno_vero": {
+    "Analisi": 40,
+    "Relazione": 79,
+    "Creatività": 23,
+    "Curiosità": 28,
+    "Leadership": 56,
+    "Metodo": 93,
+    "Concretezza": 53
+   },
+   "profilo_ricavato": {
+    "Analisi": 36,
+    "Relazione": 73,
+    "Creatività": 33,
+    "Curiosità": 29,
+    "Leadership": 51,
+    "Metodo": 86,
+    "Concretezza": 44
+   },
+   "indispensabili": [
+    "scadenze",
+    "fiducia",
+    "avvisa"
+   ],
+   "allarmi": [
+    "pezzi"
+   ],
+   "ruoli_simili": [
+    "Office manager",
+    "Impiegato amministrativo e contabile",
+    "Commercialista"
+   ],
+   "match": [
+    {
+     "profilo": "P-038",
+     "voto": 92,
+     "fascia": "forte",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-044",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 31
+    },
+    {
+     "profilo": "P-039",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-027",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-008",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-085",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-060",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-026",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 53
+    },
+    {
+     "profilo": "P-053",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 73
+    },
+    {
+     "profilo": "P-075",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 12
+    }
+   ],
+   "persona_piu_affine": "P-085",
+   "posto_nel_match": 6
+  },
+  {
+   "n": 75,
+   "azienda": "Impianti Neve Alta",
+   "settore": "turismo",
+   "modo": "cantiere",
+   "compila": "titolare",
+   "titolo": "Project manager nuovi impianti",
+   "livello": "senior",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 52,
+    "Relazione": 60,
+    "Creatività": 19,
+    "Curiosità": 39,
+    "Leadership": 82,
+    "Metodo": 93,
+    "Concretezza": 48
+   },
+   "profilo_ricavato": {
+    "Analisi": 45,
+    "Relazione": 46,
+    "Creatività": 34,
+    "Curiosità": 29,
+    "Leadership": 68,
+    "Metodo": 88,
+    "Concretezza": 44
+   },
+   "indispensabili": [
+    "decide",
+    "scadenze",
+    "avvisa"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Operations manager",
+    "Project manager",
+    "Elettricista e impiantista"
+   ],
+   "match": [
+    {
+     "profilo": "P-044",
+     "voto": 91,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-026",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-042",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-053",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 47
+    },
+    {
+     "profilo": "P-085",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-052",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 33
+    },
+    {
+     "profilo": "P-068",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-092",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-014",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-012",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 39
+    }
+   ],
+   "persona_piu_affine": "P-044",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 76,
+   "azienda": "Officina Idee Larghe",
+   "settore": "innovazione",
+   "modo": "startup",
+   "compila": "titolare",
+   "titolo": "Consulente innovazione per imprese",
+   "livello": "senior",
+   "funzione": "altro",
+   "bisogno_vero": {
+    "Analisi": 54,
+    "Relazione": 66,
+    "Creatività": 90,
+    "Curiosità": 95,
+    "Leadership": 63,
+    "Metodo": 29,
+    "Concretezza": 37
+   },
+   "profilo_ricavato": {
+    "Analisi": 30,
+    "Relazione": 57,
+    "Creatività": 87,
+    "Curiosità": 71,
+    "Leadership": 55,
+    "Metodo": 30,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "alternative",
+    "impara"
+   ],
+   "allarmi": [
+    "blocco"
+   ],
+   "ruoli_simili": [
+    "Consulente di innovazione",
+    "Product Manager",
+    "Consulente di management"
+   ],
+   "match": [
+    {
+     "profilo": "P-088",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-029",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-061",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-001",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 58
+    },
+    {
+     "profilo": "P-031",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 37
+    },
+    {
+     "profilo": "P-087",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-082",
+     "voto": 67,
+     "fascia": "debole",
+     "posto_vero": 22
+    },
+    {
+     "profilo": "P-015",
+     "voto": 66,
+     "fascia": "debole",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-097",
+     "voto": 66,
+     "fascia": "debole",
+     "posto_vero": 32
+    },
+    {
+     "profilo": "P-079",
+     "voto": 65,
+     "fascia": "debole",
+     "posto_vero": 12
+    }
+   ],
+   "persona_piu_affine": "P-020",
+   "posto_nel_match": 23
+  },
+  {
+   "n": 77,
+   "azienda": "Verde Misura",
+   "settore": "ambiente",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Specialista bilancio di sostenibilità",
+   "livello": "esperto",
+   "funzione": "altro",
+   "bisogno_vero": {
+    "Analisi": 85,
+    "Relazione": 63,
+    "Creatività": 47,
+    "Curiosità": 78,
+    "Leadership": 39,
+    "Metodo": 63,
+    "Concretezza": 30
+   },
+   "profilo_ricavato": {
+    "Analisi": 82,
+    "Relazione": 40,
+    "Creatività": 32,
+    "Curiosità": 86,
+    "Leadership": 34,
+    "Metodo": 54,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "dati",
+    "scadenze",
+    "avvisa"
+   ],
+   "allarmi": [
+    "blocco"
+   ],
+   "ruoli_simili": [
+    "Consulente di sostenibilità (ESG)",
+    "Commercialista",
+    "Impiegato amministrativo e contabile"
+   ],
+   "match": [
+    {
+     "profilo": "P-004",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-010",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-006",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 30
+    },
+    {
+     "profilo": "P-074",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 62
+    },
+    {
+     "profilo": "P-070",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-066",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-049",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 59
+    },
+    {
+     "profilo": "P-083",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 52
+    },
+    {
+     "profilo": "P-098",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 78
+    },
+    {
+     "profilo": "P-068",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 75
+    }
+   ],
+   "persona_piu_affine": "P-058",
+   "posto_nel_match": 28
+  },
+  {
+   "n": 78,
+   "azienda": "Contenuti Mezzaluna",
+   "settore": "editoria digitale",
+   "modo": "creativa",
+   "compila": "responsabile",
+   "titolo": "Content strategist",
+   "livello": "senior",
+   "funzione": "comunicazione",
+   "bisogno_vero": {
+    "Analisi": 56,
+    "Relazione": 62,
+    "Creatività": 95,
+    "Curiosità": 87,
+    "Leadership": 41,
+    "Metodo": 45,
+    "Concretezza": 15
+   },
+   "profilo_ricavato": {
+    "Analisi": 43,
+    "Relazione": 53,
+    "Creatività": 87,
+    "Curiosità": 78,
+    "Leadership": 34,
+    "Metodo": 36,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "alternative",
+    "impara"
+   ],
+   "allarmi": [
+    "fotocopia"
+   ],
+   "ruoli_simili": [
+    "Copywriter",
+    "Content strategist",
+    "Giornalista"
+   ],
+   "match": [
+    {
+     "profilo": "P-001",
+     "voto": 88,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-061",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-087",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-019",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-029",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-079",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-097",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 20
+    },
+    {
+     "profilo": "P-073",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-088",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-009",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 15
+    }
+   ],
+   "persona_piu_affine": "P-055",
+   "posto_nel_match": 37
+  },
+  {
+   "n": 79,
+   "azienda": "Piattaforme Sestante",
+   "settore": "software",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Solution architect settore pubblico",
+   "livello": "senior",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 86,
+    "Relazione": 57,
+    "Creatività": 48,
+    "Curiosità": 73,
+    "Leadership": 63,
+    "Metodo": 68,
+    "Concretezza": 27
+   },
+   "profilo_ricavato": {
+    "Analisi": 87,
+    "Relazione": 32,
+    "Creatività": 29,
+    "Curiosità": 66,
+    "Leadership": 66,
+    "Metodo": 59,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "impara",
+    "dati"
+   ],
+   "allarmi": [
+    "sensazione"
+   ],
+   "ruoli_simili": [
+    "Data Analyst",
+    "Data Scientist",
+    "Esperto di cybersecurity"
+   ],
+   "match": [
+    {
+     "profilo": "P-086",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 72
+    },
+    {
+     "profilo": "P-091",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 25
+    },
+    {
+     "profilo": "P-080",
+     "voto": 85,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-034",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-022",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-017",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 22
+    },
+    {
+     "profilo": "P-028",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 51
+    },
+    {
+     "profilo": "P-070",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-090",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-066",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 6
+    }
+   ],
+   "persona_piu_affine": "P-022",
+   "posto_nel_match": 5
+  },
+  {
+   "n": 80,
+   "azienda": "Collauda Bene",
+   "settore": "software",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Software tester",
+   "livello": "junior",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 67,
+    "Relazione": 45,
+    "Creatività": 20,
+    "Curiosità": 49,
+    "Leadership": 19,
+    "Metodo": 90,
+    "Concretezza": 50
+   },
+   "profilo_ricavato": {
+    "Analisi": 71,
+    "Relazione": 43,
+    "Creatività": 29,
+    "Curiosità": 43,
+    "Leadership": 29,
+    "Metodo": 89,
+    "Concretezza": 51
+   },
+   "indispensabili": [
+    "scadenze",
+    "dati"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Software tester (QA)",
+    "Responsabile qualità",
+    "Cloud e DevOps engineer"
+   ],
+   "match": [
+    {
+     "profilo": "P-011",
+     "voto": 91,
+     "fascia": "forte",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-098",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-030",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 22
+    },
+    {
+     "profilo": "P-072",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-034",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-090",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-064",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-002",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-080",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-045",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 52
+    }
+   ],
+   "persona_piu_affine": "P-072",
+   "posto_nel_match": 4
+  },
+  {
+   "n": 81,
+   "azienda": "Server Montefreddo",
+   "settore": "servizi cloud",
+   "modo": "procedure",
+   "compila": "responsabile",
+   "titolo": "Sistemista cloud",
+   "livello": "esperto",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 89,
+    "Relazione": 20,
+    "Creatività": 25,
+    "Curiosità": 68,
+    "Leadership": 22,
+    "Metodo": 92,
+    "Concretezza": 51
+   },
+   "profilo_ricavato": {
+    "Analisi": 86,
+    "Relazione": 29,
+    "Creatività": 29,
+    "Curiosità": 63,
+    "Leadership": 42,
+    "Metodo": 76,
+    "Concretezza": 35
+   },
+   "indispensabili": [
+    "scadenze",
+    "dati"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Cloud e DevOps engineer",
+    "Esperto di cybersecurity",
+    "Solution architect"
+   ],
+   "match": [
+    {
+     "profilo": "P-090",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-034",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-080",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-086",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-011",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-091",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-028",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 22
+    },
+    {
+     "profilo": "P-098",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-062",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-051",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 21
+    }
+   ],
+   "persona_piu_affine": "P-034",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 82,
+   "azienda": "Voce Artificiale Tre Laghi",
+   "settore": "intelligenza artificiale",
+   "modo": "startup",
+   "compila": "responsabile",
+   "titolo": "Ingegnere machine learning",
+   "livello": "senior",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 89,
+    "Relazione": 38,
+    "Creatività": 53,
+    "Curiosità": 95,
+    "Leadership": 43,
+    "Metodo": 48,
+    "Concretezza": 29
+   },
+   "profilo_ricavato": {
+    "Analisi": 86,
+    "Relazione": 29,
+    "Creatività": 51,
+    "Curiosità": 87,
+    "Leadership": 46,
+    "Metodo": 32,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "impara",
+    "dati",
+    "avvisa"
+   ],
+   "allarmi": [
+    "blocco"
+   ],
+   "ruoli_simili": [
+    "AI engineer",
+    "Data Scientist",
+    "Ingegnere progettista"
+   ],
+   "match": [
+    {
+     "profilo": "P-017",
+     "voto": 85,
+     "fascia": "buono",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-070",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-022",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-059",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 45
+    },
+    {
+     "profilo": "P-028",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-080",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-091",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-018",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 42
+    },
+    {
+     "profilo": "P-086",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 52
+    },
+    {
+     "profilo": "P-010",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 18
+    }
+   ],
+   "persona_piu_affine": "P-070",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 83,
+   "azienda": "Officina Digitale Pontenuovo Finto",
+   "settore": "software",
+   "modo": "creativa",
+   "compila": "responsabile",
+   "titolo": "Sviluppatore frontend",
+   "livello": "junior",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 62,
+    "Relazione": 35,
+    "Creatività": 79,
+    "Curiosità": 75,
+    "Leadership": 32,
+    "Metodo": 51,
+    "Concretezza": 43
+   },
+   "profilo_ricavato": {
+    "Analisi": 64,
+    "Relazione": 29,
+    "Creatività": 85,
+    "Curiosità": 71,
+    "Leadership": 45,
+    "Metodo": 40,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "alternative",
+    "impara",
+    "avvisa"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Sviluppatore front-end",
+    "Sviluppatore software",
+    "Solution architect"
+   ],
+   "match": [
+    {
+     "profilo": "P-097",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-017",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-045",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-009",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-002",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-018",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-011",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 28
+    },
+    {
+     "profilo": "P-022",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-070",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-087",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 16
+    }
+   ],
+   "persona_piu_affine": "P-002",
+   "posto_nel_match": 5
+  },
+  {
+   "n": 84,
+   "azienda": "Assicura Online Pinco",
+   "settore": "assicurazioni",
+   "modo": "startup",
+   "compila": "responsabile",
+   "titolo": "Product owner area clienti",
+   "livello": "esperto",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 65,
+    "Relazione": 56,
+    "Creatività": 44,
+    "Curiosità": 59,
+    "Leadership": 69,
+    "Metodo": 72,
+    "Concretezza": 31
+   },
+   "profilo_ricavato": {
+    "Analisi": 68,
+    "Relazione": 45,
+    "Creatività": 32,
+    "Curiosità": 49,
+    "Leadership": 67,
+    "Metodo": 66,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "scadenze",
+    "impara",
+    "avvisa"
+   ],
+   "allarmi": [
+    "sensazione"
+   ],
+   "ruoli_simili": [
+    "Product Owner",
+    "Product Manager",
+    "Customer success manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-056",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 18
+    },
+    {
+     "profilo": "P-058",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-099",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-047",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-085",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 67
+    },
+    {
+     "profilo": "P-040",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 44
+    },
+    {
+     "profilo": "P-077",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 25
+    },
+    {
+     "profilo": "P-091",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 49
+    },
+    {
+     "profilo": "P-036",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-037",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 51
+    }
+   ],
+   "persona_piu_affine": "P-047",
+   "posto_nel_match": 4
+  },
+  {
+   "n": 85,
+   "azienda": "Servizi Gentili",
+   "settore": "consulenza",
+   "modo": "creativa",
+   "compila": "responsabile",
+   "titolo": "Service designer sanità",
+   "livello": "esperto",
+   "funzione": "altro",
+   "bisogno_vero": {
+    "Analisi": 55,
+    "Relazione": 77,
+    "Creatività": 79,
+    "Curiosità": 80,
+    "Leadership": 57,
+    "Metodo": 51,
+    "Concretezza": 45
+   },
+   "profilo_ricavato": {
+    "Analisi": 34,
+    "Relazione": 76,
+    "Creatività": 73,
+    "Curiosità": 74,
+    "Leadership": 38,
+    "Metodo": 32,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "fiducia",
+    "impara"
+   ],
+   "allarmi": [
+    "fotocopia"
+   ],
+   "ruoli_simili": [
+    "Service designer",
+    "UX Designer",
+    "UX Researcher"
+   ],
+   "match": [
+    {
+     "profilo": "P-061",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-087",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-067",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-029",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-003",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 45
+    },
+    {
+     "profilo": "P-082",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-019",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-001",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 66
+    },
+    {
+     "profilo": "P-081",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 34
+    },
+    {
+     "profilo": "P-010",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 31
+    }
+   ],
+   "persona_piu_affine": "P-087",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 86,
+   "azienda": "Pale e Vento Isolalunga",
+   "settore": "energia",
+   "modo": "cantiere",
+   "compila": "responsabile",
+   "titolo": "Tecnico eolico trasfertista",
+   "livello": "esperto",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 68,
+    "Relazione": 45,
+    "Creatività": 26,
+    "Curiosità": 57,
+    "Leadership": 35,
+    "Metodo": 75,
+    "Concretezza": 92
+   },
+   "profilo_ricavato": {
+    "Analisi": 71,
+    "Relazione": 40,
+    "Creatività": 29,
+    "Curiosità": 35,
+    "Leadership": 30,
+    "Metodo": 74,
+    "Concretezza": 80
+   },
+   "indispensabili": [
+    "fatti",
+    "scadenze",
+    "avvisa"
+   ],
+   "allarmi": [
+    "parole"
+   ],
+   "ruoli_simili": [
+    "Elettricista e impiantista",
+    "Tecnico delle energie rinnovabili",
+    "Ingegnere progettista"
+   ],
+   "match": [
+    {
+     "profilo": "P-100",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-012",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-054",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-062",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-032",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-052",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-030",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-016",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-042",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-064",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 14
+    }
+   ],
+   "persona_piu_affine": "P-100",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 87,
+   "azienda": "Suoni di Cantina",
+   "settore": "musica",
+   "modo": "creativa",
+   "compila": "titolare",
+   "titolo": "Producer podcast e musica",
+   "livello": "esperto",
+   "funzione": "altro",
+   "bisogno_vero": {
+    "Analisi": 54,
+    "Relazione": 60,
+    "Creatività": 92,
+    "Curiosità": 87,
+    "Leadership": 45,
+    "Metodo": 51,
+    "Concretezza": 72
+   },
+   "profilo_ricavato": {
+    "Analisi": 52,
+    "Relazione": 50,
+    "Creatività": 78,
+    "Curiosità": 70,
+    "Leadership": 31,
+    "Metodo": 37,
+    "Concretezza": 46
+   },
+   "indispensabili": [
+    "alternative",
+    "impara",
+    "avvisa"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "UX Designer",
+    "Copywriter",
+    "Giornalista"
+   ],
+   "match": [
+    {
+     "profilo": "P-001",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 67
+    },
+    {
+     "profilo": "P-061",
+     "voto": 89,
+     "fascia": "forte",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-087",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-009",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-029",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-019",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-045",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-018",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-079",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 30
+    },
+    {
+     "profilo": "P-097",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 26
+    }
+   ],
+   "persona_piu_affine": "P-082",
+   "posto_nel_match": 27
+  },
+  {
+   "n": 88,
+   "azienda": "Mappe Vallestorta",
+   "settore": "territorio",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Analista GIS",
+   "livello": "junior",
+   "funzione": "tecnologia",
+   "bisogno_vero": {
+    "Analisi": 95,
+    "Relazione": 32,
+    "Creatività": 53,
+    "Curiosità": 71,
+    "Leadership": 21,
+    "Metodo": 74,
+    "Concretezza": 64
+   },
+   "profilo_ricavato": {
+    "Analisi": 86,
+    "Relazione": 40,
+    "Creatività": 33,
+    "Curiosità": 75,
+    "Leadership": 29,
+    "Metodo": 60,
+    "Concretezza": 39
+   },
+   "indispensabili": [
+    "dati",
+    "impara"
+   ],
+   "allarmi": [
+    "sensazione"
+   ],
+   "ruoli_simili": [
+    "Data Scientist",
+    "Data Analyst",
+    "Ricercatore di mercato"
+   ],
+   "match": [
+    {
+     "profilo": "P-080",
+     "voto": 94,
+     "fascia": "forte",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-091",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-028",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-090",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-017",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-004",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-070",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-059",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 32
+    },
+    {
+     "profilo": "P-049",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-086",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 10
+    }
+   ],
+   "persona_piu_affine": "P-011",
+   "posto_nel_match": 14
+  },
+  {
+   "n": 89,
+   "azienda": "Rilievi Quota Cento",
+   "settore": "rilievi",
+   "modo": "cantiere",
+   "compila": "titolare",
+   "titolo": "Pilota droni per rilievi agricoli",
+   "livello": "esperto",
+   "funzione": "operazioni",
+   "bisogno_vero": {
+    "Analisi": 63,
+    "Relazione": 25,
+    "Creatività": 45,
+    "Curiosità": 75,
+    "Leadership": 37,
+    "Metodo": 66,
+    "Concretezza": 95
+   },
+   "profilo_ricavato": {
+    "Analisi": 66,
+    "Relazione": 40,
+    "Creatività": 30,
+    "Curiosità": 66,
+    "Leadership": 33,
+    "Metodo": 56,
+    "Concretezza": 87
+   },
+   "indispensabili": [
+    "fatti",
+    "impara"
+   ],
+   "allarmi": [
+    "parole"
+   ],
+   "ruoli_simili": [
+    "Agronomo",
+    "Tecnico delle energie rinnovabili",
+    "Tecnico manutentore"
+   ],
+   "match": [
+    {
+     "profilo": "P-054",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-052",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-084",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 22
+    },
+    {
+     "profilo": "P-100",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-064",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-032",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-012",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-018",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-069",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 39
+    },
+    {
+     "profilo": "P-024",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 10
+    }
+   ],
+   "persona_piu_affine": "P-054",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 90,
+   "azienda": "Restauri Bottega Antea",
+   "settore": "restauro",
+   "modo": "famiglia",
+   "compila": "titolare",
+   "titolo": "Restauratore di mobili antichi",
+   "livello": "senior",
+   "funzione": "altro",
+   "bisogno_vero": {
+    "Analisi": 41,
+    "Relazione": 30,
+    "Creatività": 81,
+    "Curiosità": 56,
+    "Leadership": 28,
+    "Metodo": 94,
+    "Concretezza": 93
+   },
+   "profilo_ricavato": {
+    "Analisi": 35,
+    "Relazione": 40,
+    "Creatività": 41,
+    "Curiosità": 29,
+    "Leadership": 42,
+    "Metodo": 89,
+    "Concretezza": 80
+   },
+   "indispensabili": [
+    "scadenze",
+    "fatti"
+   ],
+   "allarmi": [
+    "fotocopia"
+   ],
+   "ruoli_simili": [
+    "Geometra e tecnico di cantiere",
+    "Elettricista e impiantista",
+    "Tecnico manutentore"
+   ],
+   "match": [
+    {
+     "profilo": "P-042",
+     "voto": 62,
+     "fascia": "debole",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-026",
+     "voto": 60,
+     "fascia": "debole",
+     "posto_vero": 40
+    },
+    {
+     "profilo": "P-048",
+     "voto": 58,
+     "fascia": "debole",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-062",
+     "voto": 55,
+     "fascia": "debole",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-052",
+     "voto": 54,
+     "fascia": "debole",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-100",
+     "voto": 54,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-072",
+     "voto": 54,
+     "fascia": "debole",
+     "posto_vero": 33
+    },
+    {
+     "profilo": "P-032",
+     "voto": 53,
+     "fascia": "debole",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-044",
+     "voto": 53,
+     "fascia": "debole",
+     "posto_vero": 47
+    },
+    {
+     "profilo": "P-030",
+     "voto": 52,
+     "fascia": "debole",
+     "posto_vero": 10
+    }
+   ],
+   "persona_piu_affine": "P-048",
+   "posto_nel_match": 3
+  },
+  {
+   "n": 91,
+   "azienda": "Sentieri Passolento",
+   "settore": "turismo",
+   "modo": "cura",
+   "compila": "titolare",
+   "titolo": "Guida escursionistica",
+   "livello": "junior",
+   "funzione": "servizi",
+   "bisogno_vero": {
+    "Analisi": 30,
+    "Relazione": 92,
+    "Creatività": 48,
+    "Curiosità": 72,
+    "Leadership": 50,
+    "Metodo": 35,
+    "Concretezza": 95
+   },
+   "profilo_ricavato": {
+    "Analisi": 33,
+    "Relazione": 82,
+    "Creatività": 40,
+    "Curiosità": 66,
+    "Leadership": 42,
+    "Metodo": 40,
+    "Concretezza": 73
+   },
+   "indispensabili": [
+    "fatti",
+    "impara"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Customer success manager",
+    "Hotel manager",
+    "Travel designer"
+   ],
+   "match": [
+    {
+     "profilo": "P-084",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-069",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-025",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-094",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-057",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-046",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-075",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-078",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 38
+    },
+    {
+     "profilo": "P-029",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-063",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 16
+    }
+   ],
+   "persona_piu_affine": "P-069",
+   "posto_nel_match": 2
+  },
+  {
+   "n": 92,
+   "azienda": "Enoteca Tappo Lungo",
+   "settore": "ristorazione",
+   "modo": "vendita",
+   "compila": "titolare",
+   "titolo": "Sommelier di sala",
+   "livello": "esperto",
+   "funzione": "servizi",
+   "bisogno_vero": {
+    "Analisi": 55,
+    "Relazione": 95,
+    "Creatività": 63,
+    "Curiosità": 74,
+    "Leadership": 36,
+    "Metodo": 54,
+    "Concretezza": 95
+   },
+   "profilo_ricavato": {
+    "Analisi": 31,
+    "Relazione": 85,
+    "Creatività": 54,
+    "Curiosità": 48,
+    "Leadership": 35,
+    "Metodo": 35,
+    "Concretezza": 69
+   },
+   "indispensabili": [
+    "fatti",
+    "fiducia"
+   ],
+   "allarmi": [
+    "nasconde"
+   ],
+   "ruoli_simili": [
+    "Hotel manager",
+    "Store manager",
+    "Travel designer"
+   ],
+   "match": [
+    {
+     "profilo": "P-060",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-075",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-046",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-027",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 24
+    },
+    {
+     "profilo": "P-078",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 45
+    },
+    {
+     "profilo": "P-057",
+     "voto": 69,
+     "fascia": "debole",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-084",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-094",
+     "voto": 68,
+     "fascia": "debole",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-013",
+     "voto": 66,
+     "fascia": "debole",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-092",
+     "voto": 66,
+     "fascia": "debole",
+     "posto_vero": 84
+    }
+   ],
+   "persona_piu_affine": "P-084",
+   "posto_nel_match": 7
+  },
+  {
+   "n": 93,
+   "azienda": "Festival Notti Chiare",
+   "settore": "cultura",
+   "modo": "startup",
+   "compila": "titolare",
+   "titolo": "Organizzatore di rassegne estive",
+   "livello": "senior",
+   "funzione": "altro",
+   "bisogno_vero": {
+    "Analisi": 32,
+    "Relazione": 73,
+    "Creatività": 80,
+    "Curiosità": 91,
+    "Leadership": 86,
+    "Metodo": 52,
+    "Concretezza": 64
+   },
+   "profilo_ricavato": {
+    "Analisi": 29,
+    "Relazione": 46,
+    "Creatività": 71,
+    "Curiosità": 86,
+    "Leadership": 72,
+    "Metodo": 29,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "alternative",
+    "decide",
+    "avvisa"
+   ],
+   "allarmi": [
+    "attesa"
+   ],
+   "ruoli_simili": [
+    "Imprenditore",
+    "Consulente di innovazione",
+    "Art director"
+   ],
+   "match": [
+    {
+     "profilo": "P-088",
+     "voto": 92,
+     "fascia": "forte",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-031",
+     "voto": 85,
+     "fascia": "forte",
+     "posto_vero": 6
+    },
+    {
+     "profilo": "P-082",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-043",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-021",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-065",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-015",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 23
+    },
+    {
+     "profilo": "P-020",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 25
+    },
+    {
+     "profilo": "P-057",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-061",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 8
+    }
+   ],
+   "persona_piu_affine": "P-082",
+   "posto_nel_match": 3
+  },
+  {
+   "n": 94,
+   "azienda": "Scienza a Merenda",
+   "settore": "divulgazione",
+   "modo": "creativa",
+   "compila": "titolare",
+   "titolo": "Divulgatore per scuole e musei",
+   "livello": "junior",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 69,
+    "Relazione": 72,
+    "Creatività": 86,
+    "Curiosità": 95,
+    "Leadership": 36,
+    "Metodo": 29,
+    "Concretezza": 28
+   },
+   "profilo_ricavato": {
+    "Analisi": 54,
+    "Relazione": 67,
+    "Creatività": 60,
+    "Curiosità": 82,
+    "Leadership": 34,
+    "Metodo": 32,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "alternative",
+    "impara",
+    "avvisa"
+   ],
+   "allarmi": [
+    "blocco"
+   ],
+   "ruoli_simili": [
+    "Psicologo",
+    "Orientatore e career coach",
+    "Formatore"
+   ],
+   "match": [
+    {
+     "profilo": "P-063",
+     "voto": 88,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-003",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 11
+    },
+    {
+     "profilo": "P-081",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 45
+    },
+    {
+     "profilo": "P-050",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 36
+    },
+    {
+     "profilo": "P-041",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-025",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 19
+    },
+    {
+     "profilo": "P-029",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-033",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 26
+    },
+    {
+     "profilo": "P-021",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 27
+    },
+    {
+     "profilo": "P-061",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 18
+    }
+   ],
+   "persona_piu_affine": "P-079",
+   "posto_nel_match": 20
+  },
+  {
+   "n": 95,
+   "azienda": "Ponte di Parole",
+   "settore": "sociale",
+   "modo": "cura",
+   "compila": "responsabile",
+   "titolo": "Mediatore linguistico in ospedale",
+   "livello": "esperto",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 53,
+    "Relazione": 95,
+    "Creatività": 57,
+    "Curiosità": 71,
+    "Leadership": 33,
+    "Metodo": 59,
+    "Concretezza": 40
+   },
+   "profilo_ricavato": {
+    "Analisi": 39,
+    "Relazione": 89,
+    "Creatività": 64,
+    "Curiosità": 54,
+    "Leadership": 33,
+    "Metodo": 39,
+    "Concretezza": 35
+   },
+   "indispensabili": [
+    "fiducia",
+    "impara",
+    "avvisa"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Orientatore e career coach",
+    "Formatore",
+    "Recruiter"
+   ],
+   "match": [
+    {
+     "profilo": "P-081",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-063",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-050",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 16
+    },
+    {
+     "profilo": "P-021",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-003",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-043",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-041",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-025",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-033",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 32
+    },
+    {
+     "profilo": "P-095",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 9
+    }
+   ],
+   "persona_piu_affine": "P-025",
+   "posto_nel_match": 8
+  },
+  {
+   "n": 96,
+   "azienda": "Autonoleggio Giro Largo",
+   "settore": "noleggio",
+   "modo": "vendita",
+   "compila": "hr",
+   "titolo": "Addetto banco noleggio e clienti",
+   "livello": "junior",
+   "funzione": "servizi",
+   "bisogno_vero": {
+    "Analisi": 47,
+    "Relazione": 95,
+    "Creatività": 45,
+    "Curiosità": 33,
+    "Leadership": 70,
+    "Metodo": 63,
+    "Concretezza": 56
+   },
+   "profilo_ricavato": {
+    "Analisi": 35,
+    "Relazione": 89,
+    "Creatività": 38,
+    "Curiosità": 29,
+    "Leadership": 58,
+    "Metodo": 55,
+    "Concretezza": 48
+   },
+   "indispensabili": [
+    "fiducia",
+    "scadenze",
+    "avvisa"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Commerciale",
+    "Account manager",
+    "Customer success manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-023",
+     "voto": 87,
+     "fascia": "forte",
+     "posto_vero": 14
+    },
+    {
+     "profilo": "P-099",
+     "voto": 84,
+     "fascia": "buono",
+     "posto_vero": 27
+    },
+    {
+     "profilo": "P-075",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-095",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-033",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-037",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-055",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 39
+    },
+    {
+     "profilo": "P-077",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-041",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-096",
+     "voto": 74,
+     "fascia": "debole",
+     "posto_vero": 40
+    }
+   ],
+   "persona_piu_affine": "P-041",
+   "posto_nel_match": 9
+  },
+  {
+   "n": 97,
+   "azienda": "Sementi Campo Tondo",
+   "settore": "agricoltura",
+   "modo": "vendita",
+   "compila": "responsabile",
+   "titolo": "Tecnico commerciale prodotti agricoli",
+   "livello": "esperto",
+   "funzione": "vendite",
+   "bisogno_vero": {
+    "Analisi": 51,
+    "Relazione": 71,
+    "Creatività": 41,
+    "Curiosità": 55,
+    "Leadership": 71,
+    "Metodo": 47,
+    "Concretezza": 71
+   },
+   "profilo_ricavato": {
+    "Analisi": 44,
+    "Relazione": 57,
+    "Creatività": 32,
+    "Curiosità": 37,
+    "Leadership": 66,
+    "Metodo": 44,
+    "Concretezza": 80
+   },
+   "indispensabili": [
+    "decide",
+    "impara"
+   ],
+   "allarmi": [
+    "attesa"
+   ],
+   "ruoli_simili": [
+    "Commerciale",
+    "Agronomo",
+    "Account manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-094",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-078",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 4
+    },
+    {
+     "profilo": "P-092",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 56
+    },
+    {
+     "profilo": "P-075",
+     "voto": 72,
+     "fascia": "debole",
+     "posto_vero": 17
+    },
+    {
+     "profilo": "P-047",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 34
+    },
+    {
+     "profilo": "P-052",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 2
+    },
+    {
+     "profilo": "P-095",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 25
+    },
+    {
+     "profilo": "P-013",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 22
+    },
+    {
+     "profilo": "P-099",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 53
+    },
+    {
+     "profilo": "P-096",
+     "voto": 67,
+     "fascia": "debole",
+     "posto_vero": 82
+    }
+   ],
+   "persona_piu_affine": "P-094",
+   "posto_nel_match": 1
+  },
+  {
+   "n": 98,
+   "azienda": "Macchine Caffè Tazzapiena",
+   "settore": "elettrodomestici",
+   "modo": "numeri",
+   "compila": "responsabile",
+   "titolo": "Responsabile assistenza post vendita",
+   "livello": "guida",
+   "funzione": "vendite",
+   "bisogno_vero": {
+    "Analisi": 76,
+    "Relazione": 66,
+    "Creatività": 31,
+    "Curiosità": 37,
+    "Leadership": 70,
+    "Metodo": 86,
+    "Concretezza": 40
+   },
+   "profilo_ricavato": {
+    "Analisi": 59,
+    "Relazione": 46,
+    "Creatività": 29,
+    "Curiosità": 42,
+    "Leadership": 64,
+    "Metodo": 85,
+    "Concretezza": 31
+   },
+   "indispensabili": [
+    "scadenze",
+    "dati",
+    "avvisa"
+   ],
+   "allarmi": [
+    "pezzi"
+   ],
+   "ruoli_simili": [
+    "Customer success manager",
+    "Account manager",
+    "Tecnico IT"
+   ],
+   "match": [
+    {
+     "profilo": "P-099",
+     "voto": 77,
+     "fascia": "buono",
+     "posto_vero": 31
+    },
+    {
+     "profilo": "P-077",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-008",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 43
+    },
+    {
+     "profilo": "P-056",
+     "voto": 75,
+     "fascia": "debole",
+     "posto_vero": 3
+    },
+    {
+     "profilo": "P-037",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 44
+    },
+    {
+     "profilo": "P-040",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-089",
+     "voto": 71,
+     "fascia": "debole",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-014",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 38
+    },
+    {
+     "profilo": "P-078",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 7
+    },
+    {
+     "profilo": "P-055",
+     "voto": 70,
+     "fascia": "debole",
+     "posto_vero": 62
+    }
+   ],
+   "persona_piu_affine": "P-092",
+   "posto_nel_match": 35
+  },
+  {
+   "n": 99,
+   "azienda": "Residenze Terza Primavera",
+   "settore": "sociale",
+   "modo": "cura",
+   "compila": "titolare",
+   "titolo": "Coordinatore di struttura per anziani",
+   "livello": "guida",
+   "funzione": "persone",
+   "bisogno_vero": {
+    "Analisi": 56,
+    "Relazione": 88,
+    "Creatività": 25,
+    "Curiosità": 50,
+    "Leadership": 84,
+    "Metodo": 76,
+    "Concretezza": 58
+   },
+   "profilo_ricavato": {
+    "Analisi": 39,
+    "Relazione": 85,
+    "Creatività": 33,
+    "Curiosità": 32,
+    "Leadership": 55,
+    "Metodo": 66,
+    "Concretezza": 51
+   },
+   "indispensabili": [
+    "fiducia",
+    "scadenze"
+   ],
+   "allarmi": [
+    "distanza"
+   ],
+   "ruoli_simili": [
+    "Assistente sociale",
+    "HR generalist",
+    "Office manager"
+   ],
+   "match": [
+    {
+     "profilo": "P-039",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 5
+    },
+    {
+     "profilo": "P-060",
+     "voto": 88,
+     "fascia": "forte",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-027",
+     "voto": 87,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-046",
+     "voto": 83,
+     "fascia": "buono",
+     "posto_vero": 13
+    },
+    {
+     "profilo": "P-071",
+     "voto": 82,
+     "fascia": "buono",
+     "posto_vero": 25
+    },
+    {
+     "profilo": "P-095",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 29
+    },
+    {
+     "profilo": "P-050",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 41
+    },
+    {
+     "profilo": "P-008",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 40
+    },
+    {
+     "profilo": "P-043",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 50
+    },
+    {
+     "profilo": "P-035",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 7
+    }
+   ],
+   "persona_piu_affine": "P-092",
+   "posto_nel_match": 32
+  },
+  {
+   "n": 100,
+   "azienda": "Impresa Zero Undici",
+   "settore": "servizi alle imprese",
+   "modo": "startup",
+   "compila": "titolare",
+   "titolo": "Braccio destro di chi fonda l'azienda",
+   "livello": "senior",
+   "funzione": "altro",
+   "bisogno_vero": {
+    "Analisi": 58,
+    "Relazione": 74,
+    "Creatività": 63,
+    "Curiosità": 81,
+    "Leadership": 95,
+    "Metodo": 55,
+    "Concretezza": 55
+   },
+   "profilo_ricavato": {
+    "Analisi": 46,
+    "Relazione": 68,
+    "Creatività": 49,
+    "Curiosità": 66,
+    "Leadership": 71,
+    "Metodo": 33,
+    "Concretezza": 35
+   },
+   "indispensabili": [
+    "decide",
+    "impara",
+    "avvisa"
+   ],
+   "allarmi": [
+    "blocco"
+   ],
+   "ruoli_simili": [
+    "Business developer",
+    "Product Manager",
+    "Imprenditore"
+   ],
+   "match": [
+    {
+     "profilo": "P-088",
+     "voto": 86,
+     "fascia": "forte",
+     "posto_vero": 1
+    },
+    {
+     "profilo": "P-094",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 15
+    },
+    {
+     "profilo": "P-082",
+     "voto": 81,
+     "fascia": "buono",
+     "posto_vero": 10
+    },
+    {
+     "profilo": "P-047",
+     "voto": 80,
+     "fascia": "buono",
+     "posto_vero": 8
+    },
+    {
+     "profilo": "P-031",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 22
+    },
+    {
+     "profilo": "P-043",
+     "voto": 79,
+     "fascia": "buono",
+     "posto_vero": 12
+    },
+    {
+     "profilo": "P-036",
+     "voto": 78,
+     "fascia": "buono",
+     "posto_vero": 9
+    },
+    {
+     "profilo": "P-078",
+     "voto": 76,
+     "fascia": "buono",
+     "posto_vero": 21
+    },
+    {
+     "profilo": "P-050",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 27
+    },
+    {
+     "profilo": "P-081",
+     "voto": 73,
+     "fascia": "debole",
+     "posto_vero": 24
+    }
+   ],
+   "persona_piu_affine": "P-088",
+   "posto_nel_match": 1
+  }
+ ]
+}

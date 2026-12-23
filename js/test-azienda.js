@@ -6,16 +6,16 @@
 // mossa: ricaricando la pagina si riparte da lì.
 import {
   AXES, VERSIONE, RUOLO_MAX, MOSSE, GRUPPI_SCENE, creaStato, prossimaMossa, avanzamento, rispondi, indietro, orderFor,
-  richiestaScene, accettaScene, bloccaScena, contenutoScena, profilo, creaReport, convalidaStato,
+  richiestaScene, accettaScene, bloccaScena, contenutoScena, profilo, sintesi, realta, creaReport, convalidaStato, IMPORTANZA, MAX_MOLTO, elenco,
 } from './azienda-engine.js';
 import {
   LIVELLI, FUNZIONI, COMPILA, MOTIVI, DUELLI, CURSORI, GETTONI, TEAM, INDISPENSABILI, ALLARMI, ESPERIENZE,
-  MAX_INDISPENSABILI, MAX_ALLARMI, MAX_TEAM,
+  MAX_INDISPENSABILI, MAX_ALLARMI, MAX_TEAM, PER_IL_RUOLO,
 } from './azienda-items.js';
 import {
   h, wait, vibrate, showToast, askAi, segna, mossaNuova, mainButton, optionList, duello, cursore, gettoni, creaStelle,
 } from './mosse.js';
-import { gruppi } from './azienda-vista.js';
+import { gruppi, barra } from './azienda-vista.js';
 import { inAnteprima } from './sito.js';
 
 const STORE = 'rf_azienda_lampo';
@@ -68,6 +68,7 @@ function cornice(step) {
   document.querySelectorAll('.v2-layer').forEach((l) => l.classList.toggle('on', l.dataset.fase === fase));
   document.getElementById('v2-progress-fill').style.width = `${Math.round(f * 100)}%`;
   backBtn.classList.toggle('hidden', !state.trail.length || step.tipo === 'intro');
+  document.body.dataset.passo = step.tipo;
   const svela = step.tipo === 'anteprima' || step.tipo === 'fine';
   starsWrap.classList.toggle('is-big', svela);
   stelle.setReveal(svela);
@@ -92,8 +93,15 @@ function mostra() {
   const schermata = SCHERMATE[step.tipo](step);
   schermata.classList.add('v2-screen');
   schermata.tabIndex = -1;
-  stage.replaceChildren(schermata, backBtn);
+  // Indietro e il pulsante per proseguire stanno in una barra che resta sempre in
+  // vista in fondo allo schermo, anche quando le risposte sono tante.
+  stage.replaceChildren(schermata, barraAzioni(schermata));
   window.scrollTo({ top: 0 });
+}
+function barraAzioni(schermata) {
+  const azioni = schermata.querySelector('.v2-actions');
+  const conta = schermata.querySelector('.v2-conta');
+  return h('div', { class: 'az-barra-azioni', id: 'az-barra-azioni' }, backBtn, conta, azioni);
 }
 // La chiave scarta i tocchi arrivati tardi su una mossa già superata.
 function avanti(key, value) {
@@ -125,14 +133,14 @@ function intro(step) {
   return h('div', {},
     occhiello('RoleFit per le aziende'),
     h('h1', { class: 'v2-title' }, 'Un ruolo, ', h('em', { text: `circa ${MOSSE} mosse.` })),
-    testo('Pensate a una posizione precisa che dovete coprire. Vi mettiamo davanti a scelte concrete e ne ricaviamo il profilo della persona che serve, con i rischi da chiarire e le domande per il colloquio.'),
+    testo('Fate scelte concrete su chi vi serve. Alla fine trovate il profilo, le domande per il colloquio e i match, ognuno con il suo perché.'),
     h('ul', { class: 'v2-meta-list' },
-      h('li', {}, h('span', { 'aria-hidden': 'true', text: '◷' }), 'Ci vogliono circa 5 minuti'),
-      h('li', {}, h('span', { 'aria-hidden': 'true', text: '↺' }), 'Potete tornare indietro o uscire: salviamo da soli'),
-      h('li', {}, h('span', { 'aria-hidden': 'true', text: '✎' }), 'Nome dell\'azienda ed email solo alla fine')),
+      h('li', {}, h('span', { 'aria-hidden': 'true', text: '◷' }), 'Circa 5 minuti'),
+      h('li', {}, h('span', { 'aria-hidden': 'true', text: '↺' }), 'Potete sempre tornare indietro'),
+      h('li', {}, h('span', { 'aria-hidden': 'true', text: '✎' }), 'Nessun nome o email per vedere il report')),
     h('div', { class: 'v2-actions' }, mainButton('Cominciamo', () => avanti(step.key, { v: true }))),
-    h('p', { class: 'v2-note', text: 'L\'intelligenza artificiale adatta quattro scene al ruolo che scrivete. Il profilo e le domande escono invece da regole fisse.' }),
-    PROVA ? h('p', { class: 'v2-note az-prova', id: 'az-prova', text: 'State usando una versione di prova: le risposte non vengono salvate da noi. Usate un ruolo e un\'azienda inventati.' }) : null);
+    h('p', { class: 'v2-note', text: 'L\'intelligenza artificiale adatta quattro scene al ruolo che scrivete. Tutto il resto segue regole fisse.' }),
+    PROVA ? h('p', { class: 'v2-note az-prova', id: 'az-prova', text: 'Versione di prova: non salviamo niente.' }) : null);
 }
 
 function ruolo(step) {
@@ -207,25 +215,60 @@ function schermataGettoni(step) {
 }
 
 function anteprima(step) {
-  const corpo = h('div', {});
-  const chiedi = () => {
-    corpo.replaceChildren(
-      domanda('Cosa dovrebbe contare di più?'),
-      h('div', { class: 'v2-options' }, AXES.map((k) => h('button', { type: 'button', class: 'v2-opt', 'aria-pressed': 'false', 'data-asse': k, onclick: () => avanti(step.key, { v: 'no', asse: k }) },
-        h('span', { class: 'v2-opt-body' }, h('strong', { text: k }), h('span', { text: TEAM[k] }))))),
-      h('button', { type: 'button', class: 'v2-link', onclick: () => avanti(step.key, { v: 'ok' }) }, 'Ci ho ripensato, va bene così'));
-    corpo.querySelector('.v2-opt').focus({ preventScroll: true });
-    corpo.scrollIntoView({ block: 'nearest' });
-  };
-  corpo.append(h('div', { class: 'v2-actions' },
-    mainButton('Sì, andiamo avanti', () => avanti(step.key, { v: 'ok' })),
-    h('button', { type: 'button', class: 'btn btn--ghost', onclick: chiedi }, 'Non del tutto')));
-  return h('div', { id: 'az-anteprima' },
-    occhiello('Profilo provvisorio'),
-    h('h2', { class: 'v2-title' }, 'Finora conta soprattutto questo. ', h('em', { text: 'Vi ritrovate?' })),
-    gruppi(profilo(state).dimensioni),
-    corpo,
-    h('p', { class: 'v2-note', text: 'Mancano cinque mosse: il team, i punti fermi e la vostra esperienza.' }));
+  const base = profilo(state, {});
+  const corpo = h('div', {}, gruppi(base.dimensioni));
+  const titoloAnteprima = h('h2', { class: 'v2-title' }, 'Finora conta soprattutto questo. ', h('em', { text: 'Vi ritrovate?' }));
+  const azioni = h('div', { class: 'v2-actions' },
+    h('button', { type: 'button', class: 'btn btn--ghost', id: 'az-correggi', onclick: () => correggi() }, 'Non del tutto'),
+    mainButton('Sì, avanti', () => avanti(step.key, { v: 'ok' })));
+
+  // Correzione: ogni dimensione si sposta nel gruppo giusto e l'effetto si vede subito.
+  function correggi() {
+    const gruppoBase = Object.fromEntries(base.dimensioni.map((d) => [d.asse, d.importanza]));
+    const sposta = {};
+    const conferma = mainButton('Conferma', () => avanti(step.key, { v: 'no', sposta: { ...sposta } }), { disabled: true });
+    const effetto = h('p', { class: 'az-effetto', id: 'az-effetto', 'aria-live': 'polite' });
+    const avviso = h('p', { class: 'v2-note az-pieno' });
+    const righe = base.dimensioni.map((d) => {
+      const numero = h('span', { class: 'az-dim-numero' });
+      const linea = h('div', {});
+      const tasti3 = Object.entries({ molto: 'Molto', conta: 'Conta', poco: 'Poco' }).map(([id, nome]) => h('button', {
+        type: 'button', class: 'az-tre-btn', 'data-v': id, 'aria-label': `${d.asse}: ${IMPORTANZA[id].toLowerCase()}`,
+        onclick: () => { if (gruppoBase[d.asse] === id) delete sposta[d.asse]; else sposta[d.asse] = id; vibrate(); aggiorna(); },
+      }, nome));
+      const riga = h('li', { 'data-asse': d.asse },
+        h('div', { class: 'az-dim-testa' }, h('strong', { text: d.asse }), numero),
+        h('span', { text: PER_IL_RUOLO[d.asse] }), linea,
+        h('div', { class: 'az-tre', role: 'group', 'aria-label': `Quanto conta ${d.asse}` }, tasti3));
+      return { d, riga, numero, linea, tasti3 };
+    });
+    function aggiorna() {
+      const p = profilo(state, sposta);
+      const ora = Object.fromEntries(p.dimensioni.map((x) => [x.asse, x]));
+      const pieno = p.dimensioni.filter((x) => x.importanza === 'molto').length >= MAX_MOLTO;
+      righe.forEach(({ d, riga, numero, linea, tasti3 }) => {
+        const x = ora[d.asse];
+        riga.classList.toggle('is-cambiata', !!x.corretto);
+        numero.textContent = x.corretto && x.prima !== x.livello ? `da ${x.prima} a ${x.livello}` : `${x.livello} su 100`;
+        linea.replaceChildren(barra(x.livello));
+        tasti3.forEach((b) => { segna(b, b.dataset.v === x.importanza); b.disabled = b.dataset.v === 'molto' && pieno && x.importanza !== 'molto'; });
+      });
+      avviso.textContent = pieno ? `«Molto» vale per ${MAX_MOLTO} dimensioni al massimo: per aggiungerne una, abbassatene un'altra.` : '';
+      effetto.replaceChildren(h('strong', { text: Object.keys(sposta).length ? 'Con la correzione: ' : 'Adesso: ' }), sintesi(state.answers.ruolo.testo, p),
+        ` I ruoli più simili: ${elenco(realta(state, p).vicini.map((x) => x.nome))}.`);
+      conferma.disabled = !Object.keys(sposta).length;
+      stelle.update(p);
+    }
+    titoloAnteprima.replaceChildren('Quanto deve contare ', h('em', { text: 'ogni cosa?' }));
+    corpo.replaceChildren(h('ul', { class: 'az-dimensioni az-correzione', id: 'az-correzione' }, righe.map((r) => r.riga)), avviso, effetto);
+    azioni.replaceChildren(h('button', { type: 'button', class: 'btn btn--ghost', onclick: () => { stelle.update(base); mostra(); } }, 'Annulla'), conferma);
+    aggiorna();
+    titoloAnteprima.tabIndex = -1;
+    titoloAnteprima.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  }
+  return h('div', { id: 'az-anteprima' }, occhiello('Profilo provvisorio'), titoloAnteprima, corpo,
+    h('p', { class: 'v2-note', text: 'Mancano cinque mosse: il team, i punti fermi e la vostra esperienza.' }), azioni);
 }
 
 // Scelta multipla con un massimo. Nessuna voce parte già scelta.
@@ -241,7 +284,7 @@ function multipla(step, { occ, tit, nota, opzioni, max, vuoto }) {
       b.querySelector('.v2-opt-badge').textContent = on ? '✓' : '';
     });
     btn.disabled = !scelte.length;
-    conta.replaceChildren(h('strong', { text: `${scelte.length} di ${max}` }), document.createTextNode(scelte.length >= max ? ' scelti: per cambiare toccate una voce scelta' : ` scelti, al massimo ${max}`));
+    conta.replaceChildren(h('strong', { text: `${scelte.length} di ${max}` }));
     conta.classList.toggle('is-pieno', scelte.length >= max);
   };
   opzioni.forEach((o) => {
@@ -256,20 +299,24 @@ function multipla(step, { occ, tit, nota, opzioni, max, vuoto }) {
     list.append(b);
   });
   aggiorna();
-  return h('div', {}, occhiello(occ), titolo(tit), nota ? testo(nota) : null, list, conta,
-    h('div', { class: 'v2-actions' }, btn, vuoto ? h('button', { type: 'button', class: 'v2-link', onclick: () => avanti(step.key, { v: [] }) }, vuoto) : null));
+  return h('div', {}, occhiello(occ), titolo(tit), nota ? testo(nota) : null,
+    h('p', { class: 'v2-note az-regola', text: `Al massimo ${max}. Per cambiare, toccate di nuovo una voce scelta.` }), list,
+    vuoto ? h('button', { type: 'button', class: 'v2-link', onclick: () => avanti(step.key, { v: [] }) }, vuoto) : null,
+    conta, h('div', { class: 'v2-actions' }, btn));
 }
 const vociTeam = (escluse = []) => AXES.filter((k) => !escluse.includes(k)).map((k) => ({ id: k, testo: TEAM[k] }));
 const team = (step) => multipla(step, step.key === 'abbonda'
   ? { occ: 'Il team', tit: 'Cosa avete già in abbondanza?', nota: 'Pensate alle persone che lavoreranno con chi arriva.', opzioni: orderFor(state, step.key, vociTeam()), max: MAX_TEAM, vuoto: 'Niente in particolare, o non c\'è ancora un team' }
   : { occ: 'Il team', tit: 'E cosa manca, oggi?', nota: null, opzioni: orderFor(state, step.key, vociTeam(state.answers.abbonda.v)), max: MAX_TEAM, vuoto: 'Non manca niente in particolare' });
 const multi = (step) => multipla(step, step.key === 'indispensabili'
-  ? { occ: 'I punti fermi', tit: 'A cosa non rinunciate?', nota: 'Sono comportamenti che si possono riconoscere. Sceglietene pochi: al massimo tre.', opzioni: orderFor(state, step.key, INDISPENSABILI), max: MAX_INDISPENSABILI }
+  ? { occ: 'I punti fermi', tit: 'A cosa non rinunciate?', nota: 'Sono comportamenti che si possono riconoscere.', opzioni: orderFor(state, step.key, INDISPENSABILI), max: MAX_INDISPENSABILI }
   : { occ: 'I punti fermi', tit: 'Cosa vi farebbe dire di no?', nota: 'Anche davanti a un ottimo curriculum.', opzioni: orderFor(state, step.key, ALLARMI), max: MAX_ALLARMI, vuoto: 'Niente in particolare' });
 
-// ─── FINE: prima il profilo, poi nome ed email ─────────────────
-function apriLocale(report, azienda) {
-  localStorage.setItem(REPORT_LOCALE, JSON.stringify({ report, azienda, ruolo: report.contesto.ruolo, creato: new Date().toISOString() }));
+// ─── FINE ──────────────────────────────────────────────────────
+// Il report si apre subito, senza dati: resta in questo browser. Nome ed email
+// servono solo a chi vuole ritrovarlo da un link, e lo sceglie.
+function apriLocale(report) {
+  localStorage.setItem(REPORT_LOCALE, JSON.stringify({ report, ruolo: report.contesto.ruolo, creato: new Date().toISOString() }));
   window.location.href = 'risultati-azienda.html?locale=1';
 }
 function fine() {
@@ -279,25 +326,22 @@ function fine() {
     return h('div', {}, titolo('Il test è cambiato.'), testo('Queste risposte erano di una versione precedente e non bastano più.'), h('div', { class: 'v2-actions' }, mainButton('Ricominciamo', () => window.location.reload())));
   }
   const report = creaReport(pulito);
-  const azienda = h('input', { class: 'v2-input', id: 'az-azienda', type: 'text', maxlength: '120', autocomplete: PROVA ? 'off' : 'organization', required: true });
-  const email = h('input', { class: 'v2-input', id: 'az-email', type: 'email', inputmode: 'email', maxlength: '254', autocomplete: PROVA ? 'off' : 'email', required: true });
+  const azienda = h('input', { class: 'v2-input', id: 'az-azienda', type: 'text', maxlength: '120', autocomplete: 'organization', required: true });
+  const email = h('input', { class: 'v2-input', id: 'az-email', type: 'email', inputmode: 'email', maxlength: '254', autocomplete: 'email', required: true });
   const errore = h('p', { class: 'az-errore', role: 'alert' });
-  const btn = h('button', { type: 'submit', class: 'btn btn--primary v2-main-btn', disabled: true }, 'Apri il report completo');
+  const btn = h('button', { type: 'submit', class: 'btn btn--ghost', disabled: true }, 'Salva e crea il link');
   const pronto = () => azienda.value.trim() && email.value.trim();
   const form = h('form', { class: 'az-form', novalidate: true },
-    h('h3', { text: 'Per aprire il report' }),
-    h('p', { class: 'v2-note', id: 'az-uso-dati', text: PROVA
-      ? 'Versione di prova: non salviamo e non inviamo niente. Scrivete un nome e un\'email inventati, il report resta in questo browser.'
-      : 'Salviamo nome, email e risposte per farvi ritrovare il report dal suo link. Non mandiamo email, e i candidati non vedono questa ricerca.' }),
+    h('h3', { text: 'Volete ritrovarlo da un link?' }),
+    h('p', { class: 'v2-note', id: 'az-uso-dati', text: 'È facoltativo. Solo in questo caso salviamo nome, email e risposte, per collegare il report alla vostra azienda. Non mandiamo email, e chi ha fatto il test non vede questa ricerca.' }),
     h('label', { class: 'az-etichetta', for: 'az-azienda', text: 'Nome dell\'azienda' }), azienda,
     h('label', { class: 'az-etichetta', for: 'az-email', text: 'La vostra email' }), email,
-    errore, h('div', { class: 'v2-actions' }, btn));
+    errore, h('div', { class: 'az-form-invio' }, btn));
   form.addEventListener('input', () => { btn.disabled = !pronto(); });
   let invio = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (invio || !pronto()) return;
-    if (PROVA) { apriLocale(report, azienda.value.trim()); return; }
     invio = true;
     btn.disabled = true;
     btn.textContent = 'Salvo il report…';
@@ -318,7 +362,7 @@ function fine() {
       btn.disabled = false;
       btn.textContent = 'Riprova';
       errore.replaceChildren('Non siamo riusciti a salvare. Le risposte sono ancora qui: riprovate, oppure ',
-        h('button', { type: 'button', class: 'v2-link', onclick: () => apriLocale(report, azienda.value.trim()) }, 'aprite il report solo su questo dispositivo'), '.');
+        h('button', { type: 'button', class: 'v2-link', onclick: () => apriLocale(report) }, 'aprite il report solo su questo dispositivo'), '.');
     }
   });
   return h('div', { id: 'az-fine' },
@@ -326,8 +370,10 @@ function fine() {
     h('h2', { class: 'v2-title' }, 'Ecco chi ', h('em', { text: 'vi serve.' })),
     h('p', { class: 'v2-reveal-text', text: report.sintesi }),
     gruppi(report.dimensioni),
-    h('p', { class: 'v2-teaser', text: `Nel report trovate ${report.rischi.length ? 'i punti da chiarire prima di cercare, ' : ''}${report.domande.length === 6 ? 'sei' : 'sette'} domande da colloquio con cosa ascoltare e i ruoli più simili del nostro catalogo.` }),
-    form,
+    h('p', { class: 'v2-teaser', text: `Nel report trovate i match con il loro perché, ${report.rischi.length ? 'i punti da chiarire prima di cercare, ' : ''}${report.domande.length === 6 ? 'sei' : 'sette'} domande da colloquio e i ruoli più simili del catalogo.` }),
+    h('p', { class: 'v2-note', id: 'az-senza-dati', text: 'Il report si apre su questo dispositivo, senza nome né email.' }),
+    h('div', { class: 'v2-actions' }, mainButton('Apri il report', () => apriLocale(report))),
+    PROVA ? null : form,
     h('button', {
       type: 'button',
       class: 'v2-link',

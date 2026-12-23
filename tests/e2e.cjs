@@ -1959,12 +1959,11 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         viste.forEach((v) => assert(!/[\u2012-\u2015]/.test(v.testo), 'trattino lungo: ' + v.prima));
         assert(viste[viste.length - 1].testo.includes('Conta molto'), 'profilo non mostrato prima dei dati');
         await noOverflow(A.page, 'fine test azienda');
-        assert(await A.page.locator('.az-form [type=submit]').isDisabled(), 'report apribile senza nome');
-        await A.page.fill('#az-azienda', 'Officina Prova'); await A.page.fill('#az-email', 'prova@example.com');
-        await A.page.click('.az-form [type=submit]');
+        assert(await A.page.locator('.az-form').count() === 0, 'l\'anteprima chiede dati');
+        await A.page.click('#az-barra-azioni .v2-main-btn');
         await A.page.waitForURL('**/risultati-azienda.html?locale=1');
         await A.page.waitForSelector('#metodo');
-        for (const id of ['in-breve', 'dimensioni', 'rischi', 'domande', 'realta', 'metodo']) assert(await visible(A.page, '#' + id), id);
+        for (const id of ['in-breve', 'match', 'dimensioni', 'rischi', 'domande', 'realta', 'metodo']) assert(await visible(A.page, '#' + id), id);
         assert(await A.page.locator('.az-domande li').count() >= 6, 'poche domande');
         assert(await A.page.locator('.az-vicini li').count() === 3, 'ruoli vicini');
         assert(await A.page.locator('.az-indispensabili li').count() <= 3, 'troppi indispensabili');
@@ -1974,8 +1973,9 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         await noOverflow(A.page, 'report azienda');
         await A.page.screenshot({ path: SHOTS + '/az-report-telefono.png', fullPage: true });
         assert(!A.apiLog.some((x) => x.url.endsWith('/api/azienda')), 'l\'anteprima ha chiamato il salvataggio');
-        const memoria = await A.page.evaluate(() => JSON.stringify(localStorage));
-        assert(!memoria.includes('prova@example.com'), 'email rimasta nel browser');
+        assert(await A.page.locator('.az-match > li').count() === 3 && await A.page.locator('.az-altri li').count() === 2, 'numero di match');
+        assert((await A.page.locator('#az-demo').innerText()).includes('queste persone non esistono'), 'profili simulati non dichiarati');
+        for (const s of await A.page.locator('.az-match > li').allInnerTexts()) assert(/Profilo simulato/.test(s) && /Punti di forza/.test(s) && /Dubbi/.test(s) && /Da chiedere al colloquio/.test(s), 'scheda incompleta: ' + s.slice(0, 80));
         const aiCorpi = JSON.stringify(A.apiLog.filter((x) => x.body.fase === 'azienda_scene'));
         assert(aiCorpi.includes('Account manager') && !/Officina|example\.com/.test(aiCorpi), 'dati di troppo mandati all\'AI');
         assert(A.errors.length === 0, A.errors.join(' | '));
@@ -2001,7 +2001,7 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         assert(!('report' in chiamate[0].body) && !('assi' in chiamate[0].body), 'il browser manda i numeri');
         const testo = await B.page.locator('#az-report').innerText();
         assert(testo.includes('Responsabile acquisti') && testo.includes('Officina Prova') && testo.includes('4 scene su quattro'), 'report dal link');
-        assert(!/candidat/i.test(testo), 'il report parla di candidati');
+        assert(testo.includes('queste persone non esistono') && !/candidat/i.test(testo), 'match non dichiarati come dimostrazione');
         assert(await visible(B.page, '#az-copia'), 'manca copia link');
         assert(await B.page.evaluate(() => !localStorage.getItem('rf_azienda_lampo')), 'risposte rimaste dopo il salvataggio');
         await B.page.emulateMedia({ media: 'print' });
@@ -2045,19 +2045,71 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         await D.ctx.close();
       });
 
-      await t('anteprima del profilo: si può dire "Non del tutto" e indicare cosa deve contare di più', async () => {
+      await t('anteprima del profilo: si può dire "Non del tutto", spostare le dimensioni e vedere subito l\'effetto', async () => {
         const E = await newPage(browser);
         await E.page.goto(BASE + '/test-azienda.html');
         await finoA(E.page, 'anteprima');
         assert((await E.page.locator('#az-anteprima .az-gruppo').count()) === 3, 'tre gruppi');
         assert((await E.page.locator('#az-anteprima .az-dimensioni li').count()) === 7, 'sette dimensioni');
-        await E.page.click('text=Non del tutto');
-        await E.page.click('[data-asse="Curiosità"]');
+        await E.page.click('#az-correggi');
+        assert(await E.page.locator('#az-correzione li').count() === 7, 'correzione: sette dimensioni');
+        assert(await E.page.locator('#az-barra-azioni .v2-main-btn').isDisabled(), 'conferma senza correzioni');
+        const effetto = await E.page.locator('#az-effetto').innerText();
+        // Si alza una dimensione che non è già in "molto"; prima si fa posto, perché sono tre al massimo.
+        const gruppi = await E.page.locator('#az-correzione li').evaluateAll((l) => l.map((x) => [x.dataset.asse, x.querySelector('.az-tre-btn.is-on').dataset.v]));
+        const su = gruppi.find(([, v]) => v !== 'molto')[0];
+        const giu = gruppi.find(([, v]) => v === 'molto')?.[0];
+        if (giu) await E.page.click(`[data-asse="${giu}"] [data-v="conta"]`);
+        await E.page.click(`[data-asse="${su}"] [data-v="molto"]`);
+        assert(/^da \d+ a \d+$/.test(await E.page.locator(`[data-asse="${su}"] .az-dim-numero`).innerText()), 'effetto sul numero');
+        assert((await E.page.locator('#az-effetto').innerText()) !== effetto, 'la sintesi non cambia');
+        await E.page.click('#az-barra-azioni .v2-main-btn');
         await E.page.waitForTimeout(200);
         assert((await mossa(E.page)) === 'Mossa 17 di circa 21', await mossa(E.page));
         const a = await E.page.evaluate(() => JSON.parse(localStorage.getItem('rf_azienda_lampo')).answers.anteprima);
-        assert(a.v === 'no' && a.asse === 'Curiosità', JSON.stringify(a));
+        assert(a.v === 'no' && a.sposta[su] === 'molto', JSON.stringify(a));
         await E.ctx.close();
+      });
+
+      await t('percorso HDI su telefono piccolo: Indietro e Avanti sempre in vista, gettoni fermi, titolo intatto, match e ruoli del campo giusto', async () => {
+        const H = await newPage(browser);
+        await H.page.setViewportSize({ width: 360, height: 640 });
+        await H.page.goto(BASE + '/test-azienda.html');
+        const titolo = 'Specialista junior pianificazione commerciale \u2013 rete agenzie';
+        const inVista = (sel) => H.page.evaluate((s) => { const e = document.querySelector(s); if (!e || !e.offsetParent) return null; const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth + 1; }, sel);
+        assert(await inVista('#az-barra-azioni .v2-main-btn'), 'Cominciamo fuori schermo');
+        for (let i = 0; i < 30; i++) {
+          const passo = await H.page.evaluate(() => document.body.dataset.passo);
+          if (passo !== 'intro') assert(await inVista('#v2-back'), 'Indietro non visibile: ' + passo);
+          if (['ruolo', 'gettoni', 'anteprima', 'team', 'multi', 'cursore', 'fine'].includes(passo)) assert(await inVista('#az-barra-azioni .v2-main-btn'), 'Avanti sotto la piega: ' + passo);
+          if (passo === 'fine') break;
+          if (passo === 'gettoni') {
+            const riga = () => H.page.evaluate(() => [...document.querySelectorAll('.v2-budget-row')].map((r) => Math.round(r.getBoundingClientRect().top + scrollY)).join() + '/' + document.querySelector('.v2-tokens').offsetHeight);
+            await H.page.waitForTimeout(500); // finisce l'animazione d'ingresso
+            const prima = await riga();
+            await H.page.locator('[data-op="+"]').first().click(); await H.page.locator('[data-op="+"]').nth(3).click();
+            const dopo = await riga();
+            assert(dopo === prima, `assegnando i gettoni la pagina si sposta: ${prima} → ${dopo}`);
+            assert((await H.page.locator('.v2-tokens-label').innerText()) === '8 da assegnare', 'totale');
+            await H.page.locator('[data-op="-"]').first().click(); await H.page.locator('[data-op="-"]').nth(3).click();
+          }
+          await rispondi(H.page, { ruolo: titolo });
+        }
+        await H.page.click('#v2-back');
+        await H.page.waitForFunction(() => document.querySelector('#v2-ora').textContent.startsWith('Mossa 21 '));
+        assert(await H.page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('rf_azienda_lampo')).answers).length) >= 21, 'Indietro ha perso risposte');
+        await H.page.locator('.v2-opt').first().click();
+        await H.page.waitForFunction(() => document.body.dataset.passo === 'fine');
+        await H.page.waitForTimeout(400);
+        await H.page.click('#az-barra-azioni .v2-main-btn');
+        await H.page.waitForSelector('#match');
+        assert((await H.page.locator('#az-report').innerText()).includes(titolo), 'titolo trasformato');
+        const vicini = await H.page.locator('.az-vicini').innerText();
+        assert(!/Farmacista|Logistica|Responsabile qualità/i.test(vicini), 'ruoli lontani in testa: ' + vicini);
+        await noOverflow(H.page, 'report HDI');
+        assert(!H.apiLog.some((x) => x.url.endsWith('/api/azienda')), 'chiamata al salvataggio');
+        assert(H.errors.length === 0, H.errors.join(' | '));
+        await H.ctx.close();
       });
 
       await t('candidati non raggiungibili: il vecchio indirizzo del profilo e i vecchi link non chiedono né mostrano candidati', async () => {

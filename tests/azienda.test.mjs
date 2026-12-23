@@ -145,10 +145,27 @@ t('trova le contraddizioni: indispensabile che non conta, esperienza ignorata, d
   assert.ok(rischio(report({ esperienza: { v: 'descritto' } }), 'ruolo-raccontato'));
   assert.equal(rischio(report(), 'indispensabile-indifferente'), undefined);
 });
-t('chi non si ritrova nell\'anteprima dice cosa deve contare di più, e il profilo ne tiene conto', () => {
-  const prima = report().assi.Leadership;
-  const dopo = report({ anteprima: { v: 'no', asse: 'Leadership' } }).assi.Leadership;
-  assert.ok(dopo > prima + 8, `${prima} → ${dopo}`);
+t('la correzione dell\'anteprima porta la dimensione nel gruppo scelto, lascia ferme le altre e il report lo dice', () => {
+  const prima = report();
+  const dopo = report({ anteprima: { v: 'no', sposta: { Leadership: 'molto', Relazione: 'poco' } } });
+  const d = Object.fromEntries(dopo.dimensioni.map((x) => [x.asse, x]));
+  assert.deepEqual([d.Leadership.importanza, d.Relazione.importanza], ['molto', 'poco']);
+  assert.equal(d.Leadership.prima, prima.assi.Leadership);
+  assert.ok(d.Leadership.livello > prima.assi.Leadership + 8 && d.Relazione.livello < AZ.SOGLIE.poco);
+  AXES.filter((k) => !['Leadership', 'Relazione'].includes(k)).forEach((k) => assert.equal(dopo.assi[k], prima.assi[k], k));
+  assert.notEqual(dopo.sintesi, prima.sintesi);
+  assert.ok(rischio(dopo, 'corretto'));
+});
+t('correzioni non valide si rifiutano: gruppo o dimensione inventati, niente da spostare', () => {
+  for (const sposta of [{ Leadership: 'tanto' }, { Simpatia: 'molto' }, {}, null]) {
+    assert.equal(AZ.convalidaStato(JSON.parse(JSON.stringify(statoCompleto({ anteprima: { v: 'no', sposta } })))), null, JSON.stringify(sposta));
+  }
+});
+t('il titolo resta come è stato scritto, trattino compreso', () => {
+  const titolo = 'Specialista junior pianificazione commerciale \u2013 rete agenzie';
+  const r = AZ.creaReport(AZ.convalidaStato(JSON.parse(JSON.stringify(statoCompleto({ ruolo: { testo: `  ${titolo} `, livello: 'junior' } })))));
+  assert.equal(r.contesto.ruolo, titolo);
+  assert.ok(r.sintesi.includes(`«${titolo}»`));
 });
 t('indispensabili, team ed esperienza non spostano i numeri già visti nell\'anteprima', () => {
   assert.deepEqual(report({ indispensabili: { v: ['decide'] }, allarmi: { v: [] }, manca: { v: ['Leadership'] }, esperienza: { v: 'istruzioni' } }).assi, report().assi);
@@ -167,7 +184,7 @@ t('risposte troppo veloci: il report lo dice', () => {
 });
 
 console.log('\nAziende: testi');
-const PAGINE = ['azienda.html', 'test-azienda.html', 'risultati-azienda.html', 'candidato-azienda.html', 'come-funziona.html', 'js/test-azienda.js', 'js/risultati-azienda.js', 'js/azienda-vista.js', 'js/azienda-items.js', 'js/azienda-engine.js'];
+const PAGINE = ['azienda.html', 'test-azienda.html', 'risultati-azienda.html', 'candidato-azienda.html', 'come-funziona.html', 'js/test-azienda.js', 'js/risultati-azienda.js', 'js/azienda-vista.js', 'js/azienda-items.js', 'js/azienda-engine.js', 'js/match-engine.js', 'js/ruoli-funzioni.js'];
 t('nessun testo per le aziende parla di 6 dimensioni', () => {
   PAGINE.forEach((f) => assert.ok(!/\b(6|sei) (dimensioni|assi|voci)/i.test(read(f)), f));
   for (const f of ['azienda.html', 'come-funziona.html']) assert.ok(read(f).includes('7 dimensioni') && read(f).includes('metodo, concretezza)'), f);

@@ -1,0 +1,146 @@
+// RoleFit, a quale parte dell'azienda appartiene un ruolo del catalogo.
+//
+// Le sette dimensioni dicono COME lavora una persona, non DOVE. Da sole mettono
+// vicini un farmacista e chi pianifica le vendite, perché entrambi lavorano con
+// metodo e con le persone. Qui sta la seconda metà del confronto: la funzione
+// scelta dall'azienda e le parole del titolo che ha scritto. Regole fisse, in
+// chiaro, usate dal controllo di realtà e dal match (match-engine.js).
+import { ROLES } from './v2-roles.js';
+
+// Funzioni di azienda-items.js. La prima è quella principale, le altre pesano meno.
+const PER_AREA = {
+  dati: ['tecnologia', 'amministrazione'],
+  tecnologia: ['tecnologia'],
+  prodotto: ['comunicazione', 'tecnologia'],
+  comunicazione: ['comunicazione'],
+  marketing: ['comunicazione', 'vendite'],
+  vendite: ['vendite'],
+  consulenza: ['operazioni', 'amministrazione'],
+  persone: ['persone'],
+  finanza: ['amministrazione'],
+  istituzioni: ['amministrazione'],
+  educazione: ['persone'],
+  salute: ['persone'],
+  tecnica: ['operazioni'],
+  ospitalita: ['servizi'],
+  cultura: ['comunicazione'],
+};
+const PER_RUOLO = {
+  'analista-finanziario': ['amministrazione'],
+  controller: ['amministrazione', 'vendite', 'operazioni'],
+  'risk-analyst': ['amministrazione', 'tecnologia'],
+  attuario: ['amministrazione'],
+  'business-analyst': ['tecnologia', 'vendite', 'amministrazione'],
+  'ricercatore-mercato': ['comunicazione', 'vendite'],
+  'tecnico-it': ['tecnologia', 'operazioni'],
+  buyer: ['vendite', 'operazioni'],
+  'store-manager': ['servizi', 'vendite'],
+  'customer-success': ['vendite', 'servizi'],
+  'event-manager': ['comunicazione', 'servizi'],
+  'project-manager': ['operazioni', 'tecnologia'],
+  'consulente-innovazione': ['tecnologia', 'comunicazione'],
+  'office-manager': ['amministrazione', 'persone'],
+  fundraiser: ['vendite', 'persone'],
+  'consulente-finanziario': ['vendite', 'amministrazione'],
+  'perito-assicurativo': ['operazioni', 'amministrazione'],
+  farmacista: ['persone', 'servizi'],
+  ricercatore: ['tecnologia'],
+  architetto: ['operazioni', 'comunicazione'],
+  'ingegnere-progettista': ['operazioni', 'tecnologia'],
+  'travel-designer': ['servizi', 'vendite'],
+};
+const AREA = Object.fromEntries(ROLES.map((r) => [r.id, r.area]));
+const funzioniDi = (id) => PER_RUOLO[id] || PER_AREA[AREA[id]] || [];
+
+// Parole del titolo (senza accenti) e ruoli del catalogo di cui parlano.
+const TEMI = [
+  [/\b(commercial\w*|vendit\w*|sales|agenzi[ae]|agent[ei]|key account|account|clienti|clientela)\b/, ['commerciale', 'account-manager', 'business-developer', 'customer-success']],
+  [/\b(pianificazione|planning|planner|budget|forecast|controllo di gestione|controller|controlling)\b/, ['controller', 'business-analyst', 'analista-finanziario']],
+  [/\b(analis[it]\w*|analyst|analytics|dati|data|statistic\w*|insight|reporting)\b/, ['data-analyst', 'business-analyst', 'data-scientist', 'ricercatore-mercato', 'controller']],
+  [/\b(acquist\w*|buyer|procurement|approvvigionament\w*|category)\b/, ['buyer', 'logistica']],
+  [/\b(negozio|store|punto vendita|boutique|reparto)\b/, ['store-manager', 'commerciale']],
+  [/\b(assistenza clienti|customer|help ?desk|post vendita)\b/, ['customer-success', 'account-manager', 'tecnico-it']],
+  [/\b(sviluppator\w*|developer|software|programmator\w*|backend|frontend|front end|back end|app)\b/, ['sviluppatore-software', 'sviluppatore-frontend', 'devops', 'qa-tester', 'solution-architect']],
+  [/\b(sistemist\w*|cloud|devops|infrastruttur\w* it|reti|tecnic[oai] it)\b/, ['devops', 'tecnico-it', 'cybersecurity', 'solution-architect']],
+  [/\b(sicurezza informatica|cyber\w*)\b/, ['cybersecurity', 'devops']],
+  [/\b(intelligenza artificiale|machine learning|ai)\b/, ['ai-engineer', 'data-scientist']],
+  [/\b(collaud\w*|test(er|ing)?|qualita|quality)\b/, ['qa-tester', 'responsabile-qualita', 'tecnico-laboratorio']],
+  [/\b(prodotto|product)\b/, ['product-manager', 'product-owner', 'brand-manager']],
+  [/\b(ux|esperienza utente|service design\w*)\b/, ['ux-designer', 'ux-researcher', 'service-designer']],
+  [/\b(grafic\w*|ui|visual|art director|design\w*)\b/, ['ui-designer', 'art-director', 'ux-designer']],
+  [/\b(copy\w*|redattor\w*|redazione|contenut\w*|content|editor\w*)\b/, ['copywriter', 'content-strategist', 'giornalista']],
+  [/\b(social|community)\b/, ['social-media-manager', 'content-strategist']],
+  [/\b(video\w*|fotograf\w*|montagg\w*)\b/, ['videomaker', 'art-director']],
+  [/\b(stampa|relazioni esterne|media relations|pr)\b/, ['ufficio-stampa', 'giornalista']],
+  [/\b(marketing|campagne|advertising|brand|marchio)\b/, ['marketing-specialist', 'performance-marketing', 'brand-manager']],
+  [/\b(event[io]|fier[ae]|congress\w*)\b/, ['event-manager', 'organizzatore-festival']],
+  [/\b(progett[io]|project|commess[ae]|pmo)\b/, ['project-manager', 'operations-manager']],
+  [/\b(operation[si]?|stabilimento|produzione|linea)\b/, ['operations-manager', 'ingegnere-produzione', 'manutentore']],
+  [/\b(logistic\w*|magazzin\w*|spedizion\w*|trasport\w*|supply chain|flotta)\b/, ['logistica', 'operations-manager']],
+  [/\b(manuten\w*|meccanic\w*|installator\w*|elettricist\w*|impianti\w*|officina)\b/, ['manutentore', 'elettricista', 'tecnico-rinnovabili']],
+  [/\b(fotovoltaic\w*|solar[ei]|eolic\w*|rinnovabil\w*|energetic\w*)\b/, ['tecnico-rinnovabili', 'elettricista', 'ingegnere-progettista']],
+  [/\b(progettist\w*|ingegner\w*|cad|meccatronic\w*)\b/, ['ingegnere-progettista', 'ingegnere-produzione']],
+  [/\b(cantier\w*|geometra|edil\w*|capocantiere)\b/, ['tecnico-cantiere', 'architetto']],
+  [/\b(architett\w*|interni)\b/, ['architetto', 'ui-designer']],
+  [/\b(laborator\w*|chimic\w*|microbiolog\w*)\b/, ['tecnico-laboratorio', 'ricercatore', 'responsabile-qualita']],
+  [/\b(ricerca e sviluppo|ricercator\w*|r&d)\b/, ['ricercatore', 'ingegnere-progettista']],
+  [/\b(agronom\w*|agricol\w*|vigneto|serra|serre)\b/, ['agronomo']],
+  [/\b(contabil\w*|amministrativ\w*|fattur\w*|paghe|payroll|tesoreria|ragioner\w*)\b/, ['contabile', 'commercialista', 'auditor']],
+  [/\b(revisor\w*|audit\w*)\b/, ['auditor', 'compliance', 'controller']],
+  [/\b(fiscal\w*|tribut\w*|commercialista|bilancio)\b/, ['commercialista', 'contabile']],
+  [/\b(finanz\w*|finance|investiment\w*|credito|risparmi\w*)\b/, ['analista-finanziario', 'consulente-finanziario', 'controller']],
+  [/\b(rischi?o?|risk|attuari\w*)\b/, ['risk-analyst', 'attuario', 'compliance']],
+  [/\b(sinistri|perit[oi]|liquidator\w*)\b/, ['perito-assicurativo', 'risk-analyst']],
+  [/\b(legal\w*|avvocat\w*|contratti|contrattualist\w*)\b/, ['avvocato', 'compliance']],
+  [/\b(compliance|privacy|normativ\w*|antiriciclaggio)\b/, ['compliance', 'auditor', 'avvocato']],
+  [/\b(sostenibilita|esg|ambientale)\b/, ['consulente-esg']],
+  [/\b(bandi|europrogett\w*|fondi europei|gare)\b/, ['europrogettista', 'funzionario-pubblico']],
+  [/\b(raccolta fondi|fundrais\w*|donator\w*|sostenitori)\b/, ['fundraiser']],
+  [/\b(risorse umane|hr|personale|people|welfare)\b/, ['hr-generalist', 'recruiter']],
+  [/\b(selezion\w*|recruit\w*|talent)\b/, ['recruiter', 'hr-generalist']],
+  [/\b(formazione|formator\w*|trainer|docent\w*|insegnant\w*|tutor|didattic\w*)\b/, ['formatore', 'insegnante', 'career-coach']],
+  [/\b(orientat\w*|orientamento|coach\w*)\b/, ['career-coach', 'formatore', 'psicologo']],
+  [/\b(ufficio|office|segreter\w*|segretari\w*|assistente di direzione)\b/, ['office-manager', 'contabile']],
+  [/\b(educator\w*|educativ\w*|doposcuola|nido)\b/, ['educatore', 'insegnante']],
+  [/\b(assistente social\w*|servizi sociali)\b/, ['assistente-sociale', 'educatore']],
+  [/\b(infermier\w*|corsia|reparto di degenza)\b/, ['infermiere']],
+  [/\b(medic[oai]|sanitari\w*)\b/, ['medico', 'infermiere']],
+  [/\b(psicolog\w*)\b/, ['psicologo']],
+  [/\b(fisioterap\w*|riabilitazion\w*)\b/, ['fisioterapista']],
+  [/\b(farmac\w*)\b/, ['farmacista']],
+  [/\b(nutrizion\w*|dietist\w*)\b/, ['nutrizionista']],
+  [/\b(cuoc[oa]|chef|cucina|pasticcer\w*)\b/, ['chef']],
+  [/\b(albergo|hotel|ricevimento|reception|front office|accoglienza)\b/, ['hotel-manager', 'office-manager']],
+  [/\b(ristorante|sala|sommelier|vini|cantina)\b/, ['sommelier', 'hotel-manager', 'store-manager']],
+  [/\b(viagg\w*|turis\w*|travel|itinerari)\b/, ['travel-designer', 'guida-naturalistica']],
+  [/\b(museo|museal\w*|mostr[ae]|collezion\w*|curator\w*)\b/, ['curatore-museale']],
+  [/\b(restaur\w*)\b/, ['restauratore']],
+  [/\b(partnership|sviluppo mercati|nuovi mercati|espansione|estero|export)\b/, ['business-developer', 'commerciale']],
+  [/\b(innovazione)\b/, ['consulente-innovazione', 'product-manager']],
+  [/\b(consulen\w*)\b/, ['consulente-management']],
+  [/\b(gis|territorial\w*|cartograf\w*)\b/, ['analista-gis']],
+  [/\b(giornalist\w*|cronist\w*)\b/, ['giornalista']],
+  [/\b(mediator\w*|interpret[ei]|cultural\w*)\b/, ['mediatore-culturale']],
+];
+
+export const semplice = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9& ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+export function ruoliDalTitolo(titolo) {
+  const t = semplice(titolo);
+  return new Set(TEMI.filter(([re]) => re.test(t)).flatMap(([, ids]) => ids));
+}
+
+// Quanto un ruolo del catalogo parla dello stesso lavoro: da 0 a 1.
+// Restituisce null se di quel lavoro non sappiamo niente (funzione "altro" e
+// titolo che non riconosciamo): meglio dirlo che inventare una vicinanza.
+export function creaCoerenza({ titolo, funzione }) {
+  const temi = ruoliDalTitolo(titolo);
+  const nota = funzione && funzione !== 'altro';
+  if (!temi.size && !nota) return null;
+  return (id) => {
+    const i = nota ? funzioniDi(id).indexOf(funzione) : -1;
+    const f = i === 0 ? 1 : i > 0 ? 0.7 : 0;
+    if (!temi.size) return f;
+    return temi.has(id) ? (f || !nota ? 1 : 0.85) : f * 0.55;
+  };
+}

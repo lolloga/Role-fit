@@ -224,15 +224,17 @@ export function cursore(d, [sx, dx], onInvia, invito = 'Muovi il cursore o tocca
 export function gettoni(sc, onInvia) {
   const tokens = Object.fromEntries(sc.opzioni.map((o) => [o.id, 0]));
   const used = () => Object.values(tokens).reduce((a, b) => a + b, 0);
-  const dots = h('div', { class: 'v2-tokens', 'aria-live': 'polite' });
+  // I pallini e la scritta sono sempre gli stessi elementi: cambia solo lo stato,
+  // così la riga non si sposta mentre si assegna.
+  const pallini = Array.from({ length: sc.gettoni }, () => h('span', { class: 'v2-token', 'aria-hidden': 'true' }));
+  const quanti = h('span', { class: 'v2-tokens-label', 'aria-live': 'polite' });
+  const dots = h('div', { class: 'v2-tokens' }, pallini, quanti);
   const rows = h('div', { class: 'v2-budget' });
   const btn = mainButton('Avanti', () => onInvia({ ...tokens }), { disabled: true });
   const refresh = () => {
     const u = used();
-    dots.replaceChildren(
-      ...Array.from({ length: sc.gettoni }, (_, i) => h('span', { class: 'v2-token' + (i < sc.gettoni - u ? '' : ' used') })),
-      h('span', { class: 'v2-tokens-label', text: u < sc.gettoni ? `${sc.gettoni - u} da assegnare` : 'Tutti assegnati' }),
-    );
+    pallini.forEach((x, i) => x.classList.toggle('used', i >= sc.gettoni - u));
+    quanti.textContent = u < sc.gettoni ? `${sc.gettoni - u} da assegnare` : 'Tutti assegnati';
     rows.querySelectorAll('.v2-budget-row').forEach((r) => {
       const id = r.dataset.id;
       r.querySelector('output').textContent = String(tokens[id]);
