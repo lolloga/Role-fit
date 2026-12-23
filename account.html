@@ -298,7 +298,7 @@
         <input id="account-email" type="email" placeholder="nome@email.it" class="pf-input" />
         <p id="account-auth-error" class="hidden" style="color:#FF6496; font-size:12px; margin:0 0 10px;"></p>
         <button id="account-auth-btn" class="pf-btn" style="width:100%; justify-content:center;">Inviami il link →</button>
-        <p style="font-size:11px; color:rgba(240,255,244,0.4); margin:14px 0 0; line-height:1.5;">Usiamo l'email solo per farti accedere ai tuoi report. Le aziende non la vedono, a meno che tu non scelga di renderti visibile caricando il CV.</p>
+        <p style="font-size:11px; color:rgba(240,255,244,0.4); margin:14px 0 0; line-height:1.5;">Usiamo l'email solo per farti accedere ai tuoi report. Per ora le aziende non la vedono.</p>
       </div>
       <div id="account-auth-sent" class="hidden">
         <p class="pcard-sub">Ti abbiamo mandato un'email. Apri il link per entrare nel tuo profilo.</p>
@@ -362,7 +362,7 @@
         <p class="cnst-sub" id="cnst-sub">Ogni punto è una dimensione di come funzioni. Tocca un ruolo, o viaggia nel tempo.</p>
 
         <div class="sky-wrap">
-          <canvas id="sky" role="img" aria-label="La tua costellazione: profilo su 6 dimensioni e ruoli compatibili"></canvas>
+          <canvas id="sky" role="img" aria-label="La tua costellazione: il profilo sulle dimensioni misurate e i ruoli compatibili"></canvas>
           <div class="sky-hint" id="skyHint">✦ tocca un ruolo per aprirlo</div>
 
           <div class="role-panel" id="rolePanel">
@@ -441,23 +441,23 @@
 
       <div class="pcard" id="visib-card">
         <span class="status-pill off" id="visib-pill">Non visibile</span>
-        <p class="pcard-sub" id="visib-text">Le aziende non ti vedono. Carica il CV qui sotto per comparire nelle ricerche compatibili con il tuo profilo.</p>
+        <p class="pcard-sub" id="visib-text">Per ora nessuna azienda può vedere il tuo profilo, il tuo nome o il CV: apriremo questa parte quando potremo verificare chi c'è dall'altra parte.</p>
       </div>
 
       <h2 class="sec-sub">Ricerche in cui sei comparso</h2>
-      <p class="sec-intro">Quando un'azienda cerca un profilo come il tuo, qui vedi chi è, per quale ruolo e se ha aperto il tuo profilo.</p>
+      <p class="sec-intro">Qui restano le ricerche in cui eri comparso, se ce ne sono state. Per ora non se ne aggiungono di nuove.</p>
       <div id="matches-list"><p class="empty-note">Carico…</p></div>
 
       <h2 class="sec-sub">Il tuo CV</h2>
       <div class="pcard">
         <p class="pcard-label">Perché caricarlo</p>
-        <p class="pcard-sub">Carica il tuo CV in PDF: lo useremo insieme alle risposte del tuo ultimo test per rigenerare un profilo più preciso e concreto. Caricarlo è anche la tua scelta di essere visibile alle aziende: se una ricerca ti trova compatibile, l'azienda vede il tuo profilo, il tuo nome, la tua email e il CV. Senza CV, il tuo report resta solo tuo. Puoi rimuoverlo quando vuoi.</p>
+        <p class="pcard-sub">Carica il tuo CV in PDF: lo useremo insieme alle risposte del tuo ultimo test per rigenerare un profilo più preciso e concreto. Caricarlo ci dice anche che vorresti farti trovare dalle aziende. Per ora nessuna azienda può vederlo. Puoi rimuoverlo quando vuoi.</p>
       </div>
 
       <div class="pcard hidden" id="cv-current">
-        <p class="pcard-label" style="color:#5DCAA5;">CV caricato · sei visibile alle aziende</p>
+        <p class="pcard-label" style="color:#5DCAA5;">CV caricato</p>
         <p class="pcard-sub" id="cv-status">…</p>
-        <button id="cv-remove-btn" type="button" style="margin-top:12px; background:none; border:none; padding:0; color:#FF6496; font-size:12px; cursor:pointer; text-decoration:underline;">Rimuovi il CV e non essere più visibile</button>
+        <button id="cv-remove-btn" type="button" style="margin-top:12px; background:none; border:none; padding:0; color:#FF6496; font-size:12px; cursor:pointer; text-decoration:underline;">Rimuovi il CV</button>
       </div>
 
       <div class="pcard">
@@ -485,7 +485,7 @@
 
       <div class="pcard">
         <p class="pcard-label">Il tuo nome</p>
-        <p class="pcard-sub">Lo usiamo nel test e nel report. Se sei visibile alle aziende, lo vedono anche loro.</p>
+        <p class="pcard-sub">Lo usiamo nel test e nel report. Per ora le aziende non lo vedono.</p>
         <div class="form-row">
           <input id="set-nome" type="text" class="pf-input" maxlength="40" placeholder="Il tuo nome" autocomplete="given-name" />
           <button id="set-nome-btn" type="button" class="pf-btn">Salva</button>

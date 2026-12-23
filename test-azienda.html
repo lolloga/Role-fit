@@ -2,74 +2,63 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RoleFit per le aziende | Descrivi il ruolo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#030F0A">
+  <title>RoleFit per le aziende | Descrivete il ruolo</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Descrivete il ruolo che dovete ricoprire: RoleFit costruisce il profilo ideale e vi mostra i candidati più compatibili.">
+  <meta name="description" content="Descrivete un ruolo in circa 22 mosse. Alla fine avete il profilo della persona che serve, i rischi da chiarire e le domande per il colloquio.">
+  <!-- Il test per le aziende: stesse mosse e stessa grafica del test delle persone, motore in js/azienda-engine.js. -->
   <link rel="canonical" href="https://role-fit-beta.vercel.app/test-azienda.html">
+  <meta property="og:url" content="https://role-fit-beta.vercel.app/test-azienda.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RoleFit">
   <meta property="og:locale" content="it_IT">
-  <meta property="og:url" content="https://role-fit-beta.vercel.app/test-azienda.html">
-  <meta property="og:title" content="RoleFit per le aziende | Descrivi il ruolo">
-  <meta property="og:description" content="Descrivete il ruolo che dovete ricoprire: RoleFit costruisce il profilo ideale e vi mostra i candidati più compatibili.">
+  <meta property="og:title" content="RoleFit per le aziende | Descrivete il ruolo">
+  <meta property="og:description" content="Descrivete un ruolo in circa 22 mosse. Alla fine avete il profilo della persona che serve, i rischi da chiarire e le domande per il colloquio.">
   <meta property="og:image" content="https://role-fit-beta.vercel.app/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
-  <meta property="og:image:alt" content="RoleFit. Il tuo lavoro, il mio obiettivo.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,500&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/test-v2.css">
+  <link rel="stylesheet" href="css/azienda.css">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
-<nav class="site-nav">
-  <div class="container--wide">
-    <a href="index.html" class="site-nav-logo" onclick="localStorage.removeItem('rf_azienda_state')">Role<span class="logo-fit">Fit</span></a>
-    <a href="account.html" class="site-nav-cta" id="site-nav-cta"><span class="nav-txt-full">Il tuo profilo</span><span class="nav-txt-short">Profilo</span></a>
-  </div>
-</nav>
-<div class="progress-bar-wrap">
-  <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+<body class="v2 az">
+
+<!-- Il cielo cambia con l'avanzare delle mosse: ogni strato è una fase,
+     e il passaggio avviene in dissolvenza (i gradienti CSS non si animano). -->
+<div class="v2-sky" aria-hidden="true">
+  <div class="v2-layer" data-fase="alba"></div>
+  <div class="v2-layer" data-fase="mattino"></div>
+  <div class="v2-layer" data-fase="pomeriggio"></div>
+  <div class="v2-layer" data-fase="tramonto"></div>
+  <div class="v2-layer" data-fase="notte"></div>
 </div>
-<div class="test-page">
-  <div class="container">
-    <div class="test-header">
-      <div class="test-logo">RoleFit · Aziende</div>
-      <div class="phase-indicator">
-        <div class="phase-dot active" id="dot-1"></div>
-        <div class="phase-dot" id="dot-2"></div>
-        <div class="phase-dot" id="dot-3"></div>
-        <span class="phase-label" id="phase-label">Raccontaci il ruolo</span>
-      </div>
-    </div>
-    <div class="question-area" id="question-area">
-      <div class="ai-thinking hidden" id="thinking-state">
-        <div class="ai-orb">
-          <div class="ai-orb-ring2"></div>
-          <div class="ai-orb-ring"></div>
-          <div class="ai-orb-core"></div>
-          <div class="ai-orb-particles">
-            <div class="ai-particle"></div>
-            <div class="ai-particle"></div>
-            <div class="ai-particle"></div>
-          </div>
-        </div>
-        <div class="ai-thinking-phrases" id="thinking-phrase">Sto elaborando...</div>
-      </div>
-      <div id="active-question" class="hidden">
-        <div class="question-text" id="question-text"></div>
-        <div class="question-context hidden" id="question-context"></div>
-        <div id="question-input"></div>
-      </div>
-    </div>
+
+<header class="v2-top">
+  <a class="v2-logo" href="index.html">Role<span>Fit</span></a>
+  <div class="v2-clock">
+    <span class="v2-ora" id="v2-ora">Il ruolo</span>
+    <span class="v2-cap" id="v2-cap">Si parte</span>
   </div>
+  <button type="button" class="v2-exit" id="v2-exit" aria-label="Esci dal test">✕</button>
+</header>
+<div class="v2-progress" aria-hidden="true"><div class="v2-progress-fill" id="v2-progress-fill"></div></div>
+
+<div class="v2-stars-wrap" id="v2-stars-wrap" aria-hidden="true">
+  <canvas id="v2-stars"></canvas>
 </div>
-<script src="js/test-azienda.js"></script>
-<script type="module" src="js/site-nav.js"></script>
+
+<main class="v2-stage" id="v2-stage" aria-live="polite"></main>
+
+<button type="button" class="v2-back hidden" id="v2-back"><span aria-hidden="true">←</span> <span class="az-indietro">Indietro</span></button>
+<div class="v2-toast hidden" id="v2-toast" role="status"></div>
+
+<script type="module" src="js/test-azienda.js"></script>
 </body>
 </html>

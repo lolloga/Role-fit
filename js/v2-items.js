@@ -52,6 +52,27 @@ export const MOMENTI = [
 // Chi lavora già: il report gli propone di confrontare il ruolo attuale.
 export const MOMENTI_LAVORO = ['incerto', 'anni', 'conferma', 'cambio'];
 
+// Il livello di oggi, chiesto solo a chi lavora già. Gli id sono quelli che usano
+// le aziende (LIVELLI in azienda-items.js). Le frasi descrivono cosa succede già
+// al lavoro, non un titolo: così è più difficile darsi un livello che non c'è.
+export const LIVELLI_PERSONA = [
+  { id: 'junior', testo: 'Sto imparando: qualcuno mi segue da vicino' },
+  { id: 'esperto', testo: 'Porto avanti il mio lavoro da qualche anno, in autonomia' },
+  { id: 'senior', testo: 'Sulle cose difficili gli altri chiedono a me' },
+  { id: 'guida', testo: 'Guido altre persone e rispondo del loro lavoro' },
+];
+// I campi di lavoro per chi non si ritrova nei tre ruoli: stessi id delle
+// funzioni aziendali (FUNZIONI in azienda-items.js), così il confronto è diretto.
+export const CAMPI = [
+  { id: 'vendite', testo: 'Vendite e clienti' },
+  { id: 'operazioni', testo: 'Produzione, logistica, cantiere' },
+  { id: 'tecnologia', testo: 'Tecnologia e dati' },
+  { id: 'amministrazione', testo: 'Amministrazione, finanza, legale' },
+  { id: 'comunicazione', testo: 'Marketing, comunicazione, prodotto' },
+  { id: 'persone', testo: 'Risorse umane, formazione, cura' },
+  { id: 'servizi', testo: 'Negozio, ristorazione, accoglienza' },
+];
+
 export const MONDI = [
   'Tecnologia e digitale',
   'Finanza, banche e assicurazioni',
@@ -204,29 +225,29 @@ export const CARDS = [
 export const SCENES = [
   {
     id: 'posta', ora: '09:00', tipo: 'rank', scegli: 3,
-    titolo: 'La posta del mattino',
-    testo: 'Apri la casella: sette messaggi nuovi e il tempo per leggerne solo alcuni.',
+    titolo: 'I messaggi del mattino',
+    testo: 'La giornata comincia con sette messaggi nuovi e il tempo per guardarne solo alcuni.',
     domanda: 'Quali apri per primi? Toccane tre, in ordine.',
     opzioni: [
-      { id: 'a', mittente: 'Report mensile', testo: 'I numeri del mese sono arrivati: qualcosa non torna', asse: 'Analisi', eco: 'Hai cominciato dai numeri del mese: adesso sai dove guardare.' },
+      { id: 'a', mittente: 'I conti del mese', testo: 'Sono arrivati i numeri del mese: qualcosa non torna', asse: 'Analisi', eco: 'Hai cominciato dai numeri del mese: adesso sai dove guardare.' },
       { id: 'b', mittente: '{collega}, collega', testo: '{nome}, da ieri non riesco ad andare avanti: mi daresti una mano?', asse: 'Relazione', eco: '{collega} ti scrive di nuovo: «Grazie, mi hai salvato la mattinata».' },
-      { id: 'c', mittente: '{cliente}, cliente', testo: 'Ci serve un\'idea nuova per il lancio di primavera', asse: 'Creatività', eco: 'Ti gira già in testa un\'idea per il lancio di {cliente}.' },
-      { id: 'd', mittente: 'Formazione', testo: 'Si è liberato un posto nel corso sulla nuova tecnologia', asse: 'Curiosità', eco: 'Il posto nel corso è tuo: si comincia la settimana prossima.' },
+      { id: 'c', mittente: '{cliente}, cliente', testo: 'Per la primavera vorrei qualcosa di nuovo: hai un\'idea?', asse: 'Creatività', eco: 'Ti gira già in testa un\'idea per la primavera di {cliente}.' },
+      { id: 'd', mittente: 'Formazione', testo: 'Si è liberato un posto in un corso su una cosa che non hai mai fatto', asse: 'Curiosità', eco: 'Il posto nel corso è tuo: si comincia la settimana prossima.' },
       { id: 'e', mittente: '{capo}, responsabile', testo: 'Cerchiamo qualcuno che guidi il nuovo progetto', asse: 'Leadership', eco: '{capo} aspetta di sentire la tua idea per il nuovo progetto.' },
-      { id: 'f', mittente: 'Pianificazione', testo: 'Il calendario delle consegne va riorganizzato entro oggi', asse: 'Metodo', eco: 'Il calendario delle consegne adesso ha un ordine: una cosa in meno.' },
-      { id: 'g', mittente: 'Laboratorio', testo: 'Il tecnico ti aspetta per provare il nuovo macchinario', asse: 'Concretezza', eco: 'Il tecnico ti tiene da parte il macchinario per la prova.' },
+      { id: 'f', mittente: 'I turni', testo: 'Il calendario della settimana va riorganizzato entro oggi', asse: 'Metodo', eco: 'Il calendario della settimana adesso ha un ordine: una cosa in meno.' },
+      { id: 'g', mittente: 'Attrezzature', testo: 'È arrivata l\'attrezzatura nuova: vieni a provarla?', asse: 'Concretezza', eco: 'L\'attrezzatura nuova ti aspetta: la provi con le tue mani.' },
     ],
   },
   {
     id: 'riunione', ora: '10:30', tipo: 'pick',
-    titolo: 'Una sola riunione',
-    testo: 'In agenda ci sono quattro incontri alla stessa ora. Puoi andare a uno solo.',
+    titolo: 'Uno solo',
+    testo: 'Oggi ci sono quattro cose alla stessa ora. Puoi andare a una sola.',
     domanda: 'Quale scegli?',
     opzioni: [
-      { id: 'a', testo: 'La revisione dei numeri del trimestre', asse: 'Analisi', eco: 'La revisione dei numeri ti ha lasciato due domande da approfondire.' },
-      { id: 'b', testo: 'Il brainstorming per la nuova campagna', asse: 'Creatività', eco: 'Al brainstorming una delle tue idee è finita sulla lavagna.' },
-      { id: 'c', testo: 'L\'esperto che presenta una tecnologia appena uscita', asse: 'Curiosità', eco: 'Hai ancora in testa la tecnologia presentata dall\'esperto.' },
-      { id: 'd', testo: 'La prova del prototipo in laboratorio', asse: 'Concretezza', eco: 'Il prototipo l\'hai provato con le tue mani: funziona, quasi.' },
+      { id: 'a', testo: 'Capire dai numeri che cosa è andato bene e che cosa no', asse: 'Analisi', eco: 'I numeri ti hanno lasciato due domande da approfondire.' },
+      { id: 'b', testo: 'Trovare insieme idee nuove da proporre ai clienti', asse: 'Creatività', eco: 'Una delle tue idee è piaciuta: se ne riparla domani.' },
+      { id: 'c', testo: 'Ascoltare un esperto che racconta una novità del settore', asse: 'Curiosità', eco: 'Hai ancora in testa la novità raccontata dall\'esperto.' },
+      { id: 'd', testo: 'Provare dal vivo uno strumento di lavoro nuovo', asse: 'Concretezza', eco: 'Lo strumento l\'hai provato con le tue mani: funziona, quasi.' },
     ],
   },
   {
@@ -251,7 +272,7 @@ export const SCENES = [
       { id: 'a', testo: 'Guardo i numeri: cosa è davvero indispensabile per domani', asse: 'Analisi', eco: 'Hai capito cosa è davvero indispensabile per domani.' },
       { id: 'b', testo: 'Chiamo {cliente} per capire cosa conta di più', asse: 'Relazione', eco: '{cliente} ti ha detto cosa conta davvero: il resto può aspettare.' },
       { id: 'c', testo: 'Riunisco il team e divido i compiti in cinque minuti', asse: 'Leadership', eco: 'Il team si è diviso i compiti in cinque minuti, come avevi proposto.' },
-      { id: 'd', testo: 'Rifaccio il piano ora per ora e lo condivido', asse: 'Metodo', eco: 'Il nuovo piano, ora per ora, è già nella casella di tutti.' },
+      { id: 'd', testo: 'Rifaccio il piano ora per ora e lo condivido', asse: 'Metodo', eco: 'Il nuovo piano, ora per ora, ce l\'hanno già tutti.' },
     ],
   },
   {
@@ -272,13 +293,13 @@ export const SCENES = [
   {
     id: 'libere', ora: '16:30', tipo: 'pick',
     titolo: 'Due ore libere',
-    testo: 'Una riunione salta e ti ritrovi con due ore libere prima di sera.',
+    testo: 'Un impegno salta e ti ritrovi con due ore libere prima di sera.',
     domanda: 'Come le usi?',
     opzioni: [
       { id: 'a', testo: 'Lavoro a un\'idea mia che mi gira in testa da giorni', asse: 'Creatività', eco: 'L\'idea che ti girava in testa adesso è su carta.' },
       { id: 'b', testo: 'Preparo una proposta da portare a {capo} domani', asse: 'Leadership', eco: 'La proposta per {capo} è pronta per domani.' },
       { id: 'c', testo: 'Seguo un corso su qualcosa che non conosco', asse: 'Curiosità', eco: 'In due ore hai imparato qualcosa che stamattina non sapevi.' },
-      { id: 'd', testo: 'Metto in ordine file e scadenze della settimana', asse: 'Metodo', eco: 'File e scadenze della settimana sono finalmente in ordine.' },
+      { id: 'd', testo: 'Metto in ordine materiali e scadenze della settimana', asse: 'Metodo', eco: 'Materiali e scadenze della settimana sono finalmente in ordine.' },
     ],
   },
   {
@@ -297,7 +318,7 @@ export const SCENES = [
       { id: 'g', testo: 'Quando hai visto il risultato concreto del lavoro', asse: 'Concretezza' },
     ],
     opzioni2: [
-      { id: 'a', testo: 'Ore passate su un foglio di calcolo', asse: 'Analisi' },
+      { id: 'a', testo: 'Ore passate a rifare i conti', asse: 'Analisi' },
       { id: 'b', testo: 'Una riunione dopo l\'altra, sempre tra persone', asse: 'Relazione' },
       { id: 'c', testo: 'Dover inventare qualcosa da zero, senza indicazioni', asse: 'Creatività' },
       { id: 'd', testo: 'Dover imparare in fretta una cosa nuova', asse: 'Curiosità' },

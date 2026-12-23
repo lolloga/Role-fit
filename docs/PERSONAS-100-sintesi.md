@@ -8,6 +8,8 @@
 - **Le famiglie confuse restano da risolvere.** Con lo stesso metodo la famiglia tecnologia sale di poco (primo posto 36% → 43%), quella comunicazione no (59% → 57%), e Matteo peggiora (40% → 20% tra i tre). Se le persone vere si riconoscono nelle frasi nuove il guadagno può essere netto, ma questo lo dice solo una prova con persone vere.
 - Tabella completa: sezione 2b.
 
+- **Dal 23 dicembre c'è una domanda in più** per chi lavora già (il livello di oggi). Lampo passa in media da 20,4 a 21,2 mosse. I numeri di questa sintesi sono di prima: quelli aggiornati sono in `PERSONAS-100.md`, sezione 2, e cambiano di 1 o 2 punti.
+
 ### Cosa funziona
 - **Lampo è davvero veloce:** circa 20 mosse, 2 minuti e un quarto stimati; nel nostro modello l'83% arriva al risultato, contro il 60% del test a capitoli (4 minuti e mezzo, 45 mosse).
 - **Il ruolo giusto è quasi sempre "vicino":** tra i primi 10 c'è nel 93% dei casi con Lampo, 96% con "Più precisione", 100% con i capitoli. L'area di lavoro giusta compare tra i tre nell'89% dei casi.

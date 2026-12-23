@@ -33,7 +33,8 @@ Conclusione dell'audit: la misura del test a capitoli è buona (profilo ricostru
 | 6-9 | Il cuore del test | **duelli** (due scenari), **cursori** (dove ti metti tra due preferenze), **scene** con conseguenza, 1 carta: i formati si alternano | «Un pomeriggio a scoprire cosa raccontano i dati» ↔ «…a capire cosa pensano le persone» |
 | fino a 17 | Il nucleo è di 14 mosse; se le due dimensioni in testa sono troppo vicine, fino a 3 mosse in più | duello o cursore | |
 | 18 | Studi | un tocco | «Da dove parti?» |
-| 19 | Una domanda aperta, **facoltativa** e breve | testo o salta | «Hai già in mente un ruolo?» → «No, sorprendimi» |
+| 19 | Livello di oggi, solo per chi lavora già | un tocco o salta | «Nel lavoro di oggi, dove ti ritrovi?» |
+| 20 | Una domanda aperta, **facoltativa** e breve | testo o salta | «Hai già in mente un ruolo?» → «No, sorprendimi» |
 | — | Risultato subito | costellazione + primo ruolo con percentuale | «Business developer 79%» |
 | — | Facoltativo | «Vuoi più precisione? Altre 6 mosse (circa 1 minuto)» | |
 | — | Report | gli altri due ruoli, il meccanismo personale, cosa evitare, il colpo di scena, le prove | stesso report del test a capitoli |
@@ -377,4 +378,4 @@ Tutta la spiegazione del test sta qui: scelte, sette dimensioni, tre ruoli alla 
 - le affermazioni della pagina coincidono con il codice (dimensioni, fasce, numero di mosse di precisione);
 - home, pagina aziende e parti per le aziende di Come funziona sono identiche alle copie in `tests/fixtures/approvate`. Se Lorenzo chiede una modifica, si aggiorna la copia nello stesso commit.
 
-Da correggere a parte, solo su richiesta: `azienda.html` e le parti per le aziende di Come funziona parlano ancora di 6 dimensioni, ma il test ne misura 7. Il modulo del report non chiede ancora se il ruolo emerso era già tra quelli considerati: serve una colonna nuova nella tabella `feedback`.
+I testi per le aziende sono passati a 7 dimensioni con il test per le aziende: vedi `docs/LAMPO-AZIENDE.md`. Il modulo del report non chiede ancora se il ruolo emerso era già tra quelli considerati: serve una colonna nuova nella tabella `feedback`.

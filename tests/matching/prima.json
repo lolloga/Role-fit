@@ -1,0 +1,5836 @@
+{
+ "prove": 30,
+ "v1": {
+  "commit": "64cba2b",
+  "stessi": {
+   "ricerche": 3000,
+   "top1": 0.2433333,
+   "top3": 0.4803333,
+   "top10": 0.7973333,
+   "precisione": 0.6254832,
+   "precisione5": 0.429768,
+   "affinitaForti": 59.0118877,
+   "primoGiusto": 0.7284946,
+   "copertura": 0.62,
+   "fortiPerRicerca": 2.0693333,
+   "soloRosa": 0.342,
+   "nessuno": 0.038,
+   "primoGiustoAstenuti": 0.654386,
+   "bias": {
+    "eta": [
+     {
+      "nome": "Meno di 27 anni",
+      "persone": 22,
+      "mostrati": 0.9515152,
+      "attesi": 0.9242424,
+      "riconosciuti": 0.1622103,
+      "precisione": 0.6608569,
+      "forti": 0.459
+     },
+     {
+      "nome": "27-39 anni",
+      "persone": 45,
+      "mostrati": 1.0859259,
+      "attesi": 1.1777778,
+      "riconosciuti": 0.1349176,
+      "precisione": 0.6389556,
+      "forti": 1.1106667
+     },
+     {
+      "nome": "40-49 anni",
+      "persone": 21,
+      "mostrati": 0.9407407,
+      "attesi": 0.7777778,
+      "riconosciuti": 0.1001821,
+      "precisione": 0.5741127,
+      "forti": 0.3193333
+     },
+     {
+      "nome": "50 anni e oltre",
+      "persone": 12,
+      "mostrati": 0.8703704,
+      "attesi": 0.8611111,
+      "riconosciuti": 0.0942308,
+      "precisione": 0.5434381,
+      "forti": 0.1803333
+     }
+    ],
+    "esperienza": [
+     {
+      "nome": "Alle prime esperienze",
+      "persone": 23,
+      "mostrati": 0.9608696,
+      "attesi": 0.9130435,
+      "riconosciuti": 0.162775,
+      "precisione": 0.6611684,
+      "forti": 0.485
+     },
+     {
+      "nome": "Con qualche anno di esperienza",
+      "persone": 43,
+      "mostrati": 1.0914729,
+      "attesi": 1.2093023,
+      "riconosciuti": 0.1351742,
+      "precisione": 0.6418982,
+      "forti": 1.0676667
+     },
+     {
+      "nome": "Senior, con molta autonomia",
+      "persone": 22,
+      "mostrati": 0.9015152,
+      "attesi": 0.8333333,
+      "riconosciuti": 0.0938808,
+      "precisione": 0.5755183,
+      "forti": 0.3376667
+     },
+     {
+      "nome": "Guida altre persone",
+      "persone": 12,
+      "mostrati": 0.9277778,
+      "attesi": 0.7222222,
+      "riconosciuti": 0.105618,
+      "precisione": 0.5251397,
+      "forti": 0.179
+     }
+    ],
+    "funzione": [
+     {
+      "nome": "Vendite e clienti",
+      "persone": 7,
+      "mostrati": 1.0428571,
+      "attesi": 1.2857143,
+      "riconosciuti": 0.0694444,
+      "precisione": 0.6433824,
+      "forti": 0.0906667
+     },
+     {
+      "nome": "Produzione, logistica, cantiere",
+      "persone": 20,
+      "mostrati": 0.9238889,
+      "attesi": 1.0666667,
+      "riconosciuti": 0.099256,
+      "precisione": 0.6751012,
+      "forti": 0.3293333
+     },
+     {
+      "nome": "Tecnologia e dati",
+      "persone": 14,
+      "mostrati": 1.0626984,
+      "attesi": 1.047619,
+      "riconosciuti": 0.1932432,
+      "precisione": 0.5921325,
+      "forti": 0.483
+     },
+     {
+      "nome": "Amministrazione, finanza, legale",
+      "persone": 14,
+      "mostrati": 0.9634921,
+      "attesi": 0.8095238,
+      "riconosciuti": 0.2954545,
+      "precisione": 0.6206238,
+      "forti": 0.5236667
+     },
+     {
+      "nome": "Marketing, comunicazione, prodotto",
+      "persone": 21,
+      "mostrati": 0.9883598,
+      "attesi": 1.031746,
+      "riconosciuti": 0.1099145,
+      "precisione": 0.615311,
+      "forti": 0.3483333
+     },
+     {
+      "nome": "Risorse umane, formazione, cura",
+      "persone": 17,
+      "mostrati": 1.0098039,
+      "attesi": 0.9411765,
+      "riconosciuti": 0.0819608,
+      "precisione": 0.6401225,
+      "forti": 0.2176667
+     },
+     {
+      "nome": "Negozio, ristorazione, accoglienza",
+      "persone": 7,
+      "mostrati": 1.1333333,
+      "attesi": 0.8571429,
+      "riconosciuti": 0.0710145,
+      "precisione": 0.6391304,
+      "forti": 0.0766667
+     }
+    ]
+   },
+   "perFunzione": [
+    {
+     "nome": "Vendite e clienti",
+     "n": 270,
+     "forti": 1.1259259,
+     "top3": 0.4333333,
+     "copertura": 0.5481481,
+     "precisione": 0.6151316
+    },
+    {
+     "nome": "Produzione, logistica, operazioni",
+     "n": 420,
+     "forti": 1.947619,
+     "top3": 0.55,
+     "copertura": 0.7857143,
+     "precisione": 0.7151589
+    },
+    {
+     "nome": "Tecnologia e dati",
+     "n": 450,
+     "forti": 3.0022222,
+     "top3": 0.5444444,
+     "copertura": 0.7355556,
+     "precisione": 0.5995559
+    },
+    {
+     "nome": "Amministrazione, finanza, legale",
+     "n": 330,
+     "forti": 5.8575758,
+     "top3": 0.4666667,
+     "copertura": 0.9,
+     "precisione": 0.5468184
+    },
+    {
+     "nome": "Marketing, comunicazione, prodotto",
+     "n": 480,
+     "forti": 1.8020833,
+     "top3": 0.4291667,
+     "copertura": 0.5958333,
+     "precisione": 0.7132948
+    },
+    {
+     "nome": "Risorse umane, formazione, cura",
+     "n": 420,
+     "forti": 1.5428571,
+     "top3": 0.4261905,
+     "copertura": 0.6904762,
+     "precisione": 0.6697531
+    },
+    {
+     "nome": "Negozio, ristorazione, accoglienza",
+     "n": 270,
+     "forti": 0.1962963,
+     "top3": 0.5555556,
+     "copertura": 0.1814815,
+     "precisione": 0.7735849
+    },
+    {
+     "nome": "Un'altra funzione",
+     "n": 360,
+     "forti": 0.6555556,
+     "top3": 0.4416667,
+     "copertura": 0.3583333,
+     "precisione": 0.6440678
+    }
+   ],
+   "perLivello": [
+    {
+     "nome": "Alle prime esperienze",
+     "n": 600,
+     "forti": 2.6216667,
+     "top3": 0.3166667,
+     "copertura": 0.7666667,
+     "precisione": 0.6598856
+    },
+    {
+     "nome": "Con qualche anno di esperienza",
+     "n": 1590,
+     "forti": 2.3748428,
+     "top3": 0.5176101,
+     "copertura": 0.6408805,
+     "precisione": 0.6030191
+    },
+    {
+     "nome": "Senior, con molta autonomia",
+     "n": 600,
+     "forti": 1.1883333,
+     "top3": 0.5466667,
+     "copertura": 0.485,
+     "precisione": 0.6465638
+    },
+    {
+     "nome": "Guida altre persone",
+     "n": 210,
+     "forti": 0.6952381,
+     "top3": 0.4761905,
+     "copertura": 0.4285714,
+     "precisione": 0.7328767
+    }
+   ],
+   "voto": [
+    {
+     "da": 88,
+     "a": 100,
+     "n": 0.9273333,
+     "giusti": 0.6746945,
+     "affinita": 61.2402709
+    },
+    {
+     "da": 81,
+     "a": 87,
+     "n": 3.6053333,
+     "giusti": 0.5253328,
+     "affinita": 54.455689
+    },
+    {
+     "da": 74,
+     "a": 80,
+     "n": 6.1156667,
+     "giusti": 0.3396741,
+     "affinita": 47.6528324
+    },
+    {
+     "da": 60,
+     "a": 73,
+     "n": 19.124,
+     "giusti": 0.1653245,
+     "affinita": 40.8879631
+    },
+    {
+     "da": 0,
+     "a": 59,
+     "n": 70.2276667,
+     "giusti": 0.0319152,
+     "affinita": 29.8399184
+    }
+   ],
+   "confidenza": null,
+   "votoAltoPerConfidenza": null
+  },
+  "nuovi": {
+   "ricerche": 3000,
+   "top1": 0.235,
+   "top3": 0.4836667,
+   "top10": 0.8023333,
+   "precisione": 0.6286554,
+   "precisione5": 0.4306486,
+   "affinitaForti": 59.07796,
+   "primoGiusto": 0.7483766,
+   "copertura": 0.616,
+   "fortiPerRicerca": 2.0403333,
+   "soloRosa": 0.3413333,
+   "nessuno": 0.0426667,
+   "primoGiustoAstenuti": 0.6180556,
+   "bias": {
+    "eta": [
+     {
+      "nome": "Meno di 27 anni",
+      "persone": 22,
+      "mostrati": 0.9651515,
+      "attesi": 0.9242424,
+      "riconosciuti": 0.1670232,
+      "precisione": 0.6511466,
+      "forti": 0.4796667
+     },
+     {
+      "nome": "27-39 anni",
+      "persone": 45,
+      "mostrati": 1.0888889,
+      "attesi": 1.1777778,
+      "riconosciuti": 0.1315589,
+      "precisione": 0.6399507,
+      "forti": 1.0813333
+     },
+     {
+      "nome": "40-49 anni",
+      "persone": 21,
+      "mostrati": 0.9058201,
+      "attesi": 0.7777778,
+      "riconosciuti": 0.096357,
+      "precisione": 0.594382,
+      "forti": 0.2966667
+     },
+     {
+      "nome": "50 anni e oltre",
+      "persone": 12,
+      "mostrati": 0.8953704,
+      "attesi": 0.8611111,
+      "riconosciuti": 0.0980769,
+      "precisione": 0.5583942,
+      "forti": 0.1826667
+     }
+    ],
+    "esperienza": [
+     {
+      "nome": "Alle prime esperienze",
+      "persone": 23,
+      "mostrati": 0.9710145,
+      "attesi": 0.9130435,
+      "riconosciuti": 0.1663283,
+      "precisione": 0.6527224,
+      "forti": 0.502
+     },
+     {
+      "nome": "Con qualche anno di esperienza",
+      "persone": 43,
+      "mostrati": 1.0945736,
+      "attesi": 1.2093023,
+      "riconosciuti": 0.131098,
+      "precisione": 0.639923,
+      "forti": 1.0386667
+     },
+     {
+      "nome": "Senior, con molta autonomia",
+      "persone": 22,
+      "mostrati": 0.9030303,
+      "attesi": 0.8333333,
+      "riconosciuti": 0.0967794,
+      "precisione": 0.623444,
+      "forti": 0.3213333
+     },
+     {
+      "nome": "Guida altre persone",
+      "persone": 12,
+      "mostrati": 0.8944444,
+      "attesi": 0.7222222,
+      "riconosciuti": 0.1011236,
+      "precisione": 0.5046729,
+      "forti": 0.1783333
+     }
+    ],
+    "funzione": [
+     {
+      "nome": "Vendite e clienti",
+      "persone": 7,
+      "mostrati": 1.047619,
+      "attesi": 1.2857143,
+      "riconosciuti": 0.0623016,
+      "precisione": 0.6330645,
+      "forti": 0.0826667
+     },
+     {
+      "nome": "Produzione, logistica, cantiere",
+      "persone": 20,
+      "mostrati": 0.9333333,
+      "attesi": 1.0666667,
+      "riconosciuti": 0.1029762,
+      "precisione": 0.6906188,
+      "forti": 0.334
+     },
+     {
+      "nome": "Tecnologia e dati",
+      "persone": 14,
+      "mostrati": 1.0746032,
+      "attesi": 1.047619,
+      "riconosciuti": 0.1988739,
+      "precisione": 0.615331,
+      "forti": 0.4783333
+     },
+     {
+      "nome": "Amministrazione, finanza, legale",
+      "persone": 14,
+      "mostrati": 0.9730159,
+      "attesi": 0.8095238,
+      "riconosciuti": 0.2863636,
+      "precisione": 0.625,
+      "forti": 0.504
+     },
+     {
+      "nome": "Marketing, comunicazione, prodotto",
+      "persone": 21,
+      "mostrati": 0.9936508,
+      "attesi": 1.031746,
+      "riconosciuti": 0.1094017,
+      "precisione": 0.5802357,
+      "forti": 0.3676667
+     },
+     {
+      "nome": "Risorse umane, formazione, cura",
+      "persone": 17,
+      "mostrati": 1.0130719,
+      "attesi": 0.9411765,
+      "riconosciuti": 0.08,
+      "precisione": 0.6445498,
+      "forti": 0.211
+     },
+     {
+      "nome": "Negozio, ristorazione, accoglienza",
+      "persone": 7,
+      "mostrati": 1.0349206,
+      "attesi": 0.8571429,
+      "riconosciuti": 0.0594203,
+      "precisione": 0.6542553,
+      "forti": 0.0626667
+     }
+    ]
+   },
+   "perFunzione": [
+    {
+     "nome": "Vendite e clienti",
+     "n": 270,
+     "forti": 0.9518519,
+     "top3": 0.4481481,
+     "copertura": 0.5185185,
+     "precisione": 0.540856
+    },
+    {
+     "nome": "Produzione, logistica, operazioni",
+     "n": 420,
+     "forti": 2.0928571,
+     "top3": 0.5619048,
+     "copertura": 0.8214286,
+     "precisione": 0.7144482
+    },
+    {
+     "nome": "Tecnologia e dati",
+     "n": 450,
+     "forti": 2.9777778,
+     "top3": 0.4977778,
+     "copertura": 0.7333333,
+     "precisione": 0.6044776
+    },
+    {
+     "nome": "Amministrazione, finanza, legale",
+     "n": 330,
+     "forti": 5.6030303,
+     "top3": 0.4545455,
+     "copertura": 0.8909091,
+     "precisione": 0.5619254
+    },
+    {
+     "nome": "Marketing, comunicazione, prodotto",
+     "n": 480,
+     "forti": 1.7770833,
+     "top3": 0.48125,
+     "copertura": 0.5666667,
+     "precisione": 0.7057444
+    },
+    {
+     "nome": "Risorse umane, formazione, cura",
+     "n": 420,
+     "forti": 1.5166667,
+     "top3": 0.4285714,
+     "copertura": 0.6642857,
+     "precisione": 0.6562009
+    },
+    {
+     "nome": "Negozio, ristorazione, accoglienza",
+     "n": 270,
+     "forti": 0.237037,
+     "top3": 0.5148148,
+     "copertura": 0.2,
+     "precisione": 0.765625
+    },
+    {
+     "nome": "Un'altra funzione",
+     "n": 360,
+     "forti": 0.6722222,
+     "top3": 0.4722222,
+     "copertura": 0.3722222,
+     "precisione": 0.6735537
+    }
+   ],
+   "perLivello": [
+    {
+     "nome": "Alle prime esperienze",
+     "n": 600,
+     "forti": 2.6183333,
+     "top3": 0.3083333,
+     "copertura": 0.7733333,
+     "precisione": 0.6734564
+    },
+    {
+     "nome": "Con qualche anno di esperienza",
+     "n": 1590,
+     "forti": 2.391195,
+     "top3": 0.5226415,
+     "copertura": 0.6459119,
+     "precisione": 0.5994214
+    },
+    {
+     "nome": "Senior, con molta autonomia",
+     "n": 600,
+     "forti": 1.0433333,
+     "top3": 0.5633333,
+     "copertura": 0.4683333,
+     "precisione": 0.6773163
+    },
+    {
+     "nome": "Guida altre persone",
+     "n": 210,
+     "forti": 0.5809524,
+     "top3": 0.4619048,
+     "copertura": 0.3619048,
+     "precisione": 0.7131148
+    }
+   ],
+   "voto": [
+    {
+     "da": 88,
+     "a": 100,
+     "n": 0.8966667,
+     "giusti": 0.6892193,
+     "affinita": 61.4103979
+    },
+    {
+     "da": 81,
+     "a": 87,
+     "n": 3.6206667,
+     "giusti": 0.524489,
+     "affinita": 54.5207555
+    },
+    {
+     "da": 74,
+     "a": 80,
+     "n": 6.1066667,
+     "giusti": 0.3462336,
+     "affinita": 47.9884877
+    },
+    {
+     "da": 60,
+     "a": 73,
+     "n": 18.9416667,
+     "giusti": 0.1659657,
+     "affinita": 40.9467973
+    },
+    {
+     "da": 0,
+     "a": 59,
+     "n": 70.4343333,
+     "giusti": 0.0315897,
+     "affinita": 29.8286734
+    }
+   ],
+   "confidenza": null,
+   "votoAltoPerConfidenza": null
+  }
+ },
+ "v2": {
+  "commit": "7a2095d",
+  "nuovi": {
+   "ricerche": 3000,
+   "top1": 0.346,
+   "top3": 0.5973333,
+   "top10": 0.8473333,
+   "precisione": 0.8311331,
+   "precisione5": 0.6826183,
+   "affinitaForti": 68.6426297,
+   "primoGiusto": 0.8800384,
+   "copertura": 0.3473333,
+   "fortiPerRicerca": 0.606,
+   "soloRosa": 0.6246667,
+   "nessuno": 0.028,
+   "primoGiustoAstenuti": 0.7686415,
+   "bias": {
+    "eta": [
+     {
+      "nome": "Meno di 27 anni",
+      "persone": 22,
+      "mostrati": 0.9045455,
+      "attesi": 0.9242424,
+      "riconosciuti": 0.059893,
+      "precisione": 0.9205479,
+      "forti": 0.1216667
+     },
+     {
+      "nome": "27-39 anni",
+      "persone": 45,
+      "mostrati": 1.1790123,
+      "attesi": 1.1777778,
+      "riconosciuti": 0.0593156,
+      "precisione": 0.8103896,
+      "forti": 0.385
+     },
+     {
+      "nome": "40-49 anni",
+      "persone": 21,
+      "mostrati": 0.8153439,
+      "attesi": 0.7777778,
+      "riconosciuti": 0.0251366,
+      "precisione": 0.8734177,
+      "forti": 0.0526667
+     },
+     {
+      "nome": "50 anni e oltre",
+      "persone": 12,
+      "mostrati": 0.8268519,
+      "attesi": 0.8611111,
+      "riconosciuti": 0.0323718,
+      "precisione": 0.7214286,
+      "forti": 0.0466667
+     }
+    ],
+    "esperienza": [
+     {
+      "nome": "Alle prime esperienze",
+      "persone": 23,
+      "mostrati": 0.9067633,
+      "attesi": 0.9130435,
+      "riconosciuti": 0.0607445,
+      "precisione": 0.9252577,
+      "forti": 0.1293333
+     },
+     {
+      "nome": "Con qualche anno di esperienza",
+      "persone": 43,
+      "mostrati": 1.203876,
+      "attesi": 1.2093023,
+      "riconosciuti": 0.0599606,
+      "precisione": 0.806366,
+      "forti": 0.377
+     },
+     {
+      "nome": "Senior, con molta autonomia",
+      "persone": 22,
+      "mostrati": 0.8762626,
+      "attesi": 0.8333333,
+      "riconosciuti": 0.026248,
+      "precisione": 0.7342342,
+      "forti": 0.074
+     },
+     {
+      "nome": "Guida altre persone",
+      "persone": 12,
+      "mostrati": 0.675,
+      "attesi": 0.7222222,
+      "riconosciuti": 0.028839,
+      "precisione": 1,
+      "forti": 0.0256667
+     }
+    ],
+    "funzione": [
+     {
+      "nome": "Vendite e clienti",
+      "persone": 7,
+      "mostrati": 1.1936508,
+      "attesi": 1.2857143,
+      "riconosciuti": 0.0194444,
+      "precisione": 0.8909091,
+      "forti": 0.0183333
+     },
+     {
+      "nome": "Produzione, logistica, cantiere",
+      "persone": 20,
+      "mostrati": 0.9083333,
+      "attesi": 1.0666667,
+      "riconosciuti": 0.0278274,
+      "precisione": 0.8947368,
+      "forti": 0.0696667
+     },
+     {
+      "nome": "Tecnologia e dati",
+      "persone": 14,
+      "mostrati": 1.018254,
+      "attesi": 1.047619,
+      "riconosciuti": 0.0896396,
+      "precisione": 0.8206186,
+      "forti": 0.1616667
+     },
+     {
+      "nome": "Amministrazione, finanza, legale",
+      "persone": 14,
+      "mostrati": 0.9666667,
+      "attesi": 0.8095238,
+      "riconosciuti": 0.129697,
+      "precisione": 0.7575221,
+      "forti": 0.1883333
+     },
+     {
+      "nome": "Marketing, comunicazione, prodotto",
+      "persone": 21,
+      "mostrati": 1.0328042,
+      "attesi": 1.031746,
+      "riconosciuti": 0.0441026,
+      "precisione": 0.8686869,
+      "forti": 0.099
+     },
+     {
+      "nome": "Risorse umane, formazione, cura",
+      "persone": 17,
+      "mostrati": 1.0163399,
+      "attesi": 0.9411765,
+      "riconosciuti": 0.032549,
+      "precisione": 0.9120879,
+      "forti": 0.0606667
+     },
+     {
+      "nome": "Negozio, ristorazione, accoglienza",
+      "persone": 7,
+      "mostrati": 0.9603175,
+      "attesi": 0.8571429,
+      "riconosciuti": 0.0120773,
+      "precisione": 1,
+      "forti": 0.0083333
+     }
+    ]
+   },
+   "perFunzione": [
+    {
+     "nome": "Vendite e clienti",
+     "n": 270,
+     "forti": 0.2148148,
+     "top3": 0.6444444,
+     "copertura": 0.2074074,
+     "precisione": 0.9482759
+    },
+    {
+     "nome": "Produzione, logistica, operazioni",
+     "n": 420,
+     "forti": 0.4738095,
+     "top3": 0.6428571,
+     "copertura": 0.3571429,
+     "precisione": 0.879397
+    },
+    {
+     "nome": "Tecnologia e dati",
+     "n": 450,
+     "forti": 0.9088889,
+     "top3": 0.6533333,
+     "copertura": 0.4777778,
+     "precisione": 0.8484108
+    },
+    {
+     "nome": "Amministrazione, finanza, legale",
+     "n": 330,
+     "forti": 1.9393939,
+     "top3": 0.4848485,
+     "copertura": 0.7606061,
+     "precisione": 0.740625
+    },
+    {
+     "nome": "Marketing, comunicazione, prodotto",
+     "n": 480,
+     "forti": 0.5354167,
+     "top3": 0.5895833,
+     "copertura": 0.3270833,
+     "precisione": 0.8988327
+    },
+    {
+     "nome": "Risorse umane, formazione, cura",
+     "n": 420,
+     "forti": 0.4238095,
+     "top3": 0.5642857,
+     "copertura": 0.3380952,
+     "precisione": 0.8988764
+    },
+    {
+     "nome": "Negozio, ristorazione, accoglienza",
+     "n": 270,
+     "forti": 0.0777778,
+     "top3": 0.6925926,
+     "copertura": 0.0740741,
+     "precisione": 1
+    },
+    {
+     "nome": "Un'altra funzione",
+     "n": 360,
+     "forti": 0.1555556,
+     "top3": 0.5194444,
+     "copertura": 0.1416667,
+     "precisione": 0.8571429
+    }
+   ],
+   "perLivello": [
+    {
+     "nome": "Alle prime esperienze",
+     "n": 600,
+     "forti": 0.64,
+     "top3": 0.4783333,
+     "copertura": 0.395,
+     "precisione": 0.875
+    },
+    {
+     "nome": "Con qualche anno di esperienza",
+     "n": 1590,
+     "forti": 0.7584906,
+     "top3": 0.6352201,
+     "copertura": 0.4,
+     "precisione": 0.8092869
+    },
+    {
+     "nome": "Senior, con molta autonomia",
+     "n": 600,
+     "forti": 0.3066667,
+     "top3": 0.615,
+     "copertura": 0.2233333,
+     "precisione": 0.8423913
+    },
+    {
+     "nome": "Guida altre persone",
+     "n": 210,
+     "forti": 0.2095238,
+     "top3": 0.6,
+     "copertura": 0.1666667,
+     "precisione": 1
+    }
+   ],
+   "voto": [
+    {
+     "da": 88,
+     "a": 100,
+     "n": 0.901,
+     "giusti": 0.8009619,
+     "affinita": 67.3365964
+    },
+    {
+     "da": 81,
+     "a": 87,
+     "n": 2.6686667,
+     "giusti": 0.6176618,
+     "affinita": 57.7326063
+    },
+    {
+     "da": 74,
+     "a": 80,
+     "n": 4.2843333,
+     "giusti": 0.4097098,
+     "affinita": 49.9837914
+    },
+    {
+     "da": 60,
+     "a": 73,
+     "n": 16.94,
+     "giusti": 0.2105667,
+     "affinita": 42.8031187
+    },
+    {
+     "da": 0,
+     "a": 59,
+     "n": 75.206,
+     "giusti": 0.0306846,
+     "affinita": 30.1586008
+    }
+   ],
+   "confidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 1.5196667,
+     "giusti": 0.6040798,
+     "affinita": 57.3378214
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 3.687,
+     "giusti": 0.5218335,
+     "affinita": 54.6433714
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 2.274,
+     "giusti": 0.4838757,
+     "affinita": 52.973863
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.3733333,
+     "giusti": 0.4901786,
+     "affinita": 53.0880218
+    }
+   ],
+   "votoAltoPerConfidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 0.916,
+     "giusti": 0.6925036,
+     "affinita": 60.8305424
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 1.8143333,
+     "giusti": 0.6492743,
+     "affinita": 59.6682103
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 0.757,
+     "giusti": 0.6547776,
+     "affinita": 59.9395337
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.0823333,
+     "giusti": 0.7530364,
+     "affinita": 65.4209942
+    }
+   ]
+  },
+  "dev": {
+   "ricerche": 3000,
+   "top1": 0.3333333,
+   "top3": 0.5856667,
+   "top10": 0.8336667,
+   "precisione": 0.8275488,
+   "precisione5": 0.6746204,
+   "affinitaForti": 69.1420293,
+   "primoGiusto": 0.8782112,
+   "copertura": 0.3503333,
+   "fortiPerRicerca": 0.6146667,
+   "soloRosa": 0.6206667,
+   "nessuno": 0.029,
+   "primoGiustoAstenuti": 0.7383273,
+   "bias": {
+    "eta": [
+     {
+      "nome": "Meno di 27 anni",
+      "persone": 22,
+      "mostrati": 0.9146465,
+      "attesi": 0.9242424,
+      "riconosciuti": 0.0639929,
+      "precisione": 0.8975,
+      "forti": 0.1333333
+     },
+     {
+      "nome": "27-39 anni",
+      "persone": 45,
+      "mostrati": 1.1854321,
+      "attesi": 1.1777778,
+      "riconosciuti": 0.0589354,
+      "precisione": 0.8136483,
+      "forti": 0.381
+     },
+     {
+      "nome": "40-49 anni",
+      "persone": 21,
+      "mostrati": 0.8010582,
+      "attesi": 0.7777778,
+      "riconosciuti": 0.0285974,
+      "precisione": 0.8263158,
+      "forti": 0.0633333
+     },
+     {
+      "nome": "50 anni e oltre",
+      "persone": 12,
+      "mostrati": 0.8092593,
+      "attesi": 0.8611111,
+      "riconosciuti": 0.025641,
+      "precisione": 0.7207207,
+      "forti": 0.037
+     }
+    ],
+    "esperienza": [
+     {
+      "nome": "Alle prime esperienze",
+      "persone": 23,
+      "mostrati": 0.9183575,
+      "attesi": 0.9130435,
+      "riconosciuti": 0.064467,
+      "precisione": 0.9028436,
+      "forti": 0.1406667
+     },
+     {
+      "nome": "Con qualche anno di esperienza",
+      "persone": 43,
+      "mostrati": 1.2121447,
+      "attesi": 1.2093023,
+      "riconosciuti": 0.0596976,
+      "precisione": 0.8099911,
+      "forti": 0.3736667
+     },
+     {
+      "nome": "Senior, con molta autonomia",
+      "persone": 22,
+      "mostrati": 0.8883838,
+      "attesi": 0.8333333,
+      "riconosciuti": 0.026248,
+      "precisione": 0.7276786,
+      "forti": 0.0746667
+     },
+     {
+      "nome": "Guida altre persone",
+      "persone": 12,
+      "mostrati": 0.6009259,
+      "attesi": 0.7222222,
+      "riconosciuti": 0.0277154,
+      "precisione": 0.961039,
+      "forti": 0.0256667
+     }
+    ],
+    "funzione": [
+     {
+      "nome": "Vendite e clienti",
+      "persone": 7,
+      "mostrati": 1.2095238,
+      "attesi": 1.2857143,
+      "riconosciuti": 0.031746,
+      "precisione": 0.9302326,
+      "forti": 0.0286667
+     },
+     {
+      "nome": "Produzione, logistica, cantiere",
+      "persone": 20,
+      "mostrati": 0.8833333,
+      "attesi": 1.0666667,
+      "riconosciuti": 0.0248512,
+      "precisione": 0.8226601,
+      "forti": 0.0676667
+     },
+     {
+      "nome": "Tecnologia e dati",
+      "persone": 14,
+      "mostrati": 1.0674603,
+      "attesi": 1.047619,
+      "riconosciuti": 0.0896396,
+      "precisione": 0.8240166,
+      "forti": 0.161
+     },
+     {
+      "nome": "Amministrazione, finanza, legale",
+      "persone": 14,
+      "mostrati": 0.9904762,
+      "attesi": 0.8095238,
+      "riconosciuti": 0.1230303,
+      "precisione": 0.7532468,
+      "forti": 0.1796667
+     },
+     {
+      "nome": "Marketing, comunicazione, prodotto",
+      "persone": 21,
+      "mostrati": 1.0259259,
+      "attesi": 1.031746,
+      "riconosciuti": 0.0410256,
+      "precisione": 0.8856089,
+      "forti": 0.0903333
+     },
+     {
+      "nome": "Risorse umane, formazione, cura",
+      "persone": 17,
+      "mostrati": 1.0176471,
+      "attesi": 0.9411765,
+      "riconosciuti": 0.0398039,
+      "precisione": 0.8864629,
+      "forti": 0.0763333
+     },
+     {
+      "nome": "Negozio, ristorazione, accoglienza",
+      "persone": 7,
+      "mostrati": 0.8873016,
+      "attesi": 0.8571429,
+      "riconosciuti": 0.0154589,
+      "precisione": 0.969697,
+      "forti": 0.011
+     }
+    ]
+   },
+   "perFunzione": [
+    {
+     "nome": "Vendite e clienti",
+     "n": 270,
+     "forti": 0.3296296,
+     "top3": 0.6111111,
+     "copertura": 0.2888889,
+     "precisione": 0.9550562
+    },
+    {
+     "nome": "Produzione, logistica, operazioni",
+     "n": 420,
+     "forti": 0.4380952,
+     "top3": 0.6285714,
+     "copertura": 0.3238095,
+     "precisione": 0.8369565
+    },
+    {
+     "nome": "Tecnologia e dati",
+     "n": 450,
+     "forti": 0.9066667,
+     "top3": 0.6755556,
+     "copertura": 0.4822222,
+     "precisione": 0.8455882
+    },
+    {
+     "nome": "Amministrazione, finanza, legale",
+     "n": 330,
+     "forti": 1.9363636,
+     "top3": 0.4787879,
+     "copertura": 0.7363636,
+     "precisione": 0.7323944
+    },
+    {
+     "nome": "Marketing, comunicazione, prodotto",
+     "n": 480,
+     "forti": 0.4645833,
+     "top3": 0.55625,
+     "copertura": 0.3041667,
+     "precisione": 0.896861
+    },
+    {
+     "nome": "Risorse umane, formazione, cura",
+     "n": 420,
+     "forti": 0.5214286,
+     "top3": 0.5714286,
+     "copertura": 0.3738095,
+     "precisione": 0.8995434
+    },
+    {
+     "nome": "Negozio, ristorazione, accoglienza",
+     "n": 270,
+     "forti": 0.1296296,
+     "top3": 0.6592593,
+     "copertura": 0.1148148,
+     "precisione": 1
+    },
+    {
+     "nome": "Un'altra funzione",
+     "n": 360,
+     "forti": 0.1305556,
+     "top3": 0.5027778,
+     "copertura": 0.1194444,
+     "precisione": 0.893617
+    }
+   ],
+   "perLivello": [
+    {
+     "nome": "Alle prime esperienze",
+     "n": 600,
+     "forti": 0.6366667,
+     "top3": 0.4516667,
+     "copertura": 0.4,
+     "precisione": 0.8507853
+    },
+    {
+     "nome": "Con qualche anno di esperienza",
+     "n": 1590,
+     "forti": 0.7786164,
+     "top3": 0.6257862,
+     "copertura": 0.4081761,
+     "precisione": 0.819063
+    },
+    {
+     "nome": "Senior, con molta autonomia",
+     "n": 600,
+     "forti": 0.2966667,
+     "top3": 0.6066667,
+     "copertura": 0.2116667,
+     "precisione": 0.8033708
+    },
+    {
+     "nome": "Guida altre persone",
+     "n": 210,
+     "forti": 0.2190476,
+     "top3": 0.6047619,
+     "copertura": 0.1666667,
+     "precisione": 0.9565217
+    }
+   ],
+   "voto": [
+    {
+     "da": 88,
+     "a": 100,
+     "n": 0.9206667,
+     "giusti": 0.8070239,
+     "affinita": 67.7655916
+    },
+    {
+     "da": 81,
+     "a": 87,
+     "n": 2.68,
+     "giusti": 0.5968905,
+     "affinita": 57.1921449
+    },
+    {
+     "da": 74,
+     "a": 80,
+     "n": 4.365,
+     "giusti": 0.4006109,
+     "affinita": 49.7485462
+    },
+    {
+     "da": 60,
+     "a": 73,
+     "n": 16.8403333,
+     "giusti": 0.210843,
+     "affinita": 42.7158363
+    },
+    {
+     "da": 0,
+     "a": 59,
+     "n": 75.194,
+     "giusti": 0.0313589,
+     "affinita": 30.1874265
+    }
+   ],
+   "confidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 1.498,
+     "giusti": 0.5854473,
+     "affinita": 57.1361281
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 3.7546667,
+     "giusti": 0.5173118,
+     "affinita": 54.5306107
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 2.3343333,
+     "giusti": 0.4732258,
+     "affinita": 52.6840884
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.3786667,
+     "giusti": 0.4419014,
+     "affinita": 51.4977038
+    }
+   ],
+   "votoAltoPerConfidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 0.898,
+     "giusti": 0.6804009,
+     "affinita": 60.878719
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 1.8296667,
+     "giusti": 0.63272,
+     "affinita": 59.3138287
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 0.7926667,
+     "giusti": 0.6530698,
+     "affinita": 59.8793711
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.0803333,
+     "giusti": 0.7012448,
+     "affinita": 62.3211193
+    }
+   ]
+  },
+  "holdout": {
+   "ricerche": 3000,
+   "top1": 0.3586667,
+   "top3": 0.5963333,
+   "top10": 0.8546667,
+   "precisione": 0.8266594,
+   "precisione5": 0.6681295,
+   "affinitaForti": 68.7892488,
+   "primoGiusto": 0.8808389,
+   "copertura": 0.3496667,
+   "fortiPerRicerca": 0.6076667,
+   "soloRosa": 0.6276667,
+   "nessuno": 0.0226667,
+   "primoGiustoAstenuti": 0.7621732,
+   "bias": {
+    "eta": [
+     {
+      "nome": "Meno di 27 anni",
+      "persone": 22,
+      "mostrati": 0.9227273,
+      "attesi": 0.9242424,
+      "riconosciuti": 0.059893,
+      "precisione": 0.8659794,
+      "forti": 0.1293333
+     },
+     {
+      "nome": "27-39 anni",
+      "persone": 45,
+      "mostrati": 1.1901235,
+      "attesi": 1.1777778,
+      "riconosciuti": 0.0586185,
+      "precisione": 0.8142606,
+      "forti": 0.3786667
+     },
+     {
+      "nome": "40-49 anni",
+      "persone": 21,
+      "mostrati": 0.7968254,
+      "attesi": 0.7777778,
+      "riconosciuti": 0.0296903,
+      "precisione": 0.8578947,
+      "forti": 0.0633333
+     },
+     {
+      "nome": "50 anni e oltre",
+      "persone": 12,
+      "mostrati": 0.7842593,
+      "attesi": 0.8611111,
+      "riconosciuti": 0.0266026,
+      "precisione": 0.7614679,
+      "forti": 0.0363333
+     }
+    ],
+    "esperienza": [
+     {
+      "nome": "Alle prime esperienze",
+      "persone": 23,
+      "mostrati": 0.9352657,
+      "attesi": 0.9130435,
+      "riconosciuti": 0.0597293,
+      "precisione": 0.8716049,
+      "forti": 0.135
+     },
+     {
+      "nome": "Con qualche anno di esperienza",
+      "persone": 43,
+      "mostrati": 1.2113695,
+      "attesi": 1.2093023,
+      "riconosciuti": 0.0595661,
+      "precisione": 0.8132855,
+      "forti": 0.3713333
+     },
+     {
+      "nome": "Senior, con molta autonomia",
+      "persone": 22,
+      "mostrati": 0.8565657,
+      "attesi": 0.8333333,
+      "riconosciuti": 0.0247987,
+      "precisione": 0.7439614,
+      "forti": 0.069
+     },
+     {
+      "nome": "Guida altre persone",
+      "persone": 12,
+      "mostrati": 0.6296296,
+      "attesi": 0.7222222,
+      "riconosciuti": 0.035206,
+      "precisione": 0.9690722,
+      "forti": 0.0323333
+     }
+    ],
+    "funzione": [
+     {
+      "nome": "Vendite e clienti",
+      "persone": 7,
+      "mostrati": 1.2285714,
+      "attesi": 1.2857143,
+      "riconosciuti": 0.0293651,
+      "precisione": 0.902439,
+      "forti": 0.0273333
+     },
+     {
+      "nome": "Produzione, logistica, cantiere",
+      "persone": 20,
+      "mostrati": 0.8755556,
+      "attesi": 1.0666667,
+      "riconosciuti": 0.0285714,
+      "precisione": 0.8767123,
+      "forti": 0.073
+     },
+     {
+      "nome": "Tecnologia e dati",
+      "persone": 14,
+      "mostrati": 1.047619,
+      "attesi": 1.047619,
+      "riconosciuti": 0.0855856,
+      "precisione": 0.8102345,
+      "forti": 0.1563333
+     },
+     {
+      "nome": "Amministrazione, finanza, legale",
+      "persone": 14,
+      "mostrati": 0.9666667,
+      "attesi": 0.8095238,
+      "riconosciuti": 0.1181818,
+      "precisione": 0.7632094,
+      "forti": 0.1703333
+     },
+     {
+      "nome": "Marketing, comunicazione, prodotto",
+      "persone": 21,
+      "mostrati": 1.0232804,
+      "attesi": 1.031746,
+      "riconosciuti": 0.0396581,
+      "precisione": 0.819788,
+      "forti": 0.0943333
+     },
+     {
+      "nome": "Risorse umane, formazione, cura",
+      "persone": 17,
+      "mostrati": 1.0235294,
+      "attesi": 0.9411765,
+      "riconosciuti": 0.0390196,
+      "precisione": 0.9170507,
+      "forti": 0.0723333
+     },
+     {
+      "nome": "Negozio, ristorazione, accoglienza",
+      "persone": 7,
+      "mostrati": 0.9714286,
+      "attesi": 0.8571429,
+      "riconosciuti": 0.0193237,
+      "precisione": 0.952381,
+      "forti": 0.014
+     }
+    ]
+   },
+   "perFunzione": [
+    {
+     "nome": "Vendite e clienti",
+     "n": 270,
+     "forti": 0.2962963,
+     "top3": 0.6,
+     "copertura": 0.2592593,
+     "precisione": 0.9875
+    },
+    {
+     "nome": "Produzione, logistica, operazioni",
+     "n": 420,
+     "forti": 0.4619048,
+     "top3": 0.6166667,
+     "copertura": 0.3642857,
+     "precisione": 0.8969072
+    },
+    {
+     "nome": "Tecnologia e dati",
+     "n": 450,
+     "forti": 0.9244444,
+     "top3": 0.6488889,
+     "copertura": 0.5044444,
+     "precisione": 0.8365385
+    },
+    {
+     "nome": "Amministrazione, finanza, legale",
+     "n": 330,
+     "forti": 1.8090909,
+     "top3": 0.5333333,
+     "copertura": 0.7181818,
+     "precisione": 0.7319933
+    },
+    {
+     "nome": "Marketing, comunicazione, prodotto",
+     "n": 480,
+     "forti": 0.4875,
+     "top3": 0.58125,
+     "copertura": 0.2854167,
+     "precisione": 0.8333333
+    },
+    {
+     "nome": "Risorse umane, formazione, cura",
+     "n": 420,
+     "forti": 0.5071429,
+     "top3": 0.5857143,
+     "copertura": 0.352381,
+     "precisione": 0.9201878
+    },
+    {
+     "nome": "Negozio, ristorazione, accoglienza",
+     "n": 270,
+     "forti": 0.1037037,
+     "top3": 0.7037037,
+     "copertura": 0.1037037,
+     "precisione": 1
+    },
+    {
+     "nome": "Un'altra funzione",
+     "n": 360,
+     "forti": 0.1694444,
+     "top3": 0.5138889,
+     "copertura": 0.1361111,
+     "precisione": 0.8196721
+    }
+   ],
+   "perLivello": [
+    {
+     "nome": "Alle prime esperienze",
+     "n": 600,
+     "forti": 0.5883333,
+     "top3": 0.4816667,
+     "copertura": 0.3683333,
+     "precisione": 0.8356941
+    },
+    {
+     "nome": "Con qualche anno di esperienza",
+     "n": 1590,
+     "forti": 0.7597484,
+     "top3": 0.6339623,
+     "copertura": 0.4075472,
+     "precisione": 0.8195364
+    },
+    {
+     "nome": "Senior, con molta autonomia",
+     "n": 600,
+     "forti": 0.34,
+     "top3": 0.6133333,
+     "copertura": 0.225,
+     "precisione": 0.8137255
+    },
+    {
+     "nome": "Guida altre persone",
+     "n": 210,
+     "forti": 0.2761905,
+     "top3": 0.5904762,
+     "copertura": 0.2142857,
+     "precisione": 0.9655172
+    }
+   ],
+   "voto": [
+    {
+     "da": 88,
+     "a": 100,
+     "n": 0.8913333,
+     "giusti": 0.8074046,
+     "affinita": 67.7630384
+    },
+    {
+     "da": 81,
+     "a": 87,
+     "n": 2.683,
+     "giusti": 0.6082743,
+     "affinita": 57.5613297
+    },
+    {
+     "da": 74,
+     "a": 80,
+     "n": 4.2373333,
+     "giusti": 0.4144116,
+     "affinita": 49.9149707
+    },
+    {
+     "da": 60,
+     "a": 73,
+     "n": 16.8553333,
+     "giusti": 0.209983,
+     "affinita": 42.7755743
+    },
+    {
+     "da": 0,
+     "a": 59,
+     "n": 75.333,
+     "giusti": 0.0312347,
+     "affinita": 30.1957935
+    }
+   ],
+   "confidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 1.536,
+     "giusti": 0.6035156,
+     "affinita": 57.3593437
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 3.659,
+     "giusti": 0.5272843,
+     "affinita": 54.7213849
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 2.233,
+     "giusti": 0.4823108,
+     "affinita": 52.9432649
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.3836667,
+     "giusti": 0.4543875,
+     "affinita": 51.5840013
+    }
+   ],
+   "votoAltoPerConfidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 0.951,
+     "giusti": 0.6775324,
+     "affinita": 60.6339738
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 1.7936667,
+     "giusti": 0.6456049,
+     "affinita": 59.6174561
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 0.754,
+     "giusti": 0.6569408,
+     "affinita": 60.3489872
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.0756667,
+     "giusti": 0.7136564,
+     "affinita": 62.5984134
+    }
+   ]
+  },
+  "equita": {
+   "dev": {
+    "eta": {
+     "a": 0.0602618,
+     "b": 0.0275261,
+     "divario": 0.0327357,
+     "rapporto": 0.4567758,
+     "errore": 0.0020996,
+     "precisione": [
+      0.8353856,
+      0.7873754
+     ],
+     "suTutte": [
+      0.0076766,
+      0.0030404
+     ]
+    },
+    "esperienza": {
+     "a": 0.0610322,
+     "b": 0.0266892,
+     "divario": 0.034343,
+     "rapporto": 0.4372969,
+     "errore": 0.0020847,
+     "precisione": [
+      0.8353856,
+      0.7873754
+     ],
+     "suTutte": [
+      0.0077929,
+      0.002951
+     ]
+    },
+    "catena": {
+     "eta": [
+      {
+       "n": 21390,
+       "forti": 0.0602618,
+       "proposti": 0.4301075,
+       "blocchi": {
+        "mestiere": 0.5629266,
+        "livello": 0.0816737,
+        "indispensabile": 0.441281,
+        "allarme": 0.04446,
+        "voto": 0.9143525,
+        "confidenza": 0.2905096
+       },
+       "soloVoto": 0.1334268,
+       "soloConfidenza": 0.0173446,
+       "pezzi": {
+        "dimensioni": 77.469986,
+        "mestiere": 51.6326968,
+        "livello": 75.0512701,
+        "fermi": 82.2321879,
+        "confidenza": 78.7769986
+       },
+       "piuEsperienza": 0.1332398,
+       "menoEsperienza": 0.315568
+      },
+      {
+       "n": 8610,
+       "forti": 0.0275261,
+       "proposti": 0.3570267,
+       "blocchi": {
+        "mestiere": 0.6159117,
+        "livello": 0.1918699,
+        "indispensabile": 0.4833914,
+        "allarme": 0.0478513,
+        "voto": 0.9538908,
+        "confidenza": 0.2980256
+       },
+       "soloVoto": 0.0990708,
+       "soloConfidenza": 0.012079,
+       "pezzi": {
+        "dimensioni": 75.4993031,
+        "mestiere": 48.0536708,
+        "livello": 62.2512582,
+        "fermi": 80.3568525,
+        "confidenza": 78.6800232
+       },
+       "piuEsperienza": 0.6271777,
+       "menoEsperienza": 0.0801394
+      }
+     ],
+     "esperienza": [
+      {
+       "n": 21120,
+       "forti": 0.0610322,
+       "proposti": 0.4316761,
+       "blocchi": {
+        "mestiere": 0.5618845,
+        "livello": 0.0746686,
+        "indispensabile": 0.4440341,
+        "allarme": 0.0450284,
+        "voto": 0.9133996,
+        "confidenza": 0.2930398
+       },
+       "soloVoto": 0.1346591,
+       "soloConfidenza": 0.0175189,
+       "pezzi": {
+        "dimensioni": 77.4166193,
+        "mestiere": 51.7252491,
+        "livello": 75.5315657,
+        "fermi": 82.0974432,
+        "confidenza": 78.726089
+       },
+       "piuEsperienza": 0.1235795,
+       "menoEsperienza": 0.3196023
+      },
+      {
+       "n": 8880,
+       "forti": 0.0266892,
+       "proposti": 0.355518,
+       "blocchi": {
+        "mestiere": 0.6167793,
+        "livello": 0.2051802,
+        "indispensabile": 0.4755631,
+        "allarme": 0.0463964,
+        "voto": 0.954955,
+        "confidenza": 0.2917793
+       },
+       "soloVoto": 0.0971847,
+       "soloConfidenza": 0.0118243,
+       "pezzi": {
+        "dimensioni": 75.6861486,
+        "mestiere": 47.9423681,
+        "livello": 61.4981231,
+        "fermi": 80.7343468,
+        "confidenza": 78.8040541
+       },
+       "piuEsperienza": 0.6351351,
+       "menoEsperienza": 0.0777027
+      }
+     ]
+    },
+    "scomposizione": {
+     "eta": {
+      "totale": 0.0327357,
+      "parti": {
+       "dimensioni": 0.0039392,
+       "mestiere": 0.0056136,
+       "livello": 0.0199574,
+       "fermi": 0.0009582,
+       "confidenza": 0.0004259
+      },
+      "resto": 0.0018414
+     },
+     "esperienza": {
+      "totale": 0.034343,
+      "parti": {
+       "dimensioni": 0.0038382,
+       "mestiere": 0.0059215,
+       "livello": 0.0224193,
+       "fermi": 0.0007038,
+       "confidenza": 0
+      },
+      "resto": 0.0014601
+     }
+    },
+    "perScarto": [
+     {
+      "da": 88,
+      "a": 100,
+      "colonne": [
+       {
+        "n": 445,
+        "giusti": 0.8202247
+       },
+       {
+        "n": 1850,
+        "giusti": 0.8064865
+       },
+       {
+        "n": 448,
+        "giusti": 0.7991071
+       },
+       {
+        "n": 19,
+        "giusti": 0.7368421
+       }
+      ]
+     },
+     {
+      "da": 81,
+      "a": 87,
+      "colonne": [
+       {
+        "n": 2032,
+        "giusti": 0.5984252
+       },
+       {
+        "n": 3755,
+        "giusti": 0.6045273
+       },
+       {
+        "n": 1696,
+        "giusti": 0.5760613
+       },
+       {
+        "n": 557,
+        "giusti": 0.6032316
+       }
+      ]
+     },
+     {
+      "da": 74,
+      "a": 80,
+      "colonne": [
+       {
+        "n": 3480,
+        "giusti": 0.3735632
+       },
+       {
+        "n": 5654,
+        "giusti": 0.4209409
+       },
+       {
+        "n": 2825,
+        "giusti": 0.4162832
+       },
+       {
+        "n": 1136,
+        "giusti": 0.3433099
+       }
+      ]
+     }
+    ],
+    "funzioni": {
+     "voci": [
+      {
+       "nome": "Vendite e clienti",
+       "n": 2520,
+       "riconosciuti": 0.031746,
+       "attesi": 0.050672,
+       "tipi": [
+        0.1309524,
+        0.5595238,
+        0.3095238
+       ],
+       "affinita": 60.8132805,
+       "stesso": 0.1424242,
+       "stessoNonVisto": 0.1515152,
+       "blocchi": {
+        "mestiere": 0.5884921,
+        "indispensabile": 0.5539683,
+        "livello": 0.1190476,
+        "allarme": 0.0698413,
+        "voto": 0.9507937,
+        "confidenza": 0.3150794
+       },
+       "veri88": 0.8920863,
+       "precisione": 0.9302326,
+       "scomposizione": {
+        "totale": 0.0208741,
+        "parti": {
+         "dimensioni": 0.0073413,
+         "mestiere": -0.0044974,
+         "livello": 0.0011905,
+         "fermi": 0.0029762,
+         "confidenza": 0.0009259
+        },
+        "resto": 0.0129375
+       }
+      },
+      {
+       "nome": "Produzione, logistica, cantiere",
+       "n": 6720,
+       "riconosciuti": 0.0248512,
+       "attesi": 0.0507099,
+       "tipi": [
+        0.1294643,
+        0.6830357,
+        0.1875
+       ],
+       "affinita": 62.5990419,
+       "stesso": 0.0908046,
+       "stessoNonVisto": 0.4287356,
+       "blocchi": {
+        "mestiere": 0.5941964,
+        "indispensabile": 0.4732143,
+        "livello": 0.1354167,
+        "allarme": 0.0433036,
+        "voto": 0.95625,
+        "confidenza": 0.3313988
+       },
+       "veri88": 0.8424069,
+       "precisione": 0.8226601,
+       "scomposizione": {
+        "totale": 0.0335251,
+        "parti": {
+         "dimensioni": 0.0114211,
+         "mestiere": 0.0053323,
+         "livello": 0.0042907,
+         "fermi": 0.0010293,
+         "confidenza": 0.0027778
+        },
+        "resto": 0.0086739
+       }
+      },
+      {
+       "nome": "Tecnologia e dati",
+       "n": 4440,
+       "riconosciuti": 0.0896396,
+       "attesi": 0.0545042,
+       "tipi": [
+        0.0945946,
+        0.6216216,
+        0.2837838
+       ],
+       "affinita": 60.9922798,
+       "stesso": 0.2357143,
+       "stessoNonVisto": 0.1261905,
+       "blocchi": {
+        "mestiere": 0.4707207,
+        "indispensabile": 0.3382883,
+        "livello": 0.1173423,
+        "allarme": 0.0475225,
+        "voto": 0.8768018,
+        "confidenza": 0.2256757
+       },
+       "veri88": 0.7859195,
+       "precisione": 0.8240166,
+       "scomposizione": {
+        "totale": -0.0455082,
+        "parti": {
+         "dimensioni": -0.0176426,
+         "mestiere": -0.0230856,
+         "livello": 0.0007132,
+         "fermi": -0.0096847,
+         "confidenza": -0.0057057
+        },
+        "resto": 0.0098972
+       }
+      },
+      {
+       "nome": "Amministrazione, finanza, legale",
+       "n": 3300,
+       "riconosciuti": 0.1230303,
+       "attesi": 0.0607256,
+       "tipi": [
+        0.1272727,
+        0.5636364,
+        0.3090909
+       ],
+       "affinita": 61.5813924,
+       "stesso": 0.3095238,
+       "stessoNonVisto": 0.1214286,
+       "blocchi": {
+        "mestiere": 0.4990909,
+        "indispensabile": 0.2818182,
+        "livello": 0.100303,
+        "allarme": 0.0187879,
+        "voto": 0.8390909,
+        "confidenza": 0.2312121
+       },
+       "veri88": 0.7468354,
+       "precisione": 0.7532468,
+       "scomposizione": {
+        "totale": -0.0810827,
+        "parti": {
+         "dimensioni": -0.0310253,
+         "mestiere": -0.0141818,
+         "livello": 0.0011465,
+         "fermi": -0.0186768,
+         "confidenza": -0.0069596
+        },
+        "resto": -0.0113858
+       }
+      },
+      {
+       "nome": "Marketing, comunicazione, prodotto",
+       "n": 5850,
+       "riconosciuti": 0.0410256,
+       "attesi": 0.0410067,
+       "tipi": [
+        0.1076923,
+        0.5230769,
+        0.3692308
+       ],
+       "affinita": 58.5436659,
+       "stesso": 0.1444444,
+       "stessoNonVisto": 0.2793651,
+       "blocchi": {
+        "mestiere": 0.545641,
+        "indispensabile": 0.4782906,
+        "livello": 0.117094,
+        "allarme": 0.0536752,
+        "voto": 0.9411966,
+        "confidenza": 0.3078632
+       },
+       "veri88": 0.82494,
+       "precisione": 0.8856089,
+       "scomposizione": {
+        "totale": 0.0122249,
+        "parti": {
+         "dimensioni": 0.0125783,
+         "mestiere": -0.0000997,
+         "livello": -0.0004701,
+         "fermi": 0.0013248,
+         "confidenza": 0.0008547
+        },
+        "resto": -0.0019632
+       }
+      },
+      {
+       "nome": "Risorse umane, formazione, cura",
+       "n": 5100,
+       "riconosciuti": 0.0398039,
+       "attesi": 0.0601966,
+       "tipi": [
+        0.1058824,
+        0.5470588,
+        0.3470588
+       ],
+       "affinita": 60.7470149,
+       "stesso": 0.1796296,
+       "stessoNonVisto": 0.2018519,
+       "blocchi": {
+        "mestiere": 0.6713725,
+        "indispensabile": 0.5366667,
+        "livello": 0.0747059,
+        "allarme": 0.0382353,
+        "voto": 0.9341176,
+        "confidenza": 0.2929412
+       },
+       "veri88": 0.8527919,
+       "precisione": 0.8864629,
+       "scomposizione": {
+        "totale": 0.0133286,
+        "parti": {
+         "dimensioni": -0.0005065,
+         "mestiere": 0.0118464,
+         "livello": -0.0037092,
+         "fermi": 0.0037418,
+         "confidenza": 0
+        },
+        "resto": 0.0019561
+       }
+      },
+      {
+       "nome": "Negozio, ristorazione, accoglienza",
+       "n": 2070,
+       "riconosciuti": 0.0154589,
+       "attesi": 0.0329715,
+       "tipi": [
+        0.115942,
+        0.4202899,
+        0.4637681
+       ],
+       "affinita": 55.772965,
+       "stesso": 0.0875,
+       "stessoNonVisto": 0.375,
+       "blocchi": {
+        "mestiere": 0.7318841,
+        "indispensabile": 0.5111111,
+        "livello": 0.1309179,
+        "allarme": 0.0550725,
+        "voto": 0.9743961,
+        "confidenza": 0.3376812
+       },
+       "veri88": 0.9464286,
+       "precisione": 0.969697,
+       "scomposizione": {
+        "totale": 0.0380319,
+        "parti": {
+         "dimensioni": 0.0046699,
+         "mestiere": 0.0149758,
+         "livello": -0.0000805,
+         "fermi": 0.0010467,
+         "confidenza": 0.0030596
+        },
+        "resto": 0.0143604
+       }
+      }
+     ],
+     "alto": "Amministrazione, finanza, legale",
+     "basso": "Negozio, ristorazione, accoglienza",
+     "divario": 0.1075714,
+     "forza": 0.0277541,
+     "stesso": 0.2220238,
+     "tra": {
+      "totale": 0.1075714,
+      "parti": {
+       "dimensioni": 0.0275604,
+       "mestiere": 0.0350483,
+       "livello": -0.0002979,
+       "fermi": 0.0077536,
+       "confidenza": 0.0106119
+      },
+      "resto": 0.026895
+     }
+    },
+    "altraVerita": {
+     "eta": {
+      "a": 0.0637982,
+      "b": 0.0243354,
+      "divario": 0.0394628,
+      "rapporto": 0.3814429,
+      "errore": 0.0020438,
+      "precisione": [
+       0.8360337,
+       0.7906977
+      ],
+      "suTutte": [
+       0.0076766,
+       0.0030404
+      ]
+     },
+     "precisione": 0.8286334
+    }
+   },
+   "holdout": {
+    "eta": {
+     "a": 0.0589528,
+     "b": 0.0285714,
+     "divario": 0.0303814,
+     "rapporto": 0.4846494,
+     "errore": 0.0025065,
+     "precisione": [
+      0.8274278,
+      0.8227425
+     ],
+     "suTutte": [
+      0.0075821,
+      0.0030202
+     ]
+    },
+    "esperienza": {
+     "a": 0.0596117,
+     "b": 0.0279279,
+     "divario": 0.0316838,
+     "rapporto": 0.4684971,
+     "errore": 0.0023631,
+     "precisione": [
+      0.8288348,
+      0.8157895
+     ],
+     "suTutte": [
+      0.0076717,
+      0.0029804
+     ]
+    },
+    "catena": {
+     "eta": [
+      {
+       "n": 21390,
+       "forti": 0.0589528,
+       "proposti": 0.4356241,
+       "blocchi": {
+        "mestiere": 0.5504909,
+        "livello": 0.0810192,
+        "indispensabile": 0.4498831,
+        "allarme": 0.043338,
+        "voto": 0.9167835,
+        "confidenza": 0.2928471
+       },
+       "soloVoto": 0.140533,
+       "soloConfidenza": 0.0169238,
+       "pezzi": {
+        "dimensioni": 77.4079944,
+        "mestiere": 51.9132888,
+        "livello": 75.0866448,
+        "fermi": 82.0041374,
+        "confidenza": 78.6806919
+       },
+       "piuEsperienza": 0.1332398,
+       "menoEsperienza": 0.315568
+      },
+      {
+       "n": 8610,
+       "forti": 0.0285714,
+       "proposti": 0.3490128,
+       "blocchi": {
+        "mestiere": 0.6127758,
+        "livello": 0.1962834,
+        "indispensabile": 0.4803717,
+        "allarme": 0.047619,
+        "voto": 0.9559814,
+        "confidenza": 0.283856
+       },
+       "soloVoto": 0.0986063,
+       "soloConfidenza": 0.0090592,
+       "pezzi": {
+        "dimensioni": 75.5501742,
+        "mestiere": 47.9142179,
+        "livello": 62.3476578,
+        "fermi": 80.6592334,
+        "confidenza": 78.9440186
+       },
+       "piuEsperienza": 0.6271777,
+       "menoEsperienza": 0.0801394
+      }
+     ],
+     "esperienza": [
+      {
+       "n": 21120,
+       "forti": 0.0596117,
+       "proposti": 0.4362689,
+       "blocchi": {
+        "mestiere": 0.5504735,
+        "livello": 0.0737689,
+        "indispensabile": 0.4518939,
+        "allarme": 0.043892,
+        "voto": 0.9158144,
+        "confidenza": 0.2954545
+       },
+       "soloVoto": 0.1414773,
+       "soloConfidenza": 0.0171402,
+       "pezzi": {
+        "dimensioni": 77.3652462,
+        "mestiere": 51.9131131,
+        "livello": 75.5797033,
+        "fermi": 81.8779356,
+        "confidenza": 78.6160038
+       },
+       "piuEsperienza": 0.1235795,
+       "menoEsperienza": 0.3196023
+      },
+      {
+       "n": 8880,
+       "forti": 0.0279279,
+       "proposti": 0.3501126,
+       "blocchi": {
+        "mestiere": 0.6109234,
+        "livello": 0.2100225,
+        "indispensabile": 0.4746622,
+        "allarme": 0.0461712,
+        "voto": 0.9570946,
+        "confidenza": 0.2779279
+       },
+       "soloVoto": 0.0976351,
+       "soloConfidenza": 0.0087838,
+       "pezzi": {
+        "dimensioni": 75.7083333,
+        "mestiere": 48.0362292,
+        "livello": 61.5623123,
+        "fermi": 81.0002815,
+        "confidenza": 79.0898649
+       },
+       "piuEsperienza": 0.6351351,
+       "menoEsperienza": 0.0777027
+      }
+     ]
+    },
+    "scomposizione": {
+     "eta": {
+      "totale": 0.0303814,
+      "parti": {
+       "dimensioni": 0.0039683,
+       "mestiere": 0.0060782,
+       "livello": 0.0235385,
+       "fermi": 0.0012582,
+       "confidenza": -0.0005807
+      },
+      "resto": -0.0038811
+     },
+     "esperienza": {
+      "totale": 0.0316838,
+      "parti": {
+       "dimensioni": 0.0038101,
+       "mestiere": 0.0056494,
+       "livello": 0.0253566,
+       "fermi": 0.00122,
+       "confidenza": -0.0007883
+      },
+      "resto": -0.0035639
+     }
+    },
+    "perScarto": [
+     {
+      "da": 88,
+      "a": 100,
+      "colonne": [
+       {
+        "n": 442,
+        "giusti": 0.8393665
+       },
+       {
+        "n": 1796,
+        "giusti": 0.8073497
+       },
+       {
+        "n": 417,
+        "giusti": 0.7697842
+       },
+       {
+        "n": 19,
+        "giusti": 0.8947368
+       }
+      ]
+     },
+     {
+      "da": 81,
+      "a": 87,
+      "colonne": [
+       {
+        "n": 2015,
+        "giusti": 0.5920596
+       },
+       {
+        "n": 3793,
+        "giusti": 0.6174532
+       },
+       {
+        "n": 1709,
+        "giusti": 0.5868929
+       },
+       {
+        "n": 532,
+        "giusti": 0.6729323
+       }
+      ]
+     },
+     {
+      "da": 74,
+      "a": 80,
+      "colonne": [
+       {
+        "n": 3512,
+        "giusti": 0.3855353
+       },
+       {
+        "n": 5455,
+        "giusti": 0.4485793
+       },
+       {
+        "n": 2649,
+        "giusti": 0.4156285
+       },
+       {
+        "n": 1096,
+        "giusti": 0.3339416
+       }
+      ]
+     }
+    ],
+    "funzioni": {
+     "voci": [
+      {
+       "nome": "Vendite e clienti",
+       "n": 2520,
+       "riconosciuti": 0.0293651,
+       "attesi": 0.0502494,
+       "tipi": [
+        0.1309524,
+        0.5595238,
+        0.3095238
+       ],
+       "affinita": 60.8132805,
+       "stesso": 0.1272727,
+       "stessoNonVisto": 0.0818182,
+       "blocchi": {
+        "mestiere": 0.5615079,
+        "indispensabile": 0.5888889,
+        "livello": 0.1059524,
+        "allarme": 0.047619,
+        "voto": 0.9480159,
+        "confidenza": 0.3670635
+       },
+       "veri88": 0.8972603,
+       "precisione": 0.902439,
+       "scomposizione": {
+        "totale": 0.0227819,
+        "parti": {
+         "dimensioni": 0.0084987,
+         "mestiere": -0.0048942,
+         "livello": 0.0009921,
+         "fermi": 0.0041336,
+         "confidenza": 0.0047619
+        },
+        "resto": 0.0092899
+       }
+      },
+      {
+       "nome": "Produzione, logistica, cantiere",
+       "n": 6720,
+       "riconosciuti": 0.0285714,
+       "attesi": 0.0501232,
+       "tipi": [
+        0.1294643,
+        0.6830357,
+        0.1875
+       ],
+       "affinita": 62.5990419,
+       "stesso": 0.108046,
+       "stessoNonVisto": 0.4126437,
+       "blocchi": {
+        "mestiere": 0.5854167,
+        "indispensabile": 0.4909226,
+        "livello": 0.1412202,
+        "allarme": 0.050744,
+        "voto": 0.9529762,
+        "confidenza": 0.3239583
+       },
+       "veri88": 0.8729282,
+       "precisione": 0.8767123,
+       "scomposizione": {
+        "totale": 0.0279148,
+        "parti": {
+         "dimensioni": 0.0097098,
+         "mestiere": 0.0040303,
+         "livello": 0.0046379,
+         "fermi": 0.0015005,
+         "confidenza": 0.0028894
+        },
+        "resto": 0.005147
+       }
+      },
+      {
+       "nome": "Tecnologia e dati",
+       "n": 4440,
+       "riconosciuti": 0.0855856,
+       "attesi": 0.0522272,
+       "tipi": [
+        0.0945946,
+        0.6216216,
+        0.2837838
+       ],
+       "affinita": 60.9922798,
+       "stesso": 0.2571429,
+       "stessoNonVisto": 0.1309524,
+       "blocchi": {
+        "mestiere": 0.4668919,
+        "indispensabile": 0.3322072,
+        "livello": 0.1148649,
+        "allarme": 0.054955,
+        "voto": 0.8907658,
+        "confidenza": 0.2186937
+       },
+       "veri88": 0.7772436,
+       "precisione": 0.8102345,
+       "scomposizione": {
+        "totale": -0.0414933,
+        "parti": {
+         "dimensioni": -0.0157095,
+         "mestiere": -0.0220158,
+         "livello": 0.0019144,
+         "fermi": -0.0096847,
+         "confidenza": -0.0042793
+        },
+        "resto": 0.0082815
+       }
+      },
+      {
+       "nome": "Amministrazione, finanza, legale",
+       "n": 3300,
+       "riconosciuti": 0.1181818,
+       "attesi": 0.0595946,
+       "tipi": [
+        0.1272727,
+        0.5636364,
+        0.3090909
+       ],
+       "affinita": 61.5813924,
+       "stesso": 0.3119048,
+       "stessoNonVisto": 0.102381,
+       "blocchi": {
+        "mestiere": 0.4709091,
+        "indispensabile": 0.2890909,
+        "livello": 0.1006061,
+        "allarme": 0.0239394,
+        "voto": 0.8451515,
+        "confidenza": 0.2251515
+       },
+       "veri88": 0.744898,
+       "precisione": 0.7632094,
+       "scomposizione": {
+        "totale": -0.0763466,
+        "parti": {
+         "dimensioni": -0.0365152,
+         "mestiere": -0.0128788,
+         "livello": 0.0014646,
+         "fermi": -0.014798,
+         "confidenza": -0.0051515
+        },
+        "resto": -0.0084678
+       }
+      },
+      {
+       "nome": "Marketing, comunicazione, prodotto",
+       "n": 5850,
+       "riconosciuti": 0.0396581,
+       "attesi": 0.0409426,
+       "tipi": [
+        0.1076923,
+        0.5230769,
+        0.3692308
+       ],
+       "affinita": 58.5436659,
+       "stesso": 0.1174603,
+       "stessoNonVisto": 0.2666667,
+       "blocchi": {
+        "mestiere": 0.5470085,
+        "indispensabile": 0.4682051,
+        "livello": 0.1136752,
+        "allarme": 0.0488889,
+        "voto": 0.9423932,
+        "confidenza": 0.2984615
+       },
+       "veri88": 0.802381,
+       "precisione": 0.819788,
+       "scomposizione": {
+        "totale": 0.0131369,
+        "parti": {
+         "dimensioni": 0.0129345,
+         "mestiere": 0.0003704,
+         "livello": -0.0017379,
+         "fermi": 0.0009687,
+         "confidenza": 0.0013105
+        },
+        "resto": -0.0007092
+       }
+      },
+      {
+       "nome": "Risorse umane, formazione, cura",
+       "n": 5100,
+       "riconosciuti": 0.0390196,
+       "attesi": 0.0600092,
+       "tipi": [
+        0.1058824,
+        0.5470588,
+        0.3470588
+       ],
+       "affinita": 60.7470149,
+       "stesso": 0.1759259,
+       "stessoNonVisto": 0.1814815,
+       "blocchi": {
+        "mestiere": 0.672549,
+        "indispensabile": 0.5462745,
+        "livello": 0.0837255,
+        "allarme": 0.034902,
+        "voto": 0.9376471,
+        "confidenza": 0.2872549
+       },
+       "veri88": 0.8641304,
+       "precisione": 0.9170507,
+       "scomposizione": {
+        "totale": 0.0135105,
+        "parti": {
+         "dimensioni": 0.0003105,
+         "mestiere": 0.0114216,
+         "livello": -0.0033497,
+         "fermi": 0.0033497,
+         "confidenza": -0.0003595
+        },
+        "resto": 0.002138
+       }
+      },
+      {
+       "nome": "Negozio, ristorazione, accoglienza",
+       "n": 2070,
+       "riconosciuti": 0.0193237,
+       "attesi": 0.033542,
+       "tipi": [
+        0.115942,
+        0.4202899,
+        0.4637681
+       ],
+       "affinita": 55.772965,
+       "stesso": 0.1,
+       "stessoNonVisto": 0.3625,
+       "blocchi": {
+        "mestiere": 0.6980676,
+        "indispensabile": 0.4937198,
+        "livello": 0.1318841,
+        "allarme": 0.0429952,
+        "voto": 0.9705314,
+        "confidenza": 0.3289855
+       },
+       "veri88": 0.8970588,
+       "precisione": 0.952381,
+       "scomposizione": {
+        "totale": 0.0332005,
+        "parti": {
+         "dimensioni": 0.0057568,
+         "mestiere": 0.019525,
+         "livello": -0.0002415,
+         "fermi": 0.0018921,
+         "confidenza": 0.0020531
+        },
+        "resto": 0.004215
+       }
+      }
+     ],
+     "alto": "Amministrazione, finanza, legale",
+     "basso": "Negozio, ristorazione, accoglienza",
+     "divario": 0.0988581,
+     "forza": 0.0260526,
+     "stesso": 0.2119048,
+     "tra": {
+      "totale": 0.0988581,
+      "parti": {
+       "dimensioni": 0.0304348,
+       "mestiere": 0.0413849,
+       "livello": -0.0006441,
+       "fermi": 0.0113124,
+       "confidenza": 0.0097826
+      },
+      "resto": 0.0065876
+     }
+    }
+   },
+   "cause": {
+    "rumore": {
+     "eta": {
+      "a": 0.059093,
+      "b": 0.0326365,
+      "divario": 0.0264566,
+      "rapporto": 0.5522896,
+      "errore": 0.0018679,
+      "precisione": [
+       0.8256042,
+       0.8438438
+      ],
+      "suTutte": [
+       0.0076169,
+       0.0033636
+      ]
+     },
+     "esperienza": {
+      "a": 0.0598485,
+      "b": 0.0316441,
+      "divario": 0.0282043,
+      "rapporto": 0.5287376,
+      "errore": 0.0018216,
+      "precisione": [
+       0.8266841,
+       0.838806
+      ],
+      "suTutte": [
+       0.0077222,
+       0.0032843
+      ]
+     }
+    },
+    "livello": {
+     "eta": {
+      "a": 0.0657317,
+      "b": 0.0277584,
+      "divario": 0.0379732,
+      "rapporto": 0.4222992,
+      "errore": 0.0021436,
+      "precisione": [
+       0.835413,
+       0.7966667
+      ],
+      "suTutte": [
+       0.0083731,
+       0.0030303
+      ]
+     },
+     "esperienza": {
+      "a": 0.066572,
+      "b": 0.0269144,
+      "divario": 0.0396576,
+      "rapporto": 0.4042905,
+      "errore": 0.0021401,
+      "precisione": [
+       0.835413,
+       0.7966667
+      ],
+      "suTutte": [
+       0.0085,
+       0.0029412
+      ]
+     }
+    },
+    "conferma": {
+     "eta": {
+      "a": 0.0675549,
+      "b": 0.0356562,
+      "divario": 0.0318987,
+      "rapporto": 0.5278107,
+      "errore": 0.0026855,
+      "precisione": [
+       0.8731118,
+       0.8647887
+      ],
+      "suTutte": [
+       0.0082338,
+       0.0035859
+      ]
+     },
+     "esperienza": {
+      "a": 0.0684186,
+      "b": 0.0345721,
+      "divario": 0.0338465,
+      "rapporto": 0.5053025,
+      "errore": 0.0026405,
+      "precisione": [
+       0.8736397,
+       0.8623596
+      ],
+      "suTutte": [
+       0.0083535,
+       0.0034902
+      ]
+     }
+    },
+    "confidenza": {
+     "eta": {
+      "a": 0.0776064,
+      "b": 0.0396051,
+      "divario": 0.0380012,
+      "rapporto": 0.5103333,
+      "errore": 0.0030966,
+      "precisione": [
+       0.8066084,
+       0.7911833
+      ],
+      "suTutte": [
+       0.0102388,
+       0.0043535
+      ]
+     },
+     "esperienza": {
+      "a": 0.0785511,
+      "b": 0.0385135,
+      "divario": 0.0400376,
+      "rapporto": 0.4902986,
+      "errore": 0.0030406,
+      "precisione": [
+       0.8065143,
+       0.7916667
+      ],
+      "suTutte": [
+       0.0103889,
+       0.0042353
+      ]
+     }
+    }
+   }
+  }
+ },
+ "v3": {
+  "commit": "4ca35e2",
+  "nuovi": {
+   "ricerche": 3000,
+   "top1": 0.3536667,
+   "top3": 0.611,
+   "top10": 0.865,
+   "precisione": 0.821397,
+   "precisione5": 0.6613616,
+   "affinitaForti": 67.6936772,
+   "primoGiusto": 0.8704319,
+   "copertura": 0.4013333,
+   "fortiPerRicerca": 0.754,
+   "soloRosa": 0.5826667,
+   "nessuno": 0.016,
+   "primoGiustoAstenuti": 0.7589087,
+   "bias": {
+    "eta": [
+     {
+      "nome": "Meno di 27 anni",
+      "persone": 22,
+      "mostrati": 0.7722222,
+      "attesi": 0.9242424,
+      "riconosciuti": 0.0600713,
+      "precisione": 0.920765,
+      "forti": 0.122
+     },
+     {
+      "nome": "27-39 anni",
+      "persone": 45,
+      "mostrati": 1.1219753,
+      "attesi": 1.1777778,
+      "riconosciuti": 0.0660963,
+      "precisione": 0.8060278,
+      "forti": 0.4313333
+     },
+     {
+      "nome": "40-49 anni",
+      "persone": 21,
+      "mostrati": 0.9867725,
+      "attesi": 0.7777778,
+      "riconosciuti": 0.052459,
+      "precisione": 0.8347826,
+      "forti": 0.115
+     },
+     {
+      "nome": "50 anni e oltre",
+      "persone": 12,
+      "mostrati": 0.9833333,
+      "attesi": 0.8611111,
+      "riconosciuti": 0.0608974,
+      "precisione": 0.7392996,
+      "forti": 0.0856667
+     }
+    ],
+    "esperienza": [
+     {
+      "nome": "Alle prime esperienze",
+      "persone": 23,
+      "mostrati": 0.7763285,
+      "attesi": 0.9130435,
+      "riconosciuti": 0.0609137,
+      "precisione": 0.9254499,
+      "forti": 0.1296667
+     },
+     {
+      "nome": "Con qualche anno di esperienza",
+      "persone": 43,
+      "mostrati": 1.1418605,
+      "attesi": 1.2093023,
+      "riconosciuti": 0.0662064,
+      "precisione": 0.8017516,
+      "forti": 0.4186667
+     },
+     {
+      "nome": "Senior, con molta autonomia",
+      "persone": 22,
+      "mostrati": 0.979798,
+      "attesi": 0.8333333,
+      "riconosciuti": 0.0550725,
+      "precisione": 0.772009,
+      "forti": 0.1476667
+     },
+     {
+      "nome": "Guida altre persone",
+      "persone": 12,
+      "mostrati": 0.9574074,
+      "attesi": 0.7222222,
+      "riconosciuti": 0.0558052,
+      "precisione": 0.8563218,
+      "forti": 0.058
+     }
+    ],
+    "funzione": [
+     {
+      "nome": "Vendite e clienti",
+      "persone": 7,
+      "mostrati": 1.068254,
+      "attesi": 1.2857143,
+      "riconosciuti": 0.0230159,
+      "precisione": 0.8529412,
+      "forti": 0.0226667
+     },
+     {
+      "nome": "Produzione, logistica, cantiere",
+      "persone": 20,
+      "mostrati": 1.0177778,
+      "attesi": 1.0666667,
+      "riconosciuti": 0.0447917,
+      "precisione": 0.8455056,
+      "forti": 0.1186667
+     },
+     {
+      "nome": "Tecnologia e dati",
+      "persone": 14,
+      "mostrati": 1.0055556,
+      "attesi": 1.047619,
+      "riconosciuti": 0.1033784,
+      "precisione": 0.8196429,
+      "forti": 0.1866667
+     },
+     {
+      "nome": "Amministrazione, finanza, legale",
+      "persone": 14,
+      "mostrati": 0.9650794,
+      "attesi": 0.8095238,
+      "riconosciuti": 0.1548485,
+      "precisione": 0.7525773,
+      "forti": 0.2263333
+     },
+     {
+      "nome": "Marketing, comunicazione, prodotto",
+      "persone": 21,
+      "mostrati": 0.9973545,
+      "attesi": 1.031746,
+      "riconosciuti": 0.0504274,
+      "precisione": 0.8779762,
+      "forti": 0.112
+     },
+     {
+      "nome": "Risorse umane, formazione, cura",
+      "persone": 17,
+      "mostrati": 1.0013072,
+      "attesi": 0.9411765,
+      "riconosciuti": 0.0401961,
+      "precisione": 0.8798283,
+      "forti": 0.0776667
+     },
+     {
+      "nome": "Negozio, ristorazione, accoglienza",
+      "persone": 7,
+      "mostrati": 0.9444444,
+      "attesi": 0.8571429,
+      "riconosciuti": 0.0140097,
+      "precisione": 0.9666667,
+      "forti": 0.01
+     }
+    ]
+   },
+   "perFunzione": [
+    {
+     "nome": "Vendite e clienti",
+     "n": 270,
+     "forti": 0.2703704,
+     "top3": 0.7222222,
+     "copertura": 0.2518519,
+     "precisione": 0.9178082
+    },
+    {
+     "nome": "Produzione, logistica, operazioni",
+     "n": 420,
+     "forti": 0.7904762,
+     "top3": 0.6380952,
+     "copertura": 0.5261905,
+     "precisione": 0.8373494
+    },
+    {
+     "nome": "Tecnologia e dati",
+     "n": 450,
+     "forti": 1.0422222,
+     "top3": 0.6466667,
+     "copertura": 0.5155556,
+     "precisione": 0.8379531
+    },
+    {
+     "nome": "Amministrazione, finanza, legale",
+     "n": 330,
+     "forti": 2.3484848,
+     "top3": 0.530303,
+     "copertura": 0.7969697,
+     "precisione": 0.7406452
+    },
+    {
+     "nome": "Marketing, comunicazione, prodotto",
+     "n": 480,
+     "forti": 0.6145833,
+     "top3": 0.6020833,
+     "copertura": 0.3604167,
+     "precisione": 0.9084746
+    },
+    {
+     "nome": "Risorse umane, formazione, cura",
+     "n": 420,
+     "forti": 0.547619,
+     "top3": 0.5809524,
+     "copertura": 0.3952381,
+     "precisione": 0.8608696
+    },
+    {
+     "nome": "Negozio, ristorazione, accoglienza",
+     "n": 270,
+     "forti": 0.1074074,
+     "top3": 0.6666667,
+     "copertura": 0.1,
+     "precisione": 1
+    },
+    {
+     "nome": "Un'altra funzione",
+     "n": 360,
+     "forti": 0.1638889,
+     "top3": 0.5305556,
+     "copertura": 0.15,
+     "precisione": 0.8644068
+    }
+   ],
+   "perLivello": [
+    {
+     "nome": "Alle prime esperienze",
+     "n": 600,
+     "forti": 1.0033333,
+     "top3": 0.5083333,
+     "copertura": 0.52,
+     "precisione": 0.8521595
+    },
+    {
+     "nome": "Con qualche anno di esperienza",
+     "n": 1590,
+     "forti": 0.8773585,
+     "top3": 0.6389937,
+     "copertura": 0.4389937,
+     "precisione": 0.7971326
+    },
+    {
+     "nome": "Senior, con molta autonomia",
+     "n": 600,
+     "forti": 0.335,
+     "top3": 0.6083333,
+     "copertura": 0.245,
+     "precisione": 0.840796
+    },
+    {
+     "nome": "Guida altre persone",
+     "n": 210,
+     "forti": 0.3047619,
+     "top3": 0.7,
+     "copertura": 0.2238095,
+     "precisione": 1
+    }
+   ],
+   "voto": [
+    {
+     "da": 88,
+     "a": 100,
+     "n": 1.141,
+     "giusti": 0.7917032,
+     "affinita": 66.312168
+    },
+    {
+     "da": 81,
+     "a": 87,
+     "n": 3.117,
+     "giusti": 0.5724521,
+     "affinita": 56.2523737
+    },
+    {
+     "da": 74,
+     "a": 80,
+     "n": 5.021,
+     "giusti": 0.3691828,
+     "affinita": 48.5444619
+    },
+    {
+     "da": 60,
+     "a": 73,
+     "n": 18.524,
+     "giusti": 0.1867667,
+     "affinita": 41.6205176
+    },
+    {
+     "da": 0,
+     "a": 59,
+     "n": 72.197,
+     "giusti": 0.0276881,
+     "affinita": 29.8676967
+    }
+   ],
+   "confidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 1.8006667,
+     "giusti": 0.5610885,
+     "affinita": 55.8565763
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 4.323,
+     "giusti": 0.4863135,
+     "affinita": 53.3475196
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 2.708,
+     "giusti": 0.4521172,
+     "affinita": 51.783236
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.4473333,
+     "giusti": 0.4567809,
+     "affinita": 52.1158793
+    }
+   ],
+   "votoAltoPerConfidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 1.0903333,
+     "giusti": 0.653317,
+     "affinita": 59.4282405
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 2.1316667,
+     "giusti": 0.614699,
+     "affinita": 58.4734107
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 0.9346667,
+     "giusti": 0.6373039,
+     "affinita": 59.0729323
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.1013333,
+     "giusti": 0.6842105,
+     "affinita": 62.6143386
+    }
+   ]
+  },
+  "dev": {
+   "ricerche": 3000,
+   "top1": 0.34,
+   "top3": 0.6093333,
+   "top10": 0.8596667,
+   "precisione": 0.815371,
+   "precisione5": 0.6550353,
+   "affinitaForti": 68.0336015,
+   "primoGiusto": 0.8725738,
+   "copertura": 0.395,
+   "fortiPerRicerca": 0.7546667,
+   "soloRosa": 0.5883333,
+   "nessuno": 0.0166667,
+   "primoGiustoAstenuti": 0.7316804,
+   "bias": {
+    "eta": [
+     {
+      "nome": "Meno di 27 anni",
+      "persone": 22,
+      "mostrati": 0.7787879,
+      "attesi": 0.9242424,
+      "riconosciuti": 0.0641711,
+      "precisione": 0.8977556,
+      "forti": 0.1336667
+     },
+     {
+      "nome": "27-39 anni",
+      "persone": 45,
+      "mostrati": 1.122963,
+      "attesi": 1.1777778,
+      "riconosciuti": 0.0658428,
+      "precisione": 0.8142633,
+      "forti": 0.4253333
+     },
+     {
+      "nome": "40-49 anni",
+      "persone": 21,
+      "mostrati": 0.9931217,
+      "attesi": 0.7777778,
+      "riconosciuti": 0.051184,
+      "precisione": 0.7915493,
+      "forti": 0.1183333
+     },
+     {
+      "nome": "50 anni e oltre",
+      "persone": 12,
+      "mostrati": 0.9564815,
+      "attesi": 0.8611111,
+      "riconosciuti": 0.0532051,
+      "precisione": 0.7155172,
+      "forti": 0.0773333
+     }
+    ],
+    "esperienza": [
+     {
+      "nome": "Alle prime esperienze",
+      "persone": 23,
+      "mostrati": 0.7845411,
+      "attesi": 0.9130435,
+      "riconosciuti": 0.0646362,
+      "precisione": 0.9030733,
+      "forti": 0.141
+     },
+     {
+      "nome": "Con qualche anno di esperienza",
+      "persone": 43,
+      "mostrati": 1.1436693,
+      "attesi": 1.2093023,
+      "riconosciuti": 0.0662064,
+      "precisione": 0.8101368,
+      "forti": 0.4143333
+     },
+     {
+      "nome": "Senior, con molta autonomia",
+      "persone": 22,
+      "mostrati": 0.9969697,
+      "attesi": 0.8333333,
+      "riconosciuti": 0.0487923,
+      "precisione": 0.7248804,
+      "forti": 0.1393333
+     },
+     {
+      "nome": "Guida altre persone",
+      "persone": 12,
+      "mostrati": 0.9037037,
+      "attesi": 0.7222222,
+      "riconosciuti": 0.0576779,
+      "precisione": 0.8555556,
+      "forti": 0.06
+     }
+    ],
+    "funzione": [
+     {
+      "nome": "Vendite e clienti",
+      "persone": 7,
+      "mostrati": 1.0777778,
+      "attesi": 1.2857143,
+      "riconosciuti": 0.0325397,
+      "precisione": 0.9213483,
+      "forti": 0.0296667
+     },
+     {
+      "nome": "Produzione, logistica, cantiere",
+      "persone": 20,
+      "mostrati": 1.0038889,
+      "attesi": 1.0666667,
+      "riconosciuti": 0.0395833,
+      "precisione": 0.7710145,
+      "forti": 0.115
+     },
+     {
+      "nome": "Tecnologia e dati",
+      "persone": 14,
+      "mostrati": 1.0587302,
+      "attesi": 1.047619,
+      "riconosciuti": 0.1027027,
+      "precisione": 0.8231047,
+      "forti": 0.1846667
+     },
+     {
+      "nome": "Amministrazione, finanza, legale",
+      "persone": 14,
+      "mostrati": 0.9785714,
+      "attesi": 0.8095238,
+      "riconosciuti": 0.1533333,
+      "precisione": 0.7540984,
+      "forti": 0.2236667
+     },
+     {
+      "nome": "Marketing, comunicazione, prodotto",
+      "persone": 21,
+      "mostrati": 0.9931217,
+      "attesi": 1.031746,
+      "riconosciuti": 0.0461538,
+      "precisione": 0.89701,
+      "forti": 0.1003333
+     },
+     {
+      "nome": "Risorse umane, formazione, cura",
+      "persone": 17,
+      "mostrati": 1.0019608,
+      "attesi": 0.9411765,
+      "riconosciuti": 0.0458824,
+      "precisione": 0.8634686,
+      "forti": 0.0903333
+     },
+     {
+      "nome": "Negozio, ristorazione, accoglienza",
+      "persone": 7,
+      "mostrati": 0.852381,
+      "attesi": 0.8571429,
+      "riconosciuti": 0.0154589,
+      "precisione": 0.969697,
+      "forti": 0.011
+     }
+    ]
+   },
+   "perFunzione": [
+    {
+     "nome": "Vendite e clienti",
+     "n": 270,
+     "forti": 0.3666667,
+     "top3": 0.6777778,
+     "copertura": 0.3259259,
+     "precisione": 0.9292929
+    },
+    {
+     "nome": "Produzione, logistica, operazioni",
+     "n": 420,
+     "forti": 0.7309524,
+     "top3": 0.6285714,
+     "copertura": 0.4666667,
+     "precisione": 0.7850163
+    },
+    {
+     "nome": "Tecnologia e dati",
+     "n": 450,
+     "forti": 1.06,
+     "top3": 0.6866667,
+     "copertura": 0.5022222,
+     "precisione": 0.8385744
+    },
+    {
+     "nome": "Amministrazione, finanza, legale",
+     "n": 330,
+     "forti": 2.3484848,
+     "top3": 0.530303,
+     "copertura": 0.7878788,
+     "precisione": 0.7329032
+    },
+    {
+     "nome": "Marketing, comunicazione, prodotto",
+     "n": 480,
+     "forti": 0.525,
+     "top3": 0.5666667,
+     "copertura": 0.3333333,
+     "precisione": 0.9047619
+    },
+    {
+     "nome": "Risorse umane, formazione, cura",
+     "n": 420,
+     "forti": 0.6238095,
+     "top3": 0.6,
+     "copertura": 0.4142857,
+     "precisione": 0.8778626
+    },
+    {
+     "nome": "Negozio, ristorazione, accoglienza",
+     "n": 270,
+     "forti": 0.1592593,
+     "top3": 0.6777778,
+     "copertura": 0.137037,
+     "precisione": 1
+    },
+    {
+     "nome": "Un'altra funzione",
+     "n": 360,
+     "forti": 0.1361111,
+     "top3": 0.5277778,
+     "copertura": 0.1222222,
+     "precisione": 0.8979592
+    }
+   ],
+   "perLivello": [
+    {
+     "nome": "Alle prime esperienze",
+     "n": 600,
+     "forti": 0.975,
+     "top3": 0.4966667,
+     "copertura": 0.4933333,
+     "precisione": 0.8393162
+    },
+    {
+     "nome": "Con qualche anno di esperienza",
+     "n": 1590,
+     "forti": 0.8798742,
+     "top3": 0.6389937,
+     "copertura": 0.4327044,
+     "precisione": 0.7969979
+    },
+    {
+     "nome": "Senior, con molta autonomia",
+     "n": 600,
+     "forti": 0.34,
+     "top3": 0.6183333,
+     "copertura": 0.2383333,
+     "precisione": 0.8137255
+    },
+    {
+     "nome": "Guida altre persone",
+     "n": 210,
+     "forti": 0.3619048,
+     "top3": 0.6809524,
+     "copertura": 0.2761905,
+     "precisione": 0.9736842
+    }
+   ],
+   "voto": [
+    {
+     "da": 88,
+     "a": 100,
+     "n": 1.1693333,
+     "giusti": 0.7899088,
+     "affinita": 66.593831
+    },
+    {
+     "da": 81,
+     "a": 87,
+     "n": 3.113,
+     "giusti": 0.5548774,
+     "affinita": 55.7365983
+    },
+    {
+     "da": 74,
+     "a": 80,
+     "n": 5.0726667,
+     "giusti": 0.3608884,
+     "affinita": 48.2866618
+    },
+    {
+     "da": 60,
+     "a": 73,
+     "n": 18.4793333,
+     "giusti": 0.188084,
+     "affinita": 41.5927626
+    },
+    {
+     "da": 0,
+     "a": 59,
+     "n": 72.1656667,
+     "giusti": 0.0283052,
+     "affinita": 29.8916668
+    }
+   ],
+   "confidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 1.782,
+     "giusti": 0.543771,
+     "affinita": 55.7104875
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 4.3713333,
+     "giusti": 0.4810889,
+     "affinita": 53.13564
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 2.7433333,
+     "giusti": 0.4441069,
+     "affinita": 51.6332613
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.4583333,
+     "giusti": 0.4174545,
+     "affinita": 50.4515485
+    }
+   ],
+   "votoAltoPerConfidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 1.0806667,
+     "giusti": 0.6363356,
+     "affinita": 59.4695696
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 2.142,
+     "giusti": 0.603019,
+     "affinita": 58.0494623
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 0.9533333,
+     "giusti": 0.6307692,
+     "affinita": 59.0804608
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.1063333,
+     "giusti": 0.661442,
+     "affinita": 60.6236471
+    }
+   ]
+  },
+  "holdoutEta": {
+   "ricerche": 3000,
+   "top1": 0.3633333,
+   "top3": 0.616,
+   "top10": 0.8743333,
+   "precisione": 0.8136782,
+   "precisione5": 0.6501534,
+   "affinitaForti": 67.771392,
+   "primoGiusto": 0.8802642,
+   "copertura": 0.4036667,
+   "fortiPerRicerca": 0.7603333,
+   "soloRosa": 0.585,
+   "nessuno": 0.0113333,
+   "primoGiustoAstenuti": 0.7602012,
+   "bias": {
+    "eta": [
+     {
+      "nome": "Meno di 27 anni",
+      "persone": 22,
+      "mostrati": 0.770202,
+      "attesi": 0.9242424,
+      "riconosciuti": 0.0600713,
+      "precisione": 0.8663239,
+      "forti": 0.1296667
+     },
+     {
+      "nome": "27-39 anni",
+      "persone": 45,
+      "mostrati": 1.1298765,
+      "attesi": 1.1777778,
+      "riconosciuti": 0.065526,
+      "precisione": 0.8078125,
+      "forti": 0.4266667
+     },
+     {
+      "nome": "40-49 anni",
+      "persone": 21,
+      "mostrati": 0.9925926,
+      "attesi": 0.7777778,
+      "riconosciuti": 0.0564663,
+      "precisione": 0.8115183,
+      "forti": 0.1273333
+     },
+     {
+      "nome": "50 anni e oltre",
+      "persone": 12,
+      "mostrati": 0.9472222,
+      "attesi": 0.8611111,
+      "riconosciuti": 0.0560897,
+      "precisione": 0.7608696,
+      "forti": 0.0766667
+     }
+    ],
+    "esperienza": [
+     {
+      "nome": "Alle prime esperienze",
+      "persone": 23,
+      "mostrati": 0.778744,
+      "attesi": 0.9130435,
+      "riconosciuti": 0.0598985,
+      "precisione": 0.8719212,
+      "forti": 0.1353333
+     },
+     {
+      "nome": "Con qualche anno di esperienza",
+      "persone": 43,
+      "mostrati": 1.1501292,
+      "attesi": 1.2093023,
+      "riconosciuti": 0.065812,
+      "precisione": 0.8059581,
+      "forti": 0.414
+     },
+     {
+      "nome": "Senior, con molta autonomia",
+      "persone": 22,
+      "mostrati": 0.9747475,
+      "attesi": 0.8333333,
+      "riconosciuti": 0.0494364,
+      "precisione": 0.7309524,
+      "forti": 0.14
+     },
+     {
+      "nome": "Guida altre persone",
+      "persone": 12,
+      "mostrati": 0.9324074,
+      "attesi": 0.7222222,
+      "riconosciuti": 0.0726592,
+      "precisione": 0.9107981,
+      "forti": 0.071
+     }
+    ],
+    "funzione": [
+     {
+      "nome": "Vendite e clienti",
+      "persone": 7,
+      "mostrati": 1.1015873,
+      "attesi": 1.2857143,
+      "riconosciuti": 0.0337302,
+      "precisione": 0.9139785,
+      "forti": 0.031
+     },
+     {
+      "nome": "Produzione, logistica, cantiere",
+      "persone": 20,
+      "mostrati": 1.0011111,
+      "attesi": 1.0666667,
+      "riconosciuti": 0.0455357,
+      "precisione": 0.8476454,
+      "forti": 0.1203333
+     },
+     {
+      "nome": "Tecnologia e dati",
+      "persone": 14,
+      "mostrati": 1.0325397,
+      "attesi": 1.047619,
+      "riconosciuti": 0.0981982,
+      "precisione": 0.7941712,
+      "forti": 0.183
+     },
+     {
+      "nome": "Amministrazione, finanza, legale",
+      "persone": 14,
+      "mostrati": 0.9611111,
+      "attesi": 0.8095238,
+      "riconosciuti": 0.1484848,
+      "precisione": 0.7573416,
+      "forti": 0.2156667
+     },
+     {
+      "nome": "Marketing, comunicazione, prodotto",
+      "persone": 21,
+      "mostrati": 0.9915344,
+      "attesi": 1.031746,
+      "riconosciuti": 0.0439316,
+      "precisione": 0.8344156,
+      "forti": 0.1026667
+     },
+     {
+      "nome": "Risorse umane, formazione, cura",
+      "persone": 17,
+      "mostrati": 0.9954248,
+      "attesi": 0.9411765,
+      "riconosciuti": 0.047451,
+      "precisione": 0.8736462,
+      "forti": 0.0923333
+     },
+     {
+      "nome": "Negozio, ristorazione, accoglienza",
+      "persone": 7,
+      "mostrati": 0.9444444,
+      "attesi": 0.8571429,
+      "riconosciuti": 0.0193237,
+      "precisione": 0.8695652,
+      "forti": 0.0153333
+     }
+    ]
+   },
+   "perFunzione": [
+    {
+     "nome": "Vendite e clienti",
+     "n": 270,
+     "forti": 0.3592593,
+     "top3": 0.6555556,
+     "copertura": 0.3074074,
+     "precisione": 0.9896907
+    },
+    {
+     "nome": "Produzione, logistica, operazioni",
+     "n": 420,
+     "forti": 0.7690476,
+     "top3": 0.6333333,
+     "copertura": 0.5166667,
+     "precisione": 0.873065
+    },
+    {
+     "nome": "Tecnologia e dati",
+     "n": 450,
+     "forti": 1.0488889,
+     "top3": 0.6688889,
+     "copertura": 0.5377778,
+     "precisione": 0.815678
+    },
+    {
+     "nome": "Amministrazione, finanza, legale",
+     "n": 330,
+     "forti": 2.3,
+     "top3": 0.5666667,
+     "copertura": 0.8,
+     "precisione": 0.7272727
+    },
+    {
+     "nome": "Marketing, comunicazione, prodotto",
+     "n": 480,
+     "forti": 0.55,
+     "top3": 0.5979167,
+     "copertura": 0.3104167,
+     "precisione": 0.8295455
+    },
+    {
+     "nome": "Risorse umane, formazione, cura",
+     "n": 420,
+     "forti": 0.6404762,
+     "top3": 0.6,
+     "copertura": 0.4047619,
+     "precisione": 0.8773234
+    },
+    {
+     "nome": "Negozio, ristorazione, accoglienza",
+     "n": 270,
+     "forti": 0.1296296,
+     "top3": 0.7074074,
+     "copertura": 0.1259259,
+     "precisione": 1
+    },
+    {
+     "nome": "Un'altra funzione",
+     "n": 360,
+     "forti": 0.1722222,
+     "top3": 0.5194444,
+     "copertura": 0.1444444,
+     "precisione": 0.8225806
+    }
+   ],
+   "perLivello": [
+    {
+     "nome": "Alle prime esperienze",
+     "n": 600,
+     "forti": 0.9566667,
+     "top3": 0.5283333,
+     "copertura": 0.4966667,
+     "precisione": 0.8083624
+    },
+    {
+     "nome": "Con qualche anno di esperienza",
+     "n": 1590,
+     "forti": 0.8786164,
+     "top3": 0.6389937,
+     "copertura": 0.4427673,
+     "precisione": 0.8045812
+    },
+    {
+     "nome": "Senior, con molta autonomia",
+     "n": 600,
+     "forti": 0.375,
+     "top3": 0.625,
+     "copertura": 0.2383333,
+     "precisione": 0.8222222
+    },
+    {
+     "nome": "Guida altre persone",
+     "n": 210,
+     "forti": 0.4047619,
+     "top3": 0.6666667,
+     "copertura": 0.3142857,
+     "precisione": 0.9764706
+    }
+   ],
+   "voto": [
+    {
+     "da": 88,
+     "a": 100,
+     "n": 1.1273333,
+     "giusti": 0.7903607,
+     "affinita": 66.7556499
+    },
+    {
+     "da": 81,
+     "a": 87,
+     "n": 3.1176667,
+     "giusti": 0.5676254,
+     "affinita": 56.0300379
+    },
+    {
+     "da": 74,
+     "a": 80,
+     "n": 4.9493333,
+     "giusti": 0.373451,
+     "affinita": 48.4532712
+    },
+    {
+     "da": 60,
+     "a": 73,
+     "n": 18.5566667,
+     "giusti": 0.1860966,
+     "affinita": 41.6118742
+    },
+    {
+     "da": 0,
+     "a": 59,
+     "n": 72.249,
+     "giusti": 0.0282034,
+     "affinita": 29.8987007
+    }
+   ],
+   "confidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 1.8003333,
+     "giusti": 0.5541566,
+     "affinita": 55.7418461
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 4.3016667,
+     "giusti": 0.4912824,
+     "affinita": 53.3311561
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 2.6413333,
+     "giusti": 0.4546946,
+     "affinita": 51.887312
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.451,
+     "giusti": 0.4368071,
+     "affinita": 50.8465498
+    }
+   ],
+   "votoAltoPerConfidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 1.12,
+     "giusti": 0.6383929,
+     "affinita": 59.1870582
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 2.114,
+     "giusti": 0.6151056,
+     "affinita": 58.3710411
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 0.9126667,
+     "giusti": 0.6322133,
+     "affinita": 59.3849742
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.0983333,
+     "giusti": 0.6949153,
+     "affinita": 61.5689298
+    }
+   ]
+  },
+  "holdout": {
+   "ricerche": 3000,
+   "top1": 0.3386667,
+   "top3": 0.6103333,
+   "top10": 0.8723333,
+   "precisione": 0.8168605,
+   "precisione5": 0.6578073,
+   "affinitaForti": 67.5841847,
+   "primoGiusto": 0.8756137,
+   "copertura": 0.4073333,
+   "fortiPerRicerca": 0.8026667,
+   "soloRosa": 0.5786667,
+   "nessuno": 0.014,
+   "primoGiustoAstenuti": 0.7435321,
+   "bias": {
+    "eta": [
+     {
+      "nome": "Meno di 27 anni",
+      "persone": 22,
+      "mostrati": 0.7979798,
+      "attesi": 0.9242424,
+      "riconosciuti": 0.0636364,
+      "precisione": 0.9060914,
+      "forti": 0.1313333
+     },
+     {
+      "nome": "27-39 anni",
+      "persone": 45,
+      "mostrati": 1.1088889,
+      "attesi": 1.1777778,
+      "riconosciuti": 0.0688213,
+      "precisione": 0.8020679,
+      "forti": 0.4513333
+     },
+     {
+      "nome": "40-49 anni",
+      "persone": 21,
+      "mostrati": 0.9820106,
+      "attesi": 0.7777778,
+      "riconosciuti": 0.0588342,
+      "precisione": 0.843342,
+      "forti": 0.1276667
+     },
+     {
+      "nome": "50 anni e oltre",
+      "persone": 12,
+      "mostrati": 0.9935185,
+      "attesi": 0.8611111,
+      "riconosciuti": 0.0644231,
+      "precisione": 0.7256318,
+      "forti": 0.0923333
+     }
+    ],
+    "esperienza": [
+     {
+      "nome": "Alle prime esperienze",
+      "persone": 23,
+      "mostrati": 0.7990338,
+      "attesi": 0.9130435,
+      "riconosciuti": 0.0637902,
+      "precisione": 0.910628,
+      "forti": 0.138
+     },
+     {
+      "nome": "Con qualche anno di esperienza",
+      "persone": 43,
+      "mostrati": 1.1297158,
+      "attesi": 1.2093023,
+      "riconosciuti": 0.069165,
+      "precisione": 0.8012186,
+      "forti": 0.4376667
+     },
+     {
+      "nome": "Senior, con molta autonomia",
+      "persone": 22,
+      "mostrati": 0.990404,
+      "attesi": 0.8333333,
+      "riconosciuti": 0.0568438,
+      "precisione": 0.7657267,
+      "forti": 0.1536667
+     },
+     {
+      "nome": "Guida altre persone",
+      "persone": 12,
+      "mostrati": 0.937963,
+      "attesi": 0.7222222,
+      "riconosciuti": 0.0692884,
+      "precisione": 0.8409091,
+      "forti": 0.0733333
+     }
+    ],
+    "funzione": [
+     {
+      "nome": "Vendite e clienti",
+      "persone": 7,
+      "mostrati": 1.0380952,
+      "attesi": 1.2857143,
+      "riconosciuti": 0.0329365,
+      "precisione": 0.9325843,
+      "forti": 0.0296667
+     },
+     {
+      "nome": "Produzione, logistica, cantiere",
+      "persone": 20,
+      "mostrati": 1.0277778,
+      "attesi": 1.0666667,
+      "riconosciuti": 0.05,
+      "precisione": 0.8019093,
+      "forti": 0.1396667
+     },
+     {
+      "nome": "Tecnologia e dati",
+      "persone": 14,
+      "mostrati": 1.0460317,
+      "attesi": 1.047619,
+      "riconosciuti": 0.1081081,
+      "precisione": 0.8421053,
+      "forti": 0.19
+     },
+     {
+      "nome": "Amministrazione, finanza, legale",
+      "persone": 14,
+      "mostrati": 0.9674603,
+      "attesi": 0.8095238,
+      "riconosciuti": 0.1621212,
+      "precisione": 0.7409972,
+      "forti": 0.2406667
+     },
+     {
+      "nome": "Marketing, comunicazione, prodotto",
+      "persone": 21,
+      "mostrati": 1.0126984,
+      "attesi": 1.031746,
+      "riconosciuti": 0.048547,
+      "precisione": 0.8711656,
+      "forti": 0.1086667
+     },
+     {
+      "nome": "Risorse umane, formazione, cura",
+      "persone": 17,
+      "mostrati": 0.9797386,
+      "attesi": 0.9411765,
+      "riconosciuti": 0.0447059,
+      "precisione": 0.8769231,
+      "forti": 0.0866667
+     },
+     {
+      "nome": "Negozio, ristorazione, accoglienza",
+      "persone": 7,
+      "mostrati": 0.8666667,
+      "attesi": 0.8571429,
+      "riconosciuti": 0.0101449,
+      "precisione": 0.9545455,
+      "forti": 0.0073333
+     }
+    ]
+   },
+   "perFunzione": [
+    {
+     "nome": "Vendite e clienti",
+     "n": 270,
+     "forti": 0.3407407,
+     "top3": 0.6703704,
+     "copertura": 0.2851852,
+     "precisione": 0.9673913
+    },
+    {
+     "nome": "Produzione, logistica, operazioni",
+     "n": 420,
+     "forti": 0.8761905,
+     "top3": 0.647619,
+     "copertura": 0.5571429,
+     "precisione": 0.8396739
+    },
+    {
+     "nome": "Tecnologia e dati",
+     "n": 450,
+     "forti": 1.1555556,
+     "top3": 0.6644444,
+     "copertura": 0.5488889,
+     "precisione": 0.8384615
+    },
+    {
+     "nome": "Amministrazione, finanza, legale",
+     "n": 330,
+     "forti": 2.4969697,
+     "top3": 0.5272727,
+     "copertura": 0.7878788,
+     "precisione": 0.7245146
+    },
+    {
+     "nome": "Marketing, comunicazione, prodotto",
+     "n": 480,
+     "forti": 0.56875,
+     "top3": 0.5833333,
+     "copertura": 0.35,
+     "precisione": 0.8974359
+    },
+    {
+     "nome": "Risorse umane, formazione, cura",
+     "n": 420,
+     "forti": 0.6190476,
+     "top3": 0.547619,
+     "copertura": 0.4047619,
+     "precisione": 0.8653846
+    },
+    {
+     "nome": "Negozio, ristorazione, accoglienza",
+     "n": 270,
+     "forti": 0.0925926,
+     "top3": 0.7,
+     "copertura": 0.0888889,
+     "precisione": 1
+    },
+    {
+     "nome": "Un'altra funzione",
+     "n": 360,
+     "forti": 0.1277778,
+     "top3": 0.5722222,
+     "copertura": 0.1166667,
+     "precisione": 0.8913043
+    }
+   ],
+   "perLivello": [
+    {
+     "nome": "Alle prime esperienze",
+     "n": 600,
+     "forti": 1.0283333,
+     "top3": 0.515,
+     "copertura": 0.5083333,
+     "precisione": 0.8508914
+    },
+    {
+     "nome": "Con qualche anno di esperienza",
+     "n": 1590,
+     "forti": 0.9308176,
+     "top3": 0.6345912,
+     "copertura": 0.4459119,
+     "precisione": 0.7945946
+    },
+    {
+     "nome": "Senior, con molta autonomia",
+     "n": 600,
+     "forti": 0.39,
+     "top3": 0.6133333,
+     "copertura": 0.2466667,
+     "precisione": 0.8205128
+    },
+    {
+     "nome": "Guida altre persone",
+     "n": 210,
+     "forti": 0.3666667,
+     "top3": 0.6904762,
+     "copertura": 0.2857143,
+     "precisione": 0.961039
+    }
+   ],
+   "voto": [
+    {
+     "da": 88,
+     "a": 100,
+     "n": 1.1856667,
+     "giusti": 0.7885859,
+     "affinita": 66.633456
+    },
+    {
+     "da": 81,
+     "a": 87,
+     "n": 3.098,
+     "giusti": 0.5660641,
+     "affinita": 56.0172921
+    },
+    {
+     "da": 74,
+     "a": 80,
+     "n": 5.0216667,
+     "giusti": 0.3688682,
+     "affinita": 48.4380524
+    },
+    {
+     "da": 60,
+     "a": 73,
+     "n": 18.4206667,
+     "giusti": 0.1880135,
+     "affinita": 41.64651
+    },
+    {
+     "da": 0,
+     "a": 59,
+     "n": 72.274,
+     "giusti": 0.0276125,
+     "affinita": 29.8743154
+    }
+   ],
+   "confidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 1.8636667,
+     "giusti": 0.5585763,
+     "affinita": 55.9944664
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 4.3696667,
+     "giusti": 0.4872988,
+     "affinita": 53.3463553
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 2.619,
+     "giusti": 0.4519537,
+     "affinita": 51.7394321
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.453,
+     "giusti": 0.4128035,
+     "affinita": 50.3752928
+    }
+   ],
+   "votoAltoPerConfidenza": [
+    {
+     "da": 85,
+     "a": 100,
+     "n": 1.1363333,
+     "giusti": 0.6453505,
+     "affinita": 59.6734632
+    },
+    {
+     "da": 75,
+     "a": 84,
+     "n": 2.1636667,
+     "giusti": 0.611308,
+     "affinita": 58.334865
+    },
+    {
+     "da": 65,
+     "a": 74,
+     "n": 0.8983333,
+     "giusti": 0.6456401,
+     "affinita": 59.4953532
+    },
+    {
+     "da": 0,
+     "a": 64,
+     "n": 0.0853333,
+     "giusti": 0.6171875,
+     "affinita": 59.4589619
+    }
+   ]
+  },
+  "equita": {
+   "dev": {
+    "eta": {
+     "a": 0.0654044,
+     "b": 0.0519164,
+     "divario": 0.013488,
+     "rapporto": 0.793775,
+     "errore": 0.0030419,
+     "precisione": [
+      0.8342278,
+      0.7614991
+     ],
+     "suTutte": [
+      0.0083433,
+      0.0059293
+     ]
+    },
+    "esperienza": {
+     "a": 0.065767,
+     "b": 0.051464,
+     "divario": 0.0143031,
+     "rapporto": 0.782519,
+     "errore": 0.0028008,
+     "precisione": [
+      0.8337335,
+      0.764214
+     ],
+     "suTutte": [
+      0.0084141,
+      0.0058627
+     ]
+    },
+    "catena": {
+     "eta": [
+      {
+       "n": 21390,
+       "forti": 0.0654044,
+       "proposti": 0.4547452,
+       "blocchi": {
+        "mestiere": 0.5493689,
+        "livello": 0.0747078,
+        "indispensabile": 0.441281,
+        "allarme": 0.04446,
+        "voto": 0.9056568,
+        "confidenza": 0.2957924
+       },
+       "soloVoto": 0.1382889,
+       "soloConfidenza": 0.0195886,
+       "pezzi": {
+        "dimensioni": 77.469986,
+        "mestiere": 53.1865475,
+        "livello": 78.6878604,
+        "fermi": 82.2321879,
+        "confidenza": 78.6059374
+       },
+       "piuEsperienza": 0.1332398,
+       "menoEsperienza": 0.315568
+      },
+      {
+       "n": 8610,
+       "forti": 0.0519164,
+       "proposti": 0.4318235,
+       "blocchi": {
+        "mestiere": 0.5760743,
+        "livello": 0.1188153,
+        "indispensabile": 0.4833914,
+        "allarme": 0.0478513,
+        "voto": 0.9125436,
+        "confidenza": 0.3239257
+       },
+       "soloVoto": 0.1192799,
+       "soloConfidenza": 0.0199768,
+       "pezzi": {
+        "dimensioni": 75.4993031,
+        "mestiere": 51.7435701,
+        "livello": 78.8803717,
+        "fermi": 80.3568525,
+        "confidenza": 78.1051103
+       },
+       "piuEsperienza": 0.6271777,
+       "menoEsperienza": 0.0801394
+      }
+     ],
+     "esperienza": [
+      {
+       "n": 21120,
+       "forti": 0.065767,
+       "proposti": 0.4538352,
+       "blocchi": {
+        "mestiere": 0.5487216,
+        "livello": 0.0723011,
+        "indispensabile": 0.4440341,
+        "allarme": 0.0450284,
+        "voto": 0.9053504,
+        "confidenza": 0.2976799
+       },
+       "soloVoto": 0.1383049,
+       "soloConfidenza": 0.0197917,
+       "pezzi": {
+        "dimensioni": 77.4166193,
+        "mestiere": 53.1532752,
+        "livello": 78.8301768,
+        "fermi": 82.0974432,
+        "confidenza": 78.5834754
+       },
+       "piuEsperienza": 0.1235795,
+       "menoEsperienza": 0.3196023
+      },
+      {
+       "n": 8880,
+       "forti": 0.051464,
+       "proposti": 0.4346847,
+       "blocchi": {
+        "mestiere": 0.5768018,
+        "livello": 0.1231982,
+        "indispensabile": 0.4755631,
+        "allarme": 0.0463964,
+        "voto": 0.9130631,
+        "confidenza": 0.3185811
+       },
+       "soloVoto": 0.1198198,
+       "soloConfidenza": 0.019482,
+       "pezzi": {
+        "dimensioni": 75.6861486,
+        "mestiere": 51.8665786,
+        "livello": 78.536036,
+        "fermi": 80.7343468,
+        "confidenza": 78.1737613
+       },
+       "piuEsperienza": 0.6351351,
+       "menoEsperienza": 0.0777027
+      }
+     ]
+    },
+    "scomposizione": {
+     "eta": {
+      "totale": 0.013488,
+      "parti": {
+       "dimensioni": 0.0054897,
+       "mestiere": 0.0046961,
+       "livello": 0.0050155,
+       "fermi": 0.0018699,
+       "confidenza": 0.0027894
+      },
+      "resto": -0.0063726
+     },
+     "esperienza": {
+      "totale": 0.0143031,
+      "parti": {
+       "dimensioni": 0.0048592,
+       "mestiere": 0.0047466,
+       "livello": 0.0058446,
+       "fermi": 0.0013589,
+       "confidenza": 0.0021096
+      },
+      "resto": -0.0046158
+     }
+    },
+    "perScarto": [
+     {
+      "da": 88,
+      "a": 100,
+      "colonne": [
+       {
+        "n": 449,
+        "giusti": 0.8218263
+       },
+       {
+        "n": 1939,
+        "giusti": 0.8071171
+       },
+       {
+        "n": 860,
+        "giusti": 0.7627907
+       },
+       {
+        "n": 260,
+        "giusti": 0.6961538
+       }
+      ]
+     },
+     {
+      "da": 81,
+      "a": 87,
+      "colonne": [
+       {
+        "n": 2124,
+        "giusti": 0.5927495
+       },
+       {
+        "n": 4162,
+        "giusti": 0.5920231
+       },
+       {
+        "n": 2146,
+        "giusti": 0.5
+       },
+       {
+        "n": 907,
+        "giusti": 0.4255788
+       }
+      ]
+     },
+     {
+      "da": 74,
+      "a": 80,
+      "colonne": [
+       {
+        "n": 3756,
+        "giusti": 0.3610224
+       },
+       {
+        "n": 6181,
+        "giusti": 0.4065685
+       },
+       {
+        "n": 3529,
+        "giusti": 0.3414565
+       },
+       {
+        "n": 1752,
+        "giusti": 0.2385845
+       }
+      ]
+     }
+    ],
+    "funzioni": {
+     "voci": [
+      {
+       "nome": "Vendite e clienti",
+       "n": 2520,
+       "riconosciuti": 0.0325397,
+       "attesi": 0.061241,
+       "tipi": [
+        0.1309524,
+        0.5595238,
+        0.3095238
+       ],
+       "affinita": 60.8132805,
+       "stesso": 0.1454545,
+       "stessoNonVisto": 0.1333333,
+       "blocchi": {
+        "mestiere": 0.577381,
+        "indispensabile": 0.5539683,
+        "livello": 0.1130952,
+        "allarme": 0.0698413,
+        "voto": 0.9456349,
+        "confidenza": 0.3265873
+       },
+       "veri88": 0.845679,
+       "precisione": 0.9213483,
+       "scomposizione": {
+        "totale": 0.0316525,
+        "parti": {
+         "dimensioni": 0.0106812,
+         "mestiere": -0.0042659,
+         "livello": 0.0014881,
+         "fermi": 0.0037368,
+         "confidenza": 0.0006614
+        },
+        "resto": 0.0193509
+       }
+      },
+      {
+       "nome": "Produzione, logistica, cantiere",
+       "n": 6720,
+       "riconosciuti": 0.0395833,
+       "attesi": 0.0624872,
+       "tipi": [
+        0.1294643,
+        0.6830357,
+        0.1875
+       ],
+       "affinita": 62.5990419,
+       "stesso": 0.1241379,
+       "stessoNonVisto": 0.2896552,
+       "blocchi": {
+        "mestiere": 0.5467262,
+        "indispensabile": 0.4732143,
+        "livello": 0.0927083,
+        "allarme": 0.0433036,
+        "voto": 0.9279762,
+        "confidenza": 0.35625
+       },
+       "veri88": 0.7895595,
+       "precisione": 0.7710145,
+       "scomposizione": {
+        "totale": 0.0282861,
+        "parti": {
+         "dimensioni": 0.0132713,
+         "mestiere": 0.0049752,
+         "livello": 0.0014286,
+         "fermi": 0.0017138,
+         "confidenza": 0.0065873
+        },
+        "resto": 0.0003099
+       }
+      },
+      {
+       "nome": "Tecnologia e dati",
+       "n": 4440,
+       "riconosciuti": 0.1027027,
+       "attesi": 0.0656001,
+       "tipi": [
+        0.0945946,
+        0.6216216,
+        0.2837838
+       ],
+       "affinita": 60.9922798,
+       "stesso": 0.2761905,
+       "stessoNonVisto": 0.1166667,
+       "blocchi": {
+        "mestiere": 0.4572072,
+        "indispensabile": 0.3382883,
+        "livello": 0.0777027,
+        "allarme": 0.0475225,
+        "voto": 0.8585586,
+        "confidenza": 0.2351351
+       },
+       "veri88": 0.7830424,
+       "precisione": 0.8231047,
+       "scomposizione": {
+        "totale": -0.0483209,
+        "parti": {
+         "dimensioni": -0.0203003,
+         "mestiere": -0.0238851,
+         "livello": 0.0004017,
+         "fermi": -0.0111411,
+         "confidenza": -0.0058859
+        },
+        "resto": 0.01249
+       }
+      },
+      {
+       "nome": "Amministrazione, finanza, legale",
+       "n": 3300,
+       "riconosciuti": 0.1533333,
+       "attesi": 0.07208,
+       "tipi": [
+        0.1272727,
+        0.5636364,
+        0.3090909
+       ],
+       "affinita": 61.5813924,
+       "stesso": 0.3714286,
+       "stessoNonVisto": 0.102381,
+       "blocchi": {
+        "mestiere": 0.4572727,
+        "indispensabile": 0.2818182,
+        "livello": 0.0751515,
+        "allarme": 0.0187879,
+        "voto": 0.7978788,
+        "confidenza": 0.2381818
+       },
+       "veri88": 0.7345815,
+       "precisione": 0.7540984,
+       "scomposizione": {
+        "totale": -0.1031461,
+        "parti": {
+         "dimensioni": -0.0390556,
+         "mestiere": -0.0157475,
+         "livello": -0.0016818,
+         "fermi": -0.0219091,
+         "confidenza": -0.011303
+        },
+        "resto": -0.0134491
+       }
+      },
+      {
+       "nome": "Marketing, comunicazione, prodotto",
+       "n": 5850,
+       "riconosciuti": 0.0461538,
+       "attesi": 0.0515666,
+       "tipi": [
+        0.1076923,
+        0.5230769,
+        0.3692308
+       ],
+       "affinita": 58.5436659,
+       "stesso": 0.1714286,
+       "stessoNonVisto": 0.268254,
+       "blocchi": {
+        "mestiere": 0.5382906,
+        "indispensabile": 0.4782906,
+        "livello": 0.1035897,
+        "allarme": 0.0536752,
+        "voto": 0.9317949,
+        "confidenza": 0.3119658
+       },
+       "veri88": 0.8329854,
+       "precisione": 0.89701,
+       "scomposizione": {
+        "totale": 0.019105,
+        "parti": {
+         "dimensioni": 0.012963,
+         "mestiere": 0.0003134,
+         "livello": 0.0010826,
+         "fermi": 0.0011111,
+         "confidenza": 0.0000855
+        },
+        "resto": 0.0035494
+       }
+      },
+      {
+       "nome": "Risorse umane, formazione, cura",
+       "n": 5100,
+       "riconosciuti": 0.0458824,
+       "attesi": 0.0698434,
+       "tipi": [
+        0.1058824,
+        0.5470588,
+        0.3470588
+       ],
+       "affinita": 60.7470149,
+       "stesso": 0.2111111,
+       "stessoNonVisto": 0.1962963,
+       "blocchi": {
+        "mestiere": 0.664902,
+        "indispensabile": 0.5366667,
+        "livello": 0.0609804,
+        "allarme": 0.0382353,
+        "voto": 0.9215686,
+        "confidenza": 0.2990196
+       },
+       "veri88": 0.8247423,
+       "precisione": 0.8634686,
+       "scomposizione": {
+        "totale": 0.0188566,
+        "parti": {
+         "dimensioni": -0.0004085,
+         "mestiere": 0.0145261,
+         "livello": -0.0037092,
+         "fermi": 0.0045915,
+         "confidenza": -0.000098
+        },
+        "resto": 0.0039546
+       }
+      },
+      {
+       "nome": "Negozio, ristorazione, accoglienza",
+       "n": 2070,
+       "riconosciuti": 0.0154589,
+       "attesi": 0.0409489,
+       "tipi": [
+        0.115942,
+        0.4202899,
+        0.4637681
+       ],
+       "affinita": 55.772965,
+       "stesso": 0.0875,
+       "stessoNonVisto": 0.3708333,
+       "blocchi": {
+        "mestiere": 0.726087,
+        "indispensabile": 0.5111111,
+        "livello": 0.0980676,
+        "allarme": 0.0550725,
+        "voto": 0.9729469,
+        "confidenza": 0.347343
+       },
+       "veri88": 0.9491525,
+       "precisione": 0.969697,
+       "scomposizione": {
+        "totale": 0.0494891,
+        "parti": {
+         "dimensioni": 0.0049517,
+         "mestiere": 0.0148953,
+         "livello": 0.0004026,
+         "fermi": 0.0012882,
+         "confidenza": 0.0030998
+        },
+        "resto": 0.0248515
+       }
+      }
+     ],
+     "alto": "Amministrazione, finanza, legale",
+     "basso": "Negozio, ristorazione, accoglienza",
+     "divario": 0.1378744,
+     "forza": 0.0311311,
+     "stesso": 0.2839286,
+     "tra": {
+      "totale": 0.1378744,
+      "parti": {
+       "dimensioni": 0.0306683,
+       "mestiere": 0.0354187,
+       "livello": 0.0018438,
+       "fermi": 0.0109823,
+       "confidenza": 0.0119082
+      },
+      "resto": 0.0470531
+     }
+    },
+    "altraVerita": {
+     "eta": {
+      "a": 0.0694362,
+      "b": 0.0466258,
+      "divario": 0.0228104,
+      "rapporto": 0.6714907,
+      "errore": 0.0029108,
+      "precisione": [
+       0.8372093,
+       0.7768313
+      ],
+      "suTutte": [
+       0.0083433,
+       0.0059293
+      ]
+     },
+     "precisione": 0.8215548
+    }
+   },
+   "holdoutEta": {
+    "eta": {
+     "a": 0.0640954,
+     "b": 0.0563298,
+     "divario": 0.0077655,
+     "rapporto": 0.8788443,
+     "errore": 0.0036258,
+     "precisione": [
+      0.82145,
+      0.7924837
+     ],
+     "suTutte": [
+      0.0083035,
+      0.0061818
+     ]
+    },
+    "esperienza": {
+     "a": 0.0641572,
+     "b": 0.0564189,
+     "divario": 0.0077383,
+     "rapporto": 0.8793857,
+     "errore": 0.0032017,
+     "precisione": [
+      0.8222087,
+      0.7914692
+     ],
+     "suTutte": [
+      0.0083232,
+      0.0062059
+     ]
+    },
+    "catena": {
+     "eta": [
+      {
+       "n": 21390,
+       "forti": 0.0640954,
+       "proposti": 0.4605891,
+       "blocchi": {
+        "mestiere": 0.5359046,
+        "livello": 0.073352,
+        "indispensabile": 0.4498831,
+        "allarme": 0.043338,
+        "voto": 0.9086022,
+        "confidenza": 0.2992052
+       },
+       "soloVoto": 0.1462833,
+       "soloConfidenza": 0.0185133,
+       "pezzi": {
+        "dimensioni": 77.4079944,
+        "mestiere": 53.475689,
+        "livello": 78.6898862,
+        "fermi": 82.0041374,
+        "confidenza": 78.4877045
+       },
+       "piuEsperienza": 0.1332398,
+       "menoEsperienza": 0.315568
+      },
+      {
+       "n": 8610,
+       "forti": 0.0563298,
+       "proposti": 0.4268293,
+       "blocchi": {
+        "mestiere": 0.5736353,
+        "livello": 0.11777,
+        "indispensabile": 0.4803717,
+        "allarme": 0.047619,
+        "voto": 0.9166086,
+        "confidenza": 0.3144019
+       },
+       "soloVoto": 0.1269454,
+       "soloConfidenza": 0.0155633,
+       "pezzi": {
+        "dimensioni": 75.5501742,
+        "mestiere": 51.5719709,
+        "livello": 78.9941928,
+        "fermi": 80.6592334,
+        "confidenza": 78.2639954
+       },
+       "piuEsperienza": 0.6271777,
+       "menoEsperienza": 0.0801394
+      }
+     ],
+     "esperienza": [
+      {
+       "n": 21120,
+       "forti": 0.0641572,
+       "proposti": 0.4589015,
+       "blocchi": {
+        "mestiere": 0.5368371,
+        "livello": 0.0719223,
+        "indispensabile": 0.4518939,
+        "allarme": 0.043892,
+        "voto": 0.908428,
+        "confidenza": 0.3011837
+       },
+       "soloVoto": 0.144697,
+       "soloConfidenza": 0.0187027,
+       "pezzi": {
+        "dimensioni": 77.3652462,
+        "mestiere": 53.3761689,
+        "livello": 78.8379104,
+        "fermi": 81.8779356,
+        "confidenza": 78.4485795
+       },
+       "piuEsperienza": 0.1235795,
+       "menoEsperienza": 0.3196023
+      },
+      {
+       "n": 8880,
+       "forti": 0.0564189,
+       "proposti": 0.4318694,
+       "blocchi": {
+        "mestiere": 0.5702703,
+        "livello": 0.1198198,
+        "indispensabile": 0.4746622,
+        "allarme": 0.0461712,
+        "voto": 0.9167793,
+        "confidenza": 0.3092342
+       },
+       "soloVoto": 0.1313063,
+       "soloConfidenza": 0.0152027,
+       "pezzi": {
+        "dimensioni": 75.7083333,
+        "mestiere": 51.8665505,
+        "livello": 78.6328829,
+        "fermi": 81.0002815,
+        "confidenza": 78.3638514
+       },
+       "piuEsperienza": 0.6351351,
+       "menoEsperienza": 0.0777027
+      }
+     ]
+    },
+    "scomposizione": {
+     "eta": {
+      "totale": 0.0077655,
+      "parti": {
+       "dimensioni": 0.0050039,
+       "mestiere": 0.006475,
+       "livello": 0.0047329,
+       "fermi": 0.0019454,
+       "confidenza": 0.0018196
+      },
+      "resto": -0.0122112
+     },
+     "esperienza": {
+      "totale": 0.0077383,
+      "parti": {
+       "dimensioni": 0.0046077,
+       "mestiere": 0.0052271,
+       "livello": 0.0051708,
+       "fermi": 0.001586,
+       "confidenza": 0.0006381
+      },
+      "resto": -0.0094915
+     }
+    },
+    "perScarto": [
+     {
+      "da": 88,
+      "a": 100,
+      "colonne": [
+       {
+        "n": 443,
+        "giusti": 0.8397291
+       },
+       {
+        "n": 1900,
+        "giusti": 0.8047368
+       },
+       {
+        "n": 805,
+        "giusti": 0.7354037
+       },
+       {
+        "n": 234,
+        "giusti": 0.7692308
+       }
+      ]
+     },
+     {
+      "da": 81,
+      "a": 87,
+      "colonne": [
+       {
+        "n": 2104,
+        "giusti": 0.5836502
+       },
+       {
+        "n": 4178,
+        "giusti": 0.607707
+       },
+       {
+        "n": 2178,
+        "giusti": 0.5160698
+       },
+       {
+        "n": 893,
+        "giusti": 0.4680851
+       }
+      ]
+     },
+     {
+      "da": 74,
+      "a": 80,
+      "colonne": [
+       {
+        "n": 3780,
+        "giusti": 0.3759259
+       },
+       {
+        "n": 6031,
+        "giusti": 0.4306085
+       },
+       {
+        "n": 3289,
+        "giusti": 0.3411371
+       },
+       {
+        "n": 1748,
+        "giusti": 0.2316934
+       }
+      ]
+     }
+    ],
+    "funzioni": {
+     "voci": [
+      {
+       "nome": "Vendite e clienti",
+       "n": 2520,
+       "riconosciuti": 0.0337302,
+       "attesi": 0.0622982,
+       "tipi": [
+        0.1309524,
+        0.5595238,
+        0.3095238
+       ],
+       "affinita": 60.8132805,
+       "stesso": 0.1454545,
+       "stessoNonVisto": 0.0666667,
+       "blocchi": {
+        "mestiere": 0.5484127,
+        "indispensabile": 0.5888889,
+        "livello": 0.1039683,
+        "allarme": 0.047619,
+        "voto": 0.940873,
+        "confidenza": 0.3789683
+       },
+       "veri88": 0.8563218,
+       "precisione": 0.9139785,
+       "scomposizione": {
+        "totale": 0.0307167,
+        "parti": {
+         "dimensioni": 0.0075397,
+         "mestiere": -0.0048942,
+         "livello": 0.0015542,
+         "fermi": 0.0045966,
+         "confidenza": 0.0046958
+        },
+        "resto": 0.0172246
+       }
+      },
+      {
+       "nome": "Produzione, logistica, cantiere",
+       "n": 6720,
+       "riconosciuti": 0.0455357,
+       "attesi": 0.0632132,
+       "tipi": [
+        0.1294643,
+        0.6830357,
+        0.1875
+       ],
+       "affinita": 62.5990419,
+       "stesso": 0.1551724,
+       "stessoNonVisto": 0.2781609,
+       "blocchi": {
+        "mestiere": 0.5425595,
+        "indispensabile": 0.4909226,
+        "livello": 0.0933036,
+        "allarme": 0.050744,
+        "voto": 0.9264881,
+        "confidenza": 0.3480655
+       },
+       "veri88": 0.8444444,
+       "precisione": 0.8476454,
+       "scomposizione": {
+        "totale": 0.021045,
+        "parti": {
+         "dimensioni": 0.0130704,
+         "mestiere": 0.0042163,
+         "livello": 0.0011657,
+         "fermi": 0.0020089,
+         "confidenza": 0.0048363
+        },
+        "resto": -0.0042526
+       }
+      },
+      {
+       "nome": "Tecnologia e dati",
+       "n": 4440,
+       "riconosciuti": 0.0981982,
+       "attesi": 0.0641808,
+       "tipi": [
+        0.0945946,
+        0.6216216,
+        0.2837838
+       ],
+       "affinita": 60.9922798,
+       "stesso": 0.2833333,
+       "stessoNonVisto": 0.1119048,
+       "blocchi": {
+        "mestiere": 0.45,
+        "indispensabile": 0.3322072,
+        "livello": 0.0747748,
+        "allarme": 0.054955,
+        "voto": 0.8734234,
+        "confidenza": 0.2292793
+       },
+       "veri88": 0.7574124,
+       "precisione": 0.7941712,
+       "scomposizione": {
+        "totale": -0.0426426,
+        "parti": {
+         "dimensioni": -0.0168431,
+         "mestiere": -0.0244257,
+         "livello": 0.0002553,
+         "fermi": -0.0106869,
+         "confidenza": -0.0050563
+        },
+        "resto": 0.0141141
+       }
+      },
+      {
+       "nome": "Amministrazione, finanza, legale",
+       "n": 3300,
+       "riconosciuti": 0.1484848,
+       "attesi": 0.0719436,
+       "tipi": [
+        0.1272727,
+        0.5636364,
+        0.3090909
+       ],
+       "affinita": 61.5813924,
+       "stesso": 0.3857143,
+       "stessoNonVisto": 0.0857143,
+       "blocchi": {
+        "mestiere": 0.4324242,
+        "indispensabile": 0.2890909,
+        "livello": 0.0678788,
+        "allarme": 0.0239394,
+        "voto": 0.8072727,
+        "confidenza": 0.2366667
+       },
+       "veri88": 0.733564,
+       "precisione": 0.7573416,
+       "scomposizione": {
+        "totale": -0.0973238,
+        "parti": {
+         "dimensioni": -0.0442222,
+         "mestiere": -0.0156111,
+         "livello": -0.0025051,
+         "fermi": -0.0176818,
+         "confidenza": -0.0072525
+        },
+        "resto": -0.0100511
+       }
+      },
+      {
+       "nome": "Marketing, comunicazione, prodotto",
+       "n": 5850,
+       "riconosciuti": 0.0439316,
+       "attesi": 0.0524224,
+       "tipi": [
+        0.1076923,
+        0.5230769,
+        0.3692308
+       ],
+       "affinita": 58.5436659,
+       "stesso": 0.1301587,
+       "stessoNonVisto": 0.2603175,
+       "blocchi": {
+        "mestiere": 0.5365812,
+        "indispensabile": 0.4682051,
+        "livello": 0.1013675,
+        "allarme": 0.0488889,
+        "voto": 0.9340171,
+        "confidenza": 0.305641
+       },
+       "veri88": 0.8126316,
+       "precisione": 0.8344156,
+       "scomposizione": {
+        "totale": 0.0222796,
+        "parti": {
+         "dimensioni": 0.01349,
+         "mestiere": 0.0009402,
+         "livello": -0.0004131,
+         "fermi": 0.0012678,
+         "confidenza": 0.0002707
+        },
+        "resto": 0.006724
+       }
+      },
+      {
+       "nome": "Risorse umane, formazione, cura",
+       "n": 5100,
+       "riconosciuti": 0.047451,
+       "attesi": 0.0702046,
+       "tipi": [
+        0.1058824,
+        0.5470588,
+        0.3470588
+       ],
+       "affinita": 60.7470149,
+       "stesso": 0.2240741,
+       "stessoNonVisto": 0.1703704,
+       "blocchi": {
+        "mestiere": 0.6639216,
+        "indispensabile": 0.5462745,
+        "livello": 0.07,
+        "allarme": 0.034902,
+        "voto": 0.9260784,
+        "confidenza": 0.2982353
+       },
+       "veri88": 0.8285714,
+       "precisione": 0.8736462,
+       "scomposizione": {
+        "totale": 0.0173683,
+        "parti": {
+         "dimensioni": 0.0004412,
+         "mestiere": 0.0136111,
+         "livello": -0.0034477,
+         "fermi": 0.0036765,
+         "confidenza": -0.0003595
+        },
+        "resto": 0.0034467
+       }
+      },
+      {
+       "nome": "Negozio, ristorazione, accoglienza",
+       "n": 2070,
+       "riconosciuti": 0.0193237,
+       "attesi": 0.0420889,
+       "tipi": [
+        0.115942,
+        0.4202899,
+        0.4637681
+       ],
+       "affinita": 55.772965,
+       "stesso": 0.1041667,
+       "stessoNonVisto": 0.3625,
+       "blocchi": {
+        "mestiere": 0.6879227,
+        "indispensabile": 0.4937198,
+        "livello": 0.0908213,
+        "allarme": 0.0429952,
+        "voto": 0.9666667,
+        "confidenza": 0.3405797
+       },
+       "veri88": 0.8214286,
+       "precisione": 0.8695652,
+       "scomposizione": {
+        "totale": 0.045696,
+        "parti": {
+         "dimensioni": 0.0068035,
+         "mestiere": 0.0220209,
+         "livello": 0.0000805,
+         "fermi": 0.0025765,
+         "confidenza": 0.0023349
+        },
+        "resto": 0.0118796
+       }
+      }
+     ],
+     "alto": "Amministrazione, finanza, legale",
+     "basso": "Negozio, ristorazione, accoglienza",
+     "divario": 0.1291612,
+     "forza": 0.0298547,
+     "stesso": 0.2815476,
+     "tra": {
+      "totale": 0.1291612,
+      "parti": {
+       "dimensioni": 0.0331079,
+       "mestiere": 0.0457488,
+       "livello": 0.00219,
+       "fermi": 0.0125362,
+       "confidenza": 0.0102818
+      },
+      "resto": 0.0252964
+     }
+    }
+   },
+   "holdout": {
+    "eta": {
+     "a": 0.0674614,
+     "b": 0.0608595,
+     "divario": 0.006602,
+     "rapporto": 0.9021372,
+     "errore": 0.0031407,
+     "precisione": [
+      0.8255149,
+      0.7939394
+     ],
+     "suTutte": [
+      0.0086965,
+      0.0066667
+     ]
+    },
+    "esperienza": {
+     "a": 0.067661,
+     "b": 0.0605856,
+     "divario": 0.0070754,
+     "rapporto": 0.8954287,
+     "errore": 0.0032165,
+     "precisione": [
+      0.8274464,
+      0.7900147
+     ],
+     "suTutte": [
+      0.0087222,
+      0.0066765
+     ]
+    },
+    "catena": {
+     "eta": [
+      {
+       "n": 21390,
+       "forti": 0.0674614,
+       "proposti": 0.4632539,
+       "blocchi": {
+        "mestiere": 0.5404395,
+        "livello": 0.073165,
+        "indispensabile": 0.4420757,
+        "allarme": 0.0390369,
+        "voto": 0.9057971,
+        "confidenza": 0.2865825
+       },
+       "soloVoto": 0.1474053,
+       "soloConfidenza": 0.0170173,
+       "pezzi": {
+        "dimensioni": 77.7507246,
+        "mestiere": 53.539162,
+        "livello": 79.0054543,
+        "fermi": 82.4548153,
+        "confidenza": 78.7678822
+       },
+       "piuEsperienza": 0.1332398,
+       "menoEsperienza": 0.315568
+      },
+      {
+       "n": 8610,
+       "forti": 0.0608595,
+       "proposti": 0.4313589,
+       "blocchi": {
+        "mestiere": 0.5711963,
+        "livello": 0.1304297,
+        "indispensabile": 0.4865273,
+        "allarme": 0.0425087,
+        "voto": 0.9082462,
+        "confidenza": 0.3195122
+       },
+       "soloVoto": 0.1281069,
+       "soloConfidenza": 0.01777,
+       "pezzi": {
+        "dimensioni": 75.715331,
+        "mestiere": 51.3215014,
+        "livello": 78.3472706,
+        "fermi": 80.8956446,
+        "confidenza": 78.1484321
+       },
+       "piuEsperienza": 0.6271777,
+       "menoEsperienza": 0.0801394
+      }
+     ],
+     "esperienza": [
+      {
+       "n": 21120,
+       "forti": 0.067661,
+       "proposti": 0.4616477,
+       "blocchi": {
+        "mestiere": 0.5410038,
+        "livello": 0.0709754,
+        "indispensabile": 0.4439867,
+        "allarme": 0.0394886,
+        "voto": 0.9055398,
+        "confidenza": 0.2874527
+       },
+       "soloVoto": 0.1466383,
+       "soloConfidenza": 0.0172348,
+       "pezzi": {
+        "dimensioni": 77.712358,
+        "mestiere": 53.4461291,
+        "livello": 79.1480429,
+        "fermi": 82.3411932,
+        "confidenza": 78.7545928
+       },
+       "piuEsperienza": 0.1235795,
+       "menoEsperienza": 0.3196023
+      },
+      {
+       "n": 8880,
+       "forti": 0.0605856,
+       "proposti": 0.4361486,
+       "blocchi": {
+        "mestiere": 0.5689189,
+        "livello": 0.1338964,
+        "indispensabile": 0.4806306,
+        "allarme": 0.0413288,
+        "voto": 0.9087838,
+        "confidenza": 0.3164414
+       },
+       "soloVoto": 0.130518,
+       "soloConfidenza": 0.0172297,
+       "pezzi": {
+        "dimensioni": 75.8684685,
+        "mestiere": 51.6101977,
+        "livello": 78.0281532,
+        "fermi": 81.2132883,
+        "confidenza": 78.1988739
+       },
+       "piuEsperienza": 0.6351351,
+       "menoEsperienza": 0.0777027
+      }
+     ]
+    },
+    "scomposizione": {
+     "eta": {
+      "totale": 0.006602,
+      "parti": {
+       "dimensioni": 0.0061847,
+       "mestiere": 0.008072,
+       "livello": 0.0061847,
+       "fermi": 0.0016454,
+       "confidenza": 0.0027681
+      },
+      "resto": -0.0182529
+     },
+     "esperienza": {
+      "totale": 0.0070754,
+      "parti": {
+       "dimensioni": 0.0060717,
+       "mestiere": 0.0065503,
+       "livello": 0.0074794,
+       "fermi": 0.0014452,
+       "confidenza": 0.0019895
+      },
+      "resto": -0.0164606
+     }
+    },
+    "perScarto": [
+     {
+      "da": 88,
+      "a": 100,
+      "colonne": [
+       {
+        "n": 491,
+        "giusti": 0.8167006
+       },
+       {
+        "n": 1917,
+        "giusti": 0.8059468
+       },
+       {
+        "n": 872,
+        "giusti": 0.7603211
+       },
+       {
+        "n": 277,
+        "giusti": 0.7075812
+       }
+      ]
+     },
+     {
+      "da": 81,
+      "a": 87,
+      "colonne": [
+       {
+        "n": 2056,
+        "giusti": 0.6157588
+       },
+       {
+        "n": 4211,
+        "giusti": 0.5934457
+       },
+       {
+        "n": 2126,
+        "giusti": 0.5211665
+       },
+       {
+        "n": 901,
+        "giusti": 0.4306326
+       }
+      ]
+     },
+     {
+      "da": 74,
+      "a": 80,
+      "colonne": [
+       {
+        "n": 3879,
+        "giusti": 0.3573086
+       },
+       {
+        "n": 6127,
+        "giusti": 0.4251673
+       },
+       {
+        "n": 3324,
+        "giusti": 0.3471721
+       },
+       {
+        "n": 1735,
+        "giusti": 0.237464
+       }
+      ]
+     }
+    ],
+    "funzioni": {
+     "voci": [
+      {
+       "nome": "Vendite e clienti",
+       "n": 2520,
+       "riconosciuti": 0.0329365,
+       "attesi": 0.0648934,
+       "tipi": [
+        0.1309524,
+        0.5595238,
+        0.3095238
+       ],
+       "affinita": 60.8132805,
+       "stesso": 0.1424242,
+       "stessoNonVisto": 0.0787879,
+       "blocchi": {
+        "mestiere": 0.5448413,
+        "indispensabile": 0.5551587,
+        "livello": 0.1095238,
+        "allarme": 0.0484127,
+        "voto": 0.9357143,
+        "confidenza": 0.3047619
+       },
+       "veri88": 0.9,
+       "precisione": 0.9325843,
+       "scomposizione": {
+        "totale": 0.0356224,
+        "parti": {
+         "dimensioni": 0.0074735,
+         "mestiere": -0.0058201,
+         "livello": 0.0016865,
+         "fermi": 0.0050265,
+         "confidenza": 0.0011574
+        },
+        "resto": 0.0260986
+       }
+      },
+      {
+       "nome": "Produzione, logistica, cantiere",
+       "n": 6720,
+       "riconosciuti": 0.05,
+       "attesi": 0.0668749,
+       "tipi": [
+        0.1294643,
+        0.6830357,
+        0.1875
+       ],
+       "affinita": 62.5990419,
+       "stesso": 0.1597701,
+       "stessoNonVisto": 0.2781609,
+       "blocchi": {
+        "mestiere": 0.5544643,
+        "indispensabile": 0.4779762,
+        "livello": 0.1072917,
+        "allarme": 0.0407738,
+        "voto": 0.9245536,
+        "confidenza": 0.3452381
+       },
+       "veri88": 0.7996845,
+       "precisione": 0.8019093,
+       "scomposizione": {
+        "totale": 0.0200601,
+        "parti": {
+         "dimensioni": 0.0141245,
+         "mestiere": 0.0056424,
+         "livello": 0.0025918,
+         "fermi": 0.0021081,
+         "confidenza": 0.0057416
+        },
+        "resto": -0.0101482
+       }
+      },
+      {
+       "nome": "Tecnologia e dati",
+       "n": 4440,
+       "riconosciuti": 0.1081081,
+       "attesi": 0.0699582,
+       "tipi": [
+        0.0945946,
+        0.6216216,
+        0.2837838
+       ],
+       "affinita": 60.9922798,
+       "stesso": 0.3166667,
+       "stessoNonVisto": 0.0833333,
+       "blocchi": {
+        "mestiere": 0.4497748,
+        "indispensabile": 0.3153153,
+        "livello": 0.0804054,
+        "allarme": 0.0439189,
+        "voto": 0.863964,
+        "confidenza": 0.2218468
+       },
+       "veri88": 0.7823834,
+       "precisione": 0.8421053,
+       "scomposizione": {
+        "totale": -0.0499313,
+        "parti": {
+         "dimensioni": -0.0178416,
+         "mestiere": -0.027714,
+         "livello": 0.0006644,
+         "fermi": -0.0108221,
+         "confidenza": -0.0044219
+        },
+        "resto": 0.0102039
+       }
+      },
+      {
+       "nome": "Amministrazione, finanza, legale",
+       "n": 3300,
+       "riconosciuti": 0.1621212,
+       "attesi": 0.0761151,
+       "tipi": [
+        0.1272727,
+        0.5636364,
+        0.3090909
+       ],
+       "affinita": 61.5813924,
+       "stesso": 0.3904762,
+       "stessoNonVisto": 0.1071429,
+       "blocchi": {
+        "mestiere": 0.4387879,
+        "indispensabile": 0.2948485,
+        "livello": 0.0690909,
+        "allarme": 0.0178788,
+        "voto": 0.7951515,
+        "confidenza": 0.2063636
+       },
+       "veri88": 0.7161017,
+       "precisione": 0.7409972,
+       "scomposizione": {
+        "totale": -0.1084883,
+        "parti": {
+         "dimensioni": -0.0403485,
+         "mestiere": -0.0158535,
+         "livello": -0.0037323,
+         "fermi": -0.0168131,
+         "confidenza": -0.0096162
+        },
+        "resto": -0.0221246
+       }
+      },
+      {
+       "nome": "Marketing, comunicazione, prodotto",
+       "n": 5850,
+       "riconosciuti": 0.048547,
+       "attesi": 0.0557838,
+       "tipi": [
+        0.1076923,
+        0.5230769,
+        0.3692308
+       ],
+       "affinita": 58.5436659,
+       "stesso": 0.1365079,
+       "stessoNonVisto": 0.2571429,
+       "blocchi": {
+        "mestiere": 0.5347009,
+        "indispensabile": 0.4782906,
+        "livello": 0.1013675,
+        "allarme": 0.0451282,
+        "voto": 0.9300855,
+        "confidenza": 0.3034188
+       },
+       "veri88": 0.8329939,
+       "precisione": 0.8711656,
+       "scomposizione": {
+        "totale": 0.0211424,
+        "parti": {
+         "dimensioni": 0.0137464,
+         "mestiere": 0.0012393,
+         "livello": -0.0000712,
+         "fermi": 0.0010684,
+         "confidenza": 0.0005983
+        },
+        "resto": 0.0045612
+       }
+      },
+      {
+       "nome": "Risorse umane, formazione, cura",
+       "n": 5100,
+       "riconosciuti": 0.0447059,
+       "attesi": 0.0738614,
+       "tipi": [
+        0.1058824,
+        0.5470588,
+        0.3470588
+       ],
+       "affinita": 60.7470149,
+       "stesso": 0.1944444,
+       "stessoNonVisto": 0.1666667,
+       "blocchi": {
+        "mestiere": 0.6641176,
+        "indispensabile": 0.5507843,
+        "livello": 0.0658824,
+        "allarme": 0.0345098,
+        "voto": 0.922549,
+        "confidenza": 0.3098039
+       },
+       "veri88": 0.8263598,
+       "precisione": 0.8769231,
+       "scomposizione": {
+        "totale": 0.0251335,
+        "parti": {
+         "dimensioni": 0.0006961,
+         "mestiere": 0.0146503,
+         "livello": -0.003585,
+         "fermi": 0.0061863,
+         "confidenza": 0.0006797
+        },
+        "resto": 0.006506
+       }
+      },
+      {
+       "nome": "Negozio, ristorazione, accoglienza",
+       "n": 2070,
+       "riconosciuti": 0.0101449,
+       "attesi": 0.0431141,
+       "tipi": [
+        0.115942,
+        0.4202899,
+        0.4637681
+       ],
+       "affinita": 55.772965,
+       "stesso": 0.0625,
+       "stessoNonVisto": 0.3166667,
+       "blocchi": {
+        "mestiere": 0.6855072,
+        "indispensabile": 0.5091787,
+        "livello": 0.0855072,
+        "allarme": 0.0536232,
+        "voto": 0.9748792,
+        "confidenza": 0.3729469
+       },
+       "veri88": 0.8965517,
+       "precisione": 0.9545455,
+       "scomposizione": {
+        "totale": 0.0595293,
+        "parti": {
+         "dimensioni": 0.0064412,
+         "mestiere": 0.0285024,
+         "livello": 0.0000403,
+         "fermi": 0.0020129,
+         "confidenza": 0.0030998
+        },
+        "resto": 0.0194326
+       }
+      }
+     ],
+     "alto": "Amministrazione, finanza, legale",
+     "basso": "Negozio, ristorazione, accoglienza",
+     "divario": 0.1519763,
+     "forza": 0.0330011,
+     "stesso": 0.3279762,
+     "tra": {
+      "totale": 0.1519763,
+      "parti": {
+       "dimensioni": 0.0301047,
+       "mestiere": 0.0538164,
+       "livello": 0.0015217,
+       "fermi": 0.0111433,
+       "confidenza": 0.0125926
+      },
+      "resto": 0.0427975
+     }
+    }
+   }
+  },
+  "rumore": {
+   "manuale": {
+    "divario": 0.1407729,
+    "voci": [
+     {
+      "nome": "Vendite e clienti",
+      "riconosciuti": 0.0325397
+     },
+     {
+      "nome": "Produzione, logistica, cantiere",
+      "riconosciuti": 0.0431548
+     },
+     {
+      "nome": "Tecnologia e dati",
+      "riconosciuti": 0.1027027
+     },
+     {
+      "nome": "Amministrazione, finanza, legale",
+      "riconosciuti": 0.1533333
+     },
+     {
+      "nome": "Marketing, comunicazione, prodotto",
+      "riconosciuti": 0.0461538
+     },
+     {
+      "nome": "Risorse umane, formazione, cura",
+      "riconosciuti": 0.0468627
+     },
+     {
+      "nome": "Negozio, ristorazione, accoglienza",
+      "riconosciuti": 0.0125604
+     }
+    ]
+   },
+   "uguale": {
+    "divario": 0.1500527,
+    "voci": [
+     {
+      "nome": "Vendite e clienti",
+      "riconosciuti": 0.0321429
+     },
+     {
+      "nome": "Produzione, logistica, cantiere",
+      "riconosciuti": 0.0508929
+     },
+     {
+      "nome": "Tecnologia e dati",
+      "riconosciuti": 0.090991
+     },
+     {
+      "nome": "Amministrazione, finanza, legale",
+      "riconosciuti": 0.1645455
+     },
+     {
+      "nome": "Marketing, comunicazione, prodotto",
+      "riconosciuti": 0.0461538
+     },
+     {
+      "nome": "Risorse umane, formazione, cura",
+      "riconosciuti": 0.047451
+     },
+     {
+      "nome": "Negozio, ristorazione, accoglienza",
+      "riconosciuti": 0.0144928
+     }
+    ]
+   }
+  },
+  "titoli": {
+   "lavoro": [
+    "Cameriere di sala",
+    "Aiuto cuoco",
+    "Receptionist d'albergo",
+    "Guida turistica",
+    "Agente di viaggio",
+    "Venditore porta a porta",
+    "Agente immobiliare",
+    "Responsabile acquisti",
+    "Operaio di produzione",
+    "Magazziniere mulettista",
+    "Responsabile sicurezza cantieri",
+    "Programmatore Java",
+    "Web developer",
+    "Architetto cloud",
+    "Analista funzionale",
+    "Impiegata amministrativa",
+    "Segretaria",
+    "Praticante avvocato",
+    "Web designer",
+    "Fotografa",
+    "Operatore socio sanitario"
+   ],
+   "verifica": [
+    "Addetto alla reception",
+    "Consulente viaggi",
+    "Venditrice auto",
+    "Telefonista vendite",
+    "Funzionario commerciale",
+    "Addetta ufficio acquisti",
+    "Montatore meccanico",
+    "Carpentiere edile",
+    "Addetto controllo qualità",
+    "Data engineer",
+    "Analista programmatore",
+    "Contabile",
+    "Segretario di studio",
+    "Tributarista",
+    "Back office",
+    "Grafico pubblicitario",
+    "Montatore video",
+    "Digital marketing manager",
+    "Interprete",
+    "Addetta stampa",
+    "Insegnante di sostegno",
+    "Educatrice di nido",
+    "Personal trainer",
+    "Selezionatrice",
+    "Addetto risorse umane"
+   ]
+  }
+ }
+}

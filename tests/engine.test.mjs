@@ -32,6 +32,7 @@ function play(pesi, { nomeNoto = null, rand = rng(1), sceneAi = null, carta = nu
     if (s.tipo === 'momento') { E.answer(st, k, { v: 'incerto' }); continue; }
     if (s.tipo === 'mondi') { E.answer(st, k, { v: ['Tecnologia e digitale'] }); continue; }
     if (s.tipo === 'background') { E.answer(st, k, { v: BACKGROUND[2] }); continue; }
+    if (s.tipo === 'livello') { E.answer(st, k, { v: 'esperto' }); continue; }
     if (s.tipo === 'aspirazione') { E.answer(st, k, { v: 'Product Manager' }); continue; }
     if (s.tipo === 'racconto') { E.answer(st, k, { v: 'Quando ho rifatto il sito della mia associazione.' }); continue; }
     if (s.tipo === 'card') {
@@ -147,7 +148,7 @@ await t('percorso completo: prologo, 28 carte, 7 scene, 4-6 dilemmi, epilogo, ri
   assert.equal(conta('scene'), 7);
   assert.ok(conta('dilemma') >= 4 && conta('dilemma') <= 6, `dilemmi: ${conta('dilemma')}`);
   assert.equal(conta('capitolo'), 3);
-  assert.deepEqual(passi.slice(-4), ['background', 'aspirazione', 'racconto', 'reveal']);
+  assert.deepEqual(passi.slice(-5), ['background', 'livello', 'aspirazione', 'racconto', 'reveal']);
 });
 await t('chi ha già un nome sul profilo non se lo vede richiedere', () => {
   const { passi, st } = play(RELAZIONALE, { nomeNoto: 'Marta' });

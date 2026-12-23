@@ -26,7 +26,7 @@ const QUI = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(QUI, '../..');
 const E = await import(path.join(ROOT, 'js/v2-engine.js'));
 const L = await import(path.join(ROOT, 'js/lampo-engine.js'));
-const { AXES, CARDS, DILEMMAS, MONDI, BACKGROUND, FAMIGLIE } = await import(path.join(ROOT, 'js/v2-items.js'));
+const { AXES, CARDS, DILEMMAS, MONDI, BACKGROUND, FAMIGLIE, LIVELLI_PERSONA } = await import(path.join(ROOT, 'js/v2-items.js'));
 const { ROLES } = await import(path.join(ROOT, 'js/v2-roles.js'));
 const { leggiPersonas } = await import('./personas-data.mjs');
 const PRIMA = JSON.parse(readFileSync(path.join(QUI, 'baseline-prima.json'), 'utf8'));
@@ -47,7 +47,7 @@ const num = (x, d = 1) => (Number.isFinite(x) ? x.toFixed(d) : '—');
 const mediana = (a) => { const b = [...a].sort((x, y) => x - y); return b.length ? b[Math.floor((b.length - 1) / 2)] : NaN; };
 const corr = (x, y) => { const n = x.length; const mx = media(x), my = media(y); let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < n; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; } return sxy / Math.sqrt(sxx * syy || 1); };
 const RUOLO = Object.fromEntries(ROLES.map((r) => [r.id, r]));
-const SEED_FLUSSO = { lampo: 11, capitoli: 29, abbandono: 47, gate: 53 };
+const SEED_FLUSSO = { lampo: 11, capitoli: 29, abbandono: 47, gate: 53, livello: 61 };
 const seedDi = (id, rep, flusso) => (SEED * 1000003 + id * 7919 + rep * 104729 + SEED_FLUSSO[flusso] * 15485863) >>> 0;
 
 // ─── IPOTESI DI COMPORTAMENTO (non misurate) ────────────────────────────
@@ -75,6 +75,9 @@ export const IPOTESI = {
   usaPrecisione: (P, compat1) => clamp(0.3 + 0.07 * (P.pazienza - 3) + (compat1 < 85 ? 0.1 : 0) + (P.digitale >= 4 ? 0.05 : -0.05), 0.05, 0.8),
   // tempo reale rispetto alle stime del motore
   fattoreTempo: (P) => 0.8 + 0.12 * (5 - P.digitale) + (P.eta >= 50 ? 0.12 : 0),
+  // Alla domanda sul livello di oggi: quasi tutti dicono il vero, chi sbaglia si
+  // mette più spesso un gradino sopra che sotto, qualcuno non risponde.
+  livello: { sopra: 0.12, sotto: 0.05, tace: 0.03 },
   // Scene "cosa fai di giorno in giorno" (famiglie di ruoli): la persona sceglie
   // l'opzione che descrive il suo ruolo con questa probabilità, altrimenti a caso.
   // È un'IPOTESI FORTE e in parte circolare (le opzioni le abbiamo scritte noi):
@@ -110,8 +113,23 @@ export function creaPersonas() {
   return lista;
 }
 
+// Il livello vero nasce dall'età e dal momento. Il match non lo vede: vede solo
+// quello che la persona dichiara, e può essere sbagliato.
+export function livelloVero(P) {
+  if (['studio', 'neolaureato'].includes(P.momento)) return 0;
+  if (P.etichette.includes('mgr')) return 3;
+  return P.eta >= 40 ? 2 : P.eta >= 27 ? 1 : 0;
+}
+function livelloDichiarato(P, rep) {
+  const x = mulberry32(seedDi(P.id, rep, 'livello'))(); // sorte a parte: non sposta le altre risposte
+  const { sopra, sotto, tace } = IPOTESI.livello;
+  if (x < tace) return null;
+  const n = livelloVero(P) + (x < tace + sopra ? 1 : x < tace + sopra + sotto ? -1 : 0);
+  return LIVELLI_PERSONA[clamp(n, 0, 3)].id;
+}
+
 // ─── una sessione: risposte della persona ───────────────────────────────
-function esegui(P, flusso, rep, { affina = false } = {}) {
+export function esegui(P, flusso, rep, { affina = false } = {}) {
   const r = mulberry32(seedDi(P.id, rep, flusso));
   const lampo = flusso === 'lampo';
   const st = lampo ? L.createLampoState({ rand: r }) : E.createState({ rand: r });
@@ -143,6 +161,7 @@ function esegui(P, flusso, rep, { affina = false } = {}) {
     if (s.tipo === 'momento') { ans(st, k, { v: P.momento }); continue; }
     if (s.tipo === 'mondi') { ans(st, k, { v: P.mondi.slice(0, lampo ? 3 : 2) }); continue; }
     if (s.tipo === 'background') { ans(st, k, { v: P.background }); continue; }
+    if (s.tipo === 'livello') { ans(st, k, { v: livelloDichiarato(P, rep) }); continue; }
     if (s.tipo === 'aspirazione' || s.tipo === 'racconto') { ans(st, k, { v: '' }); continue; }
     if (s.tipo === 'card') {
       const c = CARDS.find((x) => x.id === s.id);

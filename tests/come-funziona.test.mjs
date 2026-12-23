@@ -42,7 +42,7 @@ t('numeri ed esempi corrispondono al prodotto: sei scelte, fasce, ruolo inventat
   const pct = Number(esempio.match(/circa (\d+)%/)[1]);
   assert.equal(esempio.match(/class="fascia">([^<]+)/)[1], fasciaDi(pct).testo);
   FASCE.forEach((f) => assert.ok(testo.includes(f.testo), `fascia non spiegata: ${f.testo}`));
-  assert.ok(SCENES.some((s) => /casella/.test(s.testo)), 'la scena della casella non c\'è più');
+  assert.ok(SCENES.some((s) => /sette messaggi/.test(s.testo)), 'la scena dei messaggi non c\'è più');
 });
 t('nessuna percentuale di precisione: l\'unica percentuale è quella dell\'esempio, dichiarato inventato', () => {
   assert.deepEqual(testo.match(/\d+\s?%/g), ['88%']);

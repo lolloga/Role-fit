@@ -138,7 +138,6 @@ function colonneUsate() {
   aggiungi('profiles', ['cv_path', 'cv_updated_at', 'nome']);                                                           // api/cv.js
   aggiungi('company_profiles', ['company_name', 'contact_name', 'contact_email']);                                       // api/azienda.js
   aggiungi('job_requests', ['company_id', 'role_title', 'target_profile', 'test_history', 'status']);                    // api/azienda.js
-  aggiungi('job_matches', ['user_id', 'job_id', 'role_title', 'company_name', 'match', 'viewed_at']);                    // api/azienda.js
   return usate;
 }
 t('ogni colonna che il codice legge o scrive esiste negli script del database', () => {

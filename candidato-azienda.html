@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RoleFit per le aziende | Profilo candidato</title>
+  <title>RoleFit per le aziende | Pagina non disponibile</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,9 +11,6 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,500&display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    #candidato-sky { width: 100%; height: 100%; display: block; }
-  </style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -31,88 +28,20 @@
   </div>
 </nav>
 
-<div class="report-page">
+<main class="report-page">
   <div class="container">
-
-    <div id="loading-state" style="min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;">
-      <div class="ai-orb">
-        <div class="ai-orb-ring2"></div>
-        <div class="ai-orb-ring"></div>
-        <div class="ai-orb-core"></div>
-        <div class="ai-orb-particles">
-          <div class="ai-particle"></div>
-          <div class="ai-particle"></div>
-          <div class="ai-particle"></div>
-        </div>
-      </div>
-      <p style="color:var(--text-muted);font-size:0.9rem;font-family:var(--font-display);font-style:italic;">Sto caricando il profilo...</p>
+    <div class="report-header">
+      <div class="label" style="margin-bottom:12px;">Per le aziende</div>
+      <h1>Questa pagina<br><em>non è disponibile.</em></h1>
     </div>
-
-    <div id="error-state" class="hidden" style="min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;text-align:center;">
-      <p style="color:var(--rose);">Non sono riuscito a caricare questo profilo. Il link potrebbe non essere valido.</p>
-      <a href="azienda.html" class="btn btn--primary">Torna alla home aziende</a>
+    <div class="chi-sei-text">
+      <p>I profili dei candidati non si possono più aprire da qui. Prima vogliamo un modo per verificare chi è l'azienda che li guarda.</p>
+      <p>Nel frattempo potete descrivere un ruolo e ricevere il profilo della persona che vi serve, con le domande per il colloquio.</p>
     </div>
-
-    <div id="profile-content" class="hidden">
-
-      <a href="#" id="back-link" style="display:inline-block;margin-bottom:16px;color:var(--text-muted);font-size:0.85rem;text-decoration:none;">← Torna ai candidati</a>
-
-      <div class="report-header">
-        <div class="label" style="margin-bottom:12px;">Profilo candidato</div>
-        <h1 id="candidato-nome">…</h1>
-        <p id="candidato-contatto" class="hidden" style="margin-top:10px;font-size:0.9rem;color:var(--text-secondary);">Contatto: <a id="candidato-email" href="#" style="color:var(--emerald-light);"></a></p>
-      </div>
-
-      <div class="report-section">
-        <div class="card">
-          <div style="position:relative;width:100%;height:320px;">
-            <canvas id="candidato-sky" role="img" aria-label="Profilo del candidato sulle 6 dimensioni"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <div class="report-section hidden" id="section-cv">
-        <div class="report-section-label">
-          <span class="label">CV caricato dal candidato</span>
-        </div>
-        <a id="cv-link" href="#" target="_blank" rel="noopener" class="btn btn--primary">Apri il CV (PDF) →</a>
-      </div>
-
-      <div class="report-section" id="section-perche">
-        <div class="report-section-label">
-          <span class="label">Perché può fare al caso vostro</span>
-        </div>
-        <p class="chi-sei-text" id="perche-testo"></p>
-      </div>
-
-      <div class="report-section" id="section-chi-sei">
-        <div class="report-section-label">
-          <span class="label">Chi è</span>
-        </div>
-        <div class="chi-sei-text" id="chi-sei-text"></div>
-      </div>
-
-      <div class="report-section" id="section-ruoli">
-        <div class="report-section-label">
-          <span class="label">Tutti i ruoli compatibili emersi dal suo test</span>
-        </div>
-        <div id="ruoli-list"></div>
-      </div>
-
-      <div class="report-section" id="section-qa">
-        <div class="report-section-label">
-          <span class="label">Come ha risposto al test</span>
-        </div>
-        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:20px;">Qui trovate solo le domande sul lavoro. Quelle sulla vita privata restano nel report personale del candidato.</p>
-        <div id="qa-list"></div>
-      </div>
-
-    </div>
-
+    <p style="margin-top:28px;"><a href="azienda.html" class="btn btn--primary">Vai alla pagina per le aziende</a></p>
   </div>
-</div>
+</main>
 
-<script src="js/candidato-azienda.js"></script>
 <script type="module" src="js/site-nav.js"></script>
 </body>
 </html>

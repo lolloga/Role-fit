@@ -13,7 +13,7 @@
 
 import {
   AXES, AXIS_INFO, CARDS, SCENES, DILEMMAS, DILEMMI_MIN, DILEMMI_MAX,
-  MOMENTI, MOMENTI_LAVORO, CARD_QUESTION, CARTE_PER_ASSE, GIORNATA,
+  MOMENTI, MOMENTI_LAVORO, LIVELLI_PERSONA, CAMPI, CARD_QUESTION, CARTE_PER_ASSE, GIORNATA,
   NOMI_CAST, RUOLI_CAST, SPUNTI, MONDO_NON_SO, FAMIGLIE,
 } from './v2-items.js';
 import { ROLES, RUOLI_SPIEGARE } from './v2-roles.js';
@@ -23,7 +23,7 @@ export const ENGINE_VERSION = '2.1';
 
 // Peso di ogni tipo di risposta. Le carte valgono di più (giudizio diretto
 // su un'attività).
-const WEIGHTS = {
+export const WEIGHTS = {
   card: 1,
   rank: 0.8,
   pick: 0.8,
@@ -36,7 +36,7 @@ const WEIGHTS = {
 };
 // I testi riscritti dall'AI pesano un po' meno di quelli scritti da noi: la
 // dimensione di ogni opzione è fissa, ma le parole che la esprimono no.
-const AI_FACTOR = 0.85;
+export const AI_FACTOR = 0.85;
 
 const CARD_BY_ID = Object.fromEntries(CARDS.map((c) => [c.id, c]));
 const SCENE_BY_ID = Object.fromEntries(SCENES.map((s) => [s.id, s]));
@@ -135,9 +135,35 @@ export function nextStep(state) {
   }
 
   if (!a.background) return { key: 'background', capitolo: 'epilogo', tipo: 'background' };
+  if (chiedeLivello(state)) return { key: 'livello', capitolo: 'epilogo', tipo: 'livello' };
   if (!a.aspirazione) return { key: 'aspirazione', capitolo: 'epilogo', tipo: 'aspirazione' };
   if (!a.racconto) return { key: 'racconto', capitolo: 'epilogo', tipo: 'racconto' };
   return { key: 'reveal', capitolo: 'risultato', tipo: 'reveal' };
+}
+
+// Il livello si chiede solo a chi lavora già: a chi studia non direbbe niente.
+export function chiedeLivello(state) {
+  return MOMENTI_LAVORO.includes(state.answers.momento?.v) && !state.answers.livello;
+}
+
+// ─── CONFERMA DEL PROFILO ──────────────────────────────────────
+// Dopo il risultato la persona può dire se si ritrova e quale lavoro sente
+// vicino. I numeri misurati non cambiano: cambia quanto ci fidiamo (match-engine.js).
+//   profilo: 'si' | 'parte' | 'no'      dubbi: dimensioni che non tornano (max 3)
+//   ruolo: id di un ruolo del catalogo  campo: id di CAMPI, se nessun ruolo va bene
+export const MAX_DUBBI = 3;
+export function confermaPulita(c) {
+  if (!c || typeof c !== 'object') return null;
+  const profilo = ['si', 'parte', 'no'].includes(c.profilo) ? c.profilo : null;
+  const dubbi = profilo && profilo !== 'si' && Array.isArray(c.dubbi) ? AXES.filter((k) => c.dubbi.includes(k)).slice(0, MAX_DUBBI) : [];
+  const ruolo = ROLES.some((r) => r.id === c.ruolo) ? c.ruolo : null;
+  // Campo e lavoro possono stare insieme: prima il campo, poi, se vuole, quale lavoro.
+  const campo = CAMPI.some((x) => x.id === c.campo) ? c.campo : null;
+  return profilo || ruolo || campo ? { profilo, dubbi, ruolo, campo } : null;
+}
+export function confermaProfilo(state, cambi) {
+  state.conferma = confermaPulita({ ...state.conferma, ...cambi });
+  return state.conferma;
 }
 
 // Registra una risposta. I passi "visti" (introduzioni) non entrano nel
@@ -159,6 +185,7 @@ export function undo(state) {
   const key = state.trail.pop();
   if (!key) return null;
   delete state.answers[key];
+  state.conferma = null; // parlava del risultato di prima
   if (key.startsWith('dil:')) {
     const id = key.slice(4);
     state.dilemmi = state.dilemmi.filter((d) => d !== id);
@@ -169,7 +196,7 @@ export function undo(state) {
 
 // Stima di avanzamento 0-1 (i dilemmi sono 4-6: contiamo 5).
 export function progress(state) {
-  const totale = 3 + state.ordineCarte.length + SCENES.filter((x) => !x.soloLampo).length + 5 + 3;
+  const totale = 3 + state.ordineCarte.length + SCENES.filter((x) => !x.soloLampo).length + 5 + 3 + (MOMENTI_LAVORO.includes(state.answers.momento?.v) ? 1 : 0);
   const fatti = state.trail.length;
   return clamp(fatti / totale, 0, 1);
 }
@@ -190,6 +217,9 @@ export function contextOf(state) {
     lavora: MOMENTI_LAVORO.includes(momentoId),
     mondi: Array.isArray(a.mondi?.v) ? a.mondi.v : [],
     background: a.background?.v || null,
+    // Dichiarato dalla persona, mai dedotto e mai alzato da noi.
+    livello: LIVELLI_PERSONA.some((l) => l.id === a.livello?.v) ? a.livello.v : null,
+    conferma: confermaPulita(state.conferma),
     aspirazione: (a.aspirazione?.v || '').trim() || null,
     racconto: (a.racconto?.v || '').trim() || null,
     spiegare: segnaleSpiegare(state),
@@ -655,8 +685,9 @@ export function collectEvidence(state) {
 
 const CONF_ORDER = ['bassa', 'media', 'alta'];
 
-export function computeProfile(state) {
-  const ev = collectEvidence(state);
+// Dalle prove ai punteggi: la stessa formula per le persone e per i ruoli
+// descritti dalle aziende (azienda-engine.js), così le due misure si parlano.
+export function statisticheDaProve(ev, shrinkK = 1.5) {
   const stats = {};
   for (const k of AXES) {
     const list = ev.filter((x) => x.asse === k);
@@ -668,12 +699,16 @@ export function computeProfile(state) {
     const se = nEff ? sd / Math.sqrt(nEff) : 1;
     // Con pochi segnali il punteggio resta vicino al centro invece di
     // saltare agli estremi per una risposta sola.
-    const shrink = W / (W + (state.shrinkK ?? 1.5));
+    const shrink = W / (W + shrinkK);
     const score = Math.round(clamp(50 + 50 * clamp(m * 1.15, -1, 1) * shrink, 3, 97));
     const conf = W >= 6 && se <= 0.2 ? 'alta' : W >= 3.5 && se <= 0.3 ? 'media' : 'bassa';
     stats[k] = { score, conf, W: round2(W), m: round2(m), se: round2(se), n: list.length };
   }
+  return stats;
+}
 
+export function computeProfile(state) {
+  const stats = statisticheDaProve(collectEvidence(state), state.shrinkK);
   const qualita = assessQuality(state, stats);
   const assi = {};
   const confidenza = {};
@@ -804,7 +839,7 @@ export function pickDilemma(state) {
 // I punteggi misurati tendono verso il centro (per costruzione: segnali
 // rumorosi + prudenza), quindi prima del confronto li "allarghiamo" un po',
 // altrimenti i ruoli con profili medi vincerebbero sempre.
-const STRETCH = 1.15;
+export const STRETCH = 1.15;
 
 export function matchScore(assi, confidenza, role) {
   const s = AXES.map((k) => clamp(50 + ((assi[k] ?? 50) - 50) * STRETCH, 0, 100));
@@ -842,7 +877,7 @@ export function matchScore(assi, confidenza, role) {
 // scelto (+2) e la sua formazione (+1, non per chi vuole cambiare strada).
 // Il vantaggio è piccolo apposta: non può scavalcare un ruolo davvero più
 // compatibile.
-const AREE_PER_MONDO = {
+export const AREE_PER_MONDO = {
   'Tecnologia e digitale': ['tecnologia', 'prodotto', 'dati'],
   'Finanza, banche e assicurazioni': ['finanza', 'dati'],
   'Sanità e farmaceutico': ['salute'],
@@ -1173,7 +1208,9 @@ export function computeResult(state) {
     ruoli: top.map((x) => roleOut(x, profile.assi)),
     bonus: bonus ? roleOut(bonus, profile.assi) : null,
     mismatch: mismatch.map((x) => roleOut(x)),
-    candidati: ranked.filter((x) => !x.role.bonus).slice(0, 10).map((x) => roleOut(x)),
+    // Tutti i ruoli del catalogo, anche quelli che al test si mostrano solo come
+    // «ruolo in più» (sommelier, guida, restauratore…): sono lavori come gli altri.
+    candidati: ranked.slice(0, 10).map((x) => roleOut(x)),
     prove: buildProve(state, profile, ev),
     tensioni: buildTensioni(ev),
     // Quanto del test è stato scritto dall'AI per questa persona.
@@ -1241,6 +1278,8 @@ export function buildAnswers(state) {
   });
 
   if (ctx.background) out.push({ id: 'background', question: 'Qual è il tuo background formativo?', answer: ctx.background, indiretta: false });
+  const livello = LIVELLI_PERSONA.find((l) => l.id === ctx.livello);
+  if (livello) out.push({ id: 'livello', question: 'Nel lavoro di oggi, dove ti ritrovi?', answer: livello.testo, indiretta: true });
   if (ctx.racconto) out.push({ id: 'racconto', question: 'Un momento in cui il tempo è volato', answer: ctx.racconto, indiretta: true });
   return out;
 }
@@ -1312,6 +1351,7 @@ export function buildReportRequest(payload, { storico = null, cvText = null, nom
     altroNome ? `Nel test ha scritto il nome "${altroNome}": è la stessa persona. Chiamala sempre ${nome} e non commentare la differenza.` : null,
     c.momentoTesto ? `Momento professionale: ${c.momentoTesto}` : null,
     c.background ? `Formazione: ${c.background}` : null,
+    c.livello ? `Livello di oggi, dichiarato: ${LIVELLI_PERSONA.find((l) => l.id === c.livello)?.testo}. Non attribuirle un livello più alto di questo.` : null,
     c.mondi.length ? `Mondi che la incuriosiscono: ${c.mondi.join(', ')}` : 'Mondi: non ancora chiari',
     c.spiegare?.n >= 2 && Math.abs(c.spiegare.m) >= 0.4
       ? `Spiegare e scrivere: ${c.spiegare.m > 0 ? 'le piace molto (carte e scelte dedicate)' : 'non le piace (carte e scelte dedicate)'}`

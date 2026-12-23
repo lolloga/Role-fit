@@ -4,6 +4,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as E from '../js/v2-engine.js';
+import * as AZ from '../js/azienda-engine.js';
+import { statoCompleto, scenaAi } from './fixtures/azienda-stato.mjs';
 import { CARDS, DILEMMAS, BACKGROUND } from '../js/v2-items.js';
 import { REPORT_SPORCO } from './fixtures/report-trattini.mjs';
 
@@ -172,20 +174,25 @@ await t('fase report_v2: serve il login; con token valido usa il prompt v2', asy
   r = res(); await claude(req({ fase: 'report_v2', messages: one('x'.repeat(40001)) }, { auth: 'Bearer good' }), r);
   assert.equal(r.statusCode, 400, 'oltre il limite');
 });
-await t('prompt aziende: chiede 7 dimensioni, Concretezza compresa', () => {
-  // Il prompt è interno al modulo: lo controlliamo dalla richiesta inviata.
-  return (async () => {
-    const r = res();
-    await claude(req({ fase: 'azienda_report', messages: one('x') }), r);
-    assert.ok(lastAnthropic.system.includes('"Concretezza"'));
-    assert.ok(lastAnthropic.system.includes('7 dimensioni'));
-  })();
+await t('scene per le aziende: prompt sulle 7 dimensioni, una richiesta breve, senza accesso; le fasi vecchie non esistono più', async () => {
+  let r = res(); await claude(req({ fase: 'azienda_scene', messages: one('x') }), r);
+  assert.equal(r.statusCode, 200);
+  assert.equal(lastAnthropic.system, claudeMod.PROMPT_AZIENDA_SCENE);
+  E.AXES.forEach((k) => assert.ok(lastAnthropic.system.includes(`- ${k}:`), k));
+  assert.ok(lastAnthropic.system.includes('7 dimensioni') && !/\b6 (dimensioni|assi)/.test(lastAnthropic.system));
+  r = res(); await claude(req({ fase: 'azienda_scene', messages: one('x'.repeat(4001)) }), r); assert.equal(r.statusCode, 400);
+  // La richiesta vera sta nel limite, per ogni funzione.
+  for (const funzione of ['vendite', 'operazioni', 'tecnologia', 'amministrazione', 'comunicazione', 'persone', 'servizi', 'altro']) {
+    const st = AZ.creaStato(1); AZ.rispondi(st, 'ruolo', { testo: 'x'.repeat(80), livello: 'senior' }); AZ.rispondi(st, 'funzione', { v: funzione });
+    AZ.GRUPPI_SCENE.forEach((ids) => assert.ok(JSON.stringify(AZ.richiestaScene(st, ids)).length < 3000, funzione));
+  }
+  for (const fase of ['azienda_test', 'azienda_report']) { r = res(); await claude(req({ fase, messages: one('x') }), r); assert.equal(r.statusCode, 400, fase); }
 });
 
 await t('ogni prompt che scrive per le persone contiene il divieto dei trattini lunghi e le regole di stile, e non li usa', async () => {
   for (const x of ['U+2014', 'U+2013', 'due punti a effetto', 'non X, ma Y', 'elenchi di tre', 'quindi, però, infatti, intanto, alla fine, soprattutto', 'Varia:', 'gonfiature']) assert.ok(STILE_UMANO.includes(x), x);
   assert.ok(!LUNGHI.test(STILE_UMANO));
-  const fasi = ['test', 'report', 'dizionario', 'compatibilita', 'azienda_test', 'azienda_report', 'carte', 'giornata', 'dilemmi', 'report_v2'];
+  const fasi = ['test', 'report', 'dizionario', 'compatibilita', 'azienda_scene', 'carte', 'giornata', 'dilemmi', 'report_v2'];
   for (const fase of fasi) {
     const r = res();
     await claude(req({ fase, messages: one('x') }, { auth: 'Bearer good' }), r);
@@ -209,98 +216,87 @@ await t('report con trattini lunghi: il server lo restituisce pulito, anche se i
 });
 
 console.log('\napi/azienda.js');
-const profiles = [{ id: U1, nome: 'Anna', email: 'anna@example.com' }, { id: U2, nome: null, email: 'bruno@example.com' }];
-const reports = [
-  { user_id: U1, created_at: '2026-09-02', report_json: { assi: { ...assi(70), Concretezza: 40 }, ruoli: [{ nome: 'Business Analyst', match: 90, cosa_fa: 'x' }], ruoli_mismatch: [], riepilogo_aziende: 'Anna ...' }, test_history: { answers: [{ id: 'nome', question: 'Nome?', answer: 'Anna', indiretta: false }, { id: 'q1', question: 'Cosa ti piace?', answer: 'I dati', indiretta: false }, { id: 'q2', question: 'Paura?', answer: 'privata', indiretta: true }] } },
-  { user_id: U1, created_at: '2026-08-01', report_json: { assi: assi(10) } },
-  { user_id: U2, created_at: '2026-09-01', report_json: { assi: assi(20), ruoli: [], ruoli_mismatch: [] } },
-];
-let jobMatchesDown = false;
-let jobMatchesPatchRows = [];
+const RIGA = { role_title: 'Account manager', created_at: '2026-12-22T10:00:00Z', company_profiles: { company_name: 'Officina Prova' } };
+let salvato = null;
 function aziendaSupabase(url, opts) {
-  if (url.includes('/rest/v1/job_requests?id=eq.')) return { body: url.includes(JOB) ? [{ id: JOB, role_title: 'Junior BDM', target_profile: { sintesi: 's', assi: assi(72) }, company_profiles: { company_name: 'CBRE' } }] : [] };
-  if (url.includes('/rest/v1/job_matches')) {
-    if (jobMatchesDown) return { status: 404, body: { message: 'relation does not exist' } };
-    if (opts.method === 'PATCH') return { body: jobMatchesPatchRows };
-    return { status: 201, body: null };
-  }
-  if (url.includes('/rest/v1/profiles?cv_path=not.is.null')) return { body: profiles };
-  if (url.includes('/rest/v1/reports?user_id=in.')) return { body: reports };
-  if (url.includes('/rest/v1/reports?user_id=eq.')) return { body: reports.filter((r) => url.includes(r.user_id)).slice(0, 1) };
-  if (url.includes('/storage/v1/object/sign/')) return { body: { signedURL: '/object/sign/cv/x?token=t' } };
-  if (url.includes('anthropic')) return { body: { content: [{ text: JSON.stringify({ risultati: [{ candidate_id: U1, match_finale: 88, perche_azienda: 'Adatta.' }, { candidate_id: U2, match_finale: 30, perche_azienda: 'No.' }] }) }] } };
-  if (url.includes('/rest/v1/company_profiles') && opts.method === 'POST') return { body: [{ id: U3 }] };
-  if (url.includes('/rest/v1/job_requests') && opts.method === 'POST') return { body: [{ id: JOB }] };
+  if (opts.method === 'POST' && url.endsWith('/rest/v1/company_profiles')) return { body: [{ id: U3 }] };
+  if (opts.method === 'POST' && url.endsWith('/rest/v1/job_requests')) { salvato = JSON.parse(opts.body); return { body: [{ id: JOB }] }; }
+  if (url.includes('/rest/v1/job_requests?id=eq.')) return { body: url.includes(JOB) ? [{ ...RIGA, target_profile: salvato?.target_profile || { sintesi: 's', assi: assi(72) } }] : [] };
   return { status: 500, body: {} };
 }
 stubFetch(aziendaSupabase);
-await t('azione sconosciuta → 400; origine diversa → 403', async () => {
-  let r = res(); await azienda(req({ action: 'lista_tutti' }), r); assert.equal(r.statusCode, 400);
-  r = res(); await azienda(req({ action: 'match', job_id: JOB }, { origin: null }), r); assert.equal(r.statusCode, 403);
+const salva = (extra = {}) => ({ action: 'salva_ruolo', company_name: 'Officina Prova', contact_email: 'prova', stato: statoCompleto(), ...extra });
+await t('azione sconosciuta o della versione vecchia → 400; origine diversa → 403', async () => {
+  for (const action of ['lista_tutti', 'crea_azienda', 'crea_job']) { const r = res(); await azienda(req({ action }), r); assert.equal(r.statusCode, 400, action); }
+  const r = res(); await azienda(req(salva(), { origin: null }), r); assert.equal(r.statusCode, 403);
 });
-await t('match: solo candidati visibili sopra soglia, senza email; registra la ricerca per il candidato', async () => {
+await t('matching spento: lista e dettaglio dei candidati rispondono 410 senza leggere niente dal database', async () => {
   fetchLog.length = 0;
-  const r = res(); await azienda(req({ action: 'match', job_id: JOB }), r);
+  for (const body of [{ action: 'match', job_id: JOB }, { action: 'dettaglio_candidato', user_id: U1, job_id: JOB }]) {
+    const r = res(); await azienda(req(body), r);
+    assert.equal(r.statusCode, 410, body.action);
+    assert.deepEqual(Object.keys(r.body), ['error']);
+  }
+  assert.equal(fetchLog.length, 0);
+  // Il file non sa nemmeno più dove stanno i dati dei candidati.
+  const codice = fs.readFileSync(new URL('../api/azienda.js', import.meta.url), 'utf8').replace(/\/\/.*$/gm, '');
+  for (const x of ['rest/v1/profiles', 'rest/v1/reports', 'job_matches', 'storage/v1', 'cv_path', 'anthropic']) assert.ok(!codice.includes(x), x);
+});
+await t('salva un ruolo: due sole scritture, report ricalcolato dal server, niente numeri presi dal browser', async () => {
+  fetchLog.length = 0;
+  const stato = statoCompleto();
+  const r = res(); await azienda(req(salva({ stato: { ...stato, report: { assi: assi(99) }, extra: 'x' }, target_profile: { assi: assi(99) } })), r);
   assert.equal(r.statusCode, 200, JSON.stringify(r.body));
-  assert.equal(r.body.candidates.length, 1);
-  assert.equal(r.body.candidates[0].nome, 'Anna');
-  assert.ok(!JSON.stringify(r.body).includes('@'));
-  const up = fetchLog.find((f) => f.url.includes('/rest/v1/job_matches') && f.opts.method === 'POST');
-  const rows = JSON.parse(up.opts.body);
-  assert.equal(rows[0].company_name, 'CBRE');
-  assert.ok(!('viewed_at' in rows[0]));
+  assert.deepEqual(r.body, { id: JOB });
+  assert.deepEqual(fetchLog.map((f) => f.url.split('/rest/v1/')[1]), ['company_profiles', 'job_requests']);
+  assert.deepEqual(salvato.target_profile, JSON.parse(JSON.stringify(AZ.creaReport(AZ.convalidaStato(stato)))));
+  assert.equal(salvato.role_title, 'Account manager');
+  assert.deepEqual(Object.keys(salvato).sort(), ['company_id', 'role_title', 'target_profile', 'test_history']);
+  assert.ok(!JSON.stringify(salvato.test_history).includes('extra'));
 });
-await t('match e dettaglio funzionano anche se job_matches non esiste ancora', async () => {
-  jobMatchesDown = true;
-  let r = res(); await azienda(req({ action: 'match', job_id: JOB }), r);
-  assert.equal(r.statusCode, 200);
-  r = res(); await azienda(req({ action: 'dettaglio_candidato', user_id: U1, job_id: JOB }), r);
-  jobMatchesDown = false;
-  assert.equal(r.statusCode, 200);
-  assert.equal(r.body.email, 'anna@example.com');
-});
-await t('testi per le aziende: motivo del match, sintesi, riepilogo e domande escono senza trattini lunghi, anche se salvati prima', async () => {
-  const L = '\u2014';
-  const sporchi = [{ ...reports[0], report_json: { ...reports[0].report_json, riepilogo_aziende: `Ascolta prima ${L} poi decide.` }, test_history: { answers: [{ id: 'q1', question: `Venerdì ${L} due ore libere?`, answer: 'I dati', indiretta: false }] } }];
-  let prompt = '';
-  stubFetch((url, opts) => {
-    if (url.includes('/rest/v1/job_requests?id=eq.')) return { body: [{ id: JOB, role_title: 'Junior BDM', target_profile: { sintesi: `Serve metodo ${L} e calma.`, assi: assi(72) }, company_profiles: { company_name: 'CBRE' } }] };
-    if (url.includes('/rest/v1/reports?')) return { body: sporchi };
-    if (url.includes('anthropic')) { prompt = JSON.parse(opts.body).system; return { body: { content: [{ text: JSON.stringify({ risultati: [{ candidate_id: U1, match_finale: 88, perche_azienda: `Regge il ritmo ${L} e lo spiega bene.` }] }) }] } }; }
-    return aziendaSupabase(url, opts);
-  });
-  const m = res(); await azienda(req({ action: 'match', job_id: JOB }), m);
-  const d = res(); await azienda(req({ action: 'dettaglio_candidato', user_id: U1, job_id: JOB }), d);
-  stubFetch(aziendaSupabase);
-  assert.equal(m.body.candidates[0].perche_azienda, 'Regge il ritmo, e lo spiega bene.');
-  assert.equal(d.body.report.riepilogo_aziende, 'Ascolta prima, poi decide.');
-  assert.ok(!LUNGHI.test(JSON.stringify([m.body, d.body])));
-  assert.ok(prompt.includes(STILE_UMANO) && !LUNGHI.test(prompt), 'il prompt per le aziende ha le stesse regole');
-});
-await t('dettaglio: fuori shortlist → 404; dentro: email, CV, solo risposte non personali, "profilo aperto" registrato', async () => {
-  let r = res(); await azienda(req({ action: 'dettaglio_candidato', user_id: U3, job_id: JOB }), r); assert.equal(r.statusCode, 404);
-  jobMatchesPatchRows = [{ id: 'x' }];
+await t('salva un ruolo: senza nome, senza email o con risposte incomplete o inventate → 400 e nessuna scrittura', async () => {
   fetchLog.length = 0;
-  r = res(); await azienda(req({ action: 'dettaglio_candidato', user_id: U1, job_id: JOB }), r);
-  assert.equal(r.statusCode, 200);
-  assert.deepEqual(r.body.qa_log, [{ domanda: 'Cosa ti piace?', risposta: 'I dati' }]);
-  assert.equal(r.body.report.assi.Concretezza, 40);
-  const patch = fetchLog.find((f) => f.url.includes('/rest/v1/job_matches') && f.opts.method === 'PATCH');
-  assert.ok(JSON.parse(patch.opts.body).viewed_at);
+  const manca = statoCompleto(); delete manca.answers.gettoni;
+  const falso = statoCompleto(); falso.answers['scene:regola'] = { pick: 'Creatività' };
+  const troppi = statoCompleto(); troppi.answers.indispensabili = { v: ['dati', 'fiducia', 'impara', 'decide'] };
+  const proto = statoCompleto(); proto.answers.motivo = { v: 'constructor' };
+  const lungo = statoCompleto(); lungo.answers.ruolo.testo = 'x'.repeat(81);
+  for (const extra of [{ company_name: ' ' }, { contact_email: '  ' }, { stato: null }, ...[manca, falso, troppi, proto, lungo].map((stato) => ({ stato }))]) {
+    const r = res(); await azienda(req(salva(extra)), r); assert.equal(r.statusCode, 400, JSON.stringify(extra).slice(0, 80));
+  }
+  assert.equal(fetchLog.length, 0);
 });
-await t('crea_azienda in beta accetta qualsiasi email non vuota; crea_job: Concretezza facoltativa ma validata', async () => {
-  let r = res(); await azienda(req({ action: 'crea_azienda', company_name: 'CBRE', contact_email: '   ' }), r); assert.equal(r.statusCode, 400);
-  r = res(); await azienda(req({ action: 'crea_azienda', company_name: 'CBRE', contact_email: 'prova' }), r); assert.equal(r.statusCode, 200);
-  r = res(); await azienda(req({ action: 'crea_job', company_id: U3, role_title: 'BDM', target_profile: { sintesi: 's', assi: assi(50) } }), r);
-  assert.equal(r.statusCode, 200, 'profilo senza Concretezza (vecchio formato)');
-  r = res(); await azienda(req({ action: 'crea_job', company_id: U3, role_title: 'BDM', target_profile: { sintesi: 's', assi: { ...assi(50), Concretezza: '65' } } }), r);
+await t('scene dell\'AI salvate solo se misurano le stesse dimensioni, e senza trattini lunghi', async () => {
+  const st = statoCompleto(); st.scene.regola = { fonte: 'ai', ...scenaAi('regola', 'Il listino \u2014 e la fretta') };
+  let r = res(); await azienda(req(salva({ stato: st })), r); assert.equal(r.statusCode, 200);
+  assert.equal(salvato.target_profile.scene_ai, 1);
+  assert.ok(!LUNGHI.test(JSON.stringify(salvato)));
+  const rotto = statoCompleto(); rotto.scene.regola = { fonte: 'ai', ...scenaAi('regola'), opzioni: scenaAi('strada').opzioni };
+  r = res(); await azienda(req(salva({ stato: rotto })), r); assert.equal(r.statusCode, 400);
+});
+await t('anteprima di Vercel: il salvataggio risponde 403 e non tocca il database', async () => {
+  process.env.VERCEL_ENV = 'preview'; fetchLog.length = 0;
+  const r = res(); await azienda(req(salva()), r);
+  delete process.env.VERCEL_ENV;
+  assert.equal(r.statusCode, 403); assert.equal(fetchLog.length, 0);
+  process.env.VERCEL_ENV = 'production';
+  const ok = res(); await azienda(req(salva()), ok); delete process.env.VERCEL_ENV;
+  assert.equal(ok.statusCode, 200);
+});
+await t('rilegge il report dal link: niente email, niente risposte; link sbagliato → 400 o 404; anche le ricerche vecchie si aprono', async () => {
+  let r = res(); await azienda(req({ action: 'leggi_ruolo', id: JOB }), r);
   assert.equal(r.statusCode, 200);
-  const sent = JSON.parse(fetchLog.filter((f) => f.url.endsWith('/rest/v1/job_requests')).pop().opts.body);
-  assert.equal(sent.target_profile.assi.Concretezza, 65);
-  r = res(); await azienda(req({ action: 'crea_job', company_id: U3, role_title: 'BDM', target_profile: { sintesi: 's', assi: { ...assi(50), Concretezza: 140 } } }), r);
-  assert.equal(r.statusCode, 400, 'Concretezza fuori scala');
-  r = res(); await azienda(req({ action: 'crea_job', company_id: U3, role_title: 'BDM', target_profile: { sintesi: 's', assi: { ...assi(50), Metodo: undefined } } }), r);
-  assert.equal(r.statusCode, 400, 'manca una dimensione obbligatoria');
+  assert.deepEqual(Object.keys(r.body).sort(), ['azienda', 'creato', 'report', 'ruolo']);
+  const url = fetchLog[fetchLog.length - 1].url;
+  assert.ok(!/contact_email|test_history/.test(url), url);
+  r = res(); await azienda(req({ action: 'leggi_ruolo', id: 'x' }), r); assert.equal(r.statusCode, 400);
+  r = res(); await azienda(req({ action: 'leggi_ruolo', id: U1 }), r); assert.equal(r.statusCode, 404);
+  // Il titolo scritto dall'azienda torna com'era, trattino compreso.
+  const titolo = 'Pianificazione commerciale \u2013 rete agenzie';
+  r = res(); await azienda(req(salva({ stato: JSON.parse(JSON.stringify(statoCompleto({ ruolo: { testo: titolo, livello: 'junior' } }))) })), r); assert.equal(r.statusCode, 200);
+  r = res(); await azienda(req({ action: 'leggi_ruolo', id: JOB }), r); assert.equal(r.body.report.contesto.ruolo, titolo);
+  salvato = null;
+  r = res(); await azienda(req({ action: 'leggi_ruolo', id: JOB }), r); assert.equal(r.body.report.sintesi, 's');
 });
 
 console.log('\napi/account.js');
