@@ -2112,6 +2112,33 @@ const stepTitle = (page) => page.evaluate(() => document.querySelector('#v2-stag
         await H.ctx.close();
       });
 
+      await t('dopo i gettoni nessun alone: a 540 px lo sfondo ha lo stesso colore da sinistra a destra, fino all\'ultima mossa', async () => {
+        const K = await newPage(browser);
+        await K.page.setViewportSize({ width: 540, height: 900 });
+        await K.page.goto(BASE + '/test-azienda.html');
+        await finoA(K.page, 'gettoni');
+        // Differenza massima di colore lungo la larghezza, ai lati della costellazione.
+        const scarto = async () => {
+          const png = (await K.page.screenshot({ clip: { x: 0, y: 66, width: 540, height: 40 } })).toString('base64');
+          return K.page.evaluate(async (b64) => {
+            const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode();
+            const c = document.createElement('canvas'); c.width = 540; c.height = 40;
+            const x = c.getContext('2d'); x.drawImage(img, 0, 0, 540, 40);
+            const medie = [0, 40, 80, 120, 400, 440, 480, 510].map((da) => { const d = x.getImageData(da, 0, 30, 40).data; const s = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) s[k] += d[i + k]; return s.map((v) => v / (d.length / 4)); });
+            return Math.max(...[0, 1, 2].map((k) => Math.max(...medie.map((m) => m[k])) - Math.min(...medie.map((m) => m[k]))));
+          }, png);
+        };
+        for (let i = 0; i < 8; i++) {
+          const dove = await mossa(K.page);
+          if (dove === 'Fatto') break;
+          await K.page.waitForTimeout(900); // finisce la dissolvenza
+          if (!dove.startsWith('Mossa 21')) { const d = await scarto(); assert(d < 6, `alone in ${dove}: ${d.toFixed(1)}`); }
+          assert(await K.page.evaluate(() => [...document.querySelectorAll('.v2-layer')].filter((l) => getComputedStyle(l).visibility === 'visible').length) === 1, 'strato di prima ancora visibile: ' + dove);
+          await rispondi(K.page);
+        }
+        await K.ctx.close();
+      });
+
       await t('candidati non raggiungibili: il vecchio indirizzo del profilo e i vecchi link non chiedono né mostrano candidati', async () => {
         const F = await newPage(browser);
         const id = '44444444-4444-4444-8444-444444444444';

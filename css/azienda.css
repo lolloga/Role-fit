@@ -28,6 +28,14 @@
 .az[data-passo="intro"] .v2-meta-list li { font-size: 1rem; color: var(--text-primary); }
 .az[data-passo="intro"] .v2-note { font-size: 0.88rem; }
 
+/* Il cielo dalla mossa gettoni in poi: una sfumatura uniforme. Le due ellissi del
+   test delle persone qui sembravano un alone rosa sopra le schermate. Lo strato
+   spento sparisce del tutto, così non resta niente di quello di prima. */
+.az .v2-layer { visibility: hidden; transition: opacity 0.6s ease, visibility 0s 0.6s; }
+.az .v2-layer.on { visibility: visible; transition: opacity 0.6s ease; }
+.az .v2-layer[data-fase="tramonto"] { background: linear-gradient(180deg, #1C1220 0%, #08060F 74%); }
+@media (prefers-reduced-motion: reduce) { .az .v2-layer, .az .v2-layer.on { transition: none; } }
+
 /* Barra delle azioni: sempre in vista in fondo, nel flusso della pagina, quindi
    non copre l'ultima risposta. */
 html:has(body.az) { scroll-padding: 80px 0 110px; }
